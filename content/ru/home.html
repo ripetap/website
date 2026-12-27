@@ -466,7 +466,14 @@ fn main() int {
     <h3>xllm</h3>
     <p>Выделенный из <code>llm_engine</code> независимый движок на чистом Xu для локального инференса LLM, HTTP-сервинга и дообучения LoRA без C/C++ рантайма: zero-copy <code>mmap</code> многопоточный CPU и чистый Xu Metal <code>--gpu</code>, GGUF/SafeTensors, Llama/Qwen/Gemma-4/DeepSeek MLA/MoE/SSM, VLM, GBNF/Schema и API OpenAI/Anthropic/Ollama.</p>
     <ul class="ecosystem-tags"><li><code>CPU + Metal GPU</code></li><li><code>GGUF / VLM</code></li><li><code>GBNF / LoRA</code></li><li><code>OpenAI / Ollama</code></li></ul>
-    <a class="ecosystem-link" href="https://github.com/xulang-org/xllm" target="_blank" rel="noopener noreferrer">Открыть github.com/xulang-org/xllm <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
+    <a class="ecosystem-link" href="https://xllm.xulang.org">Открыть xllm.xulang.org <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="ecosystem-card ecosystem-card-xubox">
+    <div class="ecosystem-card-top"><i class="xi xi-layers" aria-hidden="true"></i><span>Контейнерный движок без GC</span></div>
+    <h3>XuBox</h3>
+    <p>Кроссплатформенный однобинарный контейнерный движок на чистом Xu (без QEMU и <code>wsl.exe</code>): namespaces/cgroups v2 в Linux, встроенные micro-VMM HVF (macOS) и WHPX (Windows), PQ-подпись <code>Ed25519 + ML-DSA-65</code>, оркестрация K8s <code>cluster.xun</code> и нативный GUI без WebView.</p>
+    <ul class="ecosystem-tags"><li><code>Zero QEMU</code></li><li><code>HVF / WHPX</code></li><li><code>PQ Sign</code></li><li><code>XUN K8s</code></li></ul>
+    <a class="ecosystem-link" href="https://xubox.xulang.org">Открыть xubox.xulang.org <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
   </article>
   <article class="ecosystem-card ecosystem-card-packages">
     <div class="ecosystem-card-top"><i class="xi xi-xupkg" aria-hidden="true"></i><span>Официальные пакеты · 55 шт.</span></div>
@@ -558,7 +565,7 @@ fn main() int {
     <summary><h3>Какова производительность Xu?</h3></summary>
     <div class="faq-answer">
       <p>Панель <a href="/benchmarks">бенчмарков</a> сравнивает Xu, C, C++, Rust и Go в {{benchmark_group_count}} группах с {{benchmark_count}} вариантами нагрузок на шести платформах ARM64 / x86-64 с замерами времени выполнения, памяти и размера бинарных файлов.</p>
-      <p><a href="/blog/xu-0-21-0">Xu 0.21.0</a> внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> lock-free per-M <code>mcache</code> (<code>12.1×</code> на 4 потоках), повторное использование остатка блоков (RSS <code>-46.1%</code>), векторизованную замену байтов (<code>7.6×</code>), фиксы Map/заимствований/unwind/Mach-O/Win64/stdio, GPU depth-stencil проходы и бэкенды Android/iOS и проходит все 161 бенчмарк на шести платформах (966/966, все пройдены).</p>
+      <p><a href="/blog/xu-0-21-1">Xu 0.21.1</a> внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> zero-clone <code>MFn</code>, единый <code>post-dfe</code> и параллельный кодоген ARM64, запуск воркеров через <code>g0</code>, двухфазный ANF, а также запускает <a href="https://xllm.xulang.org">xllm</a> и <a href="https://xubox.xulang.org">XuBox</a> в экосистеме и проходит все 161 бенчмарк на шести платформах (966/966, все пройдены).</p>
     </div>
   </details>
 </section>

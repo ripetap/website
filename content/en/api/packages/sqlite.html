@@ -1,10 +1,10 @@
 <!--title: #github.com/xulang-org/packages/sqlite-->
 <p class="crumb">API</p>
 <h1><code>#github.com/xulang-org/packages/sqlite</code></h1>
-<!--xu-api-version: 0.21.0-->
+<!--xu-api-version: 0.21.1-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>sqlite #github.com/xulang-org/packages/sqlite</code></p>
-<p class="meta">counts: 37 functions, 7 methods, 6 types, 7 constants, 0 method sets</p>
+<p class="meta">counts: 37 functions, 8 methods, 7 types, 9 constants, 0 method sets</p>
 <p>The SQLite driver uses pure-Xu <code>sqlite_native</code> to dynamically load system <code>libsqlite3</code> (falls back to built-in <code>winsqlite3.dll</code> on Windows, overridable via <code>XU_SQLITE_LIBRARY</code>), requiring no manual precompilation of native bridges.</p>
 <p class="note">github.com/xulang-org/packages · <a href="/docs/packages">Install and use</a></p>
 <p><a href="#examples">Examples</a> · <a href="#api-declarations">API declarations</a></p>
@@ -13,7 +13,7 @@
 <p>These sources come from the official examples repository and can be copied or downloaded. Run them with a local Xu SDK in the complete project; network, database, and desktop examples require the corresponding services or assets.</p>
 <details class="api-example" id="example-ef8cf1a654df" open>
 <summary><code>36_test_sqlite_pool/main.xu</code></summary>
-<p class="meta">Required SDK: Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/a847b01f6e1103cbabfe0769fa7b6b14dfb7a35b/36_test_sqlite_pool">Complete project</a> · <a href="/api-examples/sources/36_test_sqlite_pool/main.xu" download>Download source</a></p>
+<p class="meta">Required SDK: Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/e7d40ca8ba7e542075d9fb22f7e10e87c1151402/36_test_sqlite_pool">Complete project</a> · <a href="/api-examples/sources/36_test_sqlite_pool/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="36_test_sqlite_pool/main.xu"><code class="language-xu">@main
 
 sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/sqlite
@@ -92,7 +92,7 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 </details>
 <details class="api-example" id="example-121c185475e9">
 <summary><code>22_standalone_sqlite/main.xu</code></summary>
-<p class="meta">Required SDK: Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/a847b01f6e1103cbabfe0769fa7b6b14dfb7a35b/22_standalone_sqlite">Complete project</a> · <a href="/api-examples/sources/22_standalone_sqlite/main.xu" download>Download source</a></p>
+<p class="meta">Required SDK: Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/e7d40ca8ba7e542075d9fb22f7e10e87c1151402/22_standalone_sqlite">Complete project</a> · <a href="/api-examples/sources/22_standalone_sqlite/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="22_standalone_sqlite/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql/driver</span>
@@ -607,6 +607,24 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>opts</code> <span class="type">OpenOptions</span></dt><dd>field (OpenOptions)</dd>
 </dl>
 </article>
+<article class="api-item" id="struct-StmtCacheStats">
+<h2><code>struct StmtCacheStats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StmtCacheStats {
+    <span class="syn-kw">pub</span> entries <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> capacity <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> hits <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> misses <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating entries, capacity, hits, misses.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>entries</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>capacity</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>hits</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>misses</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
 <article class="api-item" id="struct-SqliteConn">
 <h2><code>struct SqliteConn</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SqliteConn {
@@ -660,6 +678,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 </dl>
 <h3>Returns</h3>
 <p>bool — true or false</p>
+</article>
+<article class="api-item" id="SqliteConn-stmt_cache_stats">
+<h2><code>(SqliteConn) stmt_cache_stats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c SqliteConn) stmt_cache_stats() StmtCacheStats</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>SqliteConn</code>: stmt cache stats.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">SqliteConn</span></dt><dd>The <code>SqliteConn</code> instance used by this call (value receiver).</dd>
+</dl>
+<h3>Returns</h3>
+<p>StmtCacheStats — a value of this type</p>
 </article>
 <article class="api-item" id="SqliteConn-exec_script">
 <h2><code>(SqliteConn) exec_script</code></h2>
@@ -754,6 +784,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <h3>Purpose</h3>
 <p>Constant <code>MAX_JOURNAL_LIMIT_BYTES</code>, defining protocol or algorithm parameters.</p>
 </article>
+<article class="api-item" id="const-DEFAULT_STMT_CACHE_SIZE">
+<h2><code>const DEFAULT_STMT_CACHE_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DEFAULT_STMT_CACHE_SIZE = 32</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DEFAULT_STMT_CACHE_SIZE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-MAX_STMT_CACHE_SIZE">
+<h2><code>const MAX_STMT_CACHE_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_STMT_CACHE_SIZE = 256</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>MAX_STMT_CACHE_SIZE</code>, defining protocol or algorithm parameters.</p>
+</article>
 <article class="api-item" id="struct-OpenOptions">
 <h2><code>struct OpenOptions</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OpenOptions {
@@ -767,6 +809,9 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
     <span class="syn-kw">pub</span> temp_store <span class="syn-type">string</span>
     <span class="syn-kw">pub</span> mmap_size_bytes <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> journal_size_limit <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> trusted_schema <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> allow_load_extension <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> stmt_cache_size <span class="syn-type">int</span>
 }</code></pre></div>
 <h3>Purpose</h3>
 <p>Sqlite Configuration parameters and options set.</p>
@@ -782,6 +827,9 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>temp_store</code> <span class="type">string</span></dt><dd>field (string)</dd>
 <dt><code>mmap_size_bytes</code> <span class="type">int</span></dt><dd>field (int)</dd>
 <dt><code>journal_size_limit</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>trusted_schema</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>allow_load_extension</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>stmt_cache_size</code> <span class="type">int</span></dt><dd>field (int)</dd>
 </dl>
 </article>
 <article class="api-item" id="default_options">

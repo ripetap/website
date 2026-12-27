@@ -1,10 +1,10 @@
 <!--title: #github.com/xulang-org/packages/voice_tts-->
 <p class="crumb">API</p>
 <h1><code>#github.com/xulang-org/packages/voice_tts</code></h1>
-<!--xu-api-version: 0.21.0-->
+<!--xu-api-version: 0.21.1-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>voice_tts #github.com/xulang-org/packages/voice_tts</code></p>
-<p class="meta">公开 API: 60 函数, 95 方法, 30 类型, 20 常量, 0 方法集</p>
+<p class="meta">公开 API: 60 函数, 96 方法, 30 类型, 20 常量, 0 方法集</p>
 <p class="lead">扩展包 <code>voice_tts #github.com/xulang-org/packages/voice_tts</code>，由模块 github.com/xulang-org/packages 提供。</p>
 <p class="note">github.com/xulang-org/packages · <a href="/zh/docs/packages">安装与使用</a></p>
 <article class="api-item" id="const-MAX_CONFIG_FILE_BYTES">
@@ -2051,6 +2051,18 @@
 </dl>
 <h3>返回值</h3>
 <p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-VoxCpmStream-diag_nonfin">
+<h2><code>(&amp;VoxCpmStream) diag_nonfin</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;VoxCpmStream) diag_nonfin() <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;VoxCpmStream</code> 上的操作：执行 diag nonfin 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;VoxCpmStream</span></dt><dd>本次调用使用的 <code>VoxCpmStream</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
 </article>
 <article class="api-item" id="--VoxCpmStream-close">
 <h2><code>($&amp;VoxCpmStream) close</code></h2>

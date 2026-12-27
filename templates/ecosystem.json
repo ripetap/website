@@ -19,8 +19,8 @@
       "cf_project": "xulang-org",
       "repo": "https://github.com/xulang-org/xu",
       "site_repo": "https://github.com/xulang-org/xulang-org",
-      "version": "0.21.0",
-      "xu_sdk": "0.21.0",
+      "version": "0.21.1",
+      "xu_sdk": "0.21.1",
       "category": "core",
       "status": "active",
       "accent_light": "#E11D48",
@@ -75,7 +75,7 @@
       "cf_project": "xulang-os",
       "repo": "https://github.com/xulang-org/xuos",
       "version": "0.81.0",
-      "xu_sdk": "0.20.28",
+      "xu_sdk": "0.21.0",
       "category": "system",
       "status": "active",
       "accent_light": "#E11D48",
@@ -126,6 +126,128 @@
       "llms_txt": "https://os.xulang.org/llms.txt"
     },
     {
+      "id": "xubox",
+      "name": "XuBox",
+      "label": {
+        "en": "XuBox",
+        "zh": "XuBox 容器引擎"
+      },
+      "domain": "https://xubox.xulang.org",
+      "cf_project": "xulang-xubox",
+      "repo": "https://github.com/xulang-org/xubox",
+      "version": "0.1.2",
+      "xu_sdk": "0.21.1",
+      "category": "system",
+      "status": "active",
+      "accent_light": "#0D9488",
+      "accent_dark": "#2DD4BF",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Zero-GC, single-binary cross-platform container engine, pure-Xu K8s orchestrator & native desktop app.",
+        "zh": "零 GC 单二进制跨平台容器引擎、纯 Xu K8s 风格编排器与原生零 WebView 桌面端。"
+      },
+      "short_tagline": {
+        "en": "Container engine, micro-VMM & K8s orchestrator",
+        "zh": "零 GC 容器引擎、微虚拟机与集群编排"
+      },
+      "metrics": [
+        {
+          "value": "0 QEMU",
+          "label": {
+            "en": "Built-In HVF / WHPX VMM",
+            "zh": "内置纯 Xu 微虚拟机"
+          }
+        },
+        {
+          "value": "PQ Sign",
+          "label": {
+            "en": "Ed25519 + ML-DSA-65",
+            "zh": "后量子镜像签名"
+          }
+        },
+        {
+          "value": "8 Targets",
+          "label": {
+            "en": "CLI & Zero-WebView GUI",
+            "zh": "全端 CLI 与原生桌面端"
+          }
+        },
+        {
+          "value": "XUN K8s",
+          "label": {
+            "en": "Declarative Cluster LB",
+            "zh": "声明式集群与负载均衡"
+          }
+        }
+      ],
+      "sitemap": "https://xubox.xulang.org/sitemap.xml",
+      "llms_txt": "https://xubox.xulang.org/llms.txt"
+    },
+    {
+      "id": "xllm",
+      "name": "xllm",
+      "label": {
+        "en": "xllm",
+        "zh": "xllm 大模型引擎"
+      },
+      "domain": "https://xllm.xulang.org",
+      "cf_project": "xulang-xllm",
+      "repo": "https://github.com/xulang-org/xllm",
+      "version": "0.1.0",
+      "xu_sdk": "0.21.1",
+      "category": "engine",
+      "status": "active",
+      "accent_light": "#4F46E5",
+      "accent_dark": "#818CF8",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Pure-Xu local LLM inference, serving, quantization, multimodal vision & LoRA post-training engine.",
+        "zh": "纯 Xu 本地大模型推理、服务、离线量化、多模态视觉与 LoRA 后训练引擎。"
+      },
+      "short_tagline": {
+        "en": "Pure-Xu local LLM, Metal GPU & serving engine",
+        "zh": "纯 Xu 大模型推理、Metal GPU 与服务引擎"
+      },
+      "metrics": [
+        {
+          "value": "CPU+Metal",
+          "label": {
+            "en": "SIMD Fusion & GPU Offload",
+            "zh": "多核 SIMD 与 Metal GPU"
+          }
+        },
+        {
+          "value": "GGUF v3",
+          "label": {
+            "en": "K-Quants & SafeTensors",
+            "zh": "多源量化与流式加载"
+          }
+        },
+        {
+          "value": "VLM+GBNF",
+          "label": {
+            "en": "Vision & JSON Schema",
+            "zh": "多模态视觉与结构化解码"
+          }
+        },
+        {
+          "value": "3 APIs",
+          "label": {
+            "en": "OpenAI · Anthropic · Ollama",
+            "zh": "兼容三大标准服务协议"
+          }
+        }
+      ],
+      "sitemap": "https://xllm.xulang.org/sitemap.xml",
+      "llms_txt": "https://xllm.xulang.org/llms.txt"
+    },
+    {
       "id": "xum",
       "name": "xum",
       "label": {
@@ -135,8 +257,8 @@
       "domain": "https://xum.xulang.org",
       "cf_project": "xulang-xum",
       "repo": "https://github.com/xulang-org/xum",
-      "version": "0.3.5",
-      "xu_sdk": "0.18.4",
+      "version": "0.3.8",
+      "xu_sdk": "0.21.0",
       "category": "engine",
       "status": "active",
       "accent_light": "#D97706",
@@ -196,8 +318,8 @@
       "domain": "https://nexus.xulang.org",
       "cf_project": "xulang-nexus",
       "repo": "https://github.com/xulang-org/nexus",
-      "version": "0.1.8",
-      "xu_sdk": "0.18.4",
+      "version": "0.2.1",
+      "xu_sdk": "0.21.0",
       "category": "engine",
       "status": "active",
       "accent_light": "#4F46E5",
@@ -257,8 +379,8 @@
       "domain": "https://horizon.xulang.org",
       "cf_project": "xulang-horizon",
       "repo": "https://github.com/xulang-org/horizon",
-      "version": "0.2.1",
-      "xu_sdk": "0.18.3",
+      "version": "0.20.0",
+      "xu_sdk": "0.21.0",
       "category": "engine",
       "status": "preview",
       "accent_light": "#0284C7",
@@ -423,7 +545,7 @@
       "name": "Official Packages",
       "repo": "https://github.com/xulang-org/packages",
       "href": "https://xulang.org/docs/packages/",
-      "version": "1.63.0",
+      "version": "1.65.1",
       "category": "tooling",
       "tagline": {
         "en": "55 external modules for databases, AI agents, MCP/A2A, queues & GPU compute",
@@ -435,7 +557,7 @@
       "name": "Benchmarks Suite",
       "repo": "https://github.com/xulang-org/bench",
       "href": "https://xulang.org/benchmarks/",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "category": "tooling",
       "tagline": {
         "en": "Reproducible cross-language workloads across 6 platforms & architectures",
@@ -459,7 +581,7 @@
       "name": "VS Code Extension",
       "repo": "https://github.com/xulang-org/vscode-xu",
       "href": "https://xulang.org/docs/vscode/",
-      "version": "0.5.0",
+      "version": "0.6.2",
       "category": "tooling",
       "tagline": {
         "en": "Compiler-backed LSP diagnostics, semantic hover, completion & syntax highlighting",
@@ -474,8 +596,8 @@
       "version": "",
       "category": "tooling",
       "tagline": {
-        "en": "Official macOS/Linux Homebrew formulas for xulang-org tools (xum, fatext)",
-        "zh": "xulang-org 工具链官方 Homebrew 软件源 (xum, fatext)"
+        "en": "Official macOS/Linux Homebrew formulas for xulang-org tools (xu, xum, fatext)",
+        "zh": "xulang-org 工具链官方 Homebrew 软件源 (xu, xum, fatext)"
       }
     },
     {

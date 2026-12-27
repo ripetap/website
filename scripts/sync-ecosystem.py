@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 LOCAL_DIST_DIRS = {
     'os': 'xuos/site/dist',
+    'xubox': 'xubox/site/dist',
+    'xllm': 'xllm/site/dist',
     'xum': 'xum/site/dist',
     'nexus': 'nexus/site/dist',
     'horizon': 'horizon/site/dist',

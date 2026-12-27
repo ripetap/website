@@ -1,0 +1,108 @@
+<!--title: Xu 0.21.1: Zero-Clone Pipeline, Parallel ARM64 Codegen, Concurrency Scaling & xllm/XuBox Ecosystem Launch-->
+<!--desc: Xu 0.21.1 delivers zero-clone MFn handoff, unified post-dfe and parallel ARM64 codegen, 8-byte ARM64 PC-rel addressing, g0 worker spawn, live-slot coroutine stacks, two-phase ANF lowering and 4-point lattice drop elaboration, while welcoming xllm (xllm.xulang.org) and XuBox (xubox.xulang.org) into the official ecosystem. All 161×6=966 cross-language benchmarks pass (macOS ARM64 wins vs Clang 87→96/157, thread_ring -28.1% to -55.7%).-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.1: Zero-Clone Pipeline, Parallel ARM64 Codegen, Concurrency Scaling &amp; xllm/XuBox Ecosystem Launch</h1>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">Xu v0.21.1</a></p>
+
+<p>Xu 0.21.1 advances compiler throughput, runtime efficiency, and language safety while officially welcoming two flagship projects into the <a href="/en/ecosystem">Xu ecosystem</a> with dedicated subdomains: <a href="https://xllm.xulang.org"><strong>xllm</strong></a> (pure-Xu local LLM inference, serving, quantization, vision, and LoRA engine) and <a href="https://xubox.xulang.org"><strong>XuBox</strong></a> (zero-GC container engine, built-in HVF/WHPX micro-VMM, XUN K8s orchestrator, and native desktop app). Across all <code>161 × 6 = 966</code> cross-language benchmarks (Actions run <code>52172175778</code>, <code>0</code> failures), <code>macOS ARM64</code> improves Xu / Best Clang geomean from <code>0.900×</code> to <strong><code>0.891×</code></strong> (wins <strong><code>87 → 96 / 157</code></strong>), with <code>thread_ring</code> dropping <strong><code>-55.7%</code></strong> on <code>windows-x64</code> (<code>50.83 → 22.50 ms</code>), <strong><code>-28.1%</code></strong> on <code>macos-arm64</code> (<code>20.91 → 15.04 ms</code>), and <strong><code>-24.4%</code></strong> on <code>linux-x64</code> (<code>23.25 → 17.57 ms</code>).</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-0">Xu 0.21.0 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.1</h2>
+<ul>
+  <li><strong>Compile Speed &amp; Compiler Memory</strong>:
+    <ul>
+      <li>Switched MIR optimization handoff to right-sized zero-clone <code>MFn</code> ownership, cached inline leaves, stabilized <code>decl_file_id</code>, compacted generic snapshots, buffered lazy <code>.xub</code> chunks, cached pre-inline GVN summaries, moved DWARF emission to <code>u8</code> buffers, and avoided full-AST comptime clones.</li>
+      <li>Unified the <code>post-dfe</code> optimization pipeline, parallelized <code>--fast</code>, batched <code>ifconv</code> and loop promotion, and unlocked parallel ARM64 codegen (<code>src/xu/driver/par_codegen.xu</code>).</li>
+      <li>Made user-package single-call helper hashing deterministic in <code>fn_cache</code> (<code>XUFC_FORMAT_VERSION=13</code>) while preserving stdlib cache hits (<code>316/331</code> hits on <code>http_concurrent</code> with <code>cold == warm</code> fixed point).</li>
+      <li>Auto-grew <code>LabelIndex</code>, unified terminator helpers, and added versioned <code>FnAnalysis</code> across <code>src/xu/mir/</code> and <code>src/xu/opt/</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Codegen, Runtime Efficiency &amp; Binary Size</strong>:
+    <ul>
+      <li>Emitted 8-byte ARM64 PC-relative symbol addresses (<code>RELOC_ARM64_PCREL</code>) and aligned x86_64 loop headers with multi-byte NOPs; compressed DWARF line programs, enabled granular runtime/tensor stub emission, and tightened the anti-overfit pass baseline.</li>
+      <li>Folded proven-positive signed-division diamonds and propagated <code>xor</code>/<code>or</code>/<code>shr</code> in <code>rotr</code> (<code>src/xu/opt/opt_fold_sink_ext.xu</code>, <code>opt_ifconv_ext.xu</code>, <code>opt_ifconv_select.xu</code>).</li>
+      <li>Moved page syscalls outside the heap lock, binned medium free-lists, delegated worker thread spawn to <code>g0</code> (<code>PARK_SPAWN_WORKER</code>), lazily zeroed <code>M</code> slots (<code>alloc_unzeroed</code>), and enabled live-slot coroutine stack sizing (<code>src/runtime/core/sched.xu</code>, <code>sched_os.xu</code>, <code>src/xu/opt/opt_coro_stack.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Correctness, Memory Safety &amp; Stdlib Fixes</strong>:
+    <ul>
+      <li>Landed two-phase ANF place/expression lowering (<code>src/xu/lower/anf_place.xu</code>, <code>anf_expr.xu</code>) and 4-point initialization lattice CFG drop elaboration (<code>src/xu/lower/drop_elab.xu</code>).</li>
+      <li>Fixed <code>xu.scope</code> deferred join, slice sink bounds, raw-pointer aliasing, vec map/interface handling, block drop order, worker rollback, syscall bounds, <code>O_CLOEXEC</code>, micro-stack eligibility, seed-keyed string hashing, Windows <code>pread</code> errors, <code>G_ENVP</code> publication, raw OOM exit, Win64 <code>XMM</code> unwind saves, <code>chkstk</code> underflow, inline-asm barriers, dual-return definitions, conservative IPA/post-pipeline fixpoints, and <code>text/template</code> <code>{{block}}</code> redefinition overrides.</li>
+      <li>Updated tensor stub cross-checks for granular stub emission and macOS ARM64 <code>otool</code> disassembly (<code>scripts/test_tensor_{simd,quant,gemm,gemv}.py</code>), and taught x64 constant-time codegen auditing to recognize multi-byte NOPs (<code>0F 1F /0</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Ecosystem Expansion: <code>xllm</code> &amp; <code>XuBox</code> Official Subsites</strong>:
+    <ul>
+      <li><a href="https://xllm.xulang.org"><strong>xllm</strong></a> (<code>xllm.xulang.org</code>, <code>v0.1.0</code> on <code>Xu 0.21.1</code>): Pure-Xu local LLM inference, serving (OpenAI, Anthropic, and Ollama APIs), offline quantization, GGUF v3 / SafeTensors streaming, multimodal vision, GBNF structured decoding, LoRA post-training, and CPU SIMD + Metal GPU offload.</li>
+      <li><a href="https://xubox.xulang.org"><strong>XuBox</strong></a> (<code>xubox.xulang.org</code>, <code>v0.1.2</code> on <code>Xu 0.21.1</code>): Zero-GC single-binary cross-platform container engine with built-in HVF/WHPX micro-VMM (no QEMU required), Ed25519 + ML-DSA-65 post-quantum image signing, declarative XUN K8s cluster orchestration, and a zero-WebView native desktop app across 8 targets.</li>
+      <li>Both sites are built on the shared bilingual <code>site-kit</code>, published on Cloudflare Pages, integrated across all 10 locales of <code>xulang.org</code>, <code>llms.txt</code>, and the ecosystem switcher, and verified by <code>check-ecosystem-sites.py</code> (9 sites).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmark Summary (v0.21.1)</h2>
+<p>All <code>161 × 6 = 966</code> workloads completed cleanly (<code>0</code> failures, Actions run <code>52172175778</code>). Geometric means across all 161 benchmarks (<code>0.21.0 → 0.21.1</code>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Xu / Best Clang (0.21.0 → 0.21.1)</th>
+      <th>Binary Size Geomean (21.0 → 21.1)</th>
+      <th>Peak RSS Geomean (21.0 → 21.1)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.900× → 0.891× (wins 87 → 96/157)</td><td>21,037 → 21,910 B (+4.15%)</td><td>1.639 → 1.639 MiB (+0.02%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.848× → 0.885× (wins 104 → 89/157)</td><td>15,175 → 16,440 B (+8.34%)</td><td>0.839 → 0.852 MiB (+1.55%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.837× → 0.836× (wins 115 → 113/157)</td><td>10,997 → 11,819 B (+7.47%)</td><td>0.140 → 0.142 MiB (+1.12%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.844× → 0.860× (wins 103 → 103/157)</td><td>14,095 → 15,267 B (+8.31%)</td><td>0.146 → 0.153 MiB (+4.99%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.889× → 0.888× (wins 123 → 118/157)</td><td>20,924 → 22,177 B (+5.99%)</td><td>4.828 → 4.817 MiB (-0.24%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.886× → 0.888× (wins 99 → 102/157)</td><td>25,172 → 27,197 B (+8.04%)</td><td>3.398 → 3.398 MiB (+0.01%)</td></tr>
+  </tbody>
+</table></div>
+
+<p>Selected <code>0.21.0 → 0.21.1</code> concurrency and compute highlights:</p>
+<ul>
+  <li><code>thread_ring</code>: <code>macos-arm64</code> <code>20.91 → 15.04 ms</code> (<code>-28.1%</code>), <code>linux-x64</code> <code>23.25 → 17.57 ms</code> (<code>-24.4%</code>), <code>windows-x64</code> <code>50.83 → 22.50 ms</code> (<code>-55.7%</code>).</li>
+  <li><code>chan_ping</code>: <code>macos-arm64</code> <code>30.40 → 20.80 ms</code> (<code>-31.6%</code>).</li>
+  <li><code>blake3_merkle</code>: <code>macos-arm64</code> <code>7.38 → 6.97 ms</code> (<code>-5.5%</code>), <code>linux-x64</code> <code>7.91 → 6.95 ms</code> (<code>-12.1%</code>).</li>
+  <li><code>physics_collision</code>: <code>macos-arm64</code> <code>42.19 → 31.63 ms</code> (<code>-25.0%</code>).</li>
+  <li><code>osprey_binarytrees</code>: <code>macos-arm64</code> <code>389.52 → 346.21 ms</code> (<code>-11.1%</code>), <code>windows-x64</code> <code>482.77 → 336.52 ms</code> (<code>-30.3%</code>).</li>
+</ul>
+
+<p>Representative workload medians (parentheses show ratio vs best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.38 ms (1.00×)</td><td>0.33 ms (0.54×)</td><td>13.58 ms (0.96×)</td><td>5.83 ms (0.84×)</td><td>0.19 ms (0.42×)</td><td>5.57 ms (0.90×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>8.80 ms (1.00×)</td><td>11.44 ms (0.86×)</td><td>26.73 ms (0.94×)</td><td>16.32 ms (0.59×)</td><td>7.19 ms (0.80×)</td><td>13.24 ms (0.84×)</td></tr>
+    <tr><td><code>fib</code></td><td>21.34 ms (1.02×)</td><td>12.38 ms (0.96×)</td><td>26.09 ms (0.94×)</td><td>41.80 ms (1.11×)</td><td>18.46 ms (1.53×)</td><td>27.56 ms (1.03×)</td></tr>
+    <tr><td><code>matmul</code></td><td>4.90 ms (0.60×)</td><td>4.79 ms (0.54×)</td><td>18.19 ms (0.87×)</td><td>16.98 ms (0.99×)</td><td>4.02 ms (0.59×)</td><td>9.47 ms (0.74×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>5.02 ms (0.52×)</td><td>4.79 ms (0.38×)</td><td>20.45 ms (0.75×)</td><td>19.74 ms (0.41×)</td><td>4.06 ms (0.28×)</td><td>12.26 ms (0.76×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>3.29 ms (0.69×)</td><td>0.38 ms (0.27×)</td><td>15.61 ms (0.90×)</td><td>11.51 ms (1.11×)</td><td>0.53 ms (0.29×)</td><td>7.38 ms (0.80×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>13.15 ms (0.61×)</td><td>14.15 ms (0.55×)</td><td>29.79 ms (0.63×)</td><td>40.18 ms (0.68×)</td><td>13.17 ms (0.68×)</td><td>29.43 ms (0.49×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>8.36 ms (0.82×)</td><td>4.79 ms (1.00×)</td><td>15.80 ms (1.01×)</td><td>11.97 ms (0.79×)</td><td>3.65 ms (0.80×)</td><td>9.48 ms (0.90×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>20.67 ms (1.06×)</td><td>19.62 ms (1.03×)</td><td>28.98 ms (1.02×)</td><td>41.36 ms (0.97×)</td><td>23.99 ms (0.85×)</td><td>28.62 ms (0.92×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>35.74 ms (0.98×)</td><td>24.69 ms (0.92×)</td><td>42.24 ms (0.99×)</td><td>54.50 ms (0.78×)</td><td>43.93 ms (1.01×)</td><td>51.06 ms (1.14×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>9.74 ms (0.84×)</td><td>10.26 ms (1.05×)</td><td>25.56 ms (1.01×)</td><td>63.80 ms (1.08×)</td><td>7.85 ms (0.87×)</td><td>17.33 ms (1.08×)</td></tr>
+    <tr><td><code>hmac_pbkdf2</code></td><td>92.51 ms (0.69×)</td><td>77.76 ms (0.78×)</td><td>99.23 ms (0.79×)</td><td>120.98 ms (0.76×)</td><td>91.02 ms (0.76×)</td><td>126.12 ms (0.79×)</td></tr>
+    <tr><td><code>des_network_sim</code></td><td>17.58 ms (1.11×)</td><td>12.42 ms (1.02×)</td><td>23.80 ms (1.01×)</td><td>49.79 ms (1.43×)</td><td>51.68 ms (2.08×)</td><td>26.39 ms (0.97×)</td></tr>
+    <tr><td><code>raft_sim</code></td><td>8.69 ms (1.10×)</td><td>5.77 ms (1.02×)</td><td>23.00 ms (0.98×)</td><td>16.70 ms (1.00×)</td><td>6.08 ms (0.87×)</td><td>14.37 ms (1.02×)</td></tr>
+    <tr><td><code>timing_wheel</code></td><td>23.47 ms (1.14×)</td><td>11.16 ms (1.26×)</td><td>26.62 ms (0.98×)</td><td>25.64 ms (0.94×)</td><td>12.03 ms (0.99×)</td><td>23.26 ms (1.00×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>20.80 ms</td><td>30.47 ms</td><td>42.94 ms</td><td>28.31 ms</td><td>11.95 ms</td><td>13.49 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.21.1/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">Xu v0.21.1 GitHub Release</a>, or install/upgrade via Homebrew (<code>brew upgrade xulang-org/tap/xu</code>). All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, 6-platform <code>release.yml</code>, <code>windows.yml</code>, and 6-platform <code>bench.yml</code>).</p>

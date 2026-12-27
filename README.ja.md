@@ -95,6 +95,8 @@ API インデックスには、よく使うタスクへのショートカット�
 | **言語とコンパイラ** | [xu](https://github.com/xulang-org/xu) — セルフホストコンパイラ、標準ライブラリ、CLI ツール。 |
 | **サンプルから学ぶ** | [examples](https://github.com/xulang-org/examples) — 構文の基本、並行処理、ネットワーク、データベース、UI サンプル。 |
 | **ライブラリと統合** | [packages](https://github.com/xulang-org/packages) — データベースドライバ、メッセージング、ストレージ、各種サービス統合。 |
+| **コンテナエンジン** | [XuBox](https://xubox.xulang.org) — ゼロ GC 単一バイナリコンテナエンジン、内蔵 HVF/WHPX マイクロ VMM、耐量子署名、`cluster.xun` 編排、ゼロ WebView デスクトップ GUI。 |
+| **ローカル LLM エンジン** | [xllm](https://xllm.xulang.org) — 純 Xu ローカル LLM 推論・Metal GPU・GGUF v3 量子化・VLM・GBNF・LoRA エンジン。 |
 | **エディタ対応** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code および Cursor 向けの構文ハイライトと XU 言語サーバー。 |
 | **パフォーマンスとベンチマーク** | [bench](https://github.com/xulang-org/bench) — 他言語との比較ワークロードと再現可能なベンチマークソース。 |
 | **公式サイトとドキュメント** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org 公式サイト、ドキュメントセンター、WebAssembly プレイグラウンド。 |

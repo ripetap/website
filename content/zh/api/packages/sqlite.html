@@ -1,10 +1,10 @@
 <!--title: #github.com/xulang-org/packages/sqlite-->
 <p class="crumb">API</p>
 <h1><code>#github.com/xulang-org/packages/sqlite</code></h1>
-<!--xu-api-version: 0.21.0-->
+<!--xu-api-version: 0.21.1-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>sqlite #github.com/xulang-org/packages/sqlite</code></p>
-<p class="meta">公开 API: 37 函数, 7 方法, 6 类型, 7 常量, 0 方法集</p>
+<p class="meta">公开 API: 37 函数, 8 方法, 7 类型, 9 常量, 0 方法集</p>
 <p>SQLite 驱动采用纯 Xu <code>sqlite_native</code> 动态加载系统 <code>libsqlite3</code>（Windows 自动使用内置 <code>winsqlite3.dll</code>，支持 <code>XU_SQLITE_LIBRARY</code> 覆盖），无需手动预编译原生桥接。</p>
 <p class="note">github.com/xulang-org/packages · <a href="/zh/docs/packages">安装与使用</a></p>
 <p><a href="#examples">示例代码</a> · <a href="#api-declarations">API 声明</a></p>
@@ -13,7 +13,7 @@
 <p>以下源码来自官方 examples 仓库，可复制或下载。请在完整工程中使用本地 Xu SDK 运行；网络、数据库和桌面示例需要对应的服务或资源。</p>
 <details class="api-example" id="example-ef8cf1a654df" open>
 <summary><code>36_test_sqlite_pool/main.xu</code></summary>
-<p class="meta">所需 SDK：Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/a847b01f6e1103cbabfe0769fa7b6b14dfb7a35b/36_test_sqlite_pool">完整工程</a> · <a href="/api-examples/sources/36_test_sqlite_pool/main.xu" download>下载源码</a></p>
+<p class="meta">所需 SDK：Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/e7d40ca8ba7e542075d9fb22f7e10e87c1151402/36_test_sqlite_pool">完整工程</a> · <a href="/api-examples/sources/36_test_sqlite_pool/main.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="36_test_sqlite_pool/main.xu"><code class="language-xu">@main
 
 sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/sqlite
@@ -92,7 +92,7 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 </details>
 <details class="api-example" id="example-121c185475e9">
 <summary><code>22_standalone_sqlite/main.xu</code></summary>
-<p class="meta">所需 SDK：Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/a847b01f6e1103cbabfe0769fa7b6b14dfb7a35b/22_standalone_sqlite">完整工程</a> · <a href="/api-examples/sources/22_standalone_sqlite/main.xu" download>下载源码</a></p>
+<p class="meta">所需 SDK：Xu 0.20.0 · <a href="https://github.com/xulang-org/examples/tree/e7d40ca8ba7e542075d9fb22f7e10e87c1151402/22_standalone_sqlite">完整工程</a> · <a href="/api-examples/sources/22_standalone_sqlite/main.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="22_standalone_sqlite/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql/driver</span>
@@ -607,6 +607,24 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>opts</code> <span class="type">OpenOptions</span></dt><dd>字段（OpenOptions）</dd>
 </dl>
 </article>
+<article class="api-item" id="struct-StmtCacheStats">
+<h2><code>struct StmtCacheStats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StmtCacheStats {
+    <span class="syn-kw">pub</span> entries <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> capacity <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> hits <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> misses <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 entries、capacity、hits、misses 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>entries</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>capacity</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>hits</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>misses</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+</dl>
+</article>
 <article class="api-item" id="struct-SqliteConn">
 <h2><code>struct SqliteConn</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SqliteConn {
@@ -660,6 +678,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 </dl>
 <h3>返回值</h3>
 <p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="SqliteConn-stmt_cache_stats">
+<h2><code>(SqliteConn) stmt_cache_stats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c SqliteConn) stmt_cache_stats() StmtCacheStats</code></pre></div>
+<h3>用途</h3>
+<p><code>SqliteConn</code> 上的操作：执行 stmt cache stats 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">SqliteConn</span></dt><dd>本次调用使用的 <code>SqliteConn</code> 实例；按值接收。</dd>
+</dl>
+<h3>返回值</h3>
+<p>StmtCacheStats — 该类型的值</p>
 </article>
 <article class="api-item" id="SqliteConn-exec_script">
 <h2><code>(SqliteConn) exec_script</code></h2>
@@ -754,6 +784,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <h3>用途</h3>
 <p>常量 <code>MAX_JOURNAL_LIMIT_BYTES</code>，定义了相关的协议或算法配置参数。</p>
 </article>
+<article class="api-item" id="const-DEFAULT_STMT_CACHE_SIZE">
+<h2><code>const DEFAULT_STMT_CACHE_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DEFAULT_STMT_CACHE_SIZE = 32</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>DEFAULT_STMT_CACHE_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-MAX_STMT_CACHE_SIZE">
+<h2><code>const MAX_STMT_CACHE_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_STMT_CACHE_SIZE = 256</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>MAX_STMT_CACHE_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
 <article class="api-item" id="struct-OpenOptions">
 <h2><code>struct OpenOptions</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OpenOptions {
@@ -767,6 +809,9 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
     <span class="syn-kw">pub</span> temp_store <span class="syn-type">string</span>
     <span class="syn-kw">pub</span> mmap_size_bytes <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> journal_size_limit <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> trusted_schema <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> allow_load_extension <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> stmt_cache_size <span class="syn-type">int</span>
 }</code></pre></div>
 <h3>用途</h3>
 <p>Sqlite 配置参数与选项集合。</p>
@@ -782,6 +827,9 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>temp_store</code> <span class="type">string</span></dt><dd>字段（string）</dd>
 <dt><code>mmap_size_bytes</code> <span class="type">int</span></dt><dd>字段（int）</dd>
 <dt><code>journal_size_limit</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>trusted_schema</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>allow_load_extension</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>stmt_cache_size</code> <span class="type">int</span></dt><dd>字段（int）</dd>
 </dl>
 </article>
 <article class="api-item" id="default_options">

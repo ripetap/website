@@ -59,9 +59,10 @@ def _render_eco_menu(ecosystem: dict, current_id: str, lang: str) -> str:
         [
             ('Core & Language' if lang == 'en' else '核心与语言', ['xu']),
             ('Standards & UI' if lang == 'en' else '规范与设计', ['xun', 'ui']),
+            ('Systems & Cloud' if lang == 'en' else '系统与容器', ['os', 'xubox']),
         ],
         [
-            ('Systems & Engines' if lang == 'en' else '系统与引擎', ['os', 'xum', 'nexus', 'horizon']),
+            ('AI & Engines' if lang == 'en' else 'AI 与引擎', ['xllm', 'xum', 'nexus', 'horizon']),
         ],
     ]
     by_id = {s['id']: s for s in sites}
@@ -145,7 +146,7 @@ def _render_footer(ecosystem: dict, cfg: dict, lang: str) -> str:
         '</div>'
         '</div>'
         '<div class="xu-footer-bottom">'
-        f'<span>{escape(cfg["name"])} v{escape(cfg["_version"])} · {"MIT 开源协议" if is_zh else "MIT License"} · {"Xu 生态成员" if is_zh else "Part of the Xu Ecosystem"}</span>'
+        f'<span>{escape(cfg["name"])} v{escape(cfg["_version"])} · {escape(_loc(cfg.get("_license_label", {"en": "MIT License", "zh": "MIT 开源协议"}), lang))} · {"Xu 生态成员" if is_zh else "Part of the Xu Ecosystem"}</span>'
         '<span><a href="https://xulang.org/">xulang.org</a></span>'
         '</div>'
         '</footer>'
@@ -815,6 +816,15 @@ def build_site(
     version, xu_sdk = detect_versions(repo_root, cfg)
     cfg['_version'] = version
     cfg['_xu_sdk'] = xu_sdk
+    if 'license_label' in cfg:
+        cfg['_license_label'] = cfg['license_label']
+    else:
+        lic_file = repo_root / 'LICENSE'
+        lic_head = lic_file.read_text(encoding='utf-8', errors='ignore')[:200] if lic_file.is_file() else ''
+        if lic_file.is_file() and 'MIT License' in lic_head:
+            cfg['_license_label'] = {'en': 'MIT License', 'zh': 'MIT 开源协议'}
+        else:
+            cfg['_license_label'] = {'en': 'Xu Commercial License 1.0', 'zh': 'Xu Commercial License 1.0'}
 
     if output.exists():
         shutil.rmtree(output)
@@ -1056,18 +1066,27 @@ def build_site(
         'Applebot-Extended', 'meta-externalagent', 'Amazonbot',
     )
     ai_rules = '\n\n'.join(f'User-agent: {bot}\nDisallow: /' for bot in ai_crawlers)
-    (output / 'robots.txt').write_text(
-        f'# robots.txt for {domain}\n'
-        '# Under Xu Commercial License 1.0, unauthorized AI/ML training, scraping for\n'
-        '# dataset creation, and automated data mining are prohibited without prior\n'
-        '# written commercial authorization (EU Directive 2019/790 Art. 4(3) opt-out).\n'
-        'User-agent: *\nAllow: /\n\n'
-        '# Disallow unauthorized AI/ML training and automated data-mining crawlers\n'
-        '# (Xu Commercial License 1.0 Section 3)\n'
-        f'{ai_rules}\n\n'
-        f'Sitemap: {domain}/sitemap.xml\n# llms.txt: {domain}/llms.txt\n',
-        encoding='utf-8',
-    )
+    is_commercial = 'Xu Commercial License 1.0' in _loc(cfg.get('_license_label', ''), 'en')
+    if is_commercial:
+        (output / 'robots.txt').write_text(
+            f'# robots.txt for {domain}\n'
+            '# Under Xu Commercial License 1.0, unauthorized AI/ML training, scraping for\n'
+            '# dataset creation, and automated data mining are prohibited without prior\n'
+            '# written commercial authorization (EU Directive 2019/790 Art. 4(3) opt-out).\n'
+            'User-agent: *\nAllow: /\n\n'
+            '# Disallow unauthorized AI/ML training and automated data-mining crawlers\n'
+            '# (Xu Commercial License 1.0 Section 3)\n'
+            f'{ai_rules}\n\n'
+            f'Sitemap: {domain}/sitemap.xml\n# llms.txt: {domain}/llms.txt\n',
+            encoding='utf-8',
+        )
+    else:
+        (output / 'robots.txt').write_text(
+            f'# robots.txt for {domain}\n'
+            'User-agent: *\nAllow: /\n\n'
+            f'Sitemap: {domain}/sitemap.xml\n# llms.txt: {domain}/llms.txt\n',
+            encoding='utf-8',
+        )
 
     # llms.txt
     llms_lines = [

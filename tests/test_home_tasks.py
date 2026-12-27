@@ -45,15 +45,16 @@ class HomeTaskTests(unittest.TestCase):
                 ecosystem = home.split('id="ecosystem"', 1)[1].split('</section>', 1)[0]
                 for card in (
                     'ecosystem-card-nexus', 'ecosystem-card-xum', 'ecosystem-card-horizon',
-                    'ecosystem-card-xuos', 'ecosystem-card-xuui', 'ecosystem-card-xun',
+                    'ecosystem-card-xuos', 'ecosystem-card-xubox', 'ecosystem-card-xuui', 'ecosystem-card-xun',
                     'ecosystem-card-fatext', 'ecosystem-card-xllm', 'ecosystem-card-packages',
                 ):
                     self.assertIn(card, ecosystem)
                 for url in (
                     'https://nexus.xulang.org', 'https://xum.xulang.org',
                     'https://horizon.xulang.org', 'https://os.xulang.org',
-                    'https://ui.xulang.org', 'https://xun.xulang.org',
-                    'https://fatext.com', 'https://github.com/xulang-org/xllm',
+                    'https://xubox.xulang.org', 'https://ui.xulang.org',
+                    'https://xun.xulang.org', 'https://fatext.com',
+                    'https://xllm.xulang.org',
                 ):
                     self.assertIn(f'href="{url}"', ecosystem)
                 self.assertIn('3.84', ecosystem)

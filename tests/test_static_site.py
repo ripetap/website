@@ -72,6 +72,7 @@ class StaticSiteTests(unittest.TestCase):
         llms = (output / 'llms.txt').read_text()
         self.assertIn('# Xu Programming Language', llms)
         for eco_url in ('https://ui.xulang.org/', 'https://os.xulang.org/',
+                        'https://xubox.xulang.org/', 'https://xllm.xulang.org/',
                         'https://nexus.xulang.org/', 'https://horizon.xulang.org/',
                         'https://xum.xulang.org/', 'https://xun.xulang.org/',
                         'https://fatext.com/'):
@@ -81,6 +82,7 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn('class="footer-ecosystem"', page_html)
             self.assertIn('id="xu-eco-btn"', page_html)
             for eco_url in ('https://ui.xulang.org', 'https://os.xulang.org',
+                            'https://xubox.xulang.org', 'https://xllm.xulang.org',
                             'https://nexus.xulang.org', 'https://horizon.xulang.org',
                             'https://xum.xulang.org', 'https://xun.xulang.org',
                             'https://fatext.com'):

@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.0-->
+<!--xu-api-version: 0.21.1-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#runtime/core</code></p>
-<p class="meta">counts: 1477 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
+<p class="meta">counts: 1479 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
 <p class="lead">Standard library package <code>#runtime/core</code>.</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -835,6 +835,18 @@
 <h3>Returns</h3>
 <p>This call does not return a value.</p>
 </article>
+<article class="api-item" id="exit_process_raw">
+<h2><code>exit_process_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> exit_process_raw(code <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Exit process raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>code</code> <span class="type">int</span></dt><dd>code (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
 <article class="api-item" id="exit_process">
 <h2><code>exit_process</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> exit_process(code <span class="syn-type">int</span>)</code></pre></div>
@@ -1640,6 +1652,19 @@
 </dl>
 <h3>Returns</h3>
 <p>[]T — slice result</p>
+</article>
+<article class="api-item" id="slice_truncate">
+<h2><code>slice_truncate</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> slice_truncate<span class="syn-import"><span class="hash">#</span>T</span>(s <span class="syn-borrow">$&amp;</span>[]T, new_len <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Shrink slice <code>s</code> length in place to <code>new_len</code> without copying or reallocating. Caller must ensure any truncated elements with owned resources are cleared first.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;[]T</span></dt><dd>slice to operate on (exclusive borrow; may modify the original; type $&amp;[]T)</dd>
+<dt><code>new_len</code> <span class="type">int</span></dt><dd>new_len (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
 </article>
 <article class="api-item" id="string_truncate">
 <h2><code>string_truncate</code></h2>

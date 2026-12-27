@@ -95,6 +95,8 @@ L'index d'API offre des raccourcis de tâches courantes, des descriptions théma
 | **Langage et compilateur** | [xu](https://github.com/xulang-org/xu) — compilateur auto-hébergé, bibliothèque standard et outils CLI. |
 | **Apprendre en exécutant** | [examples](https://github.com/xulang-org/examples) — bases du langage, concurrence, réseau, bases de données et exemples UI. |
 | **Bibliothèques et intégrations** | [packages](https://github.com/xulang-org/packages) — pilotes de bases de données, messagerie, stockage et intégrations de services. |
+| **Moteur de conteneurs** | [XuBox](https://xubox.xulang.org) — moteur de conteneurs zéro GC en binaire unique, micro-VMM HVF/WHPX, signature PQ, orchestration `cluster.xun` et GUI native. |
+| **Moteur LLM local** | [xllm](https://xllm.xulang.org) — moteur autonome en Xu pur pour inférence LLM locale, Metal GPU, GGUF v3, VLM, GBNF et LoRA. |
 | **Support éditeur** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — coloration syntaxique et serveur de langage XU pour VS Code et Cursor. |
 | **Performances** | [bench](https://github.com/xulang-org/bench) — charges inter-langages et sources de benchmark reproductibles. |
 | **Site web et documentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, documentation et playground WebAssembly. |

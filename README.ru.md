@@ -95,6 +95,8 @@ XU активно развивается в линейке **версий 0.x**.
 | **Язык и компилятор** | [xu](https://github.com/xulang-org/xu) — самодостаточный компилятор, стандартная библиотека и CLI-инструменты. |
 | **Обучение на практике** | [examples](https://github.com/xulang-org/examples) — основы языка, конкурентность, работа с сетью, базами данных и UI. |
 | **Библиотеки и интеграции** | [packages](https://github.com/xulang-org/packages) — драйверы баз данных, брокеры сообщений, хранилища и внешние сервисы. |
+| **Контейнерный движок** | [XuBox](https://xubox.xulang.org) — однобинарный контейнерный движок без GC, встроенные micro-VMM HVF/WHPX, PQ-подпись, оркестрация `cluster.xun` и нативный GUI. |
+| **Локальный LLM-движок** | [xllm](https://xllm.xulang.org) — самостоятельный движок на чистом Xu для локального инференса LLM, Metal GPU, GGUF v3, VLM, GBNF и LoRA. |
 | **Поддержка в редакторах** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — подсветка синтаксиса и языковой сервер XU для VS Code и Cursor. |
 | **Производительность** | [bench](https://github.com/xulang-org/bench) — кросс-языковые тесты производительности и воспроизводимые исходники бенчмарков. |
 | **Сайт и документация** | [xulang-org](https://github.com/xulang-org/xulang-org) — официальный портал xulang.org, документация и песочница на WebAssembly. |
