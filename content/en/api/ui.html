@@ -1,10 +1,10 @@
 <!--title: #ui-->
 <p class="crumb">API</p>
 <h1><code>#ui</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui</code></p>
-<p class="meta">counts: 115 functions, 56 methods, 34 types, 148 constants, 0 method sets</p>
+<p class="meta">counts: 116 functions, 56 methods, 35 types, 164 constants, 0 method sets</p>
 <p><a href="/api/ui/widgets">Widgets: browse each component API and try it in the playground</a></p>
 <p>For mobile layout, touch routing and native IME input, see <a href="/api/ui/phone"><code>#ui/phone</code></a>.</p>
 <p>Windows, events, structured menus, screens and asynchronous desktop services. One worker consumes App.event_ch; validate window_id / canvas_id / generation. Decode ev_request with request_of, match it with RequestResult.matches, and handle completed, cancelled, failed, unsupported and timed_out. Screen and canvas coordinates differ.</p>
@@ -6187,13 +6187,19 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CanvasPreferences {
     <span class="syn-kw">pub</span> identity CanvasEvent
     <span class="syn-kw">pub</span> reduced_motion <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> dark_mode <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> high_contrast <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> font_scale <span class="syn-type">f64</span>
 }</code></pre></div>
 <h3>Purpose</h3>
-<p>Structure encapsulating identity, reduced_motion.</p>
+<p>Structure encapsulating identity, reduced_motion, dark_mode, high_contrast, font_scale.</p>
 <h3>Public fields</h3>
 <dl class="api-params">
 <dt><code>identity</code> <span class="type">CanvasEvent</span></dt><dd>field (CanvasEvent)</dd>
 <dt><code>reduced_motion</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>dark_mode</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>high_contrast</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>font_scale</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
 </dl>
 </article>
 <article class="api-item" id="request_canvas_preferences">
@@ -6221,6 +6227,64 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>CanvasPreferences — a value of this type</p>
 <p><a href="#example-dec5299e9ed1">See usage example</a></p>
+</article>
+<article class="api-item" id="const-EV_A11Y_ACTION">
+<h2><code>const EV_A11Y_ACTION</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_A11Y_ACTION = 98</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>EV_A11Y_ACTION</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-A11Y_ACT_PRESS">
+<h2><code>const A11Y_ACT_PRESS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> A11Y_ACT_PRESS = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>A11Y_ACT_PRESS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-A11Y_ACT_FOCUS">
+<h2><code>const A11Y_ACT_FOCUS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> A11Y_ACT_FOCUS = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>A11Y_ACT_FOCUS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-A11Y_ACT_INCREMENT">
+<h2><code>const A11Y_ACT_INCREMENT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> A11Y_ACT_INCREMENT = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>A11Y_ACT_INCREMENT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-A11Y_ACT_DECREMENT">
+<h2><code>const A11Y_ACT_DECREMENT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> A11Y_ACT_DECREMENT = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>A11Y_ACT_DECREMENT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-A11yActionEvent">
+<h2><code>struct A11yActionEvent</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> A11yActionEvent {
+    <span class="syn-kw">pub</span> identity CanvasEvent
+    <span class="syn-kw">pub</span> node_id <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> action_kind <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating identity, node_id, action_kind.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>identity</code> <span class="type">CanvasEvent</span></dt><dd>field (CanvasEvent)</dd>
+<dt><code>node_id</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>action_kind</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="a11y_action_of">
+<h2><code>a11y_action_of</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> a11y_action_of(event &amp;Event) A11yActionEvent</code></pre></div>
+<h3>Purpose</h3>
+<p>A11y action of. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>event</code> <span class="type">&amp;Event</span></dt><dd>event (read-only borrow; caller keeps the original; type &amp;Event)</dd>
+</dl>
+<h3>Returns</h3>
+<p>A11yActionEvent — a value of this type</p>
 </article>
 <article class="api-item" id="push_host_event">
 <h2><code>push_host_event</code></h2>
@@ -6456,6 +6520,18 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <p>Constant <code>EV_CANVAS_CLOSED</code>, defining protocol or algorithm parameters.</p>
 <p><a href="#example-fcbf49c37075">See usage example</a></p>
 </article>
+<article class="api-item" id="const-EV_GESTURE_MAGNIFY">
+<h2><code>const EV_GESTURE_MAGNIFY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_GESTURE_MAGNIFY = 85</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>EV_GESTURE_MAGNIFY</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-EV_GESTURE_ROTATE">
+<h2><code>const EV_GESTURE_ROTATE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_GESTURE_ROTATE = 86</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>EV_GESTURE_ROTATE</code>, defining protocol or algorithm parameters.</p>
+</article>
 <article class="api-item" id="const-MOD_SHIFT">
 <h2><code>const MOD_SHIFT</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MOD_SHIFT = 1</code></pre></div>
@@ -6539,6 +6615,60 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_RESIZE_VERTICAL = 5</code></pre></div>
 <h3>Purpose</h3>
 <p>Constant <code>CURSOR_RESIZE_VERTICAL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_RESIZE_NESW">
+<h2><code>const CURSOR_RESIZE_NESW</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_RESIZE_NESW = 6</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_RESIZE_NESW</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_RESIZE_NWSE">
+<h2><code>const CURSOR_RESIZE_NWSE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_RESIZE_NWSE = 7</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_RESIZE_NWSE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_MOVE">
+<h2><code>const CURSOR_MOVE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_MOVE = 8</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_MOVE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_GRAB">
+<h2><code>const CURSOR_GRAB</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_GRAB = 9</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_GRAB</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_GRABBING">
+<h2><code>const CURSOR_GRABBING</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_GRABBING = 10</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_GRABBING</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_NOT_ALLOWED">
+<h2><code>const CURSOR_NOT_ALLOWED</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_NOT_ALLOWED = 11</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_NOT_ALLOWED</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_WAIT">
+<h2><code>const CURSOR_WAIT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_WAIT = 12</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_WAIT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_ZOOM_IN">
+<h2><code>const CURSOR_ZOOM_IN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_ZOOM_IN = 13</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_ZOOM_IN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURSOR_ZOOM_OUT">
+<h2><code>const CURSOR_ZOOM_OUT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURSOR_ZOOM_OUT = 14</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURSOR_ZOOM_OUT</code>, defining protocol or algorithm parameters.</p>
 </article>
 <article class="api-item" id="const-KEY_ESCAPE">
 <h2><code>const KEY_ESCAPE</code></h2>

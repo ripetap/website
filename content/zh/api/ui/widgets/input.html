@@ -1,5 +1,5 @@
 <!--title: Input · UI / Widgets-->
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <nav class="widget-crumb" aria-label="位置"><a href="/zh/api">API</a><span>/</span><a href="/zh/api/ui">UI</a><span>/</span><a href="/zh/api/ui/widgets">Widgets</a><span>/</span><span aria-current="page">Input</span></nav>
 <header class="widget-page-heading"><p class="widget-kicker">UI / WIDGETS / 文本输入</p><h1>Input</h1><p class="lead">编辑单行文本</p><a class="btn pri" href="/zh/playground?example=widget-input#xu-play-workspace">在演练场运行 Xu 示例 <span aria-hidden="true">↗</span></a><p class="note">示例由浏览器中的 Xu/WASM 运行器执行。</p></header>
 <h2 id="experience">体验什么</h2><p>输入项目名并清空。</p>
@@ -434,6 +434,296 @@ fn configure(screen $&amp;widgets.Screen) int {
 </dl>
 <h3>返回值</h3>
 <p>不返回值。</p>
+</article>
+<article class="api-item" id="--Editor-set_code_config">
+<h2><code>($&amp;Editor) set_code_config</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) set_code_config(cfg &amp;EditorCodeConfig) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：设置 code config。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>cfg</code> <span class="type">&amp;EditorCodeConfig</span></dt><dd>cfg（只读借用，调用方仍持有原值；类型 &amp;EditorCodeConfig）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-code_config">
+<h2><code>(&amp;Editor) code_config</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) code_config() EditorCodeConfig</code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：码配置。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>EditorCodeConfig — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-line_count">
+<h2><code>(&amp;Editor) line_count</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) line_count() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 line count 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-find_all">
+<h2><code>(&amp;Editor) find_all</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) find_all(query &amp;<span class="syn-type">string</span>, case_sensitive <span class="syn-type">bool</span>) []TextRange</code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 find all 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>query</code> <span class="type">&amp;string</span></dt><dd>query（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>case_sensitive</code> <span class="type">bool</span></dt><dd>case_sensitive（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]TextRange — 切片结果</p>
+</article>
+<article class="api-item" id="--Editor-find_next">
+<h2><code>($&amp;Editor) find_next</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) find_next(query &amp;<span class="syn-type">string</span>, case_sensitive <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 find next 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>query</code> <span class="type">&amp;string</span></dt><dd>query（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>case_sensitive</code> <span class="type">bool</span></dt><dd>case_sensitive（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-replace_selection">
+<h2><code>($&amp;Editor) replace_selection</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) replace_selection(replacement &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 replace selection 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>replacement</code> <span class="type">&amp;string</span></dt><dd>非法序列的替换串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-replace_all">
+<h2><code>($&amp;Editor) replace_all</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) replace_all(query &amp;<span class="syn-type">string</span>, replacement &amp;<span class="syn-type">string</span>, case_sensitive <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：替换全部出现的子串。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>query</code> <span class="type">&amp;string</span></dt><dd>query（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>replacement</code> <span class="type">&amp;string</span></dt><dd>非法序列的替换串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>case_sensitive</code> <span class="type">bool</span></dt><dd>case_sensitive（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-match_bracket">
+<h2><code>(&amp;Editor) match_bracket</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) match_bracket(pos <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 match bracket 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>pos</code> <span class="type">int</span></dt><dd>pos（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Editor-duplicate_current_line">
+<h2><code>($&amp;Editor) duplicate_current_line</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) duplicate_current_line() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 duplicate current line 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-toggle_line_comment">
+<h2><code>($&amp;Editor) toggle_line_comment</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) toggle_line_comment(prefix <span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 toggle line comment 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>prefix</code> <span class="type">string</span></dt><dd>前缀（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-indent_selection">
+<h2><code>($&amp;Editor) indent_selection</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) indent_selection(outdent <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 indent selection 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>outdent</code> <span class="type">bool</span></dt><dd>outdent（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-insert_newline_auto_indent">
+<h2><code>($&amp;Editor) insert_newline_auto_indent</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) insert_newline_auto_indent() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 insert newline auto indent 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-set_max_length">
+<h2><code>($&amp;Editor) set_max_length</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) set_max_length(limit <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：设置 max length。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>limit</code> <span class="type">int</span></dt><dd>limit（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-max_length">
+<h2><code>(&amp;Editor) max_length</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) max_length() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：最大长度。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Editor-set_history_limit">
+<h2><code>($&amp;Editor) set_history_limit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) set_history_limit(limit <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：设置 history limit。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>limit</code> <span class="type">int</span></dt><dd>limit（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-history_len">
+<h2><code>(&amp;Editor) history_len</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) history_len() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 history len 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Editor-can_undo">
+<h2><code>(&amp;Editor) can_undo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) can_undo() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 can undo 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-Editor-can_redo">
+<h2><code>(&amp;Editor) can_redo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor &amp;Editor) can_redo() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Editor</code> 上的操作：执行 can redo 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-begin_history_group">
+<h2><code>($&amp;Editor) begin_history_group</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) begin_history_group()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 begin history group 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--Editor-end_history_group">
+<h2><code>($&amp;Editor) end_history_group</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) end_history_group()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 end history group 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--Editor-clear_history">
+<h2><code>($&amp;Editor) clear_history</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) clear_history()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Editor</code> 上的操作：执行 clear history 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--Editor-undo">
+<h2><code>($&amp;Editor) undo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) undo() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>在 <code>$&amp;Editor</code> 上执行 <code>undo</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Editor-redo">
+<h2><code>($&amp;Editor) redo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (editor <span class="syn-borrow">$&amp;</span>Editor) redo() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>在 <code>$&amp;Editor</code> 上执行 <code>redo</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>editor</code> <span class="type">$&amp;Editor</span></dt><dd>本次调用使用的 <code>Editor</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
 </article>
 <article class="api-item" id="-Editor-caret_opacity">
 <h2><code>(&amp;Editor) caret_opacity</code></h2>

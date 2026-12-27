@@ -1,10 +1,10 @@
 <!--title: #gpu-->
 <p class="crumb">API</p>
 <h1><code>#gpu</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#gpu</code></p>
-<p class="meta">公开 API: 22 函数, 169 方法, 48 类型, 82 常量, 0 方法集</p>
+<p class="meta">公开 API: 25 函数, 172 方法, 50 类型, 90 常量, 0 方法集</p>
 <h2 id="quickstart">GPU 设备与缓冲区传输</h2>
 <p><code>#gpu</code> 是 Xu 标准库提供的底层 GPU 设备与资源抽象层。支持无窗口设备创建、缓冲区、2D 纹理与 Mipmap、采样器、着色器、图形与计算管线、命令录制（CommandEncoder）、栅栏同步以及精确字节回读（Readback）。</p>
 <p>所有 GPU 资源支持通过 <code>close</code> 显式释放或析构时自动 <code>drop</code>。设备及资源操作应保持在主线程；纹理格式定义见 <a href="/zh/api/gpu/layout"><code>gpu/layout</code></a>。</p>
@@ -652,6 +652,24 @@ fn main() {
 <h3>返回值</h3>
 <p>DepthAttachment — 该类型的值</p>
 </article>
+<article class="api-item" id="depth_stencil_attachment">
+<h2><code>depth_stencil_attachment</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> depth_stencil_attachment(texture &amp;Texture, depth_load <span class="syn-type">int</span>, depth_store <span class="syn-type">int</span>, clear_depth <span class="syn-type">f64</span>, stencil_load <span class="syn-type">int</span>, stencil_store <span class="syn-type">int</span>, clear_stencil <span class="syn-type">int</span>) DepthAttachment</code></pre></div>
+<h3>用途</h3>
+<p>执行 depth stencil attachment 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>texture</code> <span class="type">&amp;Texture</span></dt><dd>texture（只读借用，调用方仍持有原值；类型 &amp;Texture）</dd>
+<dt><code>depth_load</code> <span class="type">int</span></dt><dd>depth_load（int）</dd>
+<dt><code>depth_store</code> <span class="type">int</span></dt><dd>depth_store（int）</dd>
+<dt><code>clear_depth</code> <span class="type">f64</span></dt><dd>clear_depth（f64）</dd>
+<dt><code>stencil_load</code> <span class="type">int</span></dt><dd>stencil_load（int）</dd>
+<dt><code>stencil_store</code> <span class="type">int</span></dt><dd>stencil_store（int）</dd>
+<dt><code>clear_stencil</code> <span class="type">int</span></dt><dd>clear_stencil（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>DepthAttachment — 该类型的值</p>
+</article>
 <article class="api-item" id="struct-CommandEncoder">
 <h2><code>struct CommandEncoder</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CommandEncoder {
@@ -842,6 +860,19 @@ fn main() {
 <dt><code>y</code> <span class="type">int</span></dt><dd>值（int）</dd>
 <dt><code>width</code> <span class="type">int</span></dt><dd>width（int）</dd>
 <dt><code>height</code> <span class="type">int</span></dt><dd>height（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-RenderPass-stencil_reference">
+<h2><code>(&amp;RenderPass) stencil_reference</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (pass &amp;RenderPass) stencil_reference(reference <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;RenderPass</code> 上的操作：执行 stencil reference 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>pass</code> <span class="type">&amp;RenderPass</span></dt><dd>本次调用使用的 <code>RenderPass</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>reference</code> <span class="type">int</span></dt><dd>reference（int）</dd>
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
@@ -1675,6 +1706,119 @@ fn main() {
 <h3>用途</h3>
 <p>常量 <code>MAX_SAMPLER_ANISOTROPY</code>，定义了相关的协议或算法配置参数。</p>
 </article>
+<article class="api-item" id="const-STENCIL_KEEP">
+<h2><code>const STENCIL_KEEP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_KEEP = 0</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_KEEP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_ZERO">
+<h2><code>const STENCIL_ZERO</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_ZERO = 1</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_ZERO</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_REPLACE">
+<h2><code>const STENCIL_REPLACE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_REPLACE = 2</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_REPLACE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_INCREMENT_CLAMP">
+<h2><code>const STENCIL_INCREMENT_CLAMP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INCREMENT_CLAMP = 3</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_INCREMENT_CLAMP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_DECREMENT_CLAMP">
+<h2><code>const STENCIL_DECREMENT_CLAMP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_DECREMENT_CLAMP = 4</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_DECREMENT_CLAMP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_INVERT">
+<h2><code>const STENCIL_INVERT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INVERT = 5</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_INVERT</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_INCREMENT_WRAP">
+<h2><code>const STENCIL_INCREMENT_WRAP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INCREMENT_WRAP = 6</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_INCREMENT_WRAP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-STENCIL_DECREMENT_WRAP">
+<h2><code>const STENCIL_DECREMENT_WRAP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_DECREMENT_WRAP = 7</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>STENCIL_DECREMENT_WRAP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="struct-StencilFaceState">
+<h2><code>struct StencilFaceState</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StencilFaceState {
+    <span class="syn-kw">pub</span> compare <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> fail_op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> depth_fail_op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pass_op <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 compare、fail_op、depth_fail_op、pass_op 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>compare</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>fail_op</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>depth_fail_op</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>pass_op</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-StencilState">
+<h2><code>struct StencilState</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StencilState {
+    <span class="syn-kw">pub</span> enabled <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> read_mask <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> write_mask <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> front StencilFaceState
+    <span class="syn-kw">pub</span> back StencilFaceState
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 enabled、read_mask、write_mask、front、back 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>read_mask</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>write_mask</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>front</code> <span class="type">StencilFaceState</span></dt><dd>字段（StencilFaceState）</dd>
+<dt><code>back</code> <span class="type">StencilFaceState</span></dt><dd>字段（StencilFaceState）</dd>
+</dl>
+</article>
+<article class="api-item" id="stencil_disabled">
+<h2><code>stencil_disabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> stencil_disabled() StencilState</code></pre></div>
+<h3>用途</h3>
+<p>执行 stencil disabled 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>StencilState — 该类型的值</p>
+</article>
+<article class="api-item" id="stencil_simple">
+<h2><code>stencil_simple</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> stencil_simple(compare <span class="syn-type">int</span>, fail_op <span class="syn-type">int</span>, depth_fail_op <span class="syn-type">int</span>, pass_op <span class="syn-type">int</span>, read_mask <span class="syn-type">int</span>, write_mask <span class="syn-type">int</span>) StencilState</code></pre></div>
+<h3>用途</h3>
+<p>执行 stencil simple 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>compare</code> <span class="type">int</span></dt><dd>compare（int）</dd>
+<dt><code>fail_op</code> <span class="type">int</span></dt><dd>fail_op（int）</dd>
+<dt><code>depth_fail_op</code> <span class="type">int</span></dt><dd>depth_fail_op（int）</dd>
+<dt><code>pass_op</code> <span class="type">int</span></dt><dd>pass_op（int）</dd>
+<dt><code>read_mask</code> <span class="type">int</span></dt><dd>read_mask（int）</dd>
+<dt><code>write_mask</code> <span class="type">int</span></dt><dd>write_mask（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>StencilState — 该类型的值</p>
+</article>
 <article class="api-item" id="struct-SamplerDesc">
 <h2><code>struct SamplerDesc</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SamplerDesc {
@@ -1975,6 +2119,22 @@ fn main() {
 <h3>返回值</h3>
 <p>GraphicsPipeline — 该类型的值</p>
 </article>
+<article class="api-item" id="-Device-graphics_pipeline_stencil">
+<h2><code>(&amp;Device) graphics_pipeline_stencil</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_stencil(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, stencil &amp;StencilState) GraphicsPipeline</code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Device</code> 上的操作：执行 graphics pipeline stencil 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>device</code> <span class="type">&amp;Device</span></dt><dd>本次调用使用的 <code>Device</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>vertex</code> <span class="type">&amp;Shader</span></dt><dd>vertex（只读借用，调用方仍持有原值；类型 &amp;Shader）</dd>
+<dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment（只读借用，调用方仍持有原值；类型 &amp;Shader）</dd>
+<dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc（只读借用，调用方仍持有原值；类型 &amp;PipelineDesc）</dd>
+<dt><code>stencil</code> <span class="type">&amp;StencilState</span></dt><dd>stencil（只读借用，调用方仍持有原值；类型 &amp;StencilState）</dd>
+</dl>
+<h3>返回值</h3>
+<p>GraphicsPipeline — 该类型的值</p>
+</article>
 <article class="api-item" id="-Device-graphics_pipeline_targets">
 <h2><code>(&amp;Device) graphics_pipeline_targets</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_targets(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, targets &amp;[]ColorTargetDesc) GraphicsPipeline</code></pre></div>
@@ -1987,6 +2147,23 @@ fn main() {
 <dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment（只读借用，调用方仍持有原值；类型 &amp;Shader）</dd>
 <dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc（只读借用，调用方仍持有原值；类型 &amp;PipelineDesc）</dd>
 <dt><code>targets</code> <span class="type">&amp;[]ColorTargetDesc</span></dt><dd>targets（只读借用，调用方仍持有原值；类型 &amp;[]ColorTargetDesc）</dd>
+</dl>
+<h3>返回值</h3>
+<p>GraphicsPipeline — 该类型的值</p>
+</article>
+<article class="api-item" id="-Device-graphics_pipeline_targets_stencil">
+<h2><code>(&amp;Device) graphics_pipeline_targets_stencil</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_targets_stencil(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, targets &amp;[]ColorTargetDesc, stencil &amp;StencilState) GraphicsPipeline</code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Device</code> 上的操作：执行 graphics pipeline targets stencil 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>device</code> <span class="type">&amp;Device</span></dt><dd>本次调用使用的 <code>Device</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>vertex</code> <span class="type">&amp;Shader</span></dt><dd>vertex（只读借用，调用方仍持有原值；类型 &amp;Shader）</dd>
+<dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment（只读借用，调用方仍持有原值；类型 &amp;Shader）</dd>
+<dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc（只读借用，调用方仍持有原值；类型 &amp;PipelineDesc）</dd>
+<dt><code>targets</code> <span class="type">&amp;[]ColorTargetDesc</span></dt><dd>targets（只读借用，调用方仍持有原值；类型 &amp;[]ColorTargetDesc）</dd>
+<dt><code>stencil</code> <span class="type">&amp;StencilState</span></dt><dd>stencil（只读借用，调用方仍持有原值；类型 &amp;StencilState）</dd>
 </dl>
 <h3>返回值</h3>
 <p>GraphicsPipeline — 该类型的值</p>

@@ -1,5 +1,5 @@
 <!--title: Table · UI / Widgets-->
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <nav class="widget-crumb" aria-label="Breadcrumb"><a href="/api">API</a><span>/</span><a href="/api/ui">UI</a><span>/</span><a href="/api/ui/widgets">Widgets</a><span>/</span><span aria-current="page">Table</span></nav>
 <header class="widget-page-heading"><p class="widget-kicker">UI / WIDGETS / Data</p><h1>Table</h1><p class="lead">Browse structured records in columns</p><a class="btn pri" href="/playground?example=widget-table#xu-play-workspace">Run the Xu example <span aria-hidden="true">↗</span></a><p class="note">The example executes in the browser using the Xu/WASM runtime.</p></header>
 <h2 id="experience">What to try</h2><p>Click a column header to change sorting.</p>
@@ -55,7 +55,7 @@ fn configure(screen $&amp;widgets.Screen) int {
 
 }</code></pre></div>
 <h3>Purpose</h3>
-<p>A bounded single-line, equal-width column table: 1..16 columns and at most 768 cells (512 rows). Header activation sorts locally unless manual mode is set. Only visible rows are shaped, and their cache slots are reused on scroll.</p>
+<p>A single-line column table supporting up to 64 columns and 100,000 rows. Dense storage allows up to 1,000,000 cells; virtual mode keeps O(visible) memory. Header activation sorts locally unless manual mode is set. Only visible rows are shaped, and their cache slots are reused on scroll.</p>
 <h3>Public fields</h3>
 <p class="api-none">This type has no public fields.</p>
 </article>
@@ -526,6 +526,47 @@ fn configure(screen $&amp;widgets.Screen) int {
 <h3>Returns</h3>
 <p>layout.Rect — a value of this type</p>
 </article>
+<article class="api-item" id="--Table-set_header">
+<h2><code>($&amp;Table) set_header</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_header(column <span class="syn-type">int</span>, title &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: set header. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column (int)</dd>
+<dt><code>title</code> <span class="type">&amp;string</span></dt><dd>title (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Table-set_column_visible">
+<h2><code>($&amp;Table) set_column_visible</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_column_visible(column <span class="syn-type">int</span>, visible <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: set column visible. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column (int)</dd>
+<dt><code>visible</code> <span class="type">bool</span></dt><dd>visible (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-is_column_visible">
+<h2><code>(&amp;Table) is_column_visible</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_column_visible(column <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: whether it is column visible.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
 <article class="api-item" id="-Table-row_text">
 <h2><code>(&amp;Table) row_text</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) row_text(source_row <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
@@ -840,5 +881,260 @@ fn configure(screen $&amp;widgets.Screen) int {
 </dl>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-is_virtual">
+<h2><code>(&amp;Table) is_virtual</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_virtual() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: whether it is virtual.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--Table-enable_virtual_rows">
+<h2><code>($&amp;Table) enable_virtual_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) enable_virtual_rows(total_rows <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: enable virtual rows. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>total_rows</code> <span class="type">int</span></dt><dd>total_rows (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Table-set_cell_sparse">
+<h2><code>($&amp;Table) set_cell_sparse</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_cell_sparse(row <span class="syn-type">int</span>, column <span class="syn-type">int</span>, text &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: set cell sparse. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row (int)</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column (int)</dd>
+<dt><code>text</code> <span class="type">&amp;string</span></dt><dd>text (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-visible_row_range">
+<h2><code>(&amp;Table) visible_row_range</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) visible_row_range() VirtualRange</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: visible row range.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>VirtualRange — a value of this type</p>
+</article>
+<article class="api-item" id="--Table-set_multi_select">
+<h2><code>($&amp;Table) set_multi_select</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_multi_select(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: set multi select.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-Table-is_multi_select">
+<h2><code>(&amp;Table) is_multi_select</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_multi_select() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: whether it is multi select.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--Table-toggle_row_selected">
+<h2><code>($&amp;Table) toggle_row_selected</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) toggle_row_selected(row <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: toggle row selected. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-is_row_selected">
+<h2><code>(&amp;Table) is_row_selected</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_row_selected(row <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: whether it is row selected.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--Table-clear_selected_rows">
+<h2><code>($&amp;Table) clear_selected_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) clear_selected_rows()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: clear selected rows.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--Table-select_row_range">
+<h2><code>($&amp;Table) select_row_range</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) select_row_range(from_view <span class="syn-type">int</span>, to_view <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: select row range.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>from_view</code> <span class="type">int</span></dt><dd>from_view (int)</dd>
+<dt><code>to_view</code> <span class="type">int</span></dt><dd>to_view (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-Table-selected_rows">
+<h2><code>(&amp;Table) selected_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) selected_rows() []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: selected rows.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="--Table-set_frozen_columns">
+<h2><code>($&amp;Table) set_frozen_columns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_frozen_columns(count <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: set frozen columns. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>count</code> <span class="type">int</span></dt><dd>count (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-frozen_columns">
+<h2><code>(&amp;Table) frozen_columns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) frozen_columns() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: frozen columns.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Table-begin_cell_edit">
+<h2><code>($&amp;Table) begin_cell_edit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) begin_cell_edit(row <span class="syn-type">int</span>, col <span class="syn-type">int</span>) Action</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: begin cell edit.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row (int)</dd>
+<dt><code>col</code> <span class="type">int</span></dt><dd>col (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Action — input result with kind, id, repaint and focus requests.</p>
+</article>
+<article class="api-item" id="--Table-end_cell_edit">
+<h2><code>($&amp;Table) end_cell_edit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) end_cell_edit()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Table</code>: end cell edit.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-Table-editing_row">
+<h2><code>(&amp;Table) editing_row</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) editing_row() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: editing row.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-editing_column">
+<h2><code>(&amp;Table) editing_column</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) editing_column() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: editing column.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Table-export_csv">
+<h2><code>(&amp;Table) export_csv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_csv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: export csv.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="-Table-export_tsv">
+<h2><code>(&amp;Table) export_tsv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_tsv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: export tsv.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="-Table-export_selected_csv">
+<h2><code>(&amp;Table) export_selected_csv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_selected_csv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Table</code>: export selected csv.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>The <code>Table</code> instance used by this call (borrow).</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
 </article>
 <h2 id="native-example">Complete native example</h2><p><a href="/api/ui/widgets#example-2a7b6d652352">Component Workshop</a> · <a href="/api/ui/widgets">Back to Widgets</a></p>

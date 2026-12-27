@@ -1,10 +1,10 @@
 <!--title: #ui/font-->
 <p class="crumb">API</p>
 <h1><code>#ui/font</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui/font</code></p>
-<p class="meta">counts: 15 functions, 31 methods, 19 types, 3 constants, 0 method sets</p>
+<p class="meta">counts: 36 functions, 50 methods, 36 types, 23 constants, 0 method sets</p>
 <p class="lead">Standard library package <code>#ui/font</code>.</p>
 <article class="api-item" id="struct-AtlasEntry">
 <h2><code>struct AtlasEntry</code></h2>
@@ -217,6 +217,341 @@
 <h3>Returns</h3>
 <p>[]u8 — slice result</p>
 </article>
+<article class="api-item" id="struct-ColorGlyphAtlas">
+<h2><code>struct ColorGlyphAtlas</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColorGlyphAtlas {
+    <span class="syn-kw">pub</span> width <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> height <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> max_width <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> max_height <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> revision <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pixels []<span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> entries []AtlasEntry
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>RGBA8 shelf-packed atlas for COLR/CPAL color glyphs &amp; emoji.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>max_width</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>max_height</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>revision</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>pixels</code> <span class="type">[]u8</span></dt><dd>field ([]u8)</dd>
+<dt><code>entries</code> <span class="type">[]AtlasEntry</span></dt><dd>field ([]AtlasEntry)</dd>
+</dl>
+</article>
+<article class="api-item" id="new_color_glyph_atlas">
+<h2><code>new_color_glyph_atlas</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> new_color_glyph_atlas(width <span class="syn-type">int</span>, height <span class="syn-type">int</span>, max_width <span class="syn-type">int</span>, max_height <span class="syn-type">int</span>) ColorGlyphAtlas</code></pre></div>
+<h3>Purpose</h3>
+<p>Construct color glyph atlas. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>width (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>height (int)</dd>
+<dt><code>max_width</code> <span class="type">int</span></dt><dd>max_width (int)</dd>
+<dt><code>max_height</code> <span class="type">int</span></dt><dd>max_height (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>ColorGlyphAtlas — a value of this type</p>
+</article>
+<article class="api-item" id="default_color_glyph_atlas">
+<h2><code>default_color_glyph_atlas</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> default_color_glyph_atlas() ColorGlyphAtlas</code></pre></div>
+<h3>Purpose</h3>
+<p>Default color glyph atlas. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>ColorGlyphAtlas — a value of this type</p>
+</article>
+<article class="api-item" id="--ColorGlyphAtlas-clear">
+<h2><code>($&amp;ColorGlyphAtlas) clear</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (atlas <span class="syn-borrow">$&amp;</span>ColorGlyphAtlas) clear()</code></pre></div>
+<h3>Purpose</h3>
+<p>Clear all buffered or stored entries and internal state.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>atlas</code> <span class="type">$&amp;ColorGlyphAtlas</span></dt><dd>The <code>ColorGlyphAtlas</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--ColorGlyphAtlas-insert_color_bitmap">
+<h2><code>($&amp;ColorGlyphAtlas) insert_color_bitmap</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (atlas <span class="syn-borrow">$&amp;</span>ColorGlyphAtlas) insert_color_bitmap(glyph ResolvedGlyph, px_size <span class="syn-type">f64</span>, bmp &amp;ColorBitmap) AtlasEntry</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;ColorGlyphAtlas</code>: insert color bitmap. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>atlas</code> <span class="type">$&amp;ColorGlyphAtlas</span></dt><dd>The <code>ColorGlyphAtlas</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>glyph</code> <span class="type">ResolvedGlyph</span></dt><dd>glyph (ResolvedGlyph)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+<dt><code>bmp</code> <span class="type">&amp;ColorBitmap</span></dt><dd>bmp (read-only borrow; caller keeps the original; type &amp;ColorBitmap)</dd>
+</dl>
+<h3>Returns</h3>
+<p>AtlasEntry — a value of this type</p>
+</article>
+<article class="api-item" id="--ColorGlyphAtlas-get_or_rasterize_color">
+<h2><code>($&amp;ColorGlyphAtlas) get_or_rasterize_color</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (atlas <span class="syn-borrow">$&amp;</span>ColorGlyphAtlas) get_or_rasterize_color(stack &amp;FontStack, glyph ResolvedGlyph, px_size <span class="syn-type">f64</span>, palette_index <span class="syn-type">int</span>, fg ColorRgba) AtlasEntry</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;ColorGlyphAtlas</code>: read or rasterize color. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>atlas</code> <span class="type">$&amp;ColorGlyphAtlas</span></dt><dd>The <code>ColorGlyphAtlas</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>stack</code> <span class="type">&amp;FontStack</span></dt><dd>stack (read-only borrow; caller keeps the original; type &amp;FontStack)</dd>
+<dt><code>glyph</code> <span class="type">ResolvedGlyph</span></dt><dd>glyph (ResolvedGlyph)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+<dt><code>palette_index</code> <span class="type">int</span></dt><dd>palette_index (int)</dd>
+<dt><code>fg</code> <span class="type">ColorRgba</span></dt><dd>fg (ColorRgba)</dd>
+</dl>
+<h3>Returns</h3>
+<p>AtlasEntry — a value of this type</p>
+</article>
+<article class="api-item" id="-ColorGlyphAtlas-sample_rgba">
+<h2><code>(&amp;ColorGlyphAtlas) sample_rgba</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (atlas &amp;ColorGlyphAtlas) sample_rgba(px <span class="syn-type">int</span>, py <span class="syn-type">int</span>) ColorRgba</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;ColorGlyphAtlas</code>: sample rgba.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>atlas</code> <span class="type">&amp;ColorGlyphAtlas</span></dt><dd>The <code>ColorGlyphAtlas</code> instance used by this call (borrow).</dd>
+<dt><code>px</code> <span class="type">int</span></dt><dd>px (int)</dd>
+<dt><code>py</code> <span class="type">int</span></dt><dd>py (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>ColorRgba — a value of this type</p>
+</article>
+<article class="api-item" id="-ColorGlyphAtlas-entry_count">
+<h2><code>(&amp;ColorGlyphAtlas) entry_count</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (atlas &amp;ColorGlyphAtlas) entry_count() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;ColorGlyphAtlas</code>: entry count.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>atlas</code> <span class="type">&amp;ColorGlyphAtlas</span></dt><dd>The <code>ColorGlyphAtlas</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="const-DIR_AUTO">
+<h2><code>const DIR_AUTO</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DIR_AUTO = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Unicode Bidirectional Algorithm (UAX #9) + Arabic contextual joining (Presentation Forms-B).</p>
+</article>
+<article class="api-item" id="const-DIR_LTR">
+<h2><code>const DIR_LTR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DIR_LTR = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DIR_LTR</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-DIR_RTL">
+<h2><code>const DIR_RTL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DIR_RTL = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DIR_RTL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_L">
+<h2><code>const BIDI_L</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_L = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_L</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_R">
+<h2><code>const BIDI_R</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_R = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_R</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_AL">
+<h2><code>const BIDI_AL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_AL = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_AL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_EN">
+<h2><code>const BIDI_EN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_EN = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_EN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_ES">
+<h2><code>const BIDI_ES</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_ES = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_ES</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_ET">
+<h2><code>const BIDI_ET</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_ET = 5</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_ET</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_AN">
+<h2><code>const BIDI_AN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_AN = 6</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_AN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_CS">
+<h2><code>const BIDI_CS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_CS = 7</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_CS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_NSM">
+<h2><code>const BIDI_NSM</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_NSM = 8</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_NSM</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_BN">
+<h2><code>const BIDI_BN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_BN = 9</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_BN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_B">
+<h2><code>const BIDI_B</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_B = 10</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_B</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_S">
+<h2><code>const BIDI_S</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_S = 11</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_S</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_WS">
+<h2><code>const BIDI_WS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_WS = 12</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_WS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BIDI_ON">
+<h2><code>const BIDI_ON</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BIDI_ON = 13</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BIDI_ON</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-ShapedCp">
+<h2><code>struct ShapedCp</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ShapedCp {
+    <span class="syn-kw">pub</span> cp <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> consumed <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating cp, consumed.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>cp</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>consumed</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="bidi_class">
+<h2><code>bidi_class</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> bidi_class(cp <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Bidi class.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cp</code> <span class="type">int</span></dt><dd>cp (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="has_rtl_codepoint">
+<h2><code>has_rtl_codepoint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> has_rtl_codepoint(cps &amp;[]<span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Whether it has rtl codepoint.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cps</code> <span class="type">&amp;[]int</span></dt><dd>cps (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="resolve_paragraph_direction">
+<h2><code>resolve_paragraph_direction</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> resolve_paragraph_direction(cps &amp;[]<span class="syn-type">int</span>, requested_dir <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Resolve paragraph direction.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cps</code> <span class="type">&amp;[]int</span></dt><dd>cps (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>requested_dir</code> <span class="type">int</span></dt><dd>requested_dir (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="compute_bidi_levels">
+<h2><code>compute_bidi_levels</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> compute_bidi_levels(cps &amp;[]<span class="syn-type">int</span>, base_level <span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Compute bidi levels.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cps</code> <span class="type">&amp;[]int</span></dt><dd>cps (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>base_level</code> <span class="type">int</span></dt><dd>base_level (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="mirror_codepoint">
+<h2><code>mirror_codepoint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> mirror_codepoint(cp <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Mirror codepoint.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cp</code> <span class="type">int</span></dt><dd>cp (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="reorder_line_visual_with_base">
+<h2><code>reorder_line_visual_with_base</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> reorder_line_visual_with_base(levels &amp;[]<span class="syn-type">int</span>, cps &amp;[]<span class="syn-type">int</span>, base_level <span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Reorder line visual with base name.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>levels</code> <span class="type">&amp;[]int</span></dt><dd>levels (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>cps</code> <span class="type">&amp;[]int</span></dt><dd>cps (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>base_level</code> <span class="type">int</span></dt><dd>base_level (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="reorder_line_visual">
+<h2><code>reorder_line_visual</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> reorder_line_visual(levels &amp;[]<span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Reorder line visual.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>levels</code> <span class="type">&amp;[]int</span></dt><dd>levels (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="shape_arabic_joining">
+<h2><code>shape_arabic_joining</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> shape_arabic_joining(cps &amp;[]<span class="syn-type">int</span>) []ShapedCp</code></pre></div>
+<h3>Purpose</h3>
+<p>Shape arabic joining.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cps</code> <span class="type">&amp;[]int</span></dt><dd>cps (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]ShapedCp — slice result</p>
+</article>
 <article class="api-item" id="builtin_font">
 <h2><code>builtin_font</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> builtin_font(face_id <span class="syn-type">int</span>) FontFace</code></pre></div>
@@ -265,6 +600,362 @@
 <h3>Returns</h3>
 <p>GlyphOutline — a value of this type</p>
 </article>
+<article class="api-item" id="struct-CffIndex">
+<h2><code>struct CffIndex</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CffIndex {
+    <span class="syn-kw">pub</span> count <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> off_size <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> offsets_off <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> data_base <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> end_off <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Adobe CFF v1 (Technical Note #5176) parsed metadata for a single font program.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>count</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>off_size</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>offsets_off</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>data_base</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>end_off</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-CffFontDict">
+<h2><code>struct CffFontDict</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CffFontDict {
+    <span class="syn-kw">pub</span> private_off <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> private_size <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> local_subrs CffIndex
+    <span class="syn-kw">pub</span> default_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> nominal_width <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating private_off, private_size, local_subrs, default_width, nominal_width.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>private_off</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>private_size</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>local_subrs</code> <span class="type">CffIndex</span></dt><dd>field (CffIndex)</dd>
+<dt><code>default_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>nominal_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-CffFont">
+<h2><code>struct CffFont</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CffFont {
+    <span class="syn-kw">pub</span> valid <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> data []<span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> charstrings CffIndex
+    <span class="syn-kw">pub</span> global_subrs CffIndex
+    <span class="syn-kw">pub</span> local_subrs CffIndex
+    <span class="syn-kw">pub</span> default_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> nominal_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> is_cid <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> fd_select_off <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> fd_dicts []CffFontDict
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating valid, data, charstrings, global_subrs, local_subrs.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>valid</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>data</code> <span class="type">[]u8</span></dt><dd>data</dd>
+<dt><code>charstrings</code> <span class="type">CffIndex</span></dt><dd>field (CffIndex)</dd>
+<dt><code>global_subrs</code> <span class="type">CffIndex</span></dt><dd>field (CffIndex)</dd>
+<dt><code>local_subrs</code> <span class="type">CffIndex</span></dt><dd>field (CffIndex)</dd>
+<dt><code>default_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>nominal_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>is_cid</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>fd_select_off</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>fd_dicts</code> <span class="type">[]CffFontDict</span></dt><dd>field ([]CffFontDict)</dd>
+</dl>
+</article>
+<article class="api-item" id="empty_cff_font">
+<h2><code>empty_cff_font</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_cff_font() CffFont</code></pre></div>
+<h3>Purpose</h3>
+<p>Empty cff font.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>CffFont — a value of this type</p>
+</article>
+<article class="api-item" id="-CffFont-clone">
+<h2><code>(&amp;CffFont) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c &amp;CffFont) clone() CffFont</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;CffFont</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">&amp;CffFont</span></dt><dd>The <code>CffFont</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>CffFont — a value of this type</p>
+</article>
+<article class="api-item" id="parse_cff_table">
+<h2><code>parse_cff_table</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_cff_table(cff_bytes &amp;[]<span class="syn-type">u8</span>) CffFont</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as cff table. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cff_bytes</code> <span class="type">&amp;[]u8</span></dt><dd>cff_bytes (read-only borrow; caller keeps the original; type &amp;[]u8)</dd>
+</dl>
+<h3>Returns</h3>
+<p>CffFont — a value of this type</p>
+</article>
+<article class="api-item" id="cff_glyph_outline">
+<h2><code>cff_glyph_outline</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> cff_glyph_outline(face &amp;FontFace, glyph_id <span class="syn-type">int</span>, gm &amp;GlyphMetrics) GlyphOutline</code></pre></div>
+<h3>Purpose</h3>
+<p>Cff glyph outline. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>face (read-only borrow; caller keeps the original; type &amp;FontFace)</dd>
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>glyph_id (int)</dd>
+<dt><code>gm</code> <span class="type">&amp;GlyphMetrics</span></dt><dd>gm (read-only borrow; caller keeps the original; type &amp;GlyphMetrics)</dd>
+</dl>
+<h3>Returns</h3>
+<p>GlyphOutline — a value of this type</p>
+</article>
+<article class="api-item" id="struct-ColorRgba">
+<h2><code>struct ColorRgba</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColorRgba {
+    <span class="syn-kw">pub</span> r <span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> g <span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> b <span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> a <span class="syn-type">u8</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>OpenType COLR v0 + CPAL v0 layered color emoji parser &amp; Porter-Duff Src-Over rasterizer. Output ColorBitmap pixels are straight RGBA8 (4 bytes per pixel).</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>r</code> <span class="type">u8</span></dt><dd>rune (Unicode code point)</dd>
+<dt><code>g</code> <span class="type">u8</span></dt><dd>field (u8)</dd>
+<dt><code>b</code> <span class="type">u8</span></dt><dd>field (u8)</dd>
+<dt><code>a</code> <span class="type">u8</span></dt><dd>field (u8)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-ColorLayer">
+<h2><code>struct ColorLayer</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColorLayer {
+    <span class="syn-kw">pub</span> glyph_id <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> color ColorRgba
+    <span class="syn-kw">pub</span> is_foreground <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating glyph_id, color, is_foreground.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>color</code> <span class="type">ColorRgba</span></dt><dd>field (ColorRgba)</dd>
+<dt><code>is_foreground</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-ColorBitmap">
+<h2><code>struct ColorBitmap</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColorBitmap {
+    <span class="syn-kw">pub</span> width <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> height <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> offset_x <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> offset_y <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> advance_x <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> pixels []<span class="syn-type">u8</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating width, height, offset_x, offset_y, advance_x.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>offset_x</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>offset_y</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>advance_x</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>pixels</code> <span class="type">[]u8</span></dt><dd>field ([]u8)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-ColrBase">
+<h2><code>struct ColrBase</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColrBase {
+    <span class="syn-kw">pub</span> gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> first_layer <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> num_layers <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating gid, first_layer, num_layers.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>first_layer</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>num_layers</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-ColrLayerRec">
+<h2><code>struct ColrLayerRec</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ColrLayerRec {
+    <span class="syn-kw">pub</span> gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> palette_idx <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating gid, palette_idx.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>palette_idx</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-CpalTable">
+<h2><code>struct CpalTable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CpalTable {
+    <span class="syn-kw">pub</span> num_entries <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> num_palettes <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> colors []ColorRgba
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating num_entries, num_palettes, colors.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>num_entries</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>num_palettes</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>colors</code> <span class="type">[]ColorRgba</span></dt><dd>field ([]ColorRgba)</dd>
+</dl>
+</article>
+<article class="api-item" id="empty_cpal_table">
+<h2><code>empty_cpal_table</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_cpal_table() CpalTable</code></pre></div>
+<h3>Purpose</h3>
+<p>Empty cpal table.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>CpalTable — a value of this type</p>
+</article>
+<article class="api-item" id="-CpalTable-clone">
+<h2><code>(&amp;CpalTable) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;CpalTable) clone() CpalTable</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;CpalTable</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;CpalTable</span></dt><dd>The <code>CpalTable</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>CpalTable — a value of this type</p>
+</article>
+<article class="api-item" id="parse_cpal">
+<h2><code>parse_cpal</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_cpal(data &amp;[]<span class="syn-type">u8</span>) CpalTable</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as cpal.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;[]u8</span></dt><dd>data (read-only borrow; caller keeps the original; type &amp;[]u8)</dd>
+</dl>
+<h3>Returns</h3>
+<p>CpalTable — a value of this type</p>
+</article>
+<article class="api-item" id="parse_colr">
+<h2><code>parse_colr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_colr(data &amp;[]<span class="syn-type">u8</span>, bases <span class="syn-borrow">$&amp;</span>[]ColrBase, layers <span class="syn-borrow">$&amp;</span>[]ColrLayerRec)</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as colr.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;[]u8</span></dt><dd>data (read-only borrow; caller keeps the original; type &amp;[]u8)</dd>
+<dt><code>bases</code> <span class="type">$&amp;[]ColrBase</span></dt><dd>bases (exclusive borrow; may modify the original; type $&amp;[]ColrBase)</dd>
+<dt><code>layers</code> <span class="type">$&amp;[]ColrLayerRec</span></dt><dd>layers (exclusive borrow; may modify the original; type $&amp;[]ColrLayerRec)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--FontFace-set_color_tables">
+<h2><code>($&amp;FontFace) set_color_tables</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (face <span class="syn-borrow">$&amp;</span>FontFace) set_color_tables(cpal CpalTable, bases []ColrBase, layers []ColrLayerRec)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;FontFace</code>: set color tables.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">$&amp;FontFace</span></dt><dd>The <code>FontFace</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>cpal</code> <span class="type">CpalTable</span></dt><dd>cpal (CpalTable)</dd>
+<dt><code>bases</code> <span class="type">[]ColrBase</span></dt><dd>bases ([]ColrBase)</dd>
+<dt><code>layers</code> <span class="type">[]ColrLayerRec</span></dt><dd>layers ([]ColrLayerRec)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-FontFace-has_color_glyph">
+<h2><code>(&amp;FontFace) has_color_glyph</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (face &amp;FontFace) has_color_glyph(glyph_id <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontFace</code>: whether it has color glyph.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>The <code>FontFace</code> instance used by this call (borrow).</dd>
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>glyph_id (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-FontFace-color_glyph_layers">
+<h2><code>(&amp;FontFace) color_glyph_layers</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (face &amp;FontFace) color_glyph_layers(glyph_id <span class="syn-type">int</span>, palette_index <span class="syn-type">int</span>, fg ColorRgba) []ColorLayer</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontFace</code>: color glyph layers.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>The <code>FontFace</code> instance used by this call (borrow).</dd>
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>glyph_id (int)</dd>
+<dt><code>palette_index</code> <span class="type">int</span></dt><dd>palette_index (int)</dd>
+<dt><code>fg</code> <span class="type">ColorRgba</span></dt><dd>fg (ColorRgba)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]ColorLayer — slice result</p>
+</article>
+<article class="api-item" id="-FontFace-rasterize_color_glyph">
+<h2><code>(&amp;FontFace) rasterize_color_glyph</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (face &amp;FontFace) rasterize_color_glyph(glyph_id <span class="syn-type">int</span>, px_size <span class="syn-type">f64</span>, palette_index <span class="syn-type">int</span>, fg ColorRgba) ColorBitmap</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontFace</code>: rasterize color glyph. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>The <code>FontFace</code> instance used by this call (borrow).</dd>
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>glyph_id (int)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+<dt><code>palette_index</code> <span class="type">int</span></dt><dd>palette_index (int)</dd>
+<dt><code>fg</code> <span class="type">ColorRgba</span></dt><dd>fg (ColorRgba)</dd>
+</dl>
+<h3>Returns</h3>
+<p>ColorBitmap — a value of this type</p>
+</article>
+<article class="api-item" id="-FontStack-has_color_glyph">
+<h2><code>(&amp;FontStack) has_color_glyph</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (stack &amp;FontStack) has_color_glyph(glyph ResolvedGlyph) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontStack</code>: whether it has color glyph.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>stack</code> <span class="type">&amp;FontStack</span></dt><dd>The <code>FontStack</code> instance used by this call (borrow).</dd>
+<dt><code>glyph</code> <span class="type">ResolvedGlyph</span></dt><dd>glyph (ResolvedGlyph)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-FontStack-rasterize_color">
+<h2><code>(&amp;FontStack) rasterize_color</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (stack &amp;FontStack) rasterize_color(glyph ResolvedGlyph, px_size <span class="syn-type">f64</span>, palette_index <span class="syn-type">int</span>, fg ColorRgba) ColorBitmap</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontStack</code>: rasterize color. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>stack</code> <span class="type">&amp;FontStack</span></dt><dd>The <code>FontStack</code> instance used by this call (borrow).</dd>
+<dt><code>glyph</code> <span class="type">ResolvedGlyph</span></dt><dd>glyph (ResolvedGlyph)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+<dt><code>palette_index</code> <span class="type">int</span></dt><dd>palette_index (int)</dd>
+<dt><code>fg</code> <span class="type">ColorRgba</span></dt><dd>fg (ColorRgba)</dd>
+</dl>
+<h3>Returns</h3>
+<p>ColorBitmap — a value of this type</p>
+</article>
 <article class="api-item" id="const-TEXT_LEFT">
 <h2><code>const TEXT_LEFT</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> TEXT_LEFT = 0</code></pre></div>
@@ -292,6 +983,8 @@
     <span class="syn-kw">pub</span> line_height <span class="syn-type">f64</span>
     <span class="syn-kw">pub</span> masked <span class="syn-type">bool</span>
     <span class="syn-kw">pub</span> disable_kerning <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> direction <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> disable_shaping <span class="syn-type">bool</span>
 }</code></pre></div>
 <h3>Purpose</h3>
 <p>Font Configuration parameters and options set.</p>
@@ -303,6 +996,8 @@
 <dt><code>line_height</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
 <dt><code>masked</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
 <dt><code>disable_kerning</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>direction</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>disable_shaping</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
 </dl>
 </article>
 <article class="api-item" id="default_options">
@@ -428,6 +1123,7 @@
     <span class="syn-kw">pub</span> line_index <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> is_newline <span class="syn-type">bool</span>
     <span class="syn-kw">pub</span> is_space <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> bidi_level <span class="syn-type">int</span>
 }</code></pre></div>
 <h3>Purpose</h3>
 <p>Structure encapsulating byte_index, byte_length, codepoint, render_codepoint, face_index.</p>
@@ -447,6 +1143,7 @@
 <dt><code>line_index</code> <span class="type">int</span></dt><dd>field (int)</dd>
 <dt><code>is_newline</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
 <dt><code>is_space</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>bidi_level</code> <span class="type">int</span></dt><dd>field (int)</dd>
 </dl>
 </article>
 <article class="api-item" id="struct-LineBox">
@@ -491,6 +1188,7 @@
     <span class="syn-kw">pub</span> line_height <span class="syn-type">f64</span>
     <span class="syn-kw">pub</span> text_len <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> masked <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> base_direction <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> glyphs []PositionedGlyph
     <span class="syn-kw">pub</span> lines []LineBox
 }</code></pre></div>
@@ -505,6 +1203,7 @@
 <dt><code>line_height</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
 <dt><code>text_len</code> <span class="type">int</span></dt><dd>field (int)</dd>
 <dt><code>masked</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>base_direction</code> <span class="type">int</span></dt><dd>field (int)</dd>
 <dt><code>glyphs</code> <span class="type">[]PositionedGlyph</span></dt><dd>field ([]PositionedGlyph)</dd>
 <dt><code>lines</code> <span class="type">[]LineBox</span></dt><dd>field ([]LineBox)</dd>
 </dl>
@@ -629,9 +1328,235 @@
 <h3>Returns</h3>
 <p>[]TextRect — slice result</p>
 </article>
+<article class="api-item" id="struct-OtRange">
+<h2><code>struct OtRange</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OtRange {
+    <span class="syn-kw">pub</span> start_gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> end_gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> value <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>OpenType GPOS PairPos (Format 1 &amp; 2) + GSUB Ligature (LookupType 4) parser.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>start_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>end_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>value</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-OtClassDef">
+<h2><code>struct OtClassDef</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OtClassDef {
+    <span class="syn-kw">pub</span> format <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> start_gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> classes []<span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> ranges []OtRange
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating format, start_gid, classes, ranges.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>format</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>start_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>classes</code> <span class="type">[]int</span></dt><dd>field ([]int)</dd>
+<dt><code>ranges</code> <span class="type">[]OtRange</span></dt><dd>field ([]OtRange)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-GposClassSubtable">
+<h2><code>struct GposClassSubtable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> GposClassSubtable {
+    <span class="syn-kw">pub</span> cov_ranges []OtRange
+    <span class="syn-kw">pub</span> class1 OtClassDef
+    <span class="syn-kw">pub</span> class2 OtClassDef
+    <span class="syn-kw">pub</span> class1_count <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> class2_count <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> values []<span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating cov_ranges, class1, class2, class1_count, class2_count.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>cov_ranges</code> <span class="type">[]OtRange</span></dt><dd>field ([]OtRange)</dd>
+<dt><code>class1</code> <span class="type">OtClassDef</span></dt><dd>field (OtClassDef)</dd>
+<dt><code>class2</code> <span class="type">OtClassDef</span></dt><dd>field (OtClassDef)</dd>
+<dt><code>class1_count</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>class2_count</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>values</code> <span class="type">[]int</span></dt><dd>field ([]int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-LigatureRule">
+<h2><code>struct LigatureRule</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> LigatureRule {
+    <span class="syn-kw">pub</span> first_gid <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> components []<span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> ligature_gid <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating first_gid, components, ligature_gid.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>first_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>components</code> <span class="type">[]int</span></dt><dd>field ([]int)</dd>
+<dt><code>ligature_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-LigatureMatch">
+<h2><code>struct LigatureMatch</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> LigatureMatch {
+    <span class="syn-kw">pub</span> matched <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> consumed <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> ligature_gid <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating matched, consumed, ligature_gid.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>matched</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>consumed</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>ligature_gid</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="empty_class_def">
+<h2><code>empty_class_def</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_class_def() OtClassDef</code></pre></div>
+<h3>Purpose</h3>
+<p>Empty class def.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>OtClassDef — a value of this type</p>
+</article>
+<article class="api-item" id="-OtClassDef-clone">
+<h2><code>(&amp;OtClassDef) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (cd &amp;OtClassDef) clone() OtClassDef</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;OtClassDef</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>cd</code> <span class="type">&amp;OtClassDef</span></dt><dd>The <code>OtClassDef</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>OtClassDef — a value of this type</p>
+</article>
+<article class="api-item" id="-GposClassSubtable-clone">
+<h2><code>(&amp;GposClassSubtable) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (g &amp;GposClassSubtable) clone() GposClassSubtable</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;GposClassSubtable</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>g</code> <span class="type">&amp;GposClassSubtable</span></dt><dd>The <code>GposClassSubtable</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>GposClassSubtable — a value of this type</p>
+</article>
+<article class="api-item" id="-LigatureRule-clone">
+<h2><code>(&amp;LigatureRule) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (r &amp;LigatureRule) clone() LigatureRule</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;LigatureRule</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>r</code> <span class="type">&amp;LigatureRule</span></dt><dd>The <code>LigatureRule</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>LigatureRule — a value of this type</p>
+</article>
+<article class="api-item" id="parse_gpos_kern">
+<h2><code>parse_gpos_kern</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_gpos_kern(data &amp;[]<span class="syn-type">u8</span>, pairs <span class="syn-borrow">$&amp;</span>[]KernPair, classes <span class="syn-borrow">$&amp;</span>[]GposClassSubtable)</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as gpos kern.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;[]u8</span></dt><dd>data (read-only borrow; caller keeps the original; type &amp;[]u8)</dd>
+<dt><code>pairs</code> <span class="type">$&amp;[]KernPair</span></dt><dd>pairs (exclusive borrow; may modify the original; type $&amp;[]KernPair)</dd>
+<dt><code>classes</code> <span class="type">$&amp;[]GposClassSubtable</span></dt><dd>classes (exclusive borrow; may modify the original; type $&amp;[]GposClassSubtable)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="gpos_kerning">
+<h2><code>gpos_kerning</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> gpos_kerning(face &amp;FontFace, left_gid <span class="syn-type">int</span>, right_gid <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Gpos kerning.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>face (read-only borrow; caller keeps the original; type &amp;FontFace)</dd>
+<dt><code>left_gid</code> <span class="type">int</span></dt><dd>left_gid (int)</dd>
+<dt><code>right_gid</code> <span class="type">int</span></dt><dd>right_gid (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="parse_gsub_ligatures">
+<h2><code>parse_gsub_ligatures</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_gsub_ligatures(data &amp;[]<span class="syn-type">u8</span>, rules <span class="syn-borrow">$&amp;</span>[]LigatureRule)</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as gsub ligatures.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;[]u8</span></dt><dd>data (read-only borrow; caller keeps the original; type &amp;[]u8)</dd>
+<dt><code>rules</code> <span class="type">$&amp;[]LigatureRule</span></dt><dd>rules (exclusive borrow; may modify the original; type $&amp;[]LigatureRule)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-FontFace-match_ligature">
+<h2><code>(&amp;FontFace) match_ligature</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (face &amp;FontFace) match_ligature(gids &amp;[]<span class="syn-type">int</span>, pos <span class="syn-type">int</span>) LigatureMatch</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontFace</code>: match ligature.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>face</code> <span class="type">&amp;FontFace</span></dt><dd>The <code>FontFace</code> instance used by this call (borrow).</dd>
+<dt><code>gids</code> <span class="type">&amp;[]int</span></dt><dd>gids (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>pos</code> <span class="type">int</span></dt><dd>pos (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>LigatureMatch — a value of this type</p>
+</article>
+<article class="api-item" id="-FontStack-match_ligature">
+<h2><code>(&amp;FontStack) match_ligature</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (stack &amp;FontStack) match_ligature(face_index <span class="syn-type">int</span>, gids &amp;[]<span class="syn-type">int</span>, pos <span class="syn-type">int</span>) LigatureMatch</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontStack</code>: match ligature.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>stack</code> <span class="type">&amp;FontStack</span></dt><dd>The <code>FontStack</code> instance used by this call (borrow).</dd>
+<dt><code>face_index</code> <span class="type">int</span></dt><dd>face_index (int)</dd>
+<dt><code>gids</code> <span class="type">&amp;[]int</span></dt><dd>gids (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>pos</code> <span class="type">int</span></dt><dd>pos (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>LigatureMatch — a value of this type</p>
+</article>
 <article class="api-item" id="struct-GlyphBitmap">
 <h2><code>struct GlyphBitmap</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> GlyphBitmap {
+    <span class="syn-kw">pub</span> width <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> height <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> offset_x <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> offset_y <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> advance_x <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> pixels []<span class="syn-type">u8</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating width, height, offset_x, offset_y, advance_x.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>offset_x</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>offset_y</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>advance_x</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>pixels</code> <span class="type">[]u8</span></dt><dd>field ([]u8)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-SubpixelBitmap">
+<h2><code>struct SubpixelBitmap</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SubpixelBitmap {
     <span class="syn-kw">pub</span> width <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> height <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> offset_x <span class="syn-type">int</span>
@@ -663,6 +1588,19 @@
 </dl>
 <h3>Returns</h3>
 <p>GlyphBitmap — a value of this type</p>
+</article>
+<article class="api-item" id="rasterize_outline_subpixel">
+<h2><code>rasterize_outline_subpixel</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rasterize_outline_subpixel(outline &amp;GlyphOutline, px_size <span class="syn-type">f64</span>) SubpixelBitmap</code></pre></div>
+<h3>Purpose</h3>
+<p>3x horizontal supersampled RGB LCD coverage with energy-preserving 5-tap filter [1,2,3,2,1]/9. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>outline</code> <span class="type">&amp;GlyphOutline</span></dt><dd>outline (read-only borrow; caller keeps the original; type &amp;GlyphOutline)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>SubpixelBitmap — a value of this type</p>
 </article>
 <article class="api-item" id="struct-ResolvedGlyph">
 <h2><code>struct ResolvedGlyph</code></h2>
@@ -839,6 +1777,38 @@
 <h3>Returns</h3>
 <p>GlyphBitmap — a value of this type</p>
 </article>
+<article class="api-item" id="-FontStack-rasterize_subpixel">
+<h2><code>(&amp;FontStack) rasterize_subpixel</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (stack &amp;FontStack) rasterize_subpixel(glyph ResolvedGlyph, px_size <span class="syn-type">f64</span>) SubpixelBitmap</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;FontStack</code>: rasterize subpixel. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>stack</code> <span class="type">&amp;FontStack</span></dt><dd>The <code>FontStack</code> instance used by this call (borrow).</dd>
+<dt><code>glyph</code> <span class="type">ResolvedGlyph</span></dt><dd>glyph (ResolvedGlyph)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>SubpixelBitmap — a value of this type</p>
+</article>
+<article class="api-item" id="const-CURVE_ON">
+<h2><code>const CURVE_ON</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURVE_ON = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURVE_ON</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURVE_QUAD">
+<h2><code>const CURVE_QUAD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURVE_QUAD = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURVE_QUAD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CURVE_CUBIC">
+<h2><code>const CURVE_CUBIC</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CURVE_CUBIC = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CURVE_CUBIC</code>, defining protocol or algorithm parameters.</p>
+</article>
 <article class="api-item" id="struct-FontMetrics">
 <h2><code>struct FontMetrics</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> FontMetrics {
@@ -889,14 +1859,16 @@
     <span class="syn-kw">pub</span> x <span class="syn-type">f64</span>
     <span class="syn-kw">pub</span> y <span class="syn-type">f64</span>
     <span class="syn-kw">pub</span> on_curve <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> curve_kind <span class="syn-type">int</span>
 }</code></pre></div>
 <h3>Purpose</h3>
-<p>Structure encapsulating x, y, on_curve.</p>
+<p>Structure encapsulating x, y, on_curve, curve_kind.</p>
 <h3>Public fields</h3>
 <dl class="api-params">
 <dt><code>x</code> <span class="type">f64</span></dt><dd>value</dd>
 <dt><code>y</code> <span class="type">f64</span></dt><dd>value</dd>
 <dt><code>on_curve</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>curve_kind</code> <span class="type">int</span></dt><dd>field (int)</dd>
 </dl>
 </article>
 <article class="api-item" id="struct-GlyphOutline">
@@ -947,14 +1919,16 @@
     <span class="syn-kw">pub</span> id <span class="syn-type">int</span>
     <span class="syn-kw">pub</span> metrics FontMetrics
     <span class="syn-kw">pub</span> is_builtin <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> is_cff <span class="syn-type">bool</span>
 }</code></pre></div>
 <h3>Purpose</h3>
-<p>Structure encapsulating id, metrics, is_builtin.</p>
+<p>Structure encapsulating id, metrics, is_builtin, is_cff.</p>
 <h3>Public fields</h3>
 <dl class="api-params">
 <dt><code>id</code> <span class="type">int</span></dt><dd>field (int)</dd>
 <dt><code>metrics</code> <span class="type">FontMetrics</span></dt><dd>field (FontMetrics)</dd>
 <dt><code>is_builtin</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>is_cff</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
 </dl>
 </article>
 <article class="api-item" id="-FontFace-clone">

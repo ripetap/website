@@ -1,0 +1,96 @@
+<!--title: Xu 0.21.0: Lock-Free mcache, Block-Slack Reuse, Correctness Hardening & GPU Depth-Stencil-->
+<!--desc: Xu 0.21.0 introduces a per-M lock-free mcache (12.1× 4-worker box scaling), block-slack reuse (-46.1% append RSS), vectorized limited byte replace (7.6×), Map/borrow/unwind/ELF/Mach-O/Win64/headless-stdio correctness fixes, GPU depth-stencil passes, and Android/iOS host backends—passing all 161×6=966 cross-language benchmarks with -11.39% macOS ARM64 Peak RSS geomean.-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.0: Lock-Free mcache, Block-Slack Reuse, Correctness Hardening &amp; GPU Depth-Stencil</h1>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
+
+<p>Xu 0.21.0 builds on our four-axis compiler/runtime/stdlib engineering audit with a per-M lock-free <code>mcache</code> allocator, allocator block-slack reuse, vectorized limited byte replacement, power-of-two Map probing with inline 64-byte string hashing, compact MIR/summary layouts, deep correctness hardening across compiler/linker/Windows/macOS targets, GPU depth-stencil render passes, and Android/iOS host audio, window, and WebView backends. Across all 161 canonical benchmarks, <code>macOS ARM64</code> Peak RSS geomean dropped by <strong><code>-11.39%</code></strong> (<code>1.849 → 1.639 MiB</code>), <code>linux-x64</code> <code>map_ops</code> shrank by <strong><code>-21.9%</code></strong> (<code>16,760 → 13,088 B</code>), and all <code>161 × 6 = 966</code> cross-language workloads pass cleanly.</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-20-28">Xu 0.20.28 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.0</h2>
+<ul>
+  <li><strong>Runtime, Allocator, Map &amp; String Throughput / Memory</strong>:
+    <ul>
+      <li>Introduced a per-M lock-free <code>mcache</code> fast path eliminating global allocator contention across worker threads (<code>12.1×</code> 4-worker box allocation scaling).</li>
+      <li>Added allocator block-slack reuse so growing buffers/slices reuse trailing block capacity in place (<code>-46.1%</code> append RSS, <code>-68%</code> realloc syscalls).</li>
+      <li>Vectorized bounded byte replacement (<code>core.string_replace_byte_n</code>, <code>7.6×</code> speedup), refactored <code>strings.has_prefix</code>/<code>has_suffix</code>/<code>replace</code> to borrow ranges and pre-reserve exact capacities via <code>core.str_range_eq</code>, <code>core.string_reserve</code>, and <code>core.string_append_range</code>.</li>
+      <li>Upgraded Map tables to power-of-two probing with inline 64-byte string hashing and direct string-literal lookup without temporary slice allocation (<code>linux-x64</code> <code>map_ops</code> binary size <code>-21.9%</code>, <code>word_frequency</code> <code>-13.2%</code>).</li>
+      <li>Compacted <code>MInstr</code> slots to 32-bit indices (<code>40 → 32 B</code>), bitpacked <code>FuncSummary</code> (<code>88 → 56 B</code>), and tightened module-qualified dead-function elimination (DFE).</li>
+    </ul>
+  </li>
+  <li><strong>Compiler, Linker &amp; Cross-Platform Correctness Hardening</strong>:
+    <ul>
+      <li>Fixed unsigned MIR division, modulo, and widening conversions to preserve exact unsigned semantics across optimization passes.</li>
+      <li>Fixed non-SROA loop-phi Map cloning, loop-local reuse drops before overwrite, call-site Map/String copy-on-pass, scope-borrow lifetime release (<code>ScopeExit</code>), and <code>errdefer</code>/panic unwinding leak paths.</li>
+      <li>Separated ELF <code>.bss</code> <code>p_filesz</code> from <code>p_memsz</code> to prevent bloated zero-filled segments on disk.</li>
+      <li>Refreshed Mach-O page-0 <code>CodeDirectory</code> SHA-256 hash after patching <code>LC_UUID</code> in <code>macho_emit_adhoc_sig</code> (<code>src/xu/obj/macho.xu</code>), restoring strict <code>codesign --verify --strict</code> verification.</li>
+      <li>Fixed Win64 non-compact leaf frame <code>%r15</code> (<code>__xu_globals</code>) restoration in <code>x64_nr_restore_state</code> (<code>src/xu/codegen/x64_base_stubs.xu</code>, <code>x64_base_isel.xu</code>) when <code>nparams &gt; 8</code> and noreturn panic stubs run.</li>
+      <li>Fixed Windows headless child process stdio pipe inheritance (<code>src/runtime/core/host_win.xu</code>) by replacing <code>GetConsoleWindow()</code> with <code>GetConsoleCP()</code> and forwarding valid parent stdio handles via <code>STARTF_USESTDHANDLES</code> when no console code page is attached.</li>
+    </ul>
+  </li>
+  <li><strong>GPU Depth-Stencil Passes &amp; Cross-Platform Host Backends</strong>:
+    <ul>
+      <li>Added depth-stencil render targets and attachments in <code>#gpu</code> across Metal, Vulkan, D3D12, OpenGL, and WebGPU backends (<code>packages/gfx</code>).</li>
+      <li>Added Android OpenSL ES and iOS AudioQueue PCM capture/playback backends (<code>#audio/stream</code>).</li>
+      <li>Added Android <code>ANativeWindow</code> and iOS <code>CAMetalLayer</code> native surface handles, plus macOS/iOS WKWebView and Linux WebKitGTK inline bridges (<code>#ui/webview</code>).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmark Summary (v0.21.0)</h2>
+<p>All <code>161 × 6 = 966</code> workloads completed cleanly (<code>0</code> failures, Actions run <code>52073390410</code>). Geometric means across all 161 benchmarks (<code>0.20.28 → 0.21.0</code>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Xu / Best Clang (0.20.28 → 21.0)</th>
+      <th>Binary Size Geomean (28 → 21.0)</th>
+      <th>Peak RSS Geomean (28 → 21.0)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.906× → 0.900×</td><td>20,682 → 21,037 B (+1.72%)</td><td>1.849 → 1.639 MiB (-11.39%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.850× → 0.849×</td><td>14,984 → 15,175 B (+1.27%)</td><td>0.834 → 0.839 MiB (+0.59%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.831× → 0.837×</td><td>10,897 → 10,997 B (+0.92%)</td><td>0.140 → 0.140 MiB (+0.16%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.854× → 0.845×</td><td>13,948 → 14,095 B (+1.05%)</td><td>0.145 → 0.146 MiB (+0.75%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.892× → 0.890×</td><td>20,759 → 20,924 B (+0.79%)</td><td>4.792 → 4.828 MiB (+0.76%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.884× → 0.886×</td><td>24,916 → 25,172 B (+1.03%)</td><td>3.369 → 3.398 MiB (+0.83%)</td></tr>
+  </tbody>
+</table></div>
+
+<p>Representative workload medians (parentheses show ratio vs best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.53 ms (1.30×)</td><td>0.40 ms (0.57×)</td><td>15.55 ms (0.96×)</td><td>6.48 ms (0.93×)</td><td>0.27 ms (0.43×)</td><td>8.10 ms (0.91×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>13.32 ms (1.33×)</td><td>11.59 ms (0.86×)</td><td>25.92 ms (0.95×)</td><td>18.42 ms (0.68×)</td><td>5.47 ms (0.72×)</td><td>10.54 ms (0.72×)</td></tr>
+    <tr><td><code>fib</code></td><td>24.06 ms (1.09×)</td><td>11.45 ms (1.18×)</td><td>19.48 ms (1.02×)</td><td>42.56 ms (1.33×)</td><td>18.02 ms (1.51×)</td><td>34.78 ms (1.19×)</td></tr>
+    <tr><td><code>matmul</code></td><td>6.29 ms (0.67×)</td><td>4.57 ms (0.73×)</td><td>19.94 ms (0.89×)</td><td>13.75 ms (0.73×)</td><td>3.74 ms (0.61×)</td><td>13.29 ms (0.74×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.00 ms (0.59×)</td><td>5.32 ms (0.36×)</td><td>18.08 ms (0.74×)</td><td>23.17 ms (0.56×)</td><td>4.68 ms (0.29×)</td><td>9.10 ms (0.66×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>3.35 ms (0.70×)</td><td>0.68 ms (0.37×)</td><td>10.43 ms (0.91×)</td><td>11.33 ms (1.04×)</td><td>0.44 ms (0.29×)</td><td>9.98 ms (0.81×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>19.09 ms (0.70×)</td><td>14.22 ms (0.55×)</td><td>29.64 ms (0.63×)</td><td>35.03 ms (0.43×)</td><td>17.56 ms (0.74×)</td><td>23.09 ms (0.63×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>11.95 ms (1.13×)</td><td>4.58 ms (0.99×)</td><td>14.49 ms (0.98×)</td><td>13.55 ms (1.01×)</td><td>2.81 ms (0.85×)</td><td>12.61 ms (0.94×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>22.55 ms (1.08×)</td><td>16.98 ms (1.05×)</td><td>27.59 ms (1.03×)</td><td>43.05 ms (1.00×)</td><td>20.00 ms (0.85×)</td><td>35.56 ms (0.85×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>32.74 ms (0.86×)</td><td>24.39 ms (1.03×)</td><td>39.43 ms (0.98×)</td><td>57.66 ms (0.95×)</td><td>36.45 ms (0.99×)</td><td>40.56 ms (1.07×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>11.55 ms (0.91×)</td><td>6.51 ms (0.86×)</td><td>26.46 ms (1.00×)</td><td>57.12 ms (0.97×)</td><td>11.27 ms (1.12×)</td><td>16.56 ms (1.09×)</td></tr>
+    <tr><td><code>hmac_pbkdf2</code></td><td>108.27 ms (0.72×)</td><td>77.47 ms (0.77×)</td><td>98.38 ms (0.79×)</td><td>108.59 ms (0.66×)</td><td>79.18 ms (0.75×)</td><td>93.31 ms (0.77×)</td></tr>
+    <tr><td><code>des_network_sim</code></td><td>16.94 ms (1.05×)</td><td>12.46 ms (1.04×)</td><td>22.31 ms (1.02×)</td><td>28.91 ms (0.97×)</td><td>15.57 ms (0.77×)</td><td>28.99 ms (0.74×)</td></tr>
+    <tr><td><code>raft_sim</code></td><td>10.17 ms (1.08×)</td><td>5.94 ms (1.02×)</td><td>21.41 ms (0.97×)</td><td>15.25 ms (0.85×)</td><td>5.67 ms (0.99×)</td><td>14.55 ms (0.93×)</td></tr>
+    <tr><td><code>timing_wheel</code></td><td>14.82 ms (1.03×)</td><td>9.68 ms (1.41×)</td><td>26.36 ms (0.98×)</td><td>28.74 ms (1.14×)</td><td>13.59 ms (1.01×)</td><td>28.32 ms (1.11×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>30.40 ms</td><td>33.67 ms</td><td>45.46 ms</td><td>30.01 ms</td><td>7.29 ms</td><td>13.27 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a>. All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, <code>Installed SDK</code> across 6 platforms, <code>ci</code>, <code>windows</code>, and <code>product-nightly</code>).</p>

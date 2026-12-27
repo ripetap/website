@@ -1,0 +1,96 @@
+<!--title: Xu 0.21.0 发布：无锁 mcache、空闲尾空间复用、全栈正确性加固与 GPU 深度模板-->
+<!--desc: Xu 0.21.0 引入 per-M 无锁 mcache（4 核分配 12.1×）、空闲尾空间复用（append RSS -46.1%）、向量化有限字节替换（7.6×）、Map/借用/展开/ELF/Mach-O/Win64/无头标准流修复、GPU 深度模板通道及 Android/iOS 宿主后端，六平台 161×6=966 次横测全量通过（macOS ARM64 峰值 RSS 几何均值 -11.39%）。-->
+<p class="crumb"><a href="/zh/blog">博客</a></p>
+<h1>Xu 0.21.0 发布：无锁 mcache、空闲尾空间复用、全栈正确性加固与 GPU 深度模板</h1>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
+
+<p>Xu 0.21.0 汇总了四维底层审计优化与跨平台宿主后端能力：引入 per-M 无锁 <code>mcache</code> 分配器、空闲尾空间复用、向量化有限字节替换、二次幂 Map 探测与 64 字节内联字符串哈希，压缩 MIR 与函数摘要结构，完成编译器、链接器与 Windows/macOS 运行时的多项正确性修复，并落地 GPU 深度模板通道及 Android/iOS 音频、窗口表面与 WebView 后端。六平台全部 161 项横测中，<code>macOS ARM64</code> 峰值 RSS 几何均值下降 <strong><code>-11.39%</code></strong>（<code>1.849 → 1.639 MiB</code>），<code>linux-x64</code> <code>map_ops</code> 体积缩减 <strong><code>-21.9%</code></strong>（<code>16,760 → 13,088 B</code>），全部 <code>161 × 6 = 966</code> 次横测零失败通过。</p>
+
+<p>可浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>与<a href="/zh/benchmarks">六大平台基准横测</a>，或回顾 <a href="/zh/blog/xu-0-20-28">Xu 0.20.28 发布说明</a>。</p>
+
+<h2>1. Xu 0.21.0 核心变更</h2>
+<ul>
+  <li><strong>运行时、分配器、Map 与字符串性能/内存优化</strong>：
+    <ul>
+      <li>新增 per-M 无锁 <code>mcache</code> 分配快路径，消除多线程全局分配锁竞争（4 核 box 分配扩展性 <strong><code>12.1×</code></strong>）。</li>
+      <li>新增空闲尾空间复用机制，切片与缓冲扩容可直接利用块尾剩余容量（append 峰值 RSS <strong><code>-46.1%</code></strong>、realloc 系统调用 <strong><code>-68%</code></strong>）。</li>
+      <li>向量化有限次字节替换（<code>core.string_replace_byte_n</code>，提速 <strong><code>7.6×</code></strong>）；重构 <code>strings.has_prefix</code>/<code>has_suffix</code>/<code>replace</code> 改为借用范围比较并结合 <code>core.str_range_eq</code>、<code>core.string_reserve</code> 与 <code>core.string_append_range</code> 精确预留容量。</li>
+      <li>升级 Map 表为二次幂探测并支持 64 字节内联字符串哈希与字面量零临时切片直查（<code>linux-x64</code> 上 <code>map_ops</code> 产物体积 <code>-21.9%</code>、<code>word_frequency</code> <code>-13.2%</code>）。</li>
+      <li>将 <code>MInstr</code> 槽位压缩至 32 位（<code>40 → 32 B</code>）、位压缩 <code>FuncSummary</code>（<code>88 → 56 B</code>），并收紧按模块限定的死函数消除（DFE）。</li>
+    </ul>
+  </li>
+  <li><strong>编译器、链接器与跨平台正确性加固</strong>：
+    <ul>
+      <li>修复无符号 MIR 除法、取模与位宽扩展语义，避免优化阶段将无符号运算误判为有符号。</li>
+      <li>修复非 SROA 循环 phi Map 克隆、覆写前循环局部复用释放、跨调用 Map/String 传参拷贝、作用域借用退出释放（<code>ScopeExit</code>）以及 <code>errdefer</code>/panic 展开路径内存泄漏。</li>
+      <li>分离 ELF <code>.bss</code> 的 <code>p_filesz</code> 与 <code>p_memsz</code>，避免磁盘产物携带冗余零填充段。</li>
+      <li>在 <code>macho_emit_adhoc_sig</code>（<code>src/xu/obj/macho.xu</code>）写入 <code>LC_UUID</code> 后重新计算受影响的 4 KiB 第 0 页 <code>CodeDirectory</code> SHA-256 哈希，恢复严格的 <code>codesign --verify --strict</code> 校验。</li>
+      <li>修复 Win64 非紧凑叶函数（<code>nparams &gt; 8</code> 且含 noreturn panic 调用）在 <code>x64_nr_restore_state</code>（<code>src/xu/codegen/x64_base_stubs.xu</code>、<code>x64_base_isel.xu</code>）中恢复 <code>%r15</code>（<code>__xu_globals</code>）的栈偏移错误。</li>
+      <li>修复 Windows 无头子进程标准流管道继承（<code>src/runtime/core/host_win.xu</code>）：以 <code>GetConsoleCP()</code> 替代 <code>GetConsoleWindow()</code>，在无控制台代码页时通过 <code>STARTF_USESTDHANDLES</code> 正确透传父进程有效的 stdio 管道句柄。</li>
+    </ul>
+  </li>
+  <li><strong>GPU 深度模板通道与跨平台宿主后端</strong>：
+    <ul>
+      <li>在 <code>#gpu</code> 与 <code>packages/gfx</code> 中为 Metal、Vulkan、D3D12、OpenGL 及 WebGPU 五大后端统一新增深度模板渲染目标与附件支持。</li>
+      <li>在 <code>#audio/stream</code> 中新增 Android OpenSL ES 与 iOS AudioQueue PCM 采集/播放后端。</li>
+      <li>新增 Android <code>ANativeWindow</code> 与 iOS <code>CAMetalLayer</code> 原生窗口表面句柄，以及 macOS/iOS WKWebView 与 Linux WebKitGTK 内联桥接（<code>#ui/webview</code>）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. 六大平台跨语言横测汇总（v0.21.0）</h2>
+<p>全部 <code>161 × 6 = 966</code> 项负载运行通过（<code>0</code> 失败，Actions run <code>52073390410</code>）。161 项几何均值（<code>0.20.28 → 0.21.0</code>）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>Xu / Best Clang（0.20.28 → 21.0）</th>
+      <th>产物体积几何均值（28 → 21.0）</th>
+      <th>峰值 RSS 几何均值（28 → 21.0）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.906× → 0.900×</td><td>20,682 → 21,037 B (+1.72%)</td><td>1.849 → 1.639 MiB (-11.39%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.850× → 0.849×</td><td>14,984 → 15,175 B (+1.27%)</td><td>0.834 → 0.839 MiB (+0.59%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.831× → 0.837×</td><td>10,897 → 10,997 B (+0.92%)</td><td>0.140 → 0.140 MiB (+0.16%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.854× → 0.845×</td><td>13,948 → 14,095 B (+1.05%)</td><td>0.145 → 0.146 MiB (+0.75%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.892× → 0.890×</td><td>20,759 → 20,924 B (+0.79%)</td><td>4.792 → 4.828 MiB (+0.76%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.884× → 0.886×</td><td>24,916 → 25,172 B (+1.03%)</td><td>3.369 → 3.398 MiB (+0.83%)</td></tr>
+  </tbody>
+</table></div>
+
+<p>代表性负载中位耗时（括号内为相对同平台最优 Clang <code>O1</code>/<code>O2</code>/<code>O3</code> 的比值）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>负载</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.53 ms (1.30×)</td><td>0.40 ms (0.57×)</td><td>15.55 ms (0.96×)</td><td>6.48 ms (0.93×)</td><td>0.27 ms (0.43×)</td><td>8.10 ms (0.91×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>13.32 ms (1.33×)</td><td>11.59 ms (0.86×)</td><td>25.92 ms (0.95×)</td><td>18.42 ms (0.68×)</td><td>5.47 ms (0.72×)</td><td>10.54 ms (0.72×)</td></tr>
+    <tr><td><code>fib</code></td><td>24.06 ms (1.09×)</td><td>11.45 ms (1.18×)</td><td>19.48 ms (1.02×)</td><td>42.56 ms (1.33×)</td><td>18.02 ms (1.51×)</td><td>34.78 ms (1.19×)</td></tr>
+    <tr><td><code>matmul</code></td><td>6.29 ms (0.67×)</td><td>4.57 ms (0.73×)</td><td>19.94 ms (0.89×)</td><td>13.75 ms (0.73×)</td><td>3.74 ms (0.61×)</td><td>13.29 ms (0.74×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.00 ms (0.59×)</td><td>5.32 ms (0.36×)</td><td>18.08 ms (0.74×)</td><td>23.17 ms (0.56×)</td><td>4.68 ms (0.29×)</td><td>9.10 ms (0.66×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>3.35 ms (0.70×)</td><td>0.68 ms (0.37×)</td><td>10.43 ms (0.91×)</td><td>11.33 ms (1.04×)</td><td>0.44 ms (0.29×)</td><td>9.98 ms (0.81×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>19.09 ms (0.70×)</td><td>14.22 ms (0.55×)</td><td>29.64 ms (0.63×)</td><td>35.03 ms (0.43×)</td><td>17.56 ms (0.74×)</td><td>23.09 ms (0.63×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>11.95 ms (1.13×)</td><td>4.58 ms (0.99×)</td><td>14.49 ms (0.98×)</td><td>13.55 ms (1.01×)</td><td>2.81 ms (0.85×)</td><td>12.61 ms (0.94×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>22.55 ms (1.08×)</td><td>16.98 ms (1.05×)</td><td>27.59 ms (1.03×)</td><td>43.05 ms (1.00×)</td><td>20.00 ms (0.85×)</td><td>35.56 ms (0.85×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>32.74 ms (0.86×)</td><td>24.39 ms (1.03×)</td><td>39.43 ms (0.98×)</td><td>57.66 ms (0.95×)</td><td>36.45 ms (0.99×)</td><td>40.56 ms (1.07×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>11.55 ms (0.91×)</td><td>6.51 ms (0.86×)</td><td>26.46 ms (1.00×)</td><td>57.12 ms (0.97×)</td><td>11.27 ms (1.12×)</td><td>16.56 ms (1.09×)</td></tr>
+    <tr><td><code>hmac_pbkdf2</code></td><td>108.27 ms (0.72×)</td><td>77.47 ms (0.77×)</td><td>98.38 ms (0.79×)</td><td>108.59 ms (0.66×)</td><td>79.18 ms (0.75×)</td><td>93.31 ms (0.77×)</td></tr>
+    <tr><td><code>des_network_sim</code></td><td>16.94 ms (1.05×)</td><td>12.46 ms (1.04×)</td><td>22.31 ms (1.02×)</td><td>28.91 ms (0.97×)</td><td>15.57 ms (0.77×)</td><td>28.99 ms (0.74×)</td></tr>
+    <tr><td><code>raft_sim</code></td><td>10.17 ms (1.08×)</td><td>5.94 ms (1.02×)</td><td>21.41 ms (0.97×)</td><td>15.25 ms (0.85×)</td><td>5.67 ms (0.99×)</td><td>14.55 ms (0.93×)</td></tr>
+    <tr><td><code>timing_wheel</code></td><td>14.82 ms (1.03×)</td><td>9.68 ms (1.41×)</td><td>26.36 ms (0.98×)</td><td>28.74 ms (1.14×)</td><td>13.59 ms (1.01×)</td><td>28.32 ms (1.11×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>30.40 ms</td><td>33.67 ms</td><td>45.46 ms</td><td>30.01 ms</td><td>7.29 ms</td><td>13.27 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. 下载与校验</h2>
+<p>平台 SDK、图形安装器与 <a href="https://github.com/xulang-org/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a> 获取。全部 30 个发布资产均已通过端到端 CI 验证（<code>Gen2 == Gen3</code> 不动点、<code>check-anti-overfit</code>、六平台 <code>Installed SDK</code>、<code>ci</code>、<code>windows</code> 与 <code>product-nightly</code>）。</p>

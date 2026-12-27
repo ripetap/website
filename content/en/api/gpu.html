@@ -1,10 +1,10 @@
 <!--title: #gpu-->
 <p class="crumb">API</p>
 <h1><code>#gpu</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#gpu</code></p>
-<p class="meta">counts: 22 functions, 169 methods, 48 types, 82 constants, 0 method sets</p>
+<p class="meta">counts: 25 functions, 172 methods, 50 types, 90 constants, 0 method sets</p>
 <h2 id="quickstart">GPU device and buffer transfer</h2>
 <p><code>#gpu</code> provides low-level device, buffer, texture, and command recording abstractions in the Xu standard library. It supports windowless devices, buffers, 2D textures and mips, samplers, shaders, graphics and compute pipelines, command encoders, fence synchronization, and byte readback.</p>
 <p>All GPU resources support explicit idempotent <code>close</code> and automatic <code>drop</code>. Keep devices, resources, and borrows on the main thread; texture formats and layout rules are defined in <a href="/api/gpu/layout"><code>gpu/layout</code></a>.</p>
@@ -652,6 +652,24 @@ fn main() {
 <h3>Returns</h3>
 <p>DepthAttachment — a value of this type</p>
 </article>
+<article class="api-item" id="depth_stencil_attachment">
+<h2><code>depth_stencil_attachment</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> depth_stencil_attachment(texture &amp;Texture, depth_load <span class="syn-type">int</span>, depth_store <span class="syn-type">int</span>, clear_depth <span class="syn-type">f64</span>, stencil_load <span class="syn-type">int</span>, stencil_store <span class="syn-type">int</span>, clear_stencil <span class="syn-type">int</span>) DepthAttachment</code></pre></div>
+<h3>Purpose</h3>
+<p>Depth stencil attachment.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>texture</code> <span class="type">&amp;Texture</span></dt><dd>texture (read-only borrow; caller keeps the original; type &amp;Texture)</dd>
+<dt><code>depth_load</code> <span class="type">int</span></dt><dd>depth_load (int)</dd>
+<dt><code>depth_store</code> <span class="type">int</span></dt><dd>depth_store (int)</dd>
+<dt><code>clear_depth</code> <span class="type">f64</span></dt><dd>clear_depth (f64)</dd>
+<dt><code>stencil_load</code> <span class="type">int</span></dt><dd>stencil_load (int)</dd>
+<dt><code>stencil_store</code> <span class="type">int</span></dt><dd>stencil_store (int)</dd>
+<dt><code>clear_stencil</code> <span class="type">int</span></dt><dd>clear_stencil (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>DepthAttachment — a value of this type</p>
+</article>
 <article class="api-item" id="struct-CommandEncoder">
 <h2><code>struct CommandEncoder</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> CommandEncoder {
@@ -842,6 +860,19 @@ fn main() {
 <dt><code>y</code> <span class="type">int</span></dt><dd>value (int)</dd>
 <dt><code>width</code> <span class="type">int</span></dt><dd>width (int)</dd>
 <dt><code>height</code> <span class="type">int</span></dt><dd>height (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-RenderPass-stencil_reference">
+<h2><code>(&amp;RenderPass) stencil_reference</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (pass &amp;RenderPass) stencil_reference(reference <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;RenderPass</code>: stencil reference. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>pass</code> <span class="type">&amp;RenderPass</span></dt><dd>The <code>RenderPass</code> instance used by this call (borrow).</dd>
+<dt><code>reference</code> <span class="type">int</span></dt><dd>reference (int)</dd>
 </dl>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
@@ -1675,6 +1706,119 @@ fn main() {
 <h3>Purpose</h3>
 <p>Constant <code>MAX_SAMPLER_ANISOTROPY</code>, defining protocol or algorithm parameters.</p>
 </article>
+<article class="api-item" id="const-STENCIL_KEEP">
+<h2><code>const STENCIL_KEEP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_KEEP = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_KEEP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_ZERO">
+<h2><code>const STENCIL_ZERO</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_ZERO = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_ZERO</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_REPLACE">
+<h2><code>const STENCIL_REPLACE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_REPLACE = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_REPLACE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_INCREMENT_CLAMP">
+<h2><code>const STENCIL_INCREMENT_CLAMP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INCREMENT_CLAMP = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_INCREMENT_CLAMP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_DECREMENT_CLAMP">
+<h2><code>const STENCIL_DECREMENT_CLAMP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_DECREMENT_CLAMP = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_DECREMENT_CLAMP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_INVERT">
+<h2><code>const STENCIL_INVERT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INVERT = 5</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_INVERT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_INCREMENT_WRAP">
+<h2><code>const STENCIL_INCREMENT_WRAP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_INCREMENT_WRAP = 6</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_INCREMENT_WRAP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-STENCIL_DECREMENT_WRAP">
+<h2><code>const STENCIL_DECREMENT_WRAP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> STENCIL_DECREMENT_WRAP = 7</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>STENCIL_DECREMENT_WRAP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-StencilFaceState">
+<h2><code>struct StencilFaceState</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StencilFaceState {
+    <span class="syn-kw">pub</span> compare <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> fail_op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> depth_fail_op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pass_op <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating compare, fail_op, depth_fail_op, pass_op.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>compare</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>fail_op</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>depth_fail_op</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>pass_op</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-StencilState">
+<h2><code>struct StencilState</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> StencilState {
+    <span class="syn-kw">pub</span> enabled <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> read_mask <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> write_mask <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> front StencilFaceState
+    <span class="syn-kw">pub</span> back StencilFaceState
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating enabled, read_mask, write_mask, front, back.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>read_mask</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>write_mask</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>front</code> <span class="type">StencilFaceState</span></dt><dd>field (StencilFaceState)</dd>
+<dt><code>back</code> <span class="type">StencilFaceState</span></dt><dd>field (StencilFaceState)</dd>
+</dl>
+</article>
+<article class="api-item" id="stencil_disabled">
+<h2><code>stencil_disabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> stencil_disabled() StencilState</code></pre></div>
+<h3>Purpose</h3>
+<p>Stencil disabled.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>StencilState — a value of this type</p>
+</article>
+<article class="api-item" id="stencil_simple">
+<h2><code>stencil_simple</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> stencil_simple(compare <span class="syn-type">int</span>, fail_op <span class="syn-type">int</span>, depth_fail_op <span class="syn-type">int</span>, pass_op <span class="syn-type">int</span>, read_mask <span class="syn-type">int</span>, write_mask <span class="syn-type">int</span>) StencilState</code></pre></div>
+<h3>Purpose</h3>
+<p>Stencil simple.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>compare</code> <span class="type">int</span></dt><dd>compare (int)</dd>
+<dt><code>fail_op</code> <span class="type">int</span></dt><dd>fail_op (int)</dd>
+<dt><code>depth_fail_op</code> <span class="type">int</span></dt><dd>depth_fail_op (int)</dd>
+<dt><code>pass_op</code> <span class="type">int</span></dt><dd>pass_op (int)</dd>
+<dt><code>read_mask</code> <span class="type">int</span></dt><dd>read_mask (int)</dd>
+<dt><code>write_mask</code> <span class="type">int</span></dt><dd>write_mask (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>StencilState — a value of this type</p>
+</article>
 <article class="api-item" id="struct-SamplerDesc">
 <h2><code>struct SamplerDesc</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SamplerDesc {
@@ -1975,6 +2119,22 @@ fn main() {
 <h3>Returns</h3>
 <p>GraphicsPipeline — a value of this type</p>
 </article>
+<article class="api-item" id="-Device-graphics_pipeline_stencil">
+<h2><code>(&amp;Device) graphics_pipeline_stencil</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_stencil(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, stencil &amp;StencilState) GraphicsPipeline</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Device</code>: graphics pipeline stencil. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>device</code> <span class="type">&amp;Device</span></dt><dd>The <code>Device</code> instance used by this call (borrow).</dd>
+<dt><code>vertex</code> <span class="type">&amp;Shader</span></dt><dd>vertex (read-only borrow; caller keeps the original; type &amp;Shader)</dd>
+<dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment (read-only borrow; caller keeps the original; type &amp;Shader)</dd>
+<dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc (read-only borrow; caller keeps the original; type &amp;PipelineDesc)</dd>
+<dt><code>stencil</code> <span class="type">&amp;StencilState</span></dt><dd>stencil (read-only borrow; caller keeps the original; type &amp;StencilState)</dd>
+</dl>
+<h3>Returns</h3>
+<p>GraphicsPipeline — a value of this type</p>
+</article>
 <article class="api-item" id="-Device-graphics_pipeline_targets">
 <h2><code>(&amp;Device) graphics_pipeline_targets</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_targets(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, targets &amp;[]ColorTargetDesc) GraphicsPipeline</code></pre></div>
@@ -1987,6 +2147,23 @@ fn main() {
 <dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment (read-only borrow; caller keeps the original; type &amp;Shader)</dd>
 <dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc (read-only borrow; caller keeps the original; type &amp;PipelineDesc)</dd>
 <dt><code>targets</code> <span class="type">&amp;[]ColorTargetDesc</span></dt><dd>targets (read-only borrow; caller keeps the original; type &amp;[]ColorTargetDesc)</dd>
+</dl>
+<h3>Returns</h3>
+<p>GraphicsPipeline — a value of this type</p>
+</article>
+<article class="api-item" id="-Device-graphics_pipeline_targets_stencil">
+<h2><code>(&amp;Device) graphics_pipeline_targets_stencil</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (device &amp;Device) graphics_pipeline_targets_stencil(vertex &amp;Shader, fragment &amp;Shader, desc &amp;PipelineDesc, targets &amp;[]ColorTargetDesc, stencil &amp;StencilState) GraphicsPipeline</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Device</code>: graphics pipeline targets stencil. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>device</code> <span class="type">&amp;Device</span></dt><dd>The <code>Device</code> instance used by this call (borrow).</dd>
+<dt><code>vertex</code> <span class="type">&amp;Shader</span></dt><dd>vertex (read-only borrow; caller keeps the original; type &amp;Shader)</dd>
+<dt><code>fragment</code> <span class="type">&amp;Shader</span></dt><dd>fragment (read-only borrow; caller keeps the original; type &amp;Shader)</dd>
+<dt><code>desc</code> <span class="type">&amp;PipelineDesc</span></dt><dd>desc (read-only borrow; caller keeps the original; type &amp;PipelineDesc)</dd>
+<dt><code>targets</code> <span class="type">&amp;[]ColorTargetDesc</span></dt><dd>targets (read-only borrow; caller keeps the original; type &amp;[]ColorTargetDesc)</dd>
+<dt><code>stencil</code> <span class="type">&amp;StencilState</span></dt><dd>stencil (read-only borrow; caller keeps the original; type &amp;StencilState)</dd>
 </dl>
 <h3>Returns</h3>
 <p>GraphicsPipeline — a value of this type</p>

@@ -1,10 +1,10 @@
 <!--title: #ui/layout-->
 <p class="crumb">API</p>
 <h1><code>#ui/layout</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui/layout</code></p>
-<p class="meta">counts: 27 functions, 37 methods, 12 types, 21 constants, 0 method sets</p>
+<p class="meta">counts: 34 functions, 46 methods, 17 types, 34 constants, 0 method sets</p>
 <p>Constraints, sizes, rectangles, row / column / stack / padding and retained layout trees. Constraints flow downward and measured sizes upward. BoxStyle width / height=-1 means natural size. Trees allow 4096 nodes and depth 64; removed node IDs never repeat. View in widgets handles painting and input.</p>
 <p><a href="/docs/ui#layout">Usage and lifetimes</a></p>
 <p>Release examples (complete projects and source downloads): <a href="#example-47c0f8f1b736"><code>widgets</code></a> · <a href="#example-d4075701e39b"><code>text_input</code></a></p>
@@ -2792,6 +2792,264 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="const-DOCK_LEAF">
+<h2><code>const DOCK_LEAF</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DOCK_LEAF = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DOCK_LEAF</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-DOCK_SPLIT_H">
+<h2><code>const DOCK_SPLIT_H</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DOCK_SPLIT_H = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DOCK_SPLIT_H</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-DOCK_SPLIT_V">
+<h2><code>const DOCK_SPLIT_V</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DOCK_SPLIT_V = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>DOCK_SPLIT_V</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-DockNode">
+<h2><code>struct DockNode</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> DockNode {
+    <span class="syn-kw">pub</span> id <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> kind <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pane_key <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> ratio <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> min_ratio <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> max_ratio <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> first <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> second <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> parent <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> alive <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating id, kind, pane_key, ratio, min_ratio.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>id</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>kind</code> <span class="type">int</span></dt><dd>kind tag</dd>
+<dt><code>pane_key</code> <span class="type">string</span></dt><dd>field (string)</dd>
+<dt><code>ratio</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>min_ratio</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>max_ratio</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>first</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>second</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>parent</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>alive</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-DockPaneRect">
+<h2><code>struct DockPaneRect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> DockPaneRect {
+    <span class="syn-kw">pub</span> id <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pane_key <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> rect Rect
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating id, pane_key, rect.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>id</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>pane_key</code> <span class="type">string</span></dt><dd>field (string)</dd>
+<dt><code>rect</code> <span class="type">Rect</span></dt><dd>field (Rect)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-DockDivider">
+<h2><code>struct DockDivider</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> DockDivider {
+    <span class="syn-kw">pub</span> split_id <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> axis <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> rect Rect
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating split_id, axis, rect.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>split_id</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>axis</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>rect</code> <span class="type">Rect</span></dt><dd>field (Rect)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-DockLayoutResult">
+<h2><code>struct DockLayoutResult</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> DockLayoutResult {
+    <span class="syn-kw">pub</span> panes []DockPaneRect
+    <span class="syn-kw">pub</span> dividers []DockDivider
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating panes, dividers.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>panes</code> <span class="type">[]DockPaneRect</span></dt><dd>field ([]DockPaneRect)</dd>
+<dt><code>dividers</code> <span class="type">[]DockDivider</span></dt><dd>field ([]DockDivider)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-DockTree">
+<h2><code>struct DockTree</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> DockTree {
+
+}</code></pre></div>
+<h3>Purpose</h3>
+<p><code>DockTree</code> context or state structure.</p>
+<h3>Public fields</h3>
+<p class="api-none">This type has no public fields.</p>
+</article>
+<article class="api-item" id="dock_tree">
+<h2><code>dock_tree</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> dock_tree(root_pane_key <span class="syn-type">string</span>, divider_thickness <span class="syn-type">f64</span>) DockTree</code></pre></div>
+<h3>Purpose</h3>
+<p>Dock tree.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>root_pane_key</code> <span class="type">string</span></dt><dd>root_pane_key (string)</dd>
+<dt><code>divider_thickness</code> <span class="type">f64</span></dt><dd>divider_thickness (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>DockTree — a value of this type</p>
+</article>
+<article class="api-item" id="-DockTree-root_id">
+<h2><code>(&amp;DockTree) root_id</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt &amp;DockTree) root_id() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;DockTree</code>: root id.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-DockTree-pane_count">
+<h2><code>(&amp;DockTree) pane_count</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt &amp;DockTree) pane_count() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;DockTree</code>: pane count.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-DockTree-parent_split">
+<h2><code>(&amp;DockTree) parent_split</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt &amp;DockTree) parent_split(pane_id <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;DockTree</code>: parent split.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (borrow).</dd>
+<dt><code>pane_id</code> <span class="type">int</span></dt><dd>pane_id (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--DockTree-split_pane">
+<h2><code>($&amp;DockTree) split_pane</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt <span class="syn-borrow">$&amp;</span>DockTree) split_pane(pane_id <span class="syn-type">int</span>, axis <span class="syn-type">int</span>, ratio <span class="syn-type">f64</span>, new_pane_key <span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Splits an alive leaf pane, keeping <code>pane_id</code> as the first child and returning the new leaf ID.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">$&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>pane_id</code> <span class="type">int</span></dt><dd>pane_id (int)</dd>
+<dt><code>axis</code> <span class="type">int</span></dt><dd>axis (int)</dd>
+<dt><code>ratio</code> <span class="type">f64</span></dt><dd>ratio (f64)</dd>
+<dt><code>new_pane_key</code> <span class="type">string</span></dt><dd>new_pane_key (string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--DockTree-close_pane">
+<h2><code>($&amp;DockTree) close_pane</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt <span class="syn-borrow">$&amp;</span>DockTree) close_pane(pane_id <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;DockTree</code>: close pane.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">$&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>pane_id</code> <span class="type">int</span></dt><dd>pane_id (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--DockTree-set_ratio">
+<h2><code>($&amp;DockTree) set_ratio</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt <span class="syn-borrow">$&amp;</span>DockTree) set_ratio(split_id <span class="syn-type">int</span>, ratio <span class="syn-type">f64</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;DockTree</code>: set ratio.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">$&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>split_id</code> <span class="type">int</span></dt><dd>split_id (int)</dd>
+<dt><code>ratio</code> <span class="type">f64</span></dt><dd>ratio (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-DockTree-layout">
+<h2><code>(&amp;DockTree) layout</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt &amp;DockTree) layout(bounds &amp;Rect) DockLayoutResult</code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>layout</code> on <code>&amp;DockTree</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (borrow).</dd>
+<dt><code>bounds</code> <span class="type">&amp;Rect</span></dt><dd>bounds (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+</dl>
+<h3>Returns</h3>
+<p>DockLayoutResult — a value of this type</p>
+</article>
+<article class="api-item" id="-DockTree-hit_divider">
+<h2><code>(&amp;DockTree) hit_divider</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt &amp;DockTree) hit_divider(bounds &amp;Rect, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, hit_slop <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;DockTree</code>: hit divider.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (borrow).</dd>
+<dt><code>bounds</code> <span class="type">&amp;Rect</span></dt><dd>bounds (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>hit_slop</code> <span class="type">f64</span></dt><dd>hit_slop (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--DockTree-drag_divider">
+<h2><code>($&amp;DockTree) drag_divider</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dt <span class="syn-borrow">$&amp;</span>DockTree) drag_divider(bounds &amp;Rect, split_id <span class="syn-type">int</span>, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;DockTree</code>: drag divider.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dt</code> <span class="type">$&amp;DockTree</span></dt><dd>The <code>DockTree</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>bounds</code> <span class="type">&amp;Rect</span></dt><dd>bounds (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+<dt><code>split_id</code> <span class="type">int</span></dt><dd>split_id (int)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="masonry_layout">
+<h2><code>masonry_layout</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> masonry_layout(container_width <span class="syn-type">f64</span>, item_heights &amp;[]<span class="syn-type">f64</span>, columns <span class="syn-type">int</span>, gap <span class="syn-type">f64</span>, run_gap <span class="syn-type">f64</span>) Flow</code></pre></div>
+<h3>Purpose</h3>
+<p>Shortest-column masonry waterfall layout returning positioned child rects.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>container_width</code> <span class="type">f64</span></dt><dd>container_width (f64)</dd>
+<dt><code>item_heights</code> <span class="type">&amp;[]f64</span></dt><dd>item_heights (read-only borrow; caller keeps the original; type &amp;[]f64)</dd>
+<dt><code>columns</code> <span class="type">int</span></dt><dd>columns (int)</dd>
+<dt><code>gap</code> <span class="type">f64</span></dt><dd>gap (f64)</dd>
+<dt><code>run_gap</code> <span class="type">f64</span></dt><dd>run_gap (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Flow — a value of this type</p>
+</article>
 <article class="api-item" id="const-MAIN_START">
 <h2><code>const MAIN_START</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAIN_START = 0</code></pre></div>
@@ -3073,6 +3331,138 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>VisibleRange — a value of this type</p>
 </article>
+<article class="api-item" id="const-BP_XS">
+<h2><code>const BP_XS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_XS = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_XS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BP_SM">
+<h2><code>const BP_SM</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_SM = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_SM</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BP_MD">
+<h2><code>const BP_MD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_MD = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_MD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BP_LG">
+<h2><code>const BP_LG</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_LG = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_LG</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BP_XL">
+<h2><code>const BP_XL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_XL = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_XL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-BP_2XL">
+<h2><code>const BP_2XL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BP_2XL = 5</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>BP_2XL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-FLOAT_TOP">
+<h2><code>const FLOAT_TOP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> FLOAT_TOP = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>FLOAT_TOP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-FLOAT_BOTTOM">
+<h2><code>const FLOAT_BOTTOM</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> FLOAT_BOTTOM = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>FLOAT_BOTTOM</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-FLOAT_LEFT">
+<h2><code>const FLOAT_LEFT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> FLOAT_LEFT = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>FLOAT_LEFT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-FLOAT_RIGHT">
+<h2><code>const FLOAT_RIGHT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> FLOAT_RIGHT = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>FLOAT_RIGHT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="breakpoint_for_width">
+<h2><code>breakpoint_for_width</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> breakpoint_for_width(width <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Breakpoint for width.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">f64</span></dt><dd>width (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="breakpoint_name">
+<h2><code>breakpoint_name</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> breakpoint_name(bp <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Breakpoint name.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>bp</code> <span class="type">int</span></dt><dd>bp (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="responsive_columns">
+<h2><code>responsive_columns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> responsive_columns(width <span class="syn-type">f64</span>, min_col_width <span class="syn-type">f64</span>, gap <span class="syn-type">f64</span>, max_cols <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Responsive columns.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">f64</span></dt><dd>width (f64)</dd>
+<dt><code>min_col_width</code> <span class="type">f64</span></dt><dd>min_col_width (f64)</dd>
+<dt><code>gap</code> <span class="type">f64</span></dt><dd>gap (f64)</dd>
+<dt><code>max_cols</code> <span class="type">int</span></dt><dd>max_cols (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="compute_aspect_rect">
+<h2><code>compute_aspect_rect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> compute_aspect_rect(container &amp;Rect, aspect_w <span class="syn-type">f64</span>, aspect_h <span class="syn-type">f64</span>, cover <span class="syn-type">bool</span>) Rect</code></pre></div>
+<h3>Purpose</h3>
+<p>Compute aspect rectangle.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>container</code> <span class="type">&amp;Rect</span></dt><dd>container (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+<dt><code>aspect_w</code> <span class="type">f64</span></dt><dd>aspect_w (f64)</dd>
+<dt><code>aspect_h</code> <span class="type">f64</span></dt><dd>aspect_h (f64)</dd>
+<dt><code>cover</code> <span class="type">bool</span></dt><dd>cover (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Rect — a value of this type</p>
+</article>
+<article class="api-item" id="place_floating_rect">
+<h2><code>place_floating_rect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> place_floating_rect(anchor &amp;Rect, floating_w <span class="syn-type">f64</span>, floating_h <span class="syn-type">f64</span>, viewport &amp;Rect, preferred_side <span class="syn-type">int</span>, offset <span class="syn-type">f64</span>, margin <span class="syn-type">f64</span>) Rect</code></pre></div>
+<h3>Purpose</h3>
+<p>Places a floating popover/tooltip rect adjacent to anchor within viewport, flipping to the opposite side when overflowing and clamping along the cross axis.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>anchor</code> <span class="type">&amp;Rect</span></dt><dd>anchor (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+<dt><code>floating_w</code> <span class="type">f64</span></dt><dd>floating_w (f64)</dd>
+<dt><code>floating_h</code> <span class="type">f64</span></dt><dd>floating_h (f64)</dd>
+<dt><code>viewport</code> <span class="type">&amp;Rect</span></dt><dd>viewport (read-only borrow; caller keeps the original; type &amp;Rect)</dd>
+<dt><code>preferred_side</code> <span class="type">int</span></dt><dd>preferred_side (int)</dd>
+<dt><code>offset</code> <span class="type">f64</span></dt><dd>offset (f64)</dd>
+<dt><code>margin</code> <span class="type">f64</span></dt><dd>margin (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Rect — a value of this type</p>
+</article>
 <article class="api-item" id="const-BOX_LEAF">
 <h2><code>const BOX_LEAF</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> BOX_LEAF = 0</code></pre></div>
@@ -3120,7 +3510,7 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </article>
 <article class="api-item" id="const-MAX_TREE_NODES">
 <h2><code>const MAX_TREE_NODES</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_TREE_NODES = 4096</code></pre></div>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_TREE_NODES = 8192</code></pre></div>
 <h3>Purpose</h3>
 <p>Constant <code>MAX_TREE_NODES</code>, defining protocol or algorithm parameters.</p>
 </article>

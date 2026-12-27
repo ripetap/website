@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#runtime/core</code></p>
-<p class="meta">公开 API: 1475 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
+<p class="meta">公开 API: 1477 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
 <p class="lead">标准库包 <code>#runtime/core</code>。</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -1360,20 +1360,6 @@
 <h3>返回值</h3>
 <p>不返回值。</p>
 </article>
-<article class="api-item" id="p28_xun_scan_lines_raw">
-<h2><code>p28_xun_scan_lines_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_xun_scan_lines_raw(buf &amp;<span class="syn-type">string</span>, ls <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, le <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p28 xun scan lines raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>缓冲（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>ls</code> <span class="type">$&amp;[]int</span></dt><dd>ls（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>le</code> <span class="type">$&amp;[]int</span></dt><dd>le（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>int — 该类型的值</p>
-</article>
 <article class="api-item" id="record_test_failure">
 <h2><code>record_test_failure</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> record_test_failure()</code></pre></div>
@@ -2167,6 +2153,20 @@
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
 </article>
+<article class="api-item" id="string_compact_for_write">
+<h2><code>string_compact_for_write</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> string_compact_for_write(s <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, pos <span class="syn-type">int</span>, extra <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>写入字符串压成一行for。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;string</span></dt><dd>源字符串（独占借用，可修改原值；类型 $&amp;string）</dd>
+<dt><code>pos</code> <span class="type">int</span></dt><dd>pos（int）</dd>
+<dt><code>extra</code> <span class="type">int</span></dt><dd>extra（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
 <article class="api-item" id="format_duration_fast">
 <h2><code>format_duration_fast</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> format_duration_fast(d <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
@@ -2236,6 +2236,20 @@
 </dl>
 <h3>返回值</h3>
 <p>不返回值。</p>
+</article>
+<article class="api-item" id="p28_xun_scan_lines_raw">
+<h2><code>p28_xun_scan_lines_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_xun_scan_lines_raw(buf &amp;<span class="syn-type">string</span>, ls <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, le <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p28 xun scan lines raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>缓冲（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>ls</code> <span class="type">$&amp;[]int</span></dt><dd>ls（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>le</code> <span class="type">$&amp;[]int</span></dt><dd>le（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
 </article>
 <article class="api-item" id="err_from_str">
 <h2><code>err_from_str</code></h2>
@@ -5020,6 +5034,21 @@
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
 </article>
+<article class="api-item" id="string_replace_byte_n">
+<h2><code>string_replace_byte_n</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> string_replace_byte_n(src &amp;<span class="syn-type">string</span>, old_byte <span class="syn-type">int</span>, new_byte <span class="syn-type">int</span>, limit <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 string replace byte n 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>old_byte</code> <span class="type">int</span></dt><dd>old_byte（int）</dd>
+<dt><code>new_byte</code> <span class="type">int</span></dt><dd>new_byte（int）</dd>
+<dt><code>limit</code> <span class="type">int</span></dt><dd>limit（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
 <article class="api-item" id="host_argc">
 <h2><code>host_argc</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_argc() <span class="syn-type">int</span></code></pre></div>
@@ -5345,22 +5374,6 @@
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
 </article>
-<article class="api-item" id="p26_bignum_div_shift_raw">
-<h2><code>p26_bignum_div_shift_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_bignum_div_shift_raw(a &amp;[]<span class="syn-type">int</span>, d &amp;[]<span class="syn-type">int</span>, shift <span class="syn-type">int</span>, q_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, r_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p26 bignum div shift raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>d</code> <span class="type">&amp;[]int</span></dt><dd>d（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>shift</code> <span class="type">int</span></dt><dd>shift（int）</dd>
-<dt><code>q_out</code> <span class="type">$&amp;[]int</span></dt><dd>q_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>r_out</code> <span class="type">$&amp;[]int</span></dt><dd>r_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
 <article class="api-item" id="p26_lzw_encode_msb8_fast">
 <h2><code>p26_lzw_encode_msb8_fast</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_lzw_encode_msb8_fast(src &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
@@ -5478,6 +5491,139 @@
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="p26_bignum_div_shift_raw">
+<h2><code>p26_bignum_div_shift_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_bignum_div_shift_raw(a &amp;[]<span class="syn-type">int</span>, d &amp;[]<span class="syn-type">int</span>, shift <span class="syn-type">int</span>, q_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, r_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p26 bignum div shift raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>d</code> <span class="type">&amp;[]int</span></dt><dd>d（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>shift</code> <span class="type">int</span></dt><dd>shift（int）</dd>
+<dt><code>q_out</code> <span class="type">$&amp;[]int</span></dt><dd>q_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>r_out</code> <span class="type">$&amp;[]int</span></dt><dd>r_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p26_make_empty_strings">
+<h2><code>p26_make_empty_strings</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_make_empty_strings(c <span class="syn-type">int</span>) []<span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p26 make empty strings 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">int</span></dt><dd>字节或字符码（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]string — 切片结果</p>
+</article>
+<article class="api-item" id="p28_cb_append_ints_raw">
+<h2><code>p28_cb_append_ints_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_cb_append_ints_raw(buf <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u8</span>, src &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p28 cb append ints raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>buf</code> <span class="type">$&amp;[]u8</span></dt><dd>缓冲（独占借用，可修改原值；类型 $&amp;[]u8）</dd>
+<dt><code>src</code> <span class="type">&amp;[]int</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p28_cb_pad_raw">
+<h2><code>p28_cb_pad_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_cb_pad_raw(buf <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u8</span>, needed <span class="syn-type">int</span>, pad_byte <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p28 cb pad raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>buf</code> <span class="type">$&amp;[]u8</span></dt><dd>缓冲（独占借用，可修改原值；类型 $&amp;[]u8）</dd>
+<dt><code>needed</code> <span class="type">int</span></dt><dd>needed（int）</dd>
+<dt><code>pad_byte</code> <span class="type">int</span></dt><dd>pad_byte（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p28_list_move_raw">
+<h2><code>p28_list_move_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_list_move_raw(next <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, prev <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, lim <span class="syn-type">int</span>, e <span class="syn-type">int</span>, mark <span class="syn-type">int</span>, mode <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p28 list move raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>next</code> <span class="type">$&amp;[]int</span></dt><dd>next（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>prev</code> <span class="type">$&amp;[]int</span></dt><dd>prev（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>lim</code> <span class="type">int</span></dt><dd>lim（int）</dd>
+<dt><code>e</code> <span class="type">int</span></dt><dd>e（int）</dd>
+<dt><code>mark</code> <span class="type">int</span></dt><dd>mark（int）</dd>
+<dt><code>mode</code> <span class="type">int</span></dt><dd>模式（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p27_parse_tzif_raw">
+<h2><code>p27_parse_tzif_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p27_parse_tzif_raw(src &amp;<span class="syn-type">string</span>, max_trans <span class="syn-type">int</span>, max_types <span class="syn-type">int</span>, before_out <span class="syn-borrow">$&amp;</span><span class="syn-type">int</span>, times_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, offs_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p27 parse tzif raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>max_trans</code> <span class="type">int</span></dt><dd>max_trans（int）</dd>
+<dt><code>max_types</code> <span class="type">int</span></dt><dd>max_types（int）</dd>
+<dt><code>before_out</code> <span class="type">$&amp;int</span></dt><dd>before_out（独占借用，可修改原值；类型 $&amp;int）</dd>
+<dt><code>times_out</code> <span class="type">$&amp;[]int</span></dt><dd>times_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>offs_out</code> <span class="type">$&amp;[]int</span></dt><dd>offs_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="host_num_cpu">
+<h2><code>host_num_cpu</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_num_cpu() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 host num cpu 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="jpeg_rgba_to_ycbcr_planes">
+<h2><code>jpeg_rgba_to_ycbcr_planes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> jpeg_rgba_to_ycbcr_planes(pix &amp;[]<span class="syn-type">int</span>, stride <span class="syn-type">int</span>, w <span class="syn-type">int</span>, h <span class="syn-type">int</span>, ys <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, cbs <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, crs <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 jpeg rgba to ycbcr planes 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>pix</code> <span class="type">&amp;[]int</span></dt><dd>pix（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>stride</code> <span class="type">int</span></dt><dd>stride（int）</dd>
+<dt><code>w</code> <span class="type">int</span></dt><dd>写入侧 / 宽度（int）</dd>
+<dt><code>h</code> <span class="type">int</span></dt><dd>高度或句柄（int）</dd>
+<dt><code>ys</code> <span class="type">$&amp;string</span></dt><dd>ys（独占借用，可修改原值；类型 $&amp;string）</dd>
+<dt><code>cbs</code> <span class="type">$&amp;string</span></dt><dd>cbs（独占借用，可修改原值；类型 $&amp;string）</dd>
+<dt><code>crs</code> <span class="type">$&amp;string</span></dt><dd>crs（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="jpeg_ycbcr_planes_to_rgba">
+<h2><code>jpeg_ycbcr_planes_to_rgba</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> jpeg_ycbcr_planes_to_rgba(planes &amp;<span class="syn-type">string</span>, plane_sz <span class="syn-type">int</span>, ncomp <span class="syn-type">int</span>, adobe_tr <span class="syn-type">int</span>, out_pix <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 jpeg ycbcr planes to rgba 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>planes</code> <span class="type">&amp;string</span></dt><dd>planes（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>plane_sz</code> <span class="type">int</span></dt><dd>plane_sz（int）</dd>
+<dt><code>ncomp</code> <span class="type">int</span></dt><dd>ncomp（int）</dd>
+<dt><code>adobe_tr</code> <span class="type">int</span></dt><dd>adobe_tr（int）</dd>
+<dt><code>out_pix</code> <span class="type">$&amp;[]int</span></dt><dd>out_pix（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
 </article>
 <article class="api-item" id="sha512_init_tail_stack">
 <h2><code>sha512_init_tail_stack</code></h2>
@@ -6428,23 +6574,6 @@
 <h3>返回值</h3>
 <p>不返回值。</p>
 </article>
-<article class="api-item" id="p27_parse_tzif_raw">
-<h2><code>p27_parse_tzif_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p27_parse_tzif_raw(src &amp;<span class="syn-type">string</span>, max_trans <span class="syn-type">int</span>, max_types <span class="syn-type">int</span>, before_out <span class="syn-borrow">$&amp;</span><span class="syn-type">int</span>, times_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, offs_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p27 parse tzif raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>max_trans</code> <span class="type">int</span></dt><dd>max_trans（int）</dd>
-<dt><code>max_types</code> <span class="type">int</span></dt><dd>max_types（int）</dd>
-<dt><code>before_out</code> <span class="type">$&amp;int</span></dt><dd>before_out（独占借用，可修改原值；类型 $&amp;int）</dd>
-<dt><code>times_out</code> <span class="type">$&amp;[]int</span></dt><dd>times_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>offs_out</code> <span class="type">$&amp;[]int</span></dt><dd>offs_out（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>bool — 是否成立</p>
-</article>
 <article class="api-item" id="host_interface_data">
 <h2><code>host_interface_data</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_interface_data(out <span class="syn-type">int</span>, name <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
@@ -7365,18 +7494,6 @@
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
 </article>
-<article class="api-item" id="p26_make_empty_strings">
-<h2><code>p26_make_empty_strings</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_make_empty_strings(c <span class="syn-type">int</span>) []<span class="syn-type">string</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p26 make empty strings 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>c</code> <span class="type">int</span></dt><dd>字节或字符码（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>[]string — 切片结果</p>
-</article>
 <article class="api-item" id="p26_make_bytes_unzeroed">
 <h2><code>p26_make_bytes_unzeroed</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_make_bytes_unzeroed(n <span class="syn-type">int</span>) []<span class="syn-type">u8</span></code></pre></div>
@@ -7858,23 +7975,6 @@
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
 </article>
-<article class="api-item" id="p28_list_move_raw">
-<h2><code>p28_list_move_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_list_move_raw(next <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, prev <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, lim <span class="syn-type">int</span>, e <span class="syn-type">int</span>, mark <span class="syn-type">int</span>, mode <span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p28 list move raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>next</code> <span class="type">$&amp;[]int</span></dt><dd>next（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>prev</code> <span class="type">$&amp;[]int</span></dt><dd>prev（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>lim</code> <span class="type">int</span></dt><dd>lim（int）</dd>
-<dt><code>e</code> <span class="type">int</span></dt><dd>e（int）</dd>
-<dt><code>mark</code> <span class="type">int</span></dt><dd>mark（int）</dd>
-<dt><code>mode</code> <span class="type">int</span></dt><dd>模式（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
 <article class="api-item" id="host_string_from_byte">
 <h2><code>host_string_from_byte</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_string_from_byte(out <span class="syn-type">int</span>, b <span class="syn-type">int</span>)</code></pre></div>
@@ -8324,16 +8424,6 @@
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
 </article>
-<article class="api-item" id="host_num_cpu">
-<h2><code>host_num_cpu</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_num_cpu() <span class="syn-type">int</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 host num cpu 操作。</p>
-<h3>参数</h3>
-<p class="api-none">无需传入参数。</p>
-<h3>返回值</h3>
-<p>int — 该类型的值</p>
-</article>
 <article class="api-item" id="host_gosched">
 <h2><code>host_gosched</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_gosched()</code></pre></div>
@@ -8341,33 +8431,6 @@
 <p>执行 host gosched 操作。</p>
 <h3>参数</h3>
 <p class="api-none">无需传入参数。</p>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p28_cb_append_ints_raw">
-<h2><code>p28_cb_append_ints_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_cb_append_ints_raw(buf <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u8</span>, src &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p28 cb append ints raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>buf</code> <span class="type">$&amp;[]u8</span></dt><dd>缓冲（独占借用，可修改原值；类型 $&amp;[]u8）</dd>
-<dt><code>src</code> <span class="type">&amp;[]int</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p28_cb_pad_raw">
-<h2><code>p28_cb_pad_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p28_cb_pad_raw(buf <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u8</span>, needed <span class="syn-type">int</span>, pad_byte <span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p28 cb pad raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>buf</code> <span class="type">$&amp;[]u8</span></dt><dd>缓冲（独占借用，可修改原值；类型 $&amp;[]u8）</dd>
-<dt><code>needed</code> <span class="type">int</span></dt><dd>needed（int）</dd>
-<dt><code>pad_byte</code> <span class="type">int</span></dt><dd>pad_byte（int）</dd>
-</dl>
 <h3>返回值</h3>
 <p>不返回值。</p>
 </article>
@@ -17837,40 +17900,6 @@
 </dl>
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
-</article>
-<article class="api-item" id="jpeg_rgba_to_ycbcr_planes">
-<h2><code>jpeg_rgba_to_ycbcr_planes</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> jpeg_rgba_to_ycbcr_planes(pix &amp;[]<span class="syn-type">int</span>, stride <span class="syn-type">int</span>, w <span class="syn-type">int</span>, h <span class="syn-type">int</span>, ys <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, cbs <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, crs <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 jpeg rgba to ycbcr planes 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>pix</code> <span class="type">&amp;[]int</span></dt><dd>pix（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>stride</code> <span class="type">int</span></dt><dd>stride（int）</dd>
-<dt><code>w</code> <span class="type">int</span></dt><dd>写入侧 / 宽度（int）</dd>
-<dt><code>h</code> <span class="type">int</span></dt><dd>高度或句柄（int）</dd>
-<dt><code>ys</code> <span class="type">$&amp;string</span></dt><dd>ys（独占借用，可修改原值；类型 $&amp;string）</dd>
-<dt><code>cbs</code> <span class="type">$&amp;string</span></dt><dd>cbs（独占借用，可修改原值；类型 $&amp;string）</dd>
-<dt><code>crs</code> <span class="type">$&amp;string</span></dt><dd>crs（独占借用，可修改原值；类型 $&amp;string）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="jpeg_ycbcr_planes_to_rgba">
-<h2><code>jpeg_ycbcr_planes_to_rgba</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> jpeg_ycbcr_planes_to_rgba(planes &amp;<span class="syn-type">string</span>, plane_sz <span class="syn-type">int</span>, ncomp <span class="syn-type">int</span>, adobe_tr <span class="syn-type">int</span>, out_pix <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 jpeg ycbcr planes to rgba 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>planes</code> <span class="type">&amp;string</span></dt><dd>planes（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>plane_sz</code> <span class="type">int</span></dt><dd>plane_sz（int）</dd>
-<dt><code>ncomp</code> <span class="type">int</span></dt><dd>ncomp（int）</dd>
-<dt><code>adobe_tr</code> <span class="type">int</span></dt><dd>adobe_tr（int）</dd>
-<dt><code>out_pix</code> <span class="type">$&amp;[]int</span></dt><dd>out_pix（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>bool — 是否成立</p>
 </article>
 <article class="api-item" id="map_ctrl_match16">
 <h2><code>map_ctrl_match16</code></h2>

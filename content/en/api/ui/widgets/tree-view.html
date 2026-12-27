@@ -1,5 +1,5 @@
 <!--title: TreeView · UI / Widgets-->
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <nav class="widget-crumb" aria-label="Breadcrumb"><a href="/api">API</a><span>/</span><a href="/api/ui">UI</a><span>/</span><a href="/api/ui/widgets">Widgets</a><span>/</span><span aria-current="page">TreeView</span></nav>
 <header class="widget-page-heading"><p class="widget-kicker">UI / WIDGETS / Data</p><h1>TreeView</h1><p class="lead">Browse expandable hierarchical nodes</p><a class="btn pri" href="/playground?example=widget-tree-view#xu-play-workspace">Run the Xu example <span aria-hidden="true">↗</span></a><p class="note">The example executes in the browser using the Xu/WASM runtime.</p></header>
 <h2 id="experience">What to try</h2><p>Expand a folder and select a file.</p>
@@ -237,7 +237,7 @@ fn configure(screen $&amp;widgets.Screen) int {
 
 }</code></pre></div>
 <h3>Purpose</h3>
-<p>Up to 512 nodes, depth &lt;= 32. add(-1, label) appends a root; other parents must be an earlier node index. Indices stay stable until clear. Children are shown in insertion order, even when they are appended after siblings.</p>
+<p>Collapsible hierarchical tree view control.</p>
 <h3>Public fields</h3>
 <p class="api-none">This type has no public fields.</p>
 </article>
@@ -665,6 +665,107 @@ fn configure(screen $&amp;widgets.Screen) int {
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="-TreeView-is_checkable">
+<h2><code>(&amp;TreeView) is_checkable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;TreeView) is_checkable() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;TreeView</code>: whether it is checkable.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--TreeView-set_checkable">
+<h2><code>($&amp;TreeView) set_checkable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) set_checkable(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: set checkable.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-TreeView-check_state">
+<h2><code>(&amp;TreeView) check_state</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;TreeView) check_state(node <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;TreeView</code>: check state.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--TreeView-set_checked">
+<h2><code>($&amp;TreeView) set_checked</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) set_checked(node <span class="syn-type">int</span>, state <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: set checked. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+<dt><code>state</code> <span class="type">int</span></dt><dd>state (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--TreeView-toggle_checked">
+<h2><code>($&amp;TreeView) toggle_checked</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) toggle_checked(node <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: toggle checked. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-TreeView-checked_nodes">
+<h2><code>(&amp;TreeView) checked_nodes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;TreeView) checked_nodes() []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;TreeView</code>: checked nodes.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="--TreeView-expand_all">
+<h2><code>($&amp;TreeView) expand_all</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) expand_all() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: expand all. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--TreeView-collapse_all">
+<h2><code>($&amp;TreeView) collapse_all</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) collapse_all() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: collapse all. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
 <article class="api-item" id="--TreeView-add">
 <h2><code>($&amp;TreeView) add</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) add(parent <span class="syn-type">int</span>,text &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
@@ -692,6 +793,46 @@ fn configure(screen $&amp;widgets.Screen) int {
 </dl>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--TreeView-set_lazy_children">
+<h2><code>($&amp;TreeView) set_lazy_children</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) set_lazy_children(node <span class="syn-type">int</span>, lazy <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: set lazy children. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+<dt><code>lazy</code> <span class="type">bool</span></dt><dd>lazy (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-TreeView-is_lazy_node">
+<h2><code>(&amp;TreeView) is_lazy_node</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;TreeView) is_lazy_node(node <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;TreeView</code>: whether it is lazy node.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--TreeView-expand_lazy">
+<h2><code>($&amp;TreeView) expand_lazy</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>TreeView) expand_lazy(node <span class="syn-type">int</span>) Action</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;TreeView</code>: expand lazy.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TreeView</span></dt><dd>The <code>TreeView</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>node</code> <span class="type">int</span></dt><dd>node (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Action — input result with kind, id, repaint and focus requests.</p>
 </article>
 <article class="api-item" id="--TreeView-set_expanded">
 <h2><code>($&amp;TreeView) set_expanded</code></h2>

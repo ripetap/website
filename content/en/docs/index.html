@@ -4,7 +4,7 @@
 <p class="lead">Everything you need to install Xu, learn inferred ownership and multi-core concurrency, build bare-metal kernels or AI workloads, and browse the standard library.</p>
 
 <div class="doc-callout">
-  <p><strong>What's new in Xu {{xu_version}}:</strong> three rounds of general compile-speed/memory/size/codegen optimizations (<code>-17.15%</code> compile wall, <code>-15.52%</code> peak footprint, <code>-1.01%</code> to <code>-3.13%</code> binary size geomean across six platforms), native PE32+ DWARF v4 (<code>-g</code>), unreachable-<code>MI_ADDR</code> tail-call fix, and 15 compiler monolith splits — <a href="/blog/xu-0-20-28">read the Xu 0.20.28 release notes</a>.</p>
+  <p><strong>What's new in Xu {{xu_version}}:</strong> per-M lock-free <code>mcache</code> (<code>12.1×</code> 4-worker box scaling), block-slack reuse (<code>-46.1%</code> append RSS), vectorized limited byte replace (<code>7.6×</code>), Map/borrow/unwind/Mach-O/Win64/headless-stdio fixes, GPU depth-stencil passes, and Android/iOS host backends — <a href="/blog/xu-0-21-0">read the Xu 0.21.0 release notes</a>.</p>
 </div>
 
 <section class="docs-hub-grid" aria-label="Documentation sections">

@@ -1,10 +1,10 @@
 <!--title: #ui/webview-->
 <p class="crumb">API</p>
 <h1><code>#ui/webview</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui/webview</code></p>
-<p class="meta">counts: 56 functions, 85 methods, 16 types, 33 constants, 0 method sets</p>
+<p class="meta">counts: 57 functions, 85 methods, 17 types, 33 constants, 0 method sets</p>
 <p>Per-window web content. bind_ipc_requests_www dispatches document-scoped InvokeRequest values. __XU__.invoke supports Promise.id / cancel, timeoutMs and AbortSignal. Requests / responses allow 1 MiB, 64 active dispatch leases and an 8 MiB shared budget; cancellation does not interrupt user code. eval_async, find_async and asynchronous cookie APIs complete through ui.EV_REQUEST with results bounded to 64 KiB.</p>
 <p><a href="/docs/ui#webview">Usage and lifetimes</a></p>
 <p>Release examples (complete projects and source downloads): <a href="#example-a7bcc4f98008"><code>webview_requests</code></a></p>
@@ -3919,6 +3919,35 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>0 when the dispatch loop ends; throws on initialization failure</p>
 <p><a href="#example-a7bcc4f98008">See usage example</a></p>
+</article>
+<article class="api-item" id="struct-InvokeCall">
+<h2><code>struct InvokeCall</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> InvokeCall {
+    <span class="syn-kw">pub</span> req InvokeRequest
+    <span class="syn-kw">pub</span> reply_ch <span class="syn-kw">chan</span> <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating req, reply_ch.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>req</code> <span class="type">InvokeRequest</span></dt><dd>field (InvokeRequest)</dd>
+<dt><code>reply_ch</code> <span class="type">chan string</span></dt><dd>field (channel; type chan string)</dd>
+</dl>
+</article>
+<article class="api-item" id="bind_ipc_chan_www">
+<h2><code>bind_ipc_chan_www</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> bind_ipc_chan_www(www_dir <span class="syn-type">string</span>,req_ch <span class="syn-kw">chan</span> InvokeCall,emit_ch <span class="syn-kw">chan</span> <span class="syn-type">string</span>,shell_ch <span class="syn-kw">chan</span> ui.Event) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Bind ipc chan www. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>www_dir</code> <span class="type">string</span></dt><dd>www_dir (string)</dd>
+<dt><code>req_ch</code> <span class="type">chan InvokeCall</span></dt><dd>req_ch (channel; type chan InvokeCall)</dd>
+<dt><code>emit_ch</code> <span class="type">chan string</span></dt><dd>emit_ch (channel; type chan string)</dd>
+<dt><code>shell_ch</code> <span class="type">chan ui.Event</span></dt><dd>shell_ch (channel; type chan ui.Event)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
 </article>
 <article class="api-item" id="-WebView-eval_async">
 <h2><code>(&amp;WebView) eval_async</code></h2>

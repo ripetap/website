@@ -1,5 +1,5 @@
 <!--title: Table · UI / Widgets-->
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <nav class="widget-crumb" aria-label="位置"><a href="/zh/api">API</a><span>/</span><a href="/zh/api/ui">UI</a><span>/</span><a href="/zh/api/ui/widgets">Widgets</a><span>/</span><span aria-current="page">Table</span></nav>
 <header class="widget-page-heading"><p class="widget-kicker">UI / WIDGETS / 数据展示</p><h1>Table</h1><p class="lead">按列展示并操作结构化记录</p><a class="btn pri" href="/zh/playground?example=widget-table#xu-play-workspace">在演练场运行 Xu 示例 <span aria-hidden="true">↗</span></a><p class="note">示例由浏览器中的 Xu/WASM 运行器执行。</p></header>
 <h2 id="experience">体验什么</h2><p>点击表头切换排序。</p>
@@ -526,6 +526,47 @@ fn configure(screen $&amp;widgets.Screen) int {
 <h3>返回值</h3>
 <p>layout.Rect — 该类型的值</p>
 </article>
+<article class="api-item" id="--Table-set_header">
+<h2><code>($&amp;Table) set_header</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_header(column <span class="syn-type">int</span>, title &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：设置 header。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column（int）</dd>
+<dt><code>title</code> <span class="type">&amp;string</span></dt><dd>title（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Table-set_column_visible">
+<h2><code>($&amp;Table) set_column_visible</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_column_visible(column <span class="syn-type">int</span>, visible <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：设置 column visible。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column（int）</dd>
+<dt><code>visible</code> <span class="type">bool</span></dt><dd>visible（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-is_column_visible">
+<h2><code>(&amp;Table) is_column_visible</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_column_visible(column <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：判断是否 column visible。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
 <article class="api-item" id="-Table-row_text">
 <h2><code>(&amp;Table) row_text</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) row_text(source_row <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
@@ -840,5 +881,260 @@ fn configure(screen $&amp;widgets.Screen) int {
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-is_virtual">
+<h2><code>(&amp;Table) is_virtual</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_virtual() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：判断是否 virtual。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Table-enable_virtual_rows">
+<h2><code>($&amp;Table) enable_virtual_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) enable_virtual_rows(total_rows <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 enable virtual rows 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>total_rows</code> <span class="type">int</span></dt><dd>total_rows（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Table-set_cell_sparse">
+<h2><code>($&amp;Table) set_cell_sparse</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_cell_sparse(row <span class="syn-type">int</span>, column <span class="syn-type">int</span>, text &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：设置 cell sparse。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row（int）</dd>
+<dt><code>column</code> <span class="type">int</span></dt><dd>column（int）</dd>
+<dt><code>text</code> <span class="type">&amp;string</span></dt><dd>文本（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-visible_row_range">
+<h2><code>(&amp;Table) visible_row_range</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) visible_row_range() VirtualRange</code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 visible row range 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>VirtualRange — 该类型的值</p>
+</article>
+<article class="api-item" id="--Table-set_multi_select">
+<h2><code>($&amp;Table) set_multi_select</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_multi_select(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：设置 multi select。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="-Table-is_multi_select">
+<h2><code>(&amp;Table) is_multi_select</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_multi_select() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：判断是否 multi select。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Table-toggle_row_selected">
+<h2><code>($&amp;Table) toggle_row_selected</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) toggle_row_selected(row <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 toggle row selected 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-is_row_selected">
+<h2><code>(&amp;Table) is_row_selected</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) is_row_selected(row <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：判断是否 row selected。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Table-clear_selected_rows">
+<h2><code>($&amp;Table) clear_selected_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) clear_selected_rows()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 clear selected rows 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--Table-select_row_range">
+<h2><code>($&amp;Table) select_row_range</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) select_row_range(from_view <span class="syn-type">int</span>, to_view <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 select row range 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>from_view</code> <span class="type">int</span></dt><dd>from_view（int）</dd>
+<dt><code>to_view</code> <span class="type">int</span></dt><dd>to_view（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="-Table-selected_rows">
+<h2><code>(&amp;Table) selected_rows</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) selected_rows() []<span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 selected rows 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]int — 切片结果</p>
+</article>
+<article class="api-item" id="--Table-set_frozen_columns">
+<h2><code>($&amp;Table) set_frozen_columns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) set_frozen_columns(count <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：设置 frozen columns。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>count</code> <span class="type">int</span></dt><dd>count（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-frozen_columns">
+<h2><code>(&amp;Table) frozen_columns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) frozen_columns() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 frozen columns 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Table-begin_cell_edit">
+<h2><code>($&amp;Table) begin_cell_edit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) begin_cell_edit(row <span class="syn-type">int</span>, col <span class="syn-type">int</span>) Action</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 begin cell edit 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>row</code> <span class="type">int</span></dt><dd>row（int）</dd>
+<dt><code>col</code> <span class="type">int</span></dt><dd>col（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Action — 输入处理结果，包含 kind、id、重绘与焦点请求。</p>
+</article>
+<article class="api-item" id="--Table-end_cell_edit">
+<h2><code>($&amp;Table) end_cell_edit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>Table) end_cell_edit()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Table</code> 上的操作：执行 end cell edit 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="-Table-editing_row">
+<h2><code>(&amp;Table) editing_row</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) editing_row() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 editing row 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-editing_column">
+<h2><code>(&amp;Table) editing_column</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) editing_column() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 editing column 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-Table-export_csv">
+<h2><code>(&amp;Table) export_csv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_csv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 export csv 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="-Table-export_tsv">
+<h2><code>(&amp;Table) export_tsv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_tsv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 export tsv 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="-Table-export_selected_csv">
+<h2><code>(&amp;Table) export_selected_csv</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;Table) export_selected_csv(include_headers <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;Table</code> 上的操作：执行 export selected csv 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;Table</span></dt><dd>本次调用使用的 <code>Table</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>include_headers</code> <span class="type">bool</span></dt><dd>include_headers（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
 </article>
 <h2 id="native-example">完整原生示例</h2><p><a href="/zh/api/ui/widgets#example-2a7b6d652352">Component Workshop</a> · <a href="/zh/api/ui/widgets">返回 Widgets 目录</a></p>

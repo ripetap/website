@@ -1,10 +1,10 @@
 <!--title: #ui/webview-->
 <p class="crumb">API</p>
 <h1><code>#ui/webview</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#ui/webview</code></p>
-<p class="meta">公开 API: 56 函数, 85 方法, 16 类型, 33 常量, 0 方法集</p>
+<p class="meta">公开 API: 57 函数, 85 方法, 17 类型, 33 常量, 0 方法集</p>
 <p>按窗口挂载网页；bind_ipc_requests_www 派发带文档身份的 InvokeRequest。__XU__.invoke 支持 Promise.id / cancel、timeoutMs 与 AbortSignal。请求 / 结果上限 1 MiB，最多 64 个活跃派发额度，共享 8 MiB；取消不强制中断用户代码。eval_async、find_async 与 cookie 异步接口通过 ui.EV_REQUEST 完成，结果最多 64 KiB。</p>
 <p><a href="/zh/docs/ui#webview">使用指南与生命周期</a></p>
 <p>正式版示例（完整工程与源码下载）：<a href="#example-a7bcc4f98008"><code>webview_requests</code></a></p>
@@ -3919,6 +3919,35 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>返回值</h3>
 <p>派发循环结束返回 0；初始化失败抛出错误</p>
 <p><a href="#example-a7bcc4f98008">查看用法示例</a></p>
+</article>
+<article class="api-item" id="struct-InvokeCall">
+<h2><code>struct InvokeCall</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> InvokeCall {
+    <span class="syn-kw">pub</span> req InvokeRequest
+    <span class="syn-kw">pub</span> reply_ch <span class="syn-kw">chan</span> <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 req、reply_ch 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>req</code> <span class="type">InvokeRequest</span></dt><dd>字段（InvokeRequest）</dd>
+<dt><code>reply_ch</code> <span class="type">chan string</span></dt><dd>字段（通道；类型 chan string）</dd>
+</dl>
+</article>
+<article class="api-item" id="bind_ipc_chan_www">
+<h2><code>bind_ipc_chan_www</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> bind_ipc_chan_www(www_dir <span class="syn-type">string</span>,req_ch <span class="syn-kw">chan</span> InvokeCall,emit_ch <span class="syn-kw">chan</span> <span class="syn-type">string</span>,shell_ch <span class="syn-kw">chan</span> ui.Event) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 bind ipc chan www 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>www_dir</code> <span class="type">string</span></dt><dd>www_dir（string）</dd>
+<dt><code>req_ch</code> <span class="type">chan InvokeCall</span></dt><dd>req_ch（通道；类型 chan InvokeCall）</dd>
+<dt><code>emit_ch</code> <span class="type">chan string</span></dt><dd>emit_ch（通道；类型 chan string）</dd>
+<dt><code>shell_ch</code> <span class="type">chan ui.Event</span></dt><dd>shell_ch（通道；类型 chan ui.Event）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
 </article>
 <article class="api-item" id="-WebView-eval_async">
 <h2><code>(&amp;WebView) eval_async</code></h2>

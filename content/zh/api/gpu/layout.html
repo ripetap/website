@@ -1,10 +1,10 @@
 <!--title: #gpu/layout-->
 <p class="crumb">API</p>
 <h1><code>#gpu/layout</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#gpu/layout</code></p>
-<p class="meta">公开 API: 5 函数, 6 方法, 5 类型, 25 常量, 0 方法集</p>
+<p class="meta">公开 API: 6 函数, 6 方法, 5 类型, 27 常量, 0 方法集</p>
 <p class="lead">标准库包 <code>#gpu/layout</code>。</p>
 <article class="api-item" id="struct-Level2D">
 <h2><code>struct Level2D</code></h2>
@@ -368,6 +368,18 @@
 <h3>用途</h3>
 <p>常量 <code>RGB10A2_UNORM</code>，定义了相关的协议或算法配置参数。</p>
 </article>
+<article class="api-item" id="const-DEPTH24_STENCIL8">
+<h2><code>const DEPTH24_STENCIL8</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DEPTH24_STENCIL8 = 26</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>DEPTH24_STENCIL8</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-DEPTH32_FLOAT_STENCIL8">
+<h2><code>const DEPTH32_FLOAT_STENCIL8</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DEPTH32_FLOAT_STENCIL8 = 27</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>DEPTH32_FLOAT_STENCIL8</code>，定义了相关的协议或算法配置参数。</p>
+</article>
 <article class="api-item" id="struct-FormatInfo">
 <h2><code>struct FormatInfo</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> FormatInfo {
@@ -399,4 +411,16 @@
 </dl>
 <h3>返回值</h3>
 <p>FormatInfo — 该类型的值</p>
+</article>
+<article class="api-item" id="has_stencil">
+<h2><code>has_stencil</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> has_stencil(format <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否具有 stencil。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>format</code> <span class="type">int</span></dt><dd>format（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
 </article>

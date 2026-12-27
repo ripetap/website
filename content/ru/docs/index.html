@@ -4,7 +4,7 @@
 <p class="lead">Всё необходимое для установки Xu, изучения выводимого владения и многоядерной конкурентности, разработки ядер ОС и AI-задач, а также обзора стандартной библиотеки.</p>
 
 <div class="doc-callout">
-  <p><strong>Новое в Xu {{xu_version}}:</strong> три раунда общих оптимизаций (<code>-17.15%</code> время компиляции, <code>-15.52%</code> пиковая память, <code>-1.01%</code>–<code>-3.13%</code> размер бинарников на шести платформах), нативный PE32+ DWARF v4 (<code>-g</code>), фикс tail call для недостижимого <code>MI_ADDR</code> и 15 разделений монолитов — <a href="/blog/xu-0-20-28">заметки Xu 0.20.28</a>.</p>
+  <p><strong>Новое в Xu {{xu_version}}:</strong> lock-free per-M <code>mcache</code> (<code>12.1×</code> на 4 потоках), повторное использование остатка блоков (RSS <code>-46.1%</code>), векторизованная замена байтов (<code>7.6×</code>), фиксы Map/заимствований/unwind/Mach-O/Win64/stdio, GPU depth-stencil проходы и бэкенды Android/iOS — <a href="/blog/xu-0-21-0">заметки Xu 0.21.0</a>.</p>
 </div>
 
 <section class="docs-hub-grid" aria-label="Разделы документации">

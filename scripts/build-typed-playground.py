@@ -207,6 +207,14 @@ fn p25_reverse_words8_raw(ap int, n int) {
         j -= 1
     }
 }
+fn p27_be_u32_ptr(p int) int {
+    << (rt_load(p, 1) << 24) | (rt_load(p + 1, 1) << 16) | (rt_load(p + 2, 1) << 8) | rt_load(p + 3, 1)
+}
+fn p27_be_i32_ptr(p int) int {
+    u := p27_be_u32_ptr(p)
+    if u >= 2147483648 { << u - 4294967296 }
+    << u
+}
 """
 
 
@@ -400,7 +408,13 @@ def build(sdk: Path, output: Path, compiler: Path | None = None) -> None:
                           encoding="utf-8")
         env["XU_CACHE"] = str(tmp / "cache")
         env["XU_STDLIB_ROOT"] = str(stdlib_root)
-        sources = [RUNTIME / "main.xu", RUNTIME / "machine.xu", RUNTIME / "floats.xu", embedded, stdlib]
+        # Keep the @runtime/core float helper isolated from the @main directory
+        # so explicit CLI inputs satisfy source_modules.xu single-module-per-dir rules.
+        floats_dir = tmp / "runtime_core"
+        floats_dir.mkdir()
+        floats_src = floats_dir / "floats.xu"
+        floats_src.write_bytes((RUNTIME / "floats.xu").read_bytes())
+        sources = [RUNTIME / "main.xu", RUNTIME / "machine.xu", floats_src, embedded, stdlib]
         compiled = tmp / "xu-play.wasm"
         subprocess.run([str(compiler), "build", *map(str, sources), "--target", "wasm32-wasi",
                         "-o", str(compiled)], cwd=sdk, env=env, check=True)

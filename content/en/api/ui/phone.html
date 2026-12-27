@@ -1,10 +1,10 @@
 <!--title: #ui/phone-->
 <p class="crumb">API</p>
 <h1><code>#ui/phone</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui/phone</code></p>
-<p class="meta">counts: 55 functions, 185 methods, 17 types, 66 constants, 0 method sets</p>
+<p class="meta">counts: 60 functions, 220 methods, 22 types, 78 constants, 0 method sets</p>
 <h2 id="overview">Mobile UI</h2>
 <p><code>#ui/phone</code> uses the <a href="/api/ui/draw"><code>#ui/draw</code></a> frame protocol. Use <code>available()</code> to check for the mobile host and <code>platform()</code> to distinguish iOS and Android. <code>host_insets()</code> supplies viewport safe areas and keyboard inset in logical units for <code>scaffold_with</code>.</p>
 <ul>
@@ -2592,6 +2592,65 @@
 <h3>Returns</h3>
 <p>bool — true or false</p>
 </article>
+<article class="api-item" id="struct-PinchState">
+<h2><code>struct PinchState</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> PinchState {
+    <span class="syn-kw">pub</span> scale <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> rotation <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> anchor_x <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> anchor_y <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> active <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> last_magnify <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> last_rotate <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Multi-touch pinch/zoom and rotation state decoded from EV_GESTURE_MAGNIFY (85) and EV_GESTURE_ROTATE (86).</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>scale</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>rotation</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>anchor_x</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>anchor_y</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>active</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>last_magnify</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>last_rotate</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="pinch_state">
+<h2><code>pinch_state</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> pinch_state() PinchState</code></pre></div>
+<h3>Purpose</h3>
+<p>Pinch state.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>PinchState — a value of this type</p>
+</article>
+<article class="api-item" id="--PinchState-reset">
+<h2><code>($&amp;PinchState) reset</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PinchState) reset()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;PinchState</code>: clear internal state so the value can be reused.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PinchState</span></dt><dd>The <code>PinchState</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PinchState-feed">
+<h2><code>($&amp;PinchState) feed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PinchState) feed(event &amp;ui.Event) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>feed</code> on <code>$&amp;PinchState</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PinchState</span></dt><dd>The <code>PinchState</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>event</code> <span class="type">&amp;ui.Event</span></dt><dd>event (read-only borrow; caller keeps the original; type &amp;ui.Event)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
 <article class="api-item" id="struct-Insets">
 <h2><code>struct Insets</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> Insets {
@@ -3411,6 +3470,624 @@
 <dt><code>clip</code> <span class="type">&amp;layout.Rect</span></dt><dd>clip (read-only borrow; caller keeps the original; type &amp;layout.Rect)</dd>
 <dt><code>theme</code> <span class="type">&amp;Theme</span></dt><dd>theme (read-only borrow; caller keeps the original; type &amp;Theme)</dd>
 <dt><code>color</code> <span class="type">draw.Color</span></dt><dd>color (draw.Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="const-SHEET_CLOSED">
+<h2><code>const SHEET_CLOSED</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SHEET_CLOSED = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SHEET_CLOSED</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SHEET_HALF">
+<h2><code>const SHEET_HALF</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SHEET_HALF = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SHEET_HALF</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SHEET_FULL">
+<h2><code>const SHEET_FULL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SHEET_FULL = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SHEET_FULL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-PULL_IDLE">
+<h2><code>const PULL_IDLE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> PULL_IDLE = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>PULL_IDLE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-PULL_PULLING">
+<h2><code>const PULL_PULLING</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> PULL_PULLING = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>PULL_PULLING</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-PULL_READY">
+<h2><code>const PULL_READY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> PULL_READY = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>PULL_READY</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-PULL_REFRESHING">
+<h2><code>const PULL_REFRESHING</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> PULL_REFRESHING = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>PULL_REFRESHING</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-BottomSheet">
+<h2><code>struct BottomSheet</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> BottomSheet {
+    <span class="syn-kw">pub</span> height_px <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> dragging <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> velocity_y <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> scrim_alpha <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> title <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> half_ratio <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> full_ratio <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Multi-detent draggable modal BottomSheet synchronized with native overlay/back flags.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>height_px</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>dragging</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>velocity_y</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>scrim_alpha</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>title</code> <span class="type">string</span></dt><dd>field (string)</dd>
+<dt><code>half_ratio</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>full_ratio</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="bottom_sheet">
+<h2><code>bottom_sheet</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> bottom_sheet(title <span class="syn-type">string</span>) BottomSheet</code></pre></div>
+<h3>Purpose</h3>
+<p>Bottom sheet.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>title</code> <span class="type">string</span></dt><dd>title (string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>BottomSheet — a value of this type</p>
+</article>
+<article class="api-item" id="-BottomSheet-is_open">
+<h2><code>(&amp;BottomSheet) is_open</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;BottomSheet) is_open() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;BottomSheet</code>: whether it is open.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-BottomSheet-detent">
+<h2><code>(&amp;BottomSheet) detent</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;BottomSheet) detent() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>detent</code> on <code>&amp;BottomSheet</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-BottomSheet-detent_height">
+<h2><code>(&amp;BottomSheet) detent_height</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;BottomSheet) detent_height(shell &amp;Scaffold, detent <span class="syn-type">int</span>) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;BottomSheet</code>: detent height.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (borrow).</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+<dt><code>detent</code> <span class="type">int</span></dt><dd>detent (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="--BottomSheet-open">
+<h2><code>($&amp;BottomSheet) open</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) open(detent <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: open resource or establish connection.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>detent</code> <span class="type">int</span></dt><dd>detent (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--BottomSheet-open_with">
+<h2><code>($&amp;BottomSheet) open_with</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) open_with(shell &amp;Scaffold, detent <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: open with.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+<dt><code>detent</code> <span class="type">int</span></dt><dd>detent (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--BottomSheet-close">
+<h2><code>($&amp;BottomSheet) close</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) close()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: close the resource.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--BottomSheet-handle_back">
+<h2><code>($&amp;BottomSheet) handle_back</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) handle_back() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: handle back.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-BottomSheet-bounds">
+<h2><code>(&amp;BottomSheet) bounds</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;BottomSheet) bounds(shell &amp;Scaffold) layout.Rect</code></pre></div>
+<h3>Purpose</h3>
+<p>Return the bounding Rectangle of the control or geometry.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (borrow).</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+</dl>
+<h3>Returns</h3>
+<p>layout.Rect — a value of this type</p>
+</article>
+<article class="api-item" id="--BottomSheet-begin_drag">
+<h2><code>($&amp;BottomSheet) begin_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) begin_drag(y <span class="syn-type">f64</span>, shell &amp;Scaffold)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: begin drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--BottomSheet-update_drag">
+<h2><code>($&amp;BottomSheet) update_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) update_drag(y <span class="syn-type">f64</span>, dt_sec <span class="syn-type">f64</span>, shell &amp;Scaffold)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: update drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>dt_sec</code> <span class="type">f64</span></dt><dd>dt_sec (f64)</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--BottomSheet-end_drag">
+<h2><code>($&amp;BottomSheet) end_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>BottomSheet) end_drag(shell &amp;Scaffold) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;BottomSheet</code>: end drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-BottomSheet-paint">
+<h2><code>(&amp;BottomSheet) paint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s &amp;BottomSheet) paint(c <span class="syn-borrow">$&amp;</span>Canvas, shell &amp;Scaffold, theme &amp;Theme) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Paint the control visually onto the target canvas. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;BottomSheet</span></dt><dd>The <code>BottomSheet</code> instance used by this call (borrow).</dd>
+<dt><code>c</code> <span class="type">$&amp;Canvas</span></dt><dd>byte or character code (exclusive borrow; may modify the original; type $&amp;Canvas)</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+<dt><code>theme</code> <span class="type">&amp;Theme</span></dt><dd>theme (read-only borrow; caller keeps the original; type &amp;Theme)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="struct-PullRefresh">
+<h2><code>struct PullRefresh</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> PullRefresh {
+    <span class="syn-kw">pub</span> threshold <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Rubber-band pull-to-refresh controller with single-shot threshold haptic cue.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>threshold</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="pull_refresh">
+<h2><code>pull_refresh</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> pull_refresh() PullRefresh</code></pre></div>
+<h3>Purpose</h3>
+<p>Pull refresh.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>PullRefresh — a value of this type</p>
+</article>
+<article class="api-item" id="--PullRefresh-begin_pull">
+<h2><code>($&amp;PullRefresh) begin_pull</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PullRefresh) begin_pull()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;PullRefresh</code>: begin pull.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PullRefresh-update_pull">
+<h2><code>($&amp;PullRefresh) update_pull</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PullRefresh) update_pull(raw_dy <span class="syn-type">f64</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;PullRefresh</code>: update pull.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>raw_dy</code> <span class="type">f64</span></dt><dd>raw_dy (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PullRefresh-release">
+<h2><code>($&amp;PullRefresh) release</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PullRefresh) release() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>release</code> on <code>$&amp;PullRefresh</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="--PullRefresh-finish">
+<h2><code>($&amp;PullRefresh) finish</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p <span class="syn-borrow">$&amp;</span>PullRefresh) finish()</code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>finish</code> on <code>$&amp;PullRefresh</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">$&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-PullRefresh-progress">
+<h2><code>(&amp;PullRefresh) progress</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;PullRefresh) progress() <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>progress</code> on <code>&amp;PullRefresh</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="-PullRefresh-offset_px">
+<h2><code>(&amp;PullRefresh) offset_px</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;PullRefresh) offset_px() <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;PullRefresh</code>: offset px.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="-PullRefresh-state">
+<h2><code>(&amp;PullRefresh) state</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;PullRefresh) state() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>state</code> on <code>&amp;PullRefresh</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-PullRefresh-paint">
+<h2><code>(&amp;PullRefresh) paint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;PullRefresh) paint(c <span class="syn-borrow">$&amp;</span>Canvas, bounds layout.Rect, theme &amp;Theme) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Paint the control visually onto the target canvas. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;PullRefresh</span></dt><dd>The <code>PullRefresh</code> instance used by this call (borrow).</dd>
+<dt><code>c</code> <span class="type">$&amp;Canvas</span></dt><dd>byte or character code (exclusive borrow; may modify the original; type $&amp;Canvas)</dd>
+<dt><code>bounds</code> <span class="type">layout.Rect</span></dt><dd>bounds (layout.Rect)</dd>
+<dt><code>theme</code> <span class="type">&amp;Theme</span></dt><dd>theme (read-only borrow; caller keeps the original; type &amp;Theme)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="struct-PhoneToast">
+<h2><code>struct PhoneToast</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> PhoneToast {
+    <span class="syn-kw">pub</span> message <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> tone <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Timed transient toast banner docked above bottom navigation, safe area, and IME.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>message</code> <span class="type">string</span></dt><dd>field (string)</dd>
+<dt><code>tone</code> <span class="type">int</span></dt><dd>field (int)</dd>
+</dl>
+</article>
+<article class="api-item" id="phone_toast">
+<h2><code>phone_toast</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> phone_toast() PhoneToast</code></pre></div>
+<h3>Purpose</h3>
+<p>Phone toast.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>PhoneToast — a value of this type</p>
+</article>
+<article class="api-item" id="--PhoneToast-show_at">
+<h2><code>($&amp;PhoneToast) show_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>PhoneToast) show_at(message <span class="syn-type">string</span>, tone <span class="syn-type">int</span>, duration_ms <span class="syn-type">int</span>, now_ns <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;PhoneToast</code>: show at.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>message</code> <span class="type">string</span></dt><dd>message (string)</dd>
+<dt><code>tone</code> <span class="type">int</span></dt><dd>tone (int)</dd>
+<dt><code>duration_ms</code> <span class="type">int</span></dt><dd>duration_ms (int)</dd>
+<dt><code>now_ns</code> <span class="type">int</span></dt><dd>now_ns (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PhoneToast-show">
+<h2><code>($&amp;PhoneToast) show</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>PhoneToast) show(message <span class="syn-type">string</span>, tone <span class="syn-type">int</span>, duration_ms <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>show</code> on <code>$&amp;PhoneToast</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>message</code> <span class="type">string</span></dt><dd>message (string)</dd>
+<dt><code>tone</code> <span class="type">int</span></dt><dd>tone (int)</dd>
+<dt><code>duration_ms</code> <span class="type">int</span></dt><dd>duration_ms (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PhoneToast-dismiss">
+<h2><code>($&amp;PhoneToast) dismiss</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>PhoneToast) dismiss()</code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>dismiss</code> on <code>$&amp;PhoneToast</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--PhoneToast-tick_at">
+<h2><code>($&amp;PhoneToast) tick_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>PhoneToast) tick_at(now_ns <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;PhoneToast</code>: tick at.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>now_ns</code> <span class="type">int</span></dt><dd>now_ns (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-PhoneToast-active">
+<h2><code>(&amp;PhoneToast) active</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;PhoneToast) active() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Execute <code>active</code> on <code>&amp;PhoneToast</code>.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-PhoneToast-paint">
+<h2><code>(&amp;PhoneToast) paint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t &amp;PhoneToast) paint(c <span class="syn-borrow">$&amp;</span>Canvas, shell &amp;Scaffold, theme &amp;Theme) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Paint the control visually onto the target canvas. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">&amp;PhoneToast</span></dt><dd>The <code>PhoneToast</code> instance used by this call (borrow).</dd>
+<dt><code>c</code> <span class="type">$&amp;Canvas</span></dt><dd>byte or character code (exclusive borrow; may modify the original; type $&amp;Canvas)</dd>
+<dt><code>shell</code> <span class="type">&amp;Scaffold</span></dt><dd>shell (read-only borrow; caller keeps the original; type &amp;Scaffold)</dd>
+<dt><code>theme</code> <span class="type">&amp;Theme</span></dt><dd>theme (read-only borrow; caller keeps the original; type &amp;Theme)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="const-SWIPE_CLOSED">
+<h2><code>const SWIPE_CLOSED</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SWIPE_CLOSED = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SWIPE_CLOSED</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SWIPE_OPEN_LEFT">
+<h2><code>const SWIPE_OPEN_LEFT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SWIPE_OPEN_LEFT = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SWIPE_OPEN_LEFT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SWIPE_OPEN_RIGHT">
+<h2><code>const SWIPE_OPEN_RIGHT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SWIPE_OPEN_RIGHT = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SWIPE_OPEN_RIGHT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SWIPE_COMMITTED_LEFT">
+<h2><code>const SWIPE_COMMITTED_LEFT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SWIPE_COMMITTED_LEFT = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SWIPE_COMMITTED_LEFT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-SWIPE_COMMITTED_RIGHT">
+<h2><code>const SWIPE_COMMITTED_RIGHT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SWIPE_COMMITTED_RIGHT = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>SWIPE_COMMITTED_RIGHT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-SwipeRow">
+<h2><code>struct SwipeRow</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SwipeRow {
+    <span class="syn-kw">pub</span> offset <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> left_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> right_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> commit_threshold <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> state <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> dragging <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Mobile swipe-to-action row physics model with rubber-band resistance &amp; overswipe commit.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>offset</code> <span class="type">f64</span></dt><dd>offset</dd>
+<dt><code>left_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>right_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>commit_threshold</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>state</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>dragging</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+</dl>
+</article>
+<article class="api-item" id="swipe_row">
+<h2><code>swipe_row</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> swipe_row(left_width <span class="syn-type">f64</span>, right_width <span class="syn-type">f64</span>) SwipeRow</code></pre></div>
+<h3>Purpose</h3>
+<p>Swipe row.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>left_width</code> <span class="type">f64</span></dt><dd>left_width (f64)</dd>
+<dt><code>right_width</code> <span class="type">f64</span></dt><dd>right_width (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>SwipeRow — a value of this type</p>
+</article>
+<article class="api-item" id="--SwipeRow-set_commit_threshold">
+<h2><code>($&amp;SwipeRow) set_commit_threshold</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr <span class="syn-borrow">$&amp;</span>SwipeRow) set_commit_threshold(px <span class="syn-type">f64</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;SwipeRow</code>: set commit threshold.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">$&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>px</code> <span class="type">f64</span></dt><dd>px (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--SwipeRow-begin_drag">
+<h2><code>($&amp;SwipeRow) begin_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr <span class="syn-borrow">$&amp;</span>SwipeRow) begin_drag()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;SwipeRow</code>: begin drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">$&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--SwipeRow-update_drag">
+<h2><code>($&amp;SwipeRow) update_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr <span class="syn-borrow">$&amp;</span>SwipeRow) update_drag(delta_x <span class="syn-type">f64</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;SwipeRow</code>: update drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">$&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>delta_x</code> <span class="type">f64</span></dt><dd>delta_x (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--SwipeRow-end_drag">
+<h2><code>($&amp;SwipeRow) end_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr <span class="syn-borrow">$&amp;</span>SwipeRow) end_drag(velocity_x <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;SwipeRow</code>: end drag.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">$&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>velocity_x</code> <span class="type">f64</span></dt><dd>velocity_x (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--SwipeRow-close">
+<h2><code>($&amp;SwipeRow) close</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr <span class="syn-borrow">$&amp;</span>SwipeRow) close()</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;SwipeRow</code>: close the resource.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">$&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="-SwipeRow-left_reveal_ratio">
+<h2><code>(&amp;SwipeRow) left_reveal_ratio</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr &amp;SwipeRow) left_reveal_ratio() <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;SwipeRow</code>: left reveal ratio.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="-SwipeRow-right_reveal_ratio">
+<h2><code>(&amp;SwipeRow) right_reveal_ratio</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (sr &amp;SwipeRow) right_reveal_ratio() <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;SwipeRow</code>: right reveal ratio.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>sr</code> <span class="type">&amp;SwipeRow</span></dt><dd>The <code>SwipeRow</code> instance used by this call (borrow).</dd>
 </dl>
 <h3>Returns</h3>
 <p>f64 — a value of this type</p>

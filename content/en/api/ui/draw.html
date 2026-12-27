@@ -1,10 +1,10 @@
 <!--title: #ui/draw-->
 <p class="crumb">API</p>
 <h1><code>#ui/draw</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#ui/draw</code></p>
-<p class="meta">counts: 109 functions, 253 methods, 23 types, 50 constants, 0 method sets</p>
+<p class="meta">counts: 137 functions, 277 methods, 29 types, 128 constants, 0 method sets</p>
 <p>Explicit Context / Frame drawing with paths, gradients, text, images, DisplayList, Surface and caching. Panning is disabled by default; set_pan_enabled(1) enables the camera. Frame.scale uses factors; package-level scale uses percentages. Balance push / pop and retain resources until present / freeze / snapshot accepts the recording.</p>
 <p><a href="/docs/ui#frames">Usage and lifetimes</a></p>
 <p>Release examples (complete projects and source downloads): <a href="#example-67aebd720ed3"><code>draw_gallery</code></a></p>
@@ -5024,6 +5024,244 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="const-OP_CLIP_ROUND_RECT">
+<h2><code>const OP_CLIP_ROUND_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_CLIP_ROUND_RECT = 26</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_CLIP_ROUND_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_CLIP_PATH">
+<h2><code>const OP_CLIP_PATH</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_CLIP_PATH = 27</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_CLIP_PATH</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_SET_ALPHA">
+<h2><code>const OP_SET_ALPHA</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_SET_ALPHA = 28</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_SET_ALPHA</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_SET_BLEND">
+<h2><code>const OP_SET_BLEND</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_SET_BLEND = 29</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_SET_BLEND</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_SHADOW">
+<h2><code>const OP_SHADOW</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_SHADOW = 30</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_SHADOW</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_FILL_ROUND_RECT">
+<h2><code>const OP_FILL_ROUND_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_FILL_ROUND_RECT = 31</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_FILL_ROUND_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_STROKE_ROUND_RECT">
+<h2><code>const OP_STROKE_ROUND_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_STROKE_ROUND_RECT = 32</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_STROKE_ROUND_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_LINEAR_GRADIENT_RECT">
+<h2><code>const OP_LINEAR_GRADIENT_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_LINEAR_GRADIENT_RECT = 33</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_LINEAR_GRADIENT_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_RADIAL_GRADIENT_RECT">
+<h2><code>const OP_RADIAL_GRADIENT_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_RADIAL_GRADIENT_RECT = 34</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_RADIAL_GRADIENT_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-OP_BLUR_RECT">
+<h2><code>const OP_BLUR_RECT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_BLUR_RECT = 35</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>OP_BLUR_RECT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="--Frame-clip_round_rect">
+<h2><code>($&amp;Frame) clip_round_rect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) clip_round_rect(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Clips subsequent commands to a rounded rectangle in the current CTM. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-clip_path">
+<h2><code>($&amp;Frame) clip_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) clip_path(path &amp;Path, rule <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Clips subsequent commands to an arbitrary vector Path (FILL_NONZERO or FILL_EVENODD). Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>path</code> <span class="type">&amp;Path</span></dt><dd>filesystem path (read-only borrow; caller keeps the original; type &amp;Path)</dd>
+<dt><code>rule</code> <span class="type">int</span></dt><dd>rule (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-set_alpha">
+<h2><code>($&amp;Frame) set_alpha</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) set_alpha(alpha <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Sets the current opacity multiplier (0.0..1.0), saved and restored by push/pop. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>alpha</code> <span class="type">f64</span></dt><dd>alpha (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-set_blend_mode">
+<h2><code>($&amp;Frame) set_blend_mode</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) set_blend_mode(mode <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Sets the active Porter-Duff / separable blend mode (BLEND_SOURCE_OVER..BLEND_XOR). Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>mode</code> <span class="type">int</span></dt><dd>mode (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-set_shadow">
+<h2><code>($&amp;Frame) set_shadow</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) set_shadow(offset_x <span class="syn-type">f64</span>, offset_y <span class="syn-type">f64</span>, blur <span class="syn-type">f64</span>, color Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Configures a drop shadow (blur 0..256), saved and restored by push/pop. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>offset_x</code> <span class="type">f64</span></dt><dd>offset_x (f64)</dd>
+<dt><code>offset_y</code> <span class="type">f64</span></dt><dd>offset_y (f64)</dd>
+<dt><code>blur</code> <span class="type">f64</span></dt><dd>blur (f64)</dd>
+<dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-clear_shadow">
+<h2><code>($&amp;Frame) clear_shadow</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) clear_shadow() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Disables the current drop shadow state. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-fill_round_rect_native">
+<h2><code>($&amp;Frame) fill_round_rect_native</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) fill_round_rect_native(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>, color Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Emits a native filled rounded-rectangle record without tessellating curves. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+<dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-stroke_round_rect_native">
+<h2><code>($&amp;Frame) stroke_round_rect_native</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) stroke_round_rect_native(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>, color Color, width <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Emits a native stroked rounded-rectangle record without tessellating curves. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+<dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
+<dt><code>width</code> <span class="type">f64</span></dt><dd>width (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-fill_linear_gradient_rect">
+<h2><code>($&amp;Frame) fill_linear_gradient_rect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) fill_linear_gradient_rect(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>, paint &amp;Gradient) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Emits a native linear gradient clipped to a rounded rectangle. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+<dt><code>paint</code> <span class="type">&amp;Gradient</span></dt><dd>paint (read-only borrow; caller keeps the original; type &amp;Gradient)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-fill_radial_gradient_rect">
+<h2><code>($&amp;Frame) fill_radial_gradient_rect</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) fill_radial_gradient_rect(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>, r0 <span class="syn-type">f64</span>, paint &amp;Gradient) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Emits a native radial gradient clipped to a rounded rectangle. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+<dt><code>r0</code> <span class="type">f64</span></dt><dd>r0 (f64)</dd>
+<dt><code>paint</code> <span class="type">&amp;Gradient</span></dt><dd>paint (read-only borrow; caller keeps the original; type &amp;Gradient)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-fill_backdrop_blur">
+<h2><code>($&amp;Frame) fill_backdrop_blur</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (f <span class="syn-borrow">$&amp;</span>Frame) fill_backdrop_blur(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>, radius <span class="syn-type">f64</span>, sigma <span class="syn-type">f64</span>, tint Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Emits a native frosted backdrop-blur rectangle (sigma 0..64). Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+<dt><code>radius</code> <span class="type">f64</span></dt><dd>radius (f64)</dd>
+<dt><code>sigma</code> <span class="type">f64</span></dt><dd>sigma (f64)</dd>
+<dt><code>tint</code> <span class="type">Color</span></dt><dd>tint (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
 <article class="api-item" id="default_font_stack">
 <h2><code>default_font_stack</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> default_font_stack() font.FontStack</code></pre></div>
@@ -5101,6 +5339,57 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <dt><code>frame</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
 <dt><code>ly</code> <span class="type">&amp;font.TextLayout</span></dt><dd>ly (read-only borrow; caller keeps the original; type &amp;font.TextLayout)</dd>
 <dt><code>value</code> <span class="type">&amp;string</span></dt><dd>value (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="glyph_outline_to_path">
+<h2><code>glyph_outline_to_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> glyph_outline_to_path(outline &amp;font.GlyphOutline, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, px_size <span class="syn-type">f64</span>) Path</code></pre></div>
+<h3>Purpose</h3>
+<p>Converts a pure-Xu font.GlyphOutline into a resolution-independent draw.Path at baseline (x, y). Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>outline</code> <span class="type">&amp;font.GlyphOutline</span></dt><dd>outline (read-only borrow; caller keeps the original; type &amp;font.GlyphOutline)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Path — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-draw_font_glyph">
+<h2><code>($&amp;Frame) draw_font_glyph</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (frame <span class="syn-borrow">$&amp;</span>Frame) draw_font_glyph(face &amp;font.FontFace, glyph_id <span class="syn-type">int</span>, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, px_size <span class="syn-type">f64</span>, palette_index <span class="syn-type">int</span>, fg Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Renders a single glyph (including COLR v0 / CPAL v0 multi-layer color glyphs) as vector paths. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>face</code> <span class="type">&amp;font.FontFace</span></dt><dd>face (read-only borrow; caller keeps the original; type &amp;font.FontFace)</dd>
+<dt><code>glyph_id</code> <span class="type">int</span></dt><dd>glyph_id (int)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>px_size</code> <span class="type">f64</span></dt><dd>px_size (f64)</dd>
+<dt><code>palette_index</code> <span class="type">int</span></dt><dd>palette_index (int)</dd>
+<dt><code>fg</code> <span class="type">Color</span></dt><dd>fg (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-text_font_vector">
+<h2><code>($&amp;Frame) text_font_vector</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (frame <span class="syn-borrow">$&amp;</span>Frame) text_font_vector(stack &amp;font.FontStack, ly &amp;font.TextLayout, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, color Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Renders a shaped pure-Xu font.TextLayout as resolution-independent vector paths (BiDi, Arabic, CFF, COLR/CPAL). Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>stack</code> <span class="type">&amp;font.FontStack</span></dt><dd>stack (read-only borrow; caller keeps the original; type &amp;font.FontStack)</dd>
+<dt><code>ly</code> <span class="type">&amp;font.TextLayout</span></dt><dd>ly (read-only borrow; caller keeps the original; type &amp;font.TextLayout)</dd>
 <dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
 <dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
 <dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
@@ -6105,6 +6394,30 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>Gradient — a value of this type</p>
 </article>
+<article class="api-item" id="-Gradient-is_radial">
+<h2><code>(&amp;Gradient) is_radial</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (g &amp;Gradient) is_radial() <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Gradient</code>: whether it is radial.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>g</code> <span class="type">&amp;Gradient</span></dt><dd>The <code>Gradient</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="-Gradient-clone">
+<h2><code>(&amp;Gradient) clone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (g &amp;Gradient) clone() Gradient</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Gradient</code>: copy into a new independent string.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>g</code> <span class="type">&amp;Gradient</span></dt><dd>The <code>Gradient</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>Gradient — a value of this type</p>
+</article>
 <article class="api-item" id="-Context-gradient">
 <h2><code>(&amp;Context) gradient</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (context &amp;Context) gradient(width <span class="syn-type">f64</span>, height <span class="syn-type">f64</span>, scale <span class="syn-type">f64</span>, paint &amp;Gradient) Surface</code></pre></div>
@@ -6120,6 +6433,452 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </dl>
 <h3>Returns</h3>
 <p>Surface — a value of this type</p>
+</article>
+<article class="api-item" id="const-ICON_SEARCH">
+<h2><code>const ICON_SEARCH</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SEARCH = 0</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SEARCH</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CLOSE">
+<h2><code>const ICON_CLOSE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CLOSE = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CLOSE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CHECK">
+<h2><code>const ICON_CHECK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CHECK = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CHECK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CHEVRON_RIGHT">
+<h2><code>const ICON_CHEVRON_RIGHT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CHEVRON_RIGHT = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CHEVRON_RIGHT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CHEVRON_DOWN">
+<h2><code>const ICON_CHEVRON_DOWN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CHEVRON_DOWN = 4</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CHEVRON_DOWN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CHEVRON_LEFT">
+<h2><code>const ICON_CHEVRON_LEFT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CHEVRON_LEFT = 5</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CHEVRON_LEFT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CHEVRON_UP">
+<h2><code>const ICON_CHEVRON_UP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CHEVRON_UP = 6</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CHEVRON_UP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_PLUS">
+<h2><code>const ICON_PLUS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_PLUS = 7</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_PLUS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MINUS">
+<h2><code>const ICON_MINUS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MINUS = 8</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MINUS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_EDIT">
+<h2><code>const ICON_EDIT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_EDIT = 9</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_EDIT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_TRASH">
+<h2><code>const ICON_TRASH</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_TRASH = 10</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_TRASH</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_COPY">
+<h2><code>const ICON_COPY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_COPY = 11</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_COPY</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_FOLDER">
+<h2><code>const ICON_FOLDER</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_FOLDER = 12</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_FOLDER</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_FILE">
+<h2><code>const ICON_FILE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_FILE = 13</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_FILE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_SETTINGS">
+<h2><code>const ICON_SETTINGS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SETTINGS = 14</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SETTINGS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_HOME">
+<h2><code>const ICON_HOME</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_HOME = 15</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_HOME</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MENU">
+<h2><code>const ICON_MENU</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MENU = 16</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MENU</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_BELL">
+<h2><code>const ICON_BELL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_BELL = 17</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_BELL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_INFO">
+<h2><code>const ICON_INFO</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_INFO = 18</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_INFO</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_WARNING">
+<h2><code>const ICON_WARNING</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_WARNING = 19</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_WARNING</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_ERROR">
+<h2><code>const ICON_ERROR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_ERROR = 20</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_ERROR</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_SUN">
+<h2><code>const ICON_SUN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SUN = 21</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SUN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MOON">
+<h2><code>const ICON_MOON</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MOON = 22</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MOON</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_LOCK">
+<h2><code>const ICON_LOCK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_LOCK = 23</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_LOCK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_EYE">
+<h2><code>const ICON_EYE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_EYE = 24</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_EYE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_REFRESH">
+<h2><code>const ICON_REFRESH</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_REFRESH = 25</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_REFRESH</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_DOWNLOAD">
+<h2><code>const ICON_DOWNLOAD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_DOWNLOAD = 26</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_DOWNLOAD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_UPLOAD">
+<h2><code>const ICON_UPLOAD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_UPLOAD = 27</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_UPLOAD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_FILTER">
+<h2><code>const ICON_FILTER</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_FILTER = 28</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_FILTER</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_SORT">
+<h2><code>const ICON_SORT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SORT = 29</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SORT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_STAR">
+<h2><code>const ICON_STAR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_STAR = 30</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_STAR</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_USER">
+<h2><code>const ICON_USER</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_USER = 31</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_USER</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_PLAY">
+<h2><code>const ICON_PLAY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_PLAY = 32</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_PLAY</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_PAUSE">
+<h2><code>const ICON_PAUSE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_PAUSE = 33</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_PAUSE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_STOP">
+<h2><code>const ICON_STOP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_STOP = 34</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_STOP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_VOLUME">
+<h2><code>const ICON_VOLUME</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_VOLUME = 35</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_VOLUME</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_VOLUME_MUTE">
+<h2><code>const ICON_VOLUME_MUTE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_VOLUME_MUTE = 36</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_VOLUME_MUTE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_ARROW_LEFT">
+<h2><code>const ICON_ARROW_LEFT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_ARROW_LEFT = 37</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_ARROW_LEFT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_ARROW_RIGHT">
+<h2><code>const ICON_ARROW_RIGHT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_ARROW_RIGHT = 38</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_ARROW_RIGHT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_ARROW_UP">
+<h2><code>const ICON_ARROW_UP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_ARROW_UP = 39</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_ARROW_UP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_ARROW_DOWN">
+<h2><code>const ICON_ARROW_DOWN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_ARROW_DOWN = 40</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_ARROW_DOWN</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_EXTERNAL_LINK">
+<h2><code>const ICON_EXTERNAL_LINK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_EXTERNAL_LINK = 41</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_EXTERNAL_LINK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MAIL">
+<h2><code>const ICON_MAIL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MAIL = 42</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MAIL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MESSAGE">
+<h2><code>const ICON_MESSAGE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MESSAGE = 43</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MESSAGE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_SHARE">
+<h2><code>const ICON_SHARE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SHARE = 44</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SHARE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_LINK">
+<h2><code>const ICON_LINK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_LINK = 45</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_LINK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_HEART">
+<h2><code>const ICON_HEART</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_HEART = 46</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_HEART</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_BOOKMARK">
+<h2><code>const ICON_BOOKMARK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_BOOKMARK = 47</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_BOOKMARK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CALENDAR">
+<h2><code>const ICON_CALENDAR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CALENDAR = 48</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CALENDAR</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CLOCK">
+<h2><code>const ICON_CLOCK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CLOCK = 49</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CLOCK</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CODE">
+<h2><code>const ICON_CODE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CODE = 50</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CODE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_TERMINAL">
+<h2><code>const ICON_TERMINAL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_TERMINAL = 51</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_TERMINAL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_DATABASE">
+<h2><code>const ICON_DATABASE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_DATABASE = 52</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_DATABASE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_CLOUD">
+<h2><code>const ICON_CLOUD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_CLOUD = 53</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_CLOUD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_PAPERCLIP">
+<h2><code>const ICON_PAPERCLIP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_PAPERCLIP = 54</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_PAPERCLIP</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_IMAGE">
+<h2><code>const ICON_IMAGE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_IMAGE = 55</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_IMAGE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_TAG">
+<h2><code>const ICON_TAG</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_TAG = 56</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_TAG</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_GLOBE">
+<h2><code>const ICON_GLOBE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_GLOBE = 57</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_GLOBE</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_SHIELD">
+<h2><code>const ICON_SHIELD</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_SHIELD = 58</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_SHIELD</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_KEY">
+<h2><code>const ICON_KEY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_KEY = 59</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_KEY</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_LAYERS">
+<h2><code>const ICON_LAYERS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_LAYERS = 60</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_LAYERS</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_GRID">
+<h2><code>const ICON_GRID</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_GRID = 61</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_GRID</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_LIST">
+<h2><code>const ICON_LIST</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_LIST = 62</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_LIST</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_MORE_HORIZONTAL">
+<h2><code>const ICON_MORE_HORIZONTAL</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_MORE_HORIZONTAL = 63</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_MORE_HORIZONTAL</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-ICON_COUNT">
+<h2><code>const ICON_COUNT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ICON_COUNT = 64</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>ICON_COUNT</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="icon_svg_data">
+<h2><code>icon_svg_data</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> icon_svg_data(icon_id <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Icon svg data.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>icon_id</code> <span class="type">int</span></dt><dd>icon_id (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="icon_by_name">
+<h2><code>icon_by_name</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> icon_by_name(name &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Icon by name.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>name</code> <span class="type">&amp;string</span></dt><dd>name (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="icon_path">
+<h2><code>icon_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> icon_path(icon_id <span class="syn-type">int</span>, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, size <span class="syn-type">f64</span>) Path</code></pre></div>
+<h3>Purpose</h3>
+<p>Icon path. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>icon_id</code> <span class="type">int</span></dt><dd>icon_id (int)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>size</code> <span class="type">f64</span></dt><dd>size (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Path — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-draw_icon">
+<h2><code>($&amp;Frame) draw_icon</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (frame <span class="syn-borrow">$&amp;</span>Frame) draw_icon(icon_id <span class="syn-type">int</span>, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, size <span class="syn-type">f64</span>, color Color) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Frame</code>: draw icon. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>icon_id</code> <span class="type">int</span></dt><dd>icon_id (int)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>size</code> <span class="type">f64</span></dt><dd>size (f64)</dd>
+<dt><code>color</code> <span class="type">Color</span></dt><dd>color (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
 </article>
 <article class="api-item" id="const-SAMPLER_NEAREST">
 <h2><code>const SAMPLER_NEAREST</code></h2>
@@ -6740,6 +7499,175 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </dl>
 <h3>Returns</h3>
 <p>ImageRect — a value of this type</p>
+</article>
+<article class="api-item" id="const-CVD_PROTANOPIA">
+<h2><code>const CVD_PROTANOPIA</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CVD_PROTANOPIA = 1</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CVD_PROTANOPIA</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CVD_DEUTERANOPIA">
+<h2><code>const CVD_DEUTERANOPIA</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CVD_DEUTERANOPIA = 2</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CVD_DEUTERANOPIA</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="const-CVD_TRITANOPIA">
+<h2><code>const CVD_TRITANOPIA</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> CVD_TRITANOPIA = 3</code></pre></div>
+<h3>Purpose</h3>
+<p>Constant <code>CVD_TRITANOPIA</code>, defining protocol or algorithm parameters.</p>
+</article>
+<article class="api-item" id="struct-OkLab">
+<h2><code>struct OkLab</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OkLab {
+    <span class="syn-kw">pub</span> l <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> a <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> b <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> alpha <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating l, a, b, alpha.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>l</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>a</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>b</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>alpha</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-OkLch">
+<h2><code>struct OkLch</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> OkLch {
+    <span class="syn-kw">pub</span> l <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> c <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> h <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> alpha <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating l, c, h, alpha.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>l</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>c</code> <span class="type">f64</span></dt><dd>byte or character code</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle</dd>
+<dt><code>alpha</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="color_to_oklab">
+<h2><code>color_to_oklab</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> color_to_oklab(c Color) OkLab</code></pre></div>
+<h3>Purpose</h3>
+<p>Converts an sRGB Color to Björn Ottosson&#x27;s perceptual OKLab space.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">Color</span></dt><dd>byte or character code (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>OkLab — a value of this type</p>
+</article>
+<article class="api-item" id="oklab_to_color">
+<h2><code>oklab_to_color</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> oklab_to_color(lab &amp;OkLab) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Converts OKLab back to sRGB Color with chroma-preserving gamut bisection.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>lab</code> <span class="type">&amp;OkLab</span></dt><dd>lab (read-only borrow; caller keeps the original; type &amp;OkLab)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
+</article>
+<article class="api-item" id="color_to_oklch">
+<h2><code>color_to_oklch</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> color_to_oklch(c Color) OkLch</code></pre></div>
+<h3>Purpose</h3>
+<p>Color to oklch.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">Color</span></dt><dd>byte or character code (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>OkLch — a value of this type</p>
+</article>
+<article class="api-item" id="oklch_to_color">
+<h2><code>oklch_to_color</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> oklch_to_color(lch &amp;OkLch) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Oklch to color.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>lch</code> <span class="type">&amp;OkLch</span></dt><dd>lch (read-only borrow; caller keeps the original; type &amp;OkLch)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
+</article>
+<article class="api-item" id="lerp_oklab">
+<h2><code>lerp_oklab</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> lerp_oklab(a Color, b Color, t <span class="syn-type">f64</span>) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Lerp oklab.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>a</code> <span class="type">Color</span></dt><dd>value (Color)</dd>
+<dt><code>b</code> <span class="type">Color</span></dt><dd>b (Color)</dd>
+<dt><code>t</code> <span class="type">f64</span></dt><dd>t (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
+</article>
+<article class="api-item" id="lerp_oklch">
+<h2><code>lerp_oklch</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> lerp_oklch(a Color, b Color, t <span class="syn-type">f64</span>) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Lerp oklch.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>a</code> <span class="type">Color</span></dt><dd>value (Color)</dd>
+<dt><code>b</code> <span class="type">Color</span></dt><dd>b (Color)</dd>
+<dt><code>t</code> <span class="type">f64</span></dt><dd>t (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
+</article>
+<article class="api-item" id="perceptual_distance">
+<h2><code>perceptual_distance</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> perceptual_distance(a Color, b Color) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Perceptual distance.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>a</code> <span class="type">Color</span></dt><dd>value (Color)</dd>
+<dt><code>b</code> <span class="type">Color</span></dt><dd>b (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="tonal_palette">
+<h2><code>tonal_palette</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> tonal_palette(seed Color) []Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Generates an 11-step perceptual tonal ramp (50..950) from a seed color.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>seed</code> <span class="type">Color</span></dt><dd>random seed (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]Color — slice result</p>
+</article>
+<article class="api-item" id="simulate_cvd">
+<h2><code>simulate_cvd</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> simulate_cvd(c Color, kind <span class="syn-type">int</span>, severity <span class="syn-type">f64</span>) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Simulates color-vision deficiency in linear sRGB using Machado et al. (2009) matrices.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">Color</span></dt><dd>byte or character code (Color)</dd>
+<dt><code>kind</code> <span class="type">int</span></dt><dd>kind tag (int)</dd>
+<dt><code>severity</code> <span class="type">f64</span></dt><dd>severity (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
 </article>
 <article class="api-item" id="const-PALETTE_VIRIDIS">
 <h2><code>const PALETTE_VIRIDIS</code></h2>
@@ -9119,6 +10047,122 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="struct-RasterBuffer">
+<h2><code>struct RasterBuffer</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> RasterBuffer {
+    <span class="syn-kw">pub</span> width <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> height <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> pixels []<span class="syn-type">u8</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating width, height, pixels.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>pixels</code> <span class="type">[]u8</span></dt><dd>field ([]u8)</dd>
+</dl>
+</article>
+<article class="api-item" id="new_raster_buffer">
+<h2><code>new_raster_buffer</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> new_raster_buffer(width <span class="syn-type">int</span>, height <span class="syn-type">int</span>, bg Color) RasterBuffer</code></pre></div>
+<h3>Purpose</h3>
+<p>Construct raster buffer. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>width</code> <span class="type">int</span></dt><dd>width (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>height (int)</dd>
+<dt><code>bg</code> <span class="type">Color</span></dt><dd>bg (Color)</dd>
+</dl>
+<h3>Returns</h3>
+<p>RasterBuffer — a value of this type</p>
+</article>
+<article class="api-item" id="-RasterBuffer-pixel_at">
+<h2><code>(&amp;RasterBuffer) pixel_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (rb &amp;RasterBuffer) pixel_at(x <span class="syn-type">int</span>, y <span class="syn-type">int</span>) Color</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;RasterBuffer</code>: pixel at.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>rb</code> <span class="type">&amp;RasterBuffer</span></dt><dd>The <code>RasterBuffer</code> instance used by this call (borrow).</dd>
+<dt><code>x</code> <span class="type">int</span></dt><dd>value (int)</dd>
+<dt><code>y</code> <span class="type">int</span></dt><dd>value (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Color — a value of this type</p>
+</article>
+<article class="api-item" id="-RasterBuffer-to_png">
+<h2><code>(&amp;RasterBuffer) to_png</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (rb &amp;RasterBuffer) to_png() <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;RasterBuffer</code>: convert to png. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>rb</code> <span class="type">&amp;RasterBuffer</span></dt><dd>The <code>RasterBuffer</code> instance used by this call (borrow).</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="raster_diff_ratio">
+<h2><code>raster_diff_ratio</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> raster_diff_ratio(a &amp;RasterBuffer, b &amp;RasterBuffer, channel_tol <span class="syn-type">int</span>) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Raster diff ratio.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>a</code> <span class="type">&amp;RasterBuffer</span></dt><dd>value (read-only borrow; caller keeps the original; type &amp;RasterBuffer)</dd>
+<dt><code>b</code> <span class="type">&amp;RasterBuffer</span></dt><dd>b (read-only borrow; caller keeps the original; type &amp;RasterBuffer)</dd>
+<dt><code>channel_tol</code> <span class="type">int</span></dt><dd>channel_tol (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="--RasterBuffer-blit_scaled">
+<h2><code>($&amp;RasterBuffer) blit_scaled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (dst <span class="syn-borrow">$&amp;</span>RasterBuffer) blit_scaled(src &amp;RasterBuffer, dst_x <span class="syn-type">int</span>, dst_y <span class="syn-type">int</span>, dst_w <span class="syn-type">int</span>, dst_h <span class="syn-type">int</span>, alpha <span class="syn-type">f64</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Bilinearly scaled RGBA blit from src onto dst with alpha in [0, 1].</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;RasterBuffer</span></dt><dd>The <code>RasterBuffer</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>src</code> <span class="type">&amp;RasterBuffer</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;RasterBuffer)</dd>
+<dt><code>dst_x</code> <span class="type">int</span></dt><dd>dst_x (int)</dd>
+<dt><code>dst_y</code> <span class="type">int</span></dt><dd>dst_y (int)</dd>
+<dt><code>dst_w</code> <span class="type">int</span></dt><dd>dst_w (int)</dd>
+<dt><code>dst_h</code> <span class="type">int</span></dt><dd>dst_h (int)</dd>
+<dt><code>alpha</code> <span class="type">f64</span></dt><dd>alpha (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="rasterize_xdf">
+<h2><code>rasterize_xdf</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rasterize_xdf(xdf &amp;<span class="syn-type">string</span>, width <span class="syn-type">int</span>, height <span class="syn-type">int</span>) RasterBuffer</code></pre></div>
+<h3>Purpose</h3>
+<p>Rasterizes an XDF1 binary draw frame into an RGBA RasterBuffer entirely in pure Xu. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>xdf</code> <span class="type">&amp;string</span></dt><dd>xdf (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>width</code> <span class="type">int</span></dt><dd>width (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>height (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>RasterBuffer — a value of this type</p>
+</article>
+<article class="api-item" id="xdf_to_png">
+<h2><code>xdf_to_png</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xdf_to_png(xdf &amp;<span class="syn-type">string</span>, width <span class="syn-type">int</span>, height <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Xdf to png. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>xdf</code> <span class="type">&amp;string</span></dt><dd>xdf (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>width</code> <span class="type">int</span></dt><dd>width (int)</dd>
+<dt><code>height</code> <span class="type">int</span></dt><dd>height (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
 <article class="api-item" id="struct-Surface">
 <h2><code>struct Surface</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> Surface {
@@ -9206,6 +10250,160 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </dl>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
+</article>
+<article class="api-item" id="xdf_to_svg">
+<h2><code>xdf_to_svg</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xdf_to_svg(xdf &amp;<span class="syn-type">string</span>, width <span class="syn-type">f64</span>, height <span class="syn-type">f64</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Converts an XDF1 binary draw frame into a standalone SVG 1.1 document string. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>xdf</code> <span class="type">&amp;string</span></dt><dd>xdf (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>width</code> <span class="type">f64</span></dt><dd>width (f64)</dd>
+<dt><code>height</code> <span class="type">f64</span></dt><dd>height (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="struct-VectorLayer">
+<h2><code>struct VectorLayer</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> VectorLayer {
+    <span class="syn-kw">pub</span> d <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> fill Color
+    <span class="syn-kw">pub</span> stroke Color
+    <span class="syn-kw">pub</span> stroke_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> fill_rule <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> has_fill <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> has_stroke <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating d, fill, stroke, stroke_width, fill_rule.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>d</code> <span class="type">string</span></dt><dd>field (string)</dd>
+<dt><code>fill</code> <span class="type">Color</span></dt><dd>field (Color)</dd>
+<dt><code>stroke</code> <span class="type">Color</span></dt><dd>field (Color)</dd>
+<dt><code>stroke_width</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>fill_rule</code> <span class="type">int</span></dt><dd>field (int)</dd>
+<dt><code>has_fill</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+<dt><code>has_stroke</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-VectorGraphic">
+<h2><code>struct VectorGraphic</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> VectorGraphic {
+    <span class="syn-kw">pub</span> viewbox_w <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> viewbox_h <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> layers []VectorLayer
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating viewbox_w, viewbox_h, layers.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>viewbox_w</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>viewbox_h</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>layers</code> <span class="type">[]VectorLayer</span></dt><dd>field ([]VectorLayer)</dd>
+</dl>
+</article>
+<article class="api-item" id="vector_graphic">
+<h2><code>vector_graphic</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> vector_graphic(viewbox_w <span class="syn-type">f64</span>, viewbox_h <span class="syn-type">f64</span>) VectorGraphic</code></pre></div>
+<h3>Purpose</h3>
+<p>Vector graphic.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>viewbox_w</code> <span class="type">f64</span></dt><dd>viewbox_w (f64)</dd>
+<dt><code>viewbox_h</code> <span class="type">f64</span></dt><dd>viewbox_h (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>VectorGraphic — a value of this type</p>
+</article>
+<article class="api-item" id="--VectorGraphic-add_fill_path">
+<h2><code>($&amp;VectorGraphic) add_fill_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (g <span class="syn-borrow">$&amp;</span>VectorGraphic) add_fill_path(d <span class="syn-type">string</span>, fill Color, rule <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;VectorGraphic</code>: add fill path. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>g</code> <span class="type">$&amp;VectorGraphic</span></dt><dd>The <code>VectorGraphic</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>d</code> <span class="type">string</span></dt><dd>d (string)</dd>
+<dt><code>fill</code> <span class="type">Color</span></dt><dd>fill (Color)</dd>
+<dt><code>rule</code> <span class="type">int</span></dt><dd>rule (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="--VectorGraphic-add_stroke_path">
+<h2><code>($&amp;VectorGraphic) add_stroke_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (g <span class="syn-borrow">$&amp;</span>VectorGraphic) add_stroke_path(d <span class="syn-type">string</span>, stroke Color, stroke_width <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;VectorGraphic</code>: add stroke path. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>g</code> <span class="type">$&amp;VectorGraphic</span></dt><dd>The <code>VectorGraphic</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>d</code> <span class="type">string</span></dt><dd>d (string)</dd>
+<dt><code>stroke</code> <span class="type">Color</span></dt><dd>stroke (Color)</dd>
+<dt><code>stroke_width</code> <span class="type">f64</span></dt><dd>stroke_width (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="parse_simple_svg">
+<h2><code>parse_simple_svg</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_simple_svg(svg_xml &amp;<span class="syn-type">string</span>) VectorGraphic</code></pre></div>
+<h3>Purpose</h3>
+<p>Parses a simple multi-element SVG document (&lt;svg&gt;, &lt;path&gt;, &lt;rect&gt;, &lt;circle&gt;, &lt;line&gt;).</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>svg_xml</code> <span class="type">&amp;string</span></dt><dd>svg_xml (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>VectorGraphic — a value of this type</p>
+</article>
+<article class="api-item" id="--Frame-draw_vector_graphic">
+<h2><code>($&amp;Frame) draw_vector_graphic</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (frame <span class="syn-borrow">$&amp;</span>Frame) draw_vector_graphic(g &amp;VectorGraphic, x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>, w <span class="syn-type">f64</span>, h <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Frame</code>: draw vector graphic. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;Frame</span></dt><dd>The <code>Frame</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>g</code> <span class="type">&amp;VectorGraphic</span></dt><dd>g (read-only borrow; caller keeps the original; type &amp;VectorGraphic)</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value (f64)</dd>
+<dt><code>w</code> <span class="type">f64</span></dt><dd>writer or width (f64)</dd>
+<dt><code>h</code> <span class="type">f64</span></dt><dd>height or handle (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="parse_svg_path_transformed">
+<h2><code>parse_svg_path_transformed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_svg_path_transformed(d &amp;<span class="syn-type">string</span>, ox <span class="syn-type">f64</span>, oy <span class="syn-type">f64</span>, sx <span class="syn-type">f64</span>, sy <span class="syn-type">f64</span>) Path</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as svg path transformed. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>d</code> <span class="type">&amp;string</span></dt><dd>d (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>ox</code> <span class="type">f64</span></dt><dd>ox (f64)</dd>
+<dt><code>oy</code> <span class="type">f64</span></dt><dd>oy (f64)</dd>
+<dt><code>sx</code> <span class="type">f64</span></dt><dd>sx (f64)</dd>
+<dt><code>sy</code> <span class="type">f64</span></dt><dd>sy (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Path — a value of this type</p>
+</article>
+<article class="api-item" id="parse_svg_path">
+<h2><code>parse_svg_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_svg_path(d &amp;<span class="syn-type">string</span>) Path</code></pre></div>
+<h3>Purpose</h3>
+<p>Parse as svg path. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>d</code> <span class="type">&amp;string</span></dt><dd>d (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Path — a value of this type</p>
 </article>
 <article class="api-item" id="const-TEXT_LEFT">
 <h2><code>const TEXT_LEFT</code></h2>
@@ -9660,4 +10858,127 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </dl>
 <h3>Returns</h3>
 <p>ui.TextInput — a value of this type</p>
+</article>
+<article class="api-item" id="struct-PathSample">
+<h2><code>struct PathSample</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> PathSample {
+    <span class="syn-kw">pub</span> x <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> y <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> tx <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> ty <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> angle_rad <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> distance <span class="syn-type">f64</span>
+}</code></pre></div>
+<h3>Purpose</h3>
+<p>Structure encapsulating x, y, tx, ty, angle_rad.</p>
+<h3>Public fields</h3>
+<dl class="api-params">
+<dt><code>x</code> <span class="type">f64</span></dt><dd>value</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>value</dd>
+<dt><code>tx</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>ty</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>angle_rad</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+<dt><code>distance</code> <span class="type">f64</span></dt><dd>field (f64)</dd>
+</dl>
+</article>
+<article class="api-item" id="polyline_length">
+<h2><code>polyline_length</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> polyline_length(points &amp;[]PathPoint) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Polyline length.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="polyline_sample_at">
+<h2><code>polyline_sample_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> polyline_sample_at(points &amp;[]PathPoint, frac <span class="syn-type">f64</span>) PathSample</code></pre></div>
+<h3>Purpose</h3>
+<p>Samples a polyline at normalized arc-length fraction <code>frac</code> in [0, 1].</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+<dt><code>frac</code> <span class="type">f64</span></dt><dd>frac (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>PathSample — a value of this type</p>
+</article>
+<article class="api-item" id="-Path-arc_length">
+<h2><code>(&amp;Path) arc_length</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (path &amp;Path) arc_length(tolerance <span class="syn-type">f64</span>) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Path</code>: arc length.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>path</code> <span class="type">&amp;Path</span></dt><dd>The <code>Path</code> instance used by this call (borrow).</dd>
+<dt><code>tolerance</code> <span class="type">f64</span></dt><dd>tolerance (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="-Path-sample_at">
+<h2><code>(&amp;Path) sample_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (path &amp;Path) sample_at(frac <span class="syn-type">f64</span>, tolerance <span class="syn-type">f64</span>) PathSample</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Path</code>: sample at.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>path</code> <span class="type">&amp;Path</span></dt><dd>The <code>Path</code> instance used by this call (borrow).</dd>
+<dt><code>frac</code> <span class="type">f64</span></dt><dd>frac (f64)</dd>
+<dt><code>tolerance</code> <span class="type">f64</span></dt><dd>tolerance (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>PathSample — a value of this type</p>
+</article>
+<article class="api-item" id="simplify_polyline_rdp">
+<h2><code>simplify_polyline_rdp</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> simplify_polyline_rdp(points &amp;[]PathPoint, epsilon <span class="syn-type">f64</span>) []PathPoint</code></pre></div>
+<h3>Purpose</h3>
+<p>Iterative Ramer-Douglas-Peucker polyline simplification (stack-safe for large strokes).</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+<dt><code>epsilon</code> <span class="type">f64</span></dt><dd>epsilon (f64)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]PathPoint — slice result</p>
+</article>
+<article class="api-item" id="convex_hull">
+<h2><code>convex_hull</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> convex_hull(points &amp;[]PathPoint) []PathPoint</code></pre></div>
+<h3>Purpose</h3>
+<p>Andrew&#x27;s monotone chain 2D convex hull returning CCW vertices without closing duplicate.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]PathPoint — slice result</p>
+</article>
+<article class="api-item" id="polygon_area">
+<h2><code>polygon_area</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> polygon_area(points &amp;[]PathPoint) <span class="syn-type">f64</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Polygon area.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+</dl>
+<h3>Returns</h3>
+<p>f64 — a value of this type</p>
+</article>
+<article class="api-item" id="polygon_centroid">
+<h2><code>polygon_centroid</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> polygon_centroid(points &amp;[]PathPoint) PathPoint</code></pre></div>
+<h3>Purpose</h3>
+<p>Polygon centroid.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>points</code> <span class="type">&amp;[]PathPoint</span></dt><dd>points (read-only borrow; caller keeps the original; type &amp;[]PathPoint)</dd>
+</dl>
+<h3>Returns</h3>
+<p>PathPoint — a value of this type</p>
 </article>

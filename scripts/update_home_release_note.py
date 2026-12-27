@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Point the homepage release note at the Xu 0.20.28 release.
+"""Point the homepage release note at the Xu 0.21.0 release.
 
 Run after importing the Actions benchmark run so the bench count matches
 www/benchmarks.json.
@@ -10,20 +10,20 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREV = '/blog/xu-0-20-27'
-BLOG = '/blog/xu-0-20-28'
+PREV = '/blog/xu-0-20-28'
+BLOG = '/blog/xu-0-21-0'
 
 LEAD = {
-    'en': ('ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> with three rounds of general compile-speed, memory, size, and codegen optimizations (<code>-17.15%</code> compile wall, <code>-15.52%</code> peak footprint, <code>-1.01%</code> to <code>-3.13%</code> binary size geomean across six platforms), native PE32+ DWARF v4 (<code>-g</code>), unreachable-<code>MI_ADDR</code> tail-call safety, and 15 compiler monolith splits'),
-    'zh': ('在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> 中落地三轮通用编译速度/内存/体积/代码生成优化（编译墙钟 <code>-17.15%</code>、峰值内存 <code>-15.52%</code>、六平台产物体积几何均值 <code>-1.01% ~ -3.13%</code>）、原生 PE32+ DWARF v4（<code>-g</code>）、不可达 <code>MI_ADDR</code> 尾调用修复及 15 个编译器单体拆分'),
-    'zh-tw': ('於 <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> 落地三輪通用編譯速度/記憶體/體積/程式碼產生優化（編譯牆鐘 <code>-17.15%</code>、峰值記憶體 <code>-15.52%</code>、六平台產物體積幾何均值 <code>-1.01% ~ -3.13%</code>）、原生 PE32+ DWARF v4（<code>-g</code>）、不可達 <code>MI_ADDR</code> 尾呼叫修復與 15 個編譯器單體拆分'),
-    'ja': ('は <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> で 3 ラウンドの汎用最適化（コンパイル時間 <code>-17.15%</code>、ピークメモリ <code>-15.52%</code>、全 6 プラットフォームのバイナリサイズ <code>-1.01% ~ -3.13%</code>）、ネイティブ PE32+ DWARF v4（<code>-g</code>）、到達不能 <code>MI_ADDR</code> 末尾呼び出し修正、15 ファイル分割を提供します'),
-    'ko': ('은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a>에서 3라운드 범용 최적화(컴파일 시간 <code>-17.15%</code>, 피크 메모리 <code>-15.52%</code>, 6개 플랫폼 바이너리 크기 <code>-1.01% ~ -3.13%</code>), 네이티브 PE32+ DWARF v4(<code>-g</code>), 도달 불가 <code>MI_ADDR</code> 꼬리 호출 수정 및 15개 파일 분리를 제공합니다'),
-    'es': ('incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> tres rondas de optimizaciones generales (<code>-17.15%</code> compilación, <code>-15.52%</code> memoria pico, <code>-1.01%</code> a <code>-3.13%</code> tamaño en seis plataformas), PE32+ DWARF v4 nativo (<code>-g</code>), corrección de tail calls con <code>MI_ADDR</code> inalcanzable y 15 divisiones de monolitos'),
-    'fr': ('apporte dans <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> trois cycles d’optimisations générales (<code>-17.15%</code> compilation, <code>-15.52%</code> mémoire pic, <code>-1.01%</code> à <code>-3.13%</code> taille sur six plateformes), PE32+ DWARF v4 natif (<code>-g</code>), correctif tail call sur <code>MI_ADDR</code> inaccessible et 15 découpages de monolithes'),
-    'de': ('bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> drei Runden allgemeiner Optimierungen (<code>-17.15%</code> Kompilierzeit, <code>-15.52%</code> Spitzen-Speicher, <code>-1.01%</code> bis <code>-3.13%</code> Binärgröße auf sechs Plattformen), natives PE32+ DWARF v4 (<code>-g</code>), Tail-Call-Fix für unerreichbares <code>MI_ADDR</code> und 15 Monolith-Splits'),
-    'ru': ('внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> три раунда общих оптимизаций (<code>-17.15%</code> время компиляции, <code>-15.52%</code> пиковая память, <code>-1.01%</code>–<code>-3.13%</code> размер бинарников на шести платформах), нативный PE32+ DWARF v4 (<code>-g</code>), фикс tail call для недостижимого <code>MI_ADDR</code> и 15 разделений монолитов'),
-    'pt-br': ('traz no <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> três rodadas de otimizações gerais (<code>-17.15%</code> compilação, <code>-15.52%</code> memória pico, <code>-1.01%</code> a <code>-3.13%</code> tamanho em seis plataformas), PE32+ DWARF v4 nativo (<code>-g</code>), correção de tail calls com <code>MI_ADDR</code> inalcançável e 15 divisões de monólitos'),
+    'en': ('ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> with a per-M lock-free <code>mcache</code> (<code>12.1×</code> 4-worker box scaling), block-slack reuse (<code>-46.1%</code> append RSS), vectorized limited byte replace (<code>7.6×</code>), Map/borrow/unwind/Mach-O/Win64/headless-stdio fixes, GPU depth-stencil passes, and Android/iOS host backends'),
+    'zh': ('在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> 中落地 per-M 无锁 <code>mcache</code>（4 核分配 <code>12.1×</code>）、空闲尾空间复用（append RSS <code>-46.1%</code>）、向量化有限字节替换（<code>7.6×</code>）、Map/借用/展开/Mach-O/Win64/无头标准流修复、GPU 深度模板通道与 Android/iOS 宿主后端'),
+    'zh-tw': ('於 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> 落地 per-M 無鎖 <code>mcache</code>（4 核分配 <code>12.1×</code>）、空閒尾空間複用（append RSS <code>-46.1%</code>）、向量化有限位元組替換（<code>7.6×</code>）、Map/借用/展開/Mach-O/Win64/無頭標準串流修復、GPU 深度模板通道與 Android/iOS 宿主後端'),
+    'ja': ('は <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> で M ごとのロックフリー <code>mcache</code>（4 コア割り当て <code>12.1×</code>）、ブロック余白再利用（append RSS <code>-46.1%</code>）、ベクトル化制限付きバイト置換（<code>7.6×</code>）、Map/借用/巻き戻し/Mach-O/Win64/ヘッドレス stdio 修正、GPU 深度ステンシル、Android/iOS ホストバックエンドを提供します'),
+    'ko': ('은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a>에서 M별 락프리 <code>mcache</code>(4워커 할당 <code>12.1×</code>), 블록 여유 공간 재사용(append RSS <code>-46.1%</code>), 벡터화 제한 바이트 치환(<code>7.6×</code>), Map/대여/언와인드/Mach-O/Win64/헤드리스 stdio 수정, GPU 뎁스-스텐실 패스 및 Android/iOS 호스트 백엔드를 제공합니다'),
+    'es': ('incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> <code>mcache</code> sin bloqueos por M (<code>12.1×</code> en 4 hilos), reutilización de holgura de bloques (RSS <code>-46.1%</code>), reemplazo vectorizado de bytes (<code>7.6×</code>), correcciones de Map/préstamos/unwind/Mach-O/Win64/stdio, pases depth-stencil GPU y backends Android/iOS'),
+    'fr': ('apporte dans <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> <code>mcache</code> sans verrou par M (<code>12.1×</code> sur 4 workers), réutilisation de la marge des blocs (RSS <code>-46.1%</code>), remplacement vectorisé d’octets (<code>7.6×</code>), correctifs Map/emprunts/unwind/Mach-O/Win64/stdio, passes depth-stencil GPU et backends Android/iOS'),
+    'de': ('bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> sperrfreies per-M <code>mcache</code> (<code>12.1×</code> mit 4 Workern), Block-Slack-Wiederverwendung (RSS <code>-46.1%</code>), vektorisierter Byte-Ersatz (<code>7.6×</code>), Map-/Borrow-/Unwind-/Mach-O-/Win64-/stdio-Fixes, GPU-Depth-Stencil-Pässe und Android/iOS-Backends'),
+    'ru': ('внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> lock-free per-M <code>mcache</code> (<code>12.1×</code> на 4 потоках), повторное использование остатка блоков (RSS <code>-46.1%</code>), векторизованную замену байтов (<code>7.6×</code>), фиксы Map/заимствований/unwind/Mach-O/Win64/stdio, GPU depth-stencil проходы и бэкенды Android/iOS'),
+    'pt-br': ('traz no <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> <code>mcache</code> sem trava por M (<code>12.1×</code> em 4 workers), reuso de folga de blocos (RSS <code>-46.1%</code>), substituição vetorizada de bytes (<code>7.6×</code>), correções de Map/empréstimos/unwind/Mach-O/Win64/stdio, passes depth-stencil GPU e backends Android/iOS'),
 }
 
 TAIL = {
@@ -49,12 +49,12 @@ def main() -> int:
     for lang, lead in LEAD.items():
         path = ROOT / f'content/{lang}/home.html'
         text = path.read_text(encoding='utf-8')
-        marker = '<a href="' + PREV + '">Xu 0.20.27</a>'
+        marker = '<a href="' + PREV + '">Xu 0.20.28</a>'
         if marker not in text:
             print(f'{lang}: previous release paragraph not found; skipped')
             continue
         tail = TAIL[lang].format(benches=args.benches, runs=args.runs)
-        paragraph = f'      <p><a href="{BLOG}">Xu 0.20.28</a> {lead}{tail}</p>\n'
+        paragraph = f'      <p><a href="{BLOG}">Xu 0.21.0</a> {lead}{tail}</p>\n'
         lines = text.splitlines(keepends=True)
         for index, line in enumerate(lines):
             if marker in line:

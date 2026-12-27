@@ -1,10 +1,10 @@
 <!--title: #os-->
 <p class="crumb">API</p>
 <h1><code>#os</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#os</code></p>
-<p class="meta">公开 API: 99 函数, 27 方法, 7 类型, 16 常量, 0 方法集</p>
+<p class="meta">公开 API: 100 函数, 27 方法, 7 类型, 16 常量, 0 方法集</p>
 <p class="lead">进程、文件、环境。hosted 下 File：open/create/read/write/close。getwd 失败返空串。</p>
 <p><a href="#examples">示例代码</a> · <a href="#api-declarations">API 声明</a></p>
 <section class="api-examples" id="examples">
@@ -1450,6 +1450,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>name</code> <span class="type">string</span></dt><dd>名字</dd>
 <dt><code>is_dir</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
 </dl>
+</article>
+<article class="api-item" id="read_dir_nul">
+<h2><code>read_dir_nul</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> read_dir_nul(path &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 read dir nul 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>path</code> <span class="type">&amp;string</span></dt><dd>文件系统路径（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
 </article>
 <article class="api-item" id="entries">
 <h2><code>entries</code></h2>

@@ -558,7 +558,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-20-28">Xu 0.20.28</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.28">0.20.28</a> with three rounds of general compile-speed, memory, size, and codegen optimizations (<code>-17.15%</code> compile wall, <code>-15.52%</code> peak footprint, <code>-1.01%</code> to <code>-3.13%</code> binary size geomean across six platforms), native PE32+ DWARF v4 (<code>-g</code>), unreachable-<code>MI_ADDR</code> tail-call safety, and 15 compiler monolith splits and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
+      <p><a href="/blog/xu-0-21-0">Xu 0.21.0</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">0.21.0</a> with a per-M lock-free <code>mcache</code> (<code>12.1×</code> 4-worker box scaling), block-slack reuse (<code>-46.1%</code> append RSS), vectorized limited byte replace (<code>7.6×</code>), Map/borrow/unwind/Mach-O/Win64/headless-stdio fixes, GPU depth-stencil passes, and Android/iOS host backends and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
     </div>
   </details>
 </section>

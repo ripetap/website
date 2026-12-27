@@ -1,10 +1,10 @@
 <!--title: #os-->
 <p class="crumb">API</p>
 <h1><code>#os</code></h1>
-<!--xu-api-version: 0.20.28-->
+<!--xu-api-version: 0.21.0-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#os</code></p>
-<p class="meta">counts: 99 functions, 27 methods, 7 types, 16 constants, 0 method sets</p>
+<p class="meta">counts: 100 functions, 27 methods, 7 types, 16 constants, 0 method sets</p>
 <p class="lead">Process, files, environment. Hosted File: open/create/read/write/close. getwd returns empty on failure.</p>
 <p><a href="#examples">Examples</a> · <a href="#api-declarations">API declarations</a></p>
 <section class="api-examples" id="examples">
@@ -1450,6 +1450,18 @@ sqlite <span class="syn-import"><span class="hash">#</span>github</span>.com/xul
 <dt><code>name</code> <span class="type">string</span></dt><dd>name</dd>
 <dt><code>is_dir</code> <span class="type">bool</span></dt><dd>field (bool)</dd>
 </dl>
+</article>
+<article class="api-item" id="read_dir_nul">
+<h2><code>read_dir_nul</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> read_dir_nul(path &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Return the directory entries separated and terminated by NUL. Unlike read_dir, this retains embedded newlines without a string per entry. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>path</code> <span class="type">&amp;string</span></dt><dd>filesystem path (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
 </article>
 <article class="api-item" id="entries">
 <h2><code>entries</code></h2>
