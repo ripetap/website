@@ -26,7 +26,7 @@ DEFAULT_XU_MARK = KIT_DIR.parent / 'www/xu_classic.svg'
 
 def detect_versions(repo_root: Path, cfg: dict) -> tuple[str, str]:
     version = str(cfg.get('version', '0.1.0'))
-    xu_sdk = str(cfg.get('xu_sdk', '0.18.6'))
+    xu_sdk = str(cfg.get('xu_sdk', '0.21.1'))
 
     ver_file = repo_root / 'VERSION'
     if ver_file.is_file():
@@ -34,15 +34,17 @@ def detect_versions(repo_root: Path, cfg: dict) -> tuple[str, str]:
         if v:
             version = v
 
-    xu_xun = repo_root / 'xu.xun'
-    if xu_xun.is_file():
-        txt = xu_xun.read_text(encoding='utf-8')
-        m_ver = re.search(r'(?m)^version:\s*(?:!ver\s+)?(\S+)', txt)
-        if m_ver:
-            version = m_ver[1]
-        m_xu = re.search(r'(?m)^xu:\s*(?:!ver\s+)?(\S+)', txt)
-        if m_xu:
-            xu_sdk = m_xu[1]
+    for rel in ('xu.xun', 'xu/xu.xun', 'src/xu.xun'):
+        xu_xun = repo_root / rel
+        if xu_xun.is_file():
+            txt = xu_xun.read_text(encoding='utf-8')
+            m_ver = re.search(r'(?m)^version:\s*(?:!ver\s+)?(\S+)', txt)
+            if m_ver:
+                version = m_ver[1]
+            m_xu = re.search(r'(?m)^xu:\s*(?:!ver\s+)?(\S+)', txt)
+            if m_xu:
+                xu_sdk = m_xu[1]
+            break
 
     return version, xu_sdk
 
