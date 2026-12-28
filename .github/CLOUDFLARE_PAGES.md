@@ -9,7 +9,7 @@ All 9 active sites deploy pure static artifacts built by GitHub Actions directly
 | `xulang.org` | `xulang-org` | `xulang-org/xulang-org` | `main` | `dev` |
 | `os.xulang.org` | `xulang-os` | `xulang-org/xuos` | `main` | `dev` |
 | `xubox.xulang.org` | `xulang-xubox` | `xulang-org/xubox` | `main` | `dev` |
-| `xllm.xulang.org` | `xulang-xllm` | `xulang-org/xllm` | `main` | `dev` |
+| `xullm.xulang.org` | `xulang-xullm` | `xulang-org/xullm` | `main` | `dev` |
 | `xum.xulang.org` | `xulang-xum` | `xulang-org/xum` | `main` | `dev` |
 | `nexus.xulang.org` | `xulang-nexus` | `xulang-org/nexus` | `main` | `dev` |
 | `horizon.xulang.org` | `xulang-horizon` | `xulang-org/horizon` | `main` | `dev` |

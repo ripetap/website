@@ -187,16 +187,16 @@
       "llms_txt": "https://xubox.xulang.org/llms.txt"
     },
     {
-      "id": "xllm",
-      "name": "xllm",
+      "id": "xullm",
+      "name": "xullm",
       "label": {
-        "en": "xllm",
-        "zh": "xllm 大模型引擎"
+        "en": "xullm",
+        "zh": "xullm 大模型引擎"
       },
-      "domain": "https://xllm.xulang.org",
-      "cf_project": "xulang-xllm",
-      "repo": "https://github.com/xulang-org/xllm",
-      "version": "0.1.0",
+      "domain": "https://xullm.xulang.org",
+      "cf_project": "xulang-xullm",
+      "repo": "https://github.com/xulang-org/xullm",
+      "version": "0.1.1",
       "xu_sdk": "0.21.1",
       "category": "engine",
       "status": "active",
@@ -244,8 +244,8 @@
           }
         }
       ],
-      "sitemap": "https://xllm.xulang.org/sitemap.xml",
-      "llms_txt": "https://xllm.xulang.org/llms.txt"
+      "sitemap": "https://xullm.xulang.org/sitemap.xml",
+      "llms_txt": "https://xullm.xulang.org/llms.txt"
     },
     {
       "id": "xum",
@@ -258,7 +258,7 @@
       "cf_project": "xulang-xum",
       "repo": "https://github.com/xulang-org/xum",
       "version": "0.3.8",
-      "xu_sdk": "0.21.0",
+      "xu_sdk": "0.21.1",
       "category": "engine",
       "status": "active",
       "accent_light": "#D97706",

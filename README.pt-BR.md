@@ -96,7 +96,7 @@ O índice da API traz atalhos para tarefas comuns, descrições temáticas e bus
 | **Aprenda executando** | [examples](https://github.com/xulang-org/examples) — fundamentos da linguagem, concorrência, rede, bancos de dados e exemplos de UI. |
 | **Bibliotecas e integrações** | [packages](https://github.com/xulang-org/packages) — drivers de banco de dados, mensageria, armazenamento e integrações de serviços. |
 | **Motor de contêineres** | [XuBox](https://xubox.xulang.org) — motor de contêineres sem GC em binário único, micro-VMM HVF/WHPX, assinatura PQ, orquestração `cluster.xun` e GUI nativa. |
-| **Motor LLM local** | [xllm](https://xllm.xulang.org) — motor independente em Xu puro para inferência LLM local, Metal GPU, GGUF v3, VLM, GBNF e LoRA. |
+| **Motor LLM local** | [xullm](https://xullm.xulang.org) — motor independente em Xu puro para inferência LLM local, Metal GPU, GGUF v3, VLM, GBNF e LoRA. |
 | **Suporte a editores** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — destaque de sintaxe e servidor de linguagem XU para VS Code e Cursor. |
 | **Desempenho** | [bench](https://github.com/xulang-org/bench) — cargas multilíngues e fontes de benchmark reproduzíveis. |
 | **Site e documentação** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, documentação e playground WebAssembly. |

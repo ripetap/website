@@ -96,7 +96,7 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 | **從示例入手** | [examples](https://github.com/xulang-org/examples) — 語法基礎、併發、網路、資料庫與 UI 示例。 |
 | **庫與服務整合** | [packages](https://github.com/xulang-org/packages) — 資料庫驅動、訊息佇列、儲存與服務整合。 |
 | **容器與編排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 單一二進位跨平台容器引擎，內建 HVF/WHPX 微虛擬機、混合後量子簽章、`cluster.xun` 宣告式 K8s 編排與零 WebView 桌面工作台。 |
-| **本機 LLM 引擎** | [xllm](https://xllm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、Metal GPU、GGUF v3、VLM、GBNF 與 LoRA 引擎。 |
+| **本機 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、Metal GPU、GGUF v3、VLM、GBNF 與 LoRA 引擎。 |
 | **編輯器支援** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 與 Cursor 的語法高亮和 XU 語言服務。 |
 | **效能與橫測** | [bench](https://github.com/xulang-org/bench) — 跨語言負載與可復現的基準原始碼。 |
 | **官網與文件** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org、文件中心與 WebAssembly 演練場。 |

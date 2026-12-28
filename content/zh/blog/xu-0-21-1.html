@@ -1,10 +1,10 @@
-<!--title: Xu 0.21.1 发布：零拷贝管线、并行 ARM64 代码生成、并发加速与 xllm/XuBox 生态上线-->
-<!--desc: Xu 0.21.1 带来零克隆 MFn 移交、统一 post-dfe 与并行 ARM64 代码生成、8 字节 ARM64 PC 相对寻址、g0 线程拉起、协程栈按活槽分级、双阶段 ANF 降级与四点格析构展开，并正式将 xllm（xllm.xulang.org）与 XuBox（xubox.xulang.org）纳入官方生态与独立二级域名。六平台 161×6=966 次横测全量通过（macOS ARM64 对 Clang 胜场 87→96/157，thread_ring 提速最高 55.7%）。-->
+<!--title: Xu 0.21.1 发布：零拷贝管线、并行 ARM64 代码生成、并发加速与 xullm/XuBox 生态上线-->
+<!--desc: Xu 0.21.1 带来零克隆 MFn 移交、统一 post-dfe 与并行 ARM64 代码生成、8 字节 ARM64 PC 相对寻址、g0 线程拉起、协程栈按活槽分级、双阶段 ANF 降级与四点格析构展开，并正式将 xullm（xullm.xulang.org）与 XuBox（xubox.xulang.org）纳入官方生态与独立二级域名。六平台 161×6=966 次横测全量通过（macOS ARM64 对 Clang 胜场 87→96/157，thread_ring 提速最高 55.7%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
-<h1>Xu 0.21.1 发布：零拷贝管线、并行 ARM64 代码生成、并发加速与 xllm/XuBox 生态上线</h1>
+<h1>Xu 0.21.1 发布：零拷贝管线、并行 ARM64 代码生成、并发加速与 xullm/XuBox 生态上线</h1>
 <p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">Xu v0.21.1</a></p>
 
-<p>Xu 0.21.1 进一步提升编译吞吐、运行效率与语言安全性，同时正式将两项核心生态项目纳入 <a href="/zh/ecosystem">Xu 官方生态</a> 并上线独立二级域名：<a href="https://xllm.xulang.org"><strong>xllm</strong></a>（纯 Xu 本地大模型推理、服务、量化、多模态视觉与 LoRA 后训练引擎）和 <a href="https://xubox.xulang.org"><strong>XuBox</strong></a>（零 GC 跨平台容器引擎、内置 HVF/WHPX 微虚拟机、XUN K8s 编排器与零 WebView 原生桌面端）。六平台全部 <code>161 × 6 = 966</code> 次横测零失败通过（Actions run <code>52172175778</code>），<code>macOS ARM64</code> 相对最优 Clang 几何均值由 <code>0.900×</code> 优化至 <strong><code>0.891×</code></strong>（胜场 <strong><code>87 → 96 / 157</code></strong>），<code>thread_ring</code> 在 <code>windows-x64</code> 提速 <strong><code>-55.7%</code></strong>（<code>50.83 → 22.50 ms</code>）、<code>macos-arm64</code> <strong><code>-28.1%</code></strong>（<code>20.91 → 15.04 ms</code>）、<code>linux-x64</code> <strong><code>-24.4%</code></strong>（<code>23.25 → 17.57 ms</code>）。</p>
+<p>Xu 0.21.1 进一步提升编译吞吐、运行效率与语言安全性，同时正式将两项核心生态项目纳入 <a href="/zh/ecosystem">Xu 官方生态</a> 并上线独立二级域名：<a href="https://xullm.xulang.org"><strong>xullm</strong></a>（纯 Xu 本地大模型推理、服务、量化、多模态视觉与 LoRA 后训练引擎）和 <a href="https://xubox.xulang.org"><strong>XuBox</strong></a>（零 GC 跨平台容器引擎、内置 HVF/WHPX 微虚拟机、XUN K8s 编排器与零 WebView 原生桌面端）。六平台全部 <code>161 × 6 = 966</code> 次横测零失败通过（Actions run <code>52172175778</code>），<code>macOS ARM64</code> 相对最优 Clang 几何均值由 <code>0.900×</code> 优化至 <strong><code>0.891×</code></strong>（胜场 <strong><code>87 → 96 / 157</code></strong>），<code>thread_ring</code> 在 <code>windows-x64</code> 提速 <strong><code>-55.7%</code></strong>（<code>50.83 → 22.50 ms</code>）、<code>macos-arm64</code> <strong><code>-28.1%</code></strong>（<code>20.91 → 15.04 ms</code>）、<code>linux-x64</code> <strong><code>-24.4%</code></strong>（<code>23.25 → 17.57 ms</code>）。</p>
 
 <p>可浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六大平台基准横测</a>，或回顾 <a href="/zh/blog/xu-0-21-0">Xu 0.21.0 发布说明</a>。</p>
 
@@ -32,9 +32,9 @@
       <li>更新张量 stub 交叉校验脚本以适配细粒度 stub 发射与 macOS ARM64 <code>otool</code> 输出格式（<code>scripts/test_tensor_{simd,quant,gemm,gemv}.py</code>），并在 x64 常量时间代码生成审计中支持识别多字节 NOP（<code>0F 1F /0</code>）。</li>
     </ul>
   </li>
-  <li><strong>生态扩容：<code>xllm</code> 与 <code>XuBox</code> 官方子站上线</strong>：
+  <li><strong>生态扩容：<code>xullm</code> 与 <code>XuBox</code> 官方子站上线</strong>：
     <ul>
-      <li><a href="https://xllm.xulang.org"><strong>xllm</strong></a>（<code>xllm.xulang.org</code>，<code>v0.1.0</code> / <code>Xu 0.21.1</code>）：纯 Xu 本地大模型推理与服务引擎，兼容 OpenAI / Anthropic / Ollama 三大接口，支持离线量化、GGUF v3 与 SafeTensors 流式加载、多模态视觉、GBNF 结构化解码、LoRA 后训练及 CPU SIMD + Metal GPU 加速。</li>
+      <li><a href="https://xullm.xulang.org"><strong>xullm</strong></a>（<code>xullm.xulang.org</code>，<code>v0.1.0</code> / <code>Xu 0.21.1</code>）：纯 Xu 本地大模型推理与服务引擎，兼容 OpenAI / Anthropic / Ollama 三大接口，支持离线量化、GGUF v3 与 SafeTensors 流式加载、多模态视觉、GBNF 结构化解码、LoRA 后训练及 CPU SIMD + Metal GPU 加速。</li>
       <li><a href="https://xubox.xulang.org"><strong>XuBox</strong></a>（<code>xubox.xulang.org</code>，<code>v0.1.2</code> / <code>Xu 0.21.1</code>）：零 GC 单二进制跨平台容器引擎，内置纯 Xu HVF/WHPX 微虚拟机（无需 QEMU），支持 Ed25519 + ML-DSA-65 后量子镜像签名、声明式 XUN K8s 集群编排及覆盖 8 大目标的零 WebView 原生桌面端。</li>
       <li>两站均基于共享双语 <code>site-kit</code> 构建并部署至 Cloudflare Pages，完整接入 <code>xulang.org</code> 全部 10 种语言入口、<code>llms.txt</code> 与生态切换菜单，并通过 <code>check-ecosystem-sites.py</code> 全 9 站校验。</li>
     </ul>

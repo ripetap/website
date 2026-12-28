@@ -96,7 +96,7 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 | **예제로 배우기** | [examples](https://github.com/xulang-org/examples) — 언어 기초, 동시성, 네트워킹, 데이터베이스, UI 예제. |
 | **라이브러리 및 연동** | [packages](https://github.com/xulang-org/packages) — 데이터베이스 드라이버, 메시징, 스토리지 및 서비스 연동. |
 | **컨테이너 엔진** | [XuBox](https://xubox.xulang.org) — 제로 GC 단일 바이너리 컨테이너 엔진, 내장 HVF/WHPX 마이크로 VMM, PQ 서명, `cluster.xun` 오케스트레이션 및 네이티브 GUI. |
-| **로컬 LLM 엔진** | [xllm](https://xllm.xulang.org) — 순수 Xu 로컬 LLM 추론, Metal GPU, GGUF v3, VLM, GBNF 및 LoRA 엔진. |
+| **로컬 LLM 엔진** | [xullm](https://xullm.xulang.org) — 순수 Xu 로컬 LLM 추론, Metal GPU, GGUF v3, VLM, GBNF 및 LoRA 엔진. |
 | **에디터 지원** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 및 Cursor용 구문 강조 및 XU 언어 서비스. |
 | **성능 및 벤치마크** | [bench](https://github.com/xulang-org/bench) — 언어 간 비교 워크로드 및 재현 가능한 벤치마크 소스. |
 | **웹사이트 및 문서** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org 공식 웹사이트, 문서 센터, WebAssembly 플레이그라운드. |

@@ -62,7 +62,7 @@ def _render_eco_menu(ecosystem: dict, current_id: str, lang: str) -> str:
             ('Systems & Cloud' if lang == 'en' else '系统与容器', ['os', 'xubox']),
         ],
         [
-            ('AI & Engines' if lang == 'en' else 'AI 与引擎', ['xllm', 'xum', 'nexus', 'horizon']),
+            ('AI & Engines' if lang == 'en' else 'AI 与引擎', ['xullm', 'xum', 'nexus', 'horizon']),
         ],
     ]
     by_id = {s['id']: s for s in sites}

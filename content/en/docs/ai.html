@@ -1,7 +1,7 @@
 ---
 ---
 <h1>AI development and local inference</h1>
-<p class="lead">Build pure-Xu AI systems end-to-end without external C/C++ inference bindings: low-precision <code>#tensor</code> storage &amp; numerical primitives, compiler MIR SIMD tensor fusion (ARM64 NEON/SDOT &amp; x86-64 SSE2/SSSE3), the standalone pure-Xu inference and post-training engine <a href="https://github.com/xulang-org/xllm" target="_blank" rel="noopener noreferrer"><code>xllm</code></a> spun out of <code>examples/llm_engine</code> (zero-copy <code>mmap</code> CPU &amp; pure-Xu Metal <code>--gpu</code>, GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama serving), multi-backend GPU compute (<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>), and 55 official pure-Xu packages for LLM clients, gateways, Agent/MCP/A2A, GraphRAG, guardrails, and evaluation.</p>
+<p class="lead">Build pure-Xu AI systems end-to-end without external C/C++ inference bindings: low-precision <code>#tensor</code> storage &amp; numerical primitives, compiler MIR SIMD tensor fusion (ARM64 NEON/SDOT &amp; x86-64 SSE2/SSSE3), the standalone pure-Xu inference and post-training engine <a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a> spun out of <code>examples/llm_engine</code> (zero-copy <code>mmap</code> CPU &amp; pure-Xu Metal <code>--gpu</code>, GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama serving), multi-backend GPU compute (<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>), and 55 official pure-Xu packages for LLM clients, gateways, Agent/MCP/A2A, GraphRAG, guardrails, and evaluation.</p>
 
 <div class="doc-process-flow">
   <div class="flow-header">
@@ -31,7 +31,7 @@
     <div class="flow-step-card">
       <div class="step-badge">3</div>
       <div class="step-body">
-        <div class="step-name"><code>xllm</code> Standalone Engine &amp; <code>serve</code></div>
+        <div class="step-name"><code>xullm</code> Standalone Engine &amp; <code>serve</code></div>
         <div class="step-meta"><code>--threads N</code> zero-copy <code>mmap</code> CPU &amp; pure-Xu Metal <code>--gpu</code> inference, VLM (<code>mmproj.gguf</code> / SafeTensors), GBNF/Schema, LoRA/RLVR training &amp; OpenAI/Anthropic/Ollama HTTP serving</div>
       </div>
     </div>
@@ -46,8 +46,8 @@
   </div>
 </div>
 
-<h2 id="run">Build and run the standalone LLM engine (<code>xllm</code>)</h2>
-<p><a href="https://github.com/xulang-org/xllm" target="_blank" rel="noopener noreferrer"><code>github.com/xulang-org/xllm</code></a> is the standalone pure-Xu local LLM inference, serving, offline quantization, and LoRA post-training engine spun out of <code>examples/llm_engine</code>. It modularizes parallel CPU kernels, Metal GPU compute, model loaders, vision projectors, GBNF grammars, and quantization into pure-stdlib subpackages (<code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>) with zero non-system dynamic libraries on macOS, while preserving all MIR tensor-fusion kernels in <code>main.xu</code>. Since <code>Xu v0.14.3+</code> embeds Mach-O <code>LC_CODE_SIGNATURE</code> ad-hoc signing directly on Apple Silicon builds, no manual <code>codesign</code> step is required.</p>
+<h2 id="run">Build and run the standalone LLM engine (<code>xullm</code>)</h2>
+<p><a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>github.com/xulang-org/xullm</code></a> is the standalone pure-Xu local LLM inference, serving, offline quantization, and LoRA post-training engine spun out of <code>examples/llm_engine</code>. It modularizes parallel CPU kernels, Metal GPU compute, model loaders, vision projectors, GBNF grammars, and quantization into pure-stdlib subpackages (<code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>) with zero non-system dynamic libraries on macOS, while preserving all MIR tensor-fusion kernels in <code>main.xu</code>. Since <code>Xu v0.14.3+</code> embeds Mach-O <code>LC_CODE_SIGNATURE</code> ad-hoc signing directly on Apple Silicon builds, no manual <code>codesign</code> step is required.</p>
 
 <h3>1. Model Formats, Architectures &amp; Quantization</h3>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="Model formats and quantization support">
@@ -107,29 +107,29 @@
 </table>
 </div>
 
-<pre><code>git clone https://github.com/xulang-org/xllm.git &amp;&amp; cd xllm
-make build           # Builds build/xllm with --tensor-fusion --tensor-fast-math (or make build-strict for strict IEEE rounding)
+<pre><code>git clone https://github.com/xulang-org/xullm.git &amp;&amp; cd xullm
+make build           # Builds build/xullm with --tensor-fusion --tensor-fast-math (or make build-strict for strict IEEE rounding)
 # Xu v0.14.3+ embeds Mach-O ad-hoc signatures automatically on Apple Silicon
 
 # Manage cached local models, inspect architecture &amp; KV footprint, and compute perplexity
-./build/xllm models pull hf://Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q4_k_m.gguf qwen.gguf
-./build/xllm inspect qwen.gguf
-./build/xllm perplexity qwen.gguf "ids:1,2,3,4,5,6" --stride 2
+./build/xullm models pull hf://Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q4_k_m.gguf qwen.gguf
+./build/xullm inspect qwen.gguf
+./build/xullm perplexity qwen.gguf "ids:1,2,3,4,5,6" --stride 2
 
 # Multi-threaded CPU (--threads), Metal GPU (--gpu), GBNF/JSON Schema, VLM (mmproj.gguf), and speculative decode
-./build/xllm generate qwen.gguf "Hi Paris" 64 700 40 --threads 4 --kv-dtype f16 --top-p 900 --min-p 50 --seed 42
-./build/xllm generate qwen.gguf "Hi Paris" 64 0 40 --gpu
-./build/xllm generate qwen.gguf "Reply JSON" 64 0 40 --json-schema '{"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"]}'
-./build/xllm generate vlm.gguf "Describe &lt;image&gt;" 32 0 40 --mmproj ./mmproj.gguf --image ./photo.png --threads 4
-./build/xllm generate qwen.gguf "Hi Paris" 64 0 40 --lora ./lora_adapter --draft ./draft.gguf --draft-k 4
+./build/xullm generate qwen.gguf "Hi Paris" 64 700 40 --threads 4 --kv-dtype f16 --top-p 900 --min-p 50 --seed 42
+./build/xullm generate qwen.gguf "Hi Paris" 64 0 40 --gpu
+./build/xullm generate qwen.gguf "Reply JSON" 64 0 40 --json-schema '{"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"]}'
+./build/xullm generate vlm.gguf "Describe &lt;image&gt;" 32 0 40 --mmproj ./mmproj.gguf --image ./photo.png --threads 4
+./build/xullm generate qwen.gguf "Hi Paris" 64 0 40 --lora ./lora_adapter --draft ./draft.gguf --draft-k 4
 
 # Pure-Xu SFT LoRA (with checkpoints), offline merge, and offline quantize
-./build/xllm train-lora model.safetensors ./out_lora --dataset sft.jsonl --lora-rank 4 --steps 20 --lr 0.05 --save-ckpt sft.ckpt.safetensors
-./build/xllm merge-lora model.safetensors ./out_lora ./merged_f32.safetensors
-./build/xllm quantize ./merged_f32.safetensors ./merged_q4k.gguf --type q4_k
+./build/xullm train-lora model.safetensors ./out_lora --dataset sft.jsonl --lora-rank 4 --steps 20 --lr 0.05 --save-ckpt sft.ckpt.safetensors
+./build/xullm merge-lora model.safetensors ./out_lora ./merged_f32.safetensors
+./build/xullm quantize ./merged_f32.safetensors ./merged_q4k.gguf --type q4_k
 
 # Start HTTP server (/health, /metrics, OpenAI /v1/*, Anthropic /v1/messages, Ollama /api/*)
-./build/xllm serve qwen.gguf 127.0.0.1:8080 --threads 4 --kv-dtype bf16 --max-slots 4 --api-key secret</code></pre>
+./build/xullm serve qwen.gguf 127.0.0.1:8080 --threads 4 --kv-dtype bf16 --max-slots 4 --api-key secret</code></pre>
 
 <p>Common CLI flags across modes:</p>
 <ul>
@@ -312,7 +312,7 @@ fn run_gpu_inference(model_path string) {
   <tbody>
     <tr><td><code>guardrails</code></td><td>AI safety defenses</td><td>PII/secret redaction, canary leak detection, RAG chunk sanitization, model safety checks, <code>strict_policy</code>, <code>normalize_for_detection</code> &amp; <code>check_input_strict</code></td></tr>
     <tr><td><code>eval</code></td><td>Model &amp; RAG evaluation</td><td><code>exact_match</code>, F1, ROUGE, BLEU, <code>pass_at_k</code>, ECE calibration, Ragas Triad, LLM-as-a-Judge, <code>evaluate_json_schema_raw</code> for Draft-style JSON Schema validation &amp; CI regression gating</td></tr>
-    <tr><td><code>synth</code></td><td>Synthetic data curation</td><td><code>generate_sft_openai</code> / <code>generate_dpo_pair_openai</code> / <code>distill_dataset_openai</code>, exact &amp; Jaccard deduplication, quality filters, and <code>xllm</code> JSONL export</td></tr>
+    <tr><td><code>synth</code></td><td>Synthetic data curation</td><td><code>generate_sft_openai</code> / <code>generate_dpo_pair_openai</code> / <code>distill_dataset_openai</code>, exact &amp; Jaccard deduplication, quality filters, and <code>xullm</code> JSONL export</td></tr>
   </tbody>
 </table>
 </div>
@@ -320,8 +320,8 @@ fn run_gpu_inference(model_path string) {
 <h2 id="limitations">Known Limitations &amp; Engineering Trade-offs</h2>
 <p class="note"><strong>Developer caveat:</strong> Xu's AI stack optimizes for zero external C/C++ inference bindings and compact standalone binaries, which carries explicit scope limits:</p>
 <ul>
-  <li><strong><code>xllm</code> supports CPU &amp; Apple Silicon Metal GPU (use <code>packages/gpu</code> for CUDA / Vulkan):</strong> Standalone <code>xllm</code> supports zero-copy <code>mmap</code> multi-threaded CPU (<code>--threads N</code>) and pure-Xu Apple Silicon Metal GPU offload (<code>--gpu</code> / <code>-ngl N</code> via stdlib <code>#gpu</code>), without calling NVIDIA CUDA or Vulkan directly; cross-backend NVIDIA CUDA / Vulkan GPU kernels live in <code>packages/gpu</code> (<code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code> / CPU fallback), and library-level Apple Silicon GPU Transformer APIs live in <code>packages/llm_metal</code>.</li>
-  <li><strong>Quantization, training &amp; media bounds:</strong> GGUF supports <code>F32</code>/<code>F16</code>/<code>BF16</code>/<code>FP8</code>/<code>Q4_0</code>/<code>Q4_1</code>/<code>Q5_0</code>/<code>Q5_1</code>/<code>Q8_0</code> and K-quants (<code>Q2_K</code>–<code>Q8_K</code>), while imatrix <code>IQ1</code>–<code>IQ4</code> formats are unsupported; <code>xllm train-*</code> and <code>llm_metal.train_lora_step</code> focus on single-node <code>f32</code> LoRA fine-tuning/alignment rather than distributed pretraining; image decoding covers PNG, JPEG, PPM, and uncompressed 24-bit BMP (no WebP/AVIF/HEIC).</li>
+  <li><strong><code>xullm</code> supports CPU &amp; Apple Silicon Metal GPU (use <code>packages/gpu</code> for CUDA / Vulkan):</strong> Standalone <code>xullm</code> supports zero-copy <code>mmap</code> multi-threaded CPU (<code>--threads N</code>) and pure-Xu Apple Silicon Metal GPU offload (<code>--gpu</code> / <code>-ngl N</code> via stdlib <code>#gpu</code>), without calling NVIDIA CUDA or Vulkan directly; cross-backend NVIDIA CUDA / Vulkan GPU kernels live in <code>packages/gpu</code> (<code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code> / CPU fallback), and library-level Apple Silicon GPU Transformer APIs live in <code>packages/llm_metal</code>.</li>
+  <li><strong>Quantization, training &amp; media bounds:</strong> GGUF supports <code>F32</code>/<code>F16</code>/<code>BF16</code>/<code>FP8</code>/<code>Q4_0</code>/<code>Q4_1</code>/<code>Q5_0</code>/<code>Q5_1</code>/<code>Q8_0</code> and K-quants (<code>Q2_K</code>–<code>Q8_K</code>), while imatrix <code>IQ1</code>–<code>IQ4</code> formats are unsupported; <code>xullm train-*</code> and <code>llm_metal.train_lora_step</code> focus on single-node <code>f32</code> LoRA fine-tuning/alignment rather than distributed pretraining; image decoding covers PNG, JPEG, PPM, and uncompressed 24-bit BMP (no WebP/AVIF/HEIC).</li>
   <li><strong>Vector store scale &amp; production gateway notes:</strong> <code>rag.SqliteVectorStore</code> caches rows in memory for exact $O(N)$ scoring (best under ~10k chunks; use pooled <code>PgVectorPool</code> HNSW or <code>QdrantVectorStore</code> beyond that); <code>gateway</code> supports Redis-backed shared state, while SSE failover still applies only before the first chunk arrives; terminate TLS/RBAC in front of <code>a2a</code> and pair <code>guardrails.strict_policy</code> with <code>check_safety_openai</code> in high-risk flows.</li>
   <li><strong>Built-in Apple Silicon signing:</strong> Since <code>Xu v0.14.3</code>, <code>xu build</code> embeds Mach-O <code>LC_CODE_SIGNATURE</code> ad-hoc signatures automatically—no manual <code>codesign</code> step is required before running generated binaries.</li>
 </ul>
@@ -331,8 +331,8 @@ fn run_gpu_inference(model_path string) {
 python3 scripts/test_tensor_opt.py --compiler bin/xu
 python3 scripts/test_tensor_types.py --compiler bin/xu
 
-# Standalone xllm check, build &amp; verification (xllm repository; run make test-gpu on Apple Silicon)
-cd ../xllm
+# Standalone xullm check, build &amp; verification (xullm repository; run make test-gpu on Apple Silicon)
+cd ../xullm
 make check &amp;&amp; make build &amp;&amp; make test
 make test-gpu
 

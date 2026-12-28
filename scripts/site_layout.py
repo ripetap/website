@@ -1559,7 +1559,7 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
             {'id': 'xu', 'name': 'XU', 'domain': 'https://xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XU Language', 'zh': 'XU 语言'}, 'tagline': {'en': 'Systems language & WASM playground', 'zh': '系统编程语言与 WASM 演练场'}},
             {'id': 'os', 'name': 'XUOS', 'domain': 'https://os.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XUOS', 'zh': 'XUOS 操作系统'}, 'tagline': {'en': 'Capability microkernel OS', 'zh': '能力微内核操作系统'}},
             {'id': 'xubox', 'name': 'XuBox', 'domain': 'https://xubox.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XuBox', 'zh': 'XuBox 容器引擎'}, 'tagline': {'en': 'Zero-GC container & K8s engine', 'zh': '零 GC 容器与集群编排引擎'}},
-            {'id': 'xllm', 'name': 'xllm', 'domain': 'https://xllm.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'xllm', 'zh': 'xllm 大模型引擎'}, 'tagline': {'en': 'Pure-Xu local LLM & serving', 'zh': '纯 Xu 本地大模型推理引擎'}},
+            {'id': 'xullm', 'name': 'xullm', 'domain': 'https://xullm.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'xullm', 'zh': 'xullm 大模型引擎'}, 'tagline': {'en': 'Pure-Xu local LLM & serving', 'zh': '纯 Xu 本地大模型推理引擎'}},
             {'id': 'xum', 'name': 'xum', 'domain': 'https://xum.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'xum', 'zh': 'xum 媒体引擎'}, 'tagline': {'en': 'GPU media & AI engine', 'zh': 'GPU 音视频与 AI 引擎'}},
             {'id': 'nexus', 'name': 'Nexus Engine', 'domain': 'https://nexus.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Nexus Engine', 'zh': 'Nexus 游戏引擎'}, 'tagline': {'en': '2D/3D game engine in Xu', 'zh': '纯 Xu 2D/3D 游戏引擎'}},
             {'id': 'horizon', 'name': 'Horizon', 'domain': 'https://horizon.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Horizon Browser', 'zh': 'Horizon 浏览器'}, 'tagline': {'en': 'Pure-Xu browser & WebView', 'zh': '纯 Xu 浏览器与 WebView'}},
@@ -1575,7 +1575,7 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
             ('系统与容器' if is_zh else 'Systems & Cloud', ['os', 'xubox']),
         ],
         [
-            ('AI 与引擎' if is_zh else 'AI & Engines', ['xllm', 'xum', 'nexus', 'horizon']),
+            ('AI 与引擎' if is_zh else 'AI & Engines', ['xullm', 'xum', 'nexus', 'horizon']),
         ],
     ]
     cols: list[str] = []
@@ -1822,7 +1822,7 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
         ('XUUI', 'https://ui.xulang.org'),
         ('XUOS', 'https://os.xulang.org'),
         ('XuBox', 'https://xubox.xulang.org'),
-        ('xllm', 'https://xllm.xulang.org'),
+        ('xullm', 'https://xullm.xulang.org'),
         ('Nexus', 'https://nexus.xulang.org'),
         ('Horizon', 'https://horizon.xulang.org'),
         ('xum', 'https://xum.xulang.org'),
