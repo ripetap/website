@@ -565,7 +565,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-1">Xu 0.21.1</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> with zero-clone <code>MFn</code> handoff, unified <code>post-dfe</code> and parallel ARM64 codegen, <code>g0</code> worker spawn, live-slot coroutine stacks, two-phase ANF lowering, and official ecosystem launches for <a href="https://xullm.xulang.org">xullm</a> and <a href="https://xubox.xulang.org">XuBox</a> (<code>macos-arm64</code> wins vs Clang <code>87 → 96/157</code>, <code>thread_ring -28.1%</code> to <code>-55.7%</code>) and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
+      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> with dual-worklist SCCP, M-local coroutine stack reclamation (<code>&gt;83%</code> under <code>XU_PROCS=4</code>), dead MIR local compaction, <code>--size</code> drop coalescing, Wasm disabled-SIMD checks, and ecosystem releases for <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4, and XuBox v0.3.0 (Peak RSS down across all six platforms, up to <code>-3.76%</code> on <code>linux-x64</code>) and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
     </div>
   </details>
 </section>

@@ -1,0 +1,95 @@
+<!--title: Xu 0.21.2：双工作表 SCCP、M 本地协程栈回收、Wasm 安全校验加固与生态同步发布-->
+<!--desc: Xu 0.21.2 落地双工作表稀疏条件常量传播（Wegman & Zadeck 1991）、M 本地空闲协程栈回收（XU_PROCS=4 稳定回收 >83%）、MIR 死局部槽压缩、--size 单调用点 pub 内联、局部 arena 析构合并、wasm32-wasi 禁用 SIMD 检查，并同步发布 XUOS v0.81.2 / Nexus v0.2.4 / XuBox v0.3.0。六大平台 161×6=966 项横测全量通过（0 失败），六平台峰值 RSS 全面下降（linux-x64 -3.76%）。-->
+<p class="crumb"><a href="/zh/blog">博客</a></p>
+<h1>Xu 0.21.2：双工作表 SCCP、M 本地协程栈回收、Wasm 安全校验加固与生态同步发布</h1>
+<p class="meta"><time datetime="2026-12-28">2026-12-28</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">Xu v0.21.2</a></p>
+
+<p>Xu 0.21.2 聚焦编译器优化、运行时内存回收、健全性修复与 WebAssembly 禁用能力校验加固，并同步推进 <a href="/zh/ecosystem">Xu 生态</a>核心项目发布：<a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2"><strong>XUOS v0.81.2</strong></a>（Phase 1 批量 SQ/CQ <code>xuring</code> 异步 I/O 环）、<strong>Nexus v0.2.4</strong>（加载期 Wasm 禁用能力校验与 Surface Nets 蒙皮）及 <strong>XuBox v0.3.0</strong>（SHA-256 校验自更新与容器在线资源调整）。在六大平台全部 <code>161 × 6 = 966</code> 项跨语言基准横测中（Actions run <code>52366112971</code>，<code>0</code> 失败），六大平台峰值 RSS 全部下降（<code>linux-x64</code> 下降 <strong><code>-3.76%</code></strong>），三大 x86_64 平台对最优 Clang 几何均值全面提升：<code>macos-x64</code> <code>0.885× → 0.859×</code>（胜场 <code>89 → 93/157</code>）、<code>windows-x64</code> <code>0.888× → 0.869×</code>（<code>102 → 107/157</code>）、<code>linux-x64</code> <code>0.860× → 0.849×</code>（<code>103 → 104/157</code>）。</p>
+
+<p>浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六平台基准看板</a>，或回顾 <a href="/zh/blog/xu-0-21-1">Xu 0.21.1 发布公告</a>。</p>
+
+<h2>1. 0.21.2 核心变更</h2>
+<ul>
+  <li><strong>编译速度、MIR 优化与 <code>--size</code> 代码生成</strong>：
+    <ul>
+      <li>在 GVN/VRP 之前新增基于三层格 <code>{Top, Const, Bottom}</code> 的双工作表稀疏条件常量传播（<code>FlowWorkList</code> + <code>SSAWorkList</code>，Wegman &amp; Zadeck, ACM TOPLAS 1991；<code>src/xu/opt/opt_sccp.xu</code>、<code>opt_fold_sink.xu</code>、<code>REFERENCES.md</code>）。</li>
+      <li>新增 MIR 死局部槽压缩（<code>mfn_compact_dead_locals</code>，<code>src/xu/mir/mir.xu</code>、<code>pm_par_post.xu</code>）、借用型 map 键字符串克隆消除、泛化多候选位条件 <code>xor</code> 折叠（<code>src/xu/opt/opt_bit_algebra.xu</code>），下线死 Pass <code>PS_SROA</code>（<code>scripts/anti_overfit_baseline.json</code> 由 <code>100 → 99</code> 个 Pass），并新增 <code>xu check --timings</code>（<code>XU_TIMINGS=1</code>）分阶段计时（<code>src/xu/driver/driver_subcmds.xu</code>）。</li>
+      <li>启用 <code>--size</code> 单调用点 <code>pub</code> 函数内联（<code>src/xu/opt/opt_inl.xu</code>、<code>opt_inl_body.xu</code>）与 <code>RT_STR_FREE</code>/<code>RT_SLICE_FREE</code> 局部 arena 析构合并（<code>src/xu/opt/opt_local_arena.xu</code>）。</li>
+    </ul>
+  </li>
+  <li><strong>运行时并发与调度</strong>：
+    <ul>
+      <li>新增 M 本地空闲协程栈回收（<code>sched_stack_shrink_m_local</code>，在 <code>M0</code> 回到空闲 <code>main</code> 前及阻塞 <code>netpoll_poll_mt</code> 前于 <code>g0</code> 执行，<code>src/runtime/core/sched.xu</code>），在 <code>XU_PROCS=4</code> 下可稳定回收超过 <code>83%</code> 的峰值协程栈占用。</li>
+    </ul>
+  </li>
+  <li><strong>正确性、健全性与 Wasm 安全加固</strong>：
+    <ul>
+      <li>修复 GVN 溢出感知值域边界（<code>src/xu/opt/opt_gvn_ranges.xu</code>、<code>opt_gvn_mem.xu</code>），为有符号除法菱形折叠补齐 <code>INT64_MIN / -1</code> 守卫（<code>src/xu/opt/opt_ifconv_ext.xu</code>），修复早退 <code>catch</code> 析构展开（<code>src/xu/lower/anf_expr.xu</code>、<code>anf_place.xu</code>、<code>drop_elab.xu</code>），修复并行 <code>XU_JOBS&gt;=2</code> 下 <code>lp_promote_once</code> 的 <code>w.reach</code> 越界，并归一化 <code>fn_cache</code> 的 Windows 路径分隔符。</li>
+      <li>在 <code>wasm32-wasi</code> 禁用 SIMD128（<code>--no-sse</code>）时于编译期拒绝 <code>MI_V*128</code> SIMD 指令（<code>src/xu/codegen/wasm_base.xu</code>、<code>src/xu/driver/driver.xu</code>）。</li>
+    </ul>
+  </li>
+  <li><strong>生态项目同步发布（基于 Xu 0.21.2）</strong>：
+    <ul>
+      <li><strong>XUOS v0.81.2</strong>：落地 Phase 1 批量 SQ/CQ <code>xuring</code> 异步 I/O 环辅助接口与 4 操作批量自测（Jens Axboe, 2019），通过 QEMU 60 项内核子系统验证（<code>xucoretest: reclaim=OK / rc=0 PASS</code>）及四架构 Release 镜像构建。</li>
+      <li><strong>Nexus v0.2.4</strong>：在模块加载期校验并拒绝已禁用的 Wasm 能力（线程/原子、共享内存、SIMD、bulk-memory），并合入受约束弹性 Surface Nets 蒙皮（<code>v0.2.3</code>）。</li>
+      <li><strong>XuBox v0.3.0</strong>：新增 SHA-256 校验自更新与原子回滚（<code>internal/updater/updater.xu</code>）及运行中容器资源限制在线更新。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. 六大平台跨语言基准横测汇总（v0.21.2）</h2>
+<p>全部 <code>161 × 6 = 966</code> 项负载均通过验证（<code>0</code> 失败，Actions run <code>52366112971</code>）。对比 <code>0.21.1 → 0.21.2</code> 全量几何均值：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>Xu / 最优 Clang（0.21.1 → 0.21.2）</th>
+      <th>二进制体积几何均值（21.1 → 21.2）</th>
+      <th>峰值 RSS 几何均值（21.1 → 21.2）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.891× → 0.908×（胜场 96 → 86/157）</td><td>21,910 → 21,910 B (+0.00%)</td><td>1.639 → 1.638 MiB (-0.03%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.885× → 0.859×（胜场 89 → 93/157）</td><td>16,440 → 16,465 B (+0.15%)</td><td>0.852 → 0.841 MiB (-1.23%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.836× → 0.835×（胜场 113 → 113/157）</td><td>11,819 → 11,819 B (+0.01%)</td><td>0.142 → 0.141 MiB (-0.65%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.860× → 0.849×（胜场 103 → 104/157）</td><td>15,267 → 15,307 B (+0.27%)</td><td>0.153 → 0.148 MiB (-3.76%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.888× → 0.896×（胜场 118 → 110/157）</td><td>22,177 → 22,188 B (+0.05%)</td><td>4.817 → 4.809 MiB (-0.16%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.888× → 0.869×（胜场 102 → 107/157）</td><td>27,197 → 27,208 B (+0.04%)</td><td>3.398 → 3.382 MiB (-0.46%)</td></tr>
+  </tbody>
+</table></div>
+
+<p><code>macos-arm64</code> 代表性提速负载（<code>0.21.1 → 0.21.2</code>）：</p>
+<ul>
+  <li><code>riscv32_emulator</code>：<code>29.17 → 14.99 ms</code>（<code>-48.6%</code>）。</li>
+  <li><code>onebrc_parallel</code>：<code>31.03 → 22.44 ms</code>（<code>-27.7%</code>）。</li>
+  <li><code>timing_wheel</code>：<code>23.47 → 17.29 ms</code>（<code>-26.3%</code>）。</li>
+  <li><code>flexbox_layout</code>：<code>19.76 → 15.32 ms</code>（<code>-22.5%</code>）、<code>word_frequency</code>：<code>9.89 → 7.68 ms</code>（<code>-22.4%</code>）。</li>
+  <li><code>base64_codec</code>：<code>6.91 → 5.80 ms</code>（<code>-16.0%</code>）、<code>markdown_render</code>：<code>8.34 → 7.06 ms</code>（<code>-15.4%</code>）、<code>mlkem_ntt</code>：<code>10.52 → 9.16 ms</code>（<code>-12.8%</code>）。</li>
+</ul>
+
+<p>代表性负载中位数（括号内为相对同平台最优 Clang <code>O1</code>/<code>O2</code>/<code>O3</code> 的耗时比）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>负载</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.73 ms (1.07×)</td><td>0.41 ms (0.60×)</td><td>14.07 ms (0.93×)</td><td>8.15 ms (1.03×)</td><td>0.19 ms (0.42×)</td><td>7.06 ms (0.89×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>12.09 ms (1.19×)</td><td>11.96 ms (0.99×)</td><td>25.78 ms (0.95×)</td><td>13.53 ms (0.49×)</td><td>7.27 ms (0.81×)</td><td>17.54 ms (0.88×)</td></tr>
+    <tr><td><code>fib</code></td><td>20.68 ms (0.99×)</td><td>11.41 ms (1.17×)</td><td>26.05 ms (1.00×)</td><td>25.00 ms (1.14×)</td><td>18.61 ms (1.54×)</td><td>31.90 ms (1.19×)</td></tr>
+    <tr><td><code>thread_ring</code></td><td>18.47 ms (0.03×)</td><td>53.55 ms (0.06×)</td><td>42.66 ms (0.06×)</td><td>27.90 ms (0.01×)</td><td>17.81 ms (0.02×)</td><td>23.07 ms (0.02×)</td></tr>
+    <tr><td><code>osprey_binarytrees</code></td><td>347.00 ms (0.70×)</td><td>334.95 ms (0.81×)</td><td>245.28 ms (0.56×)</td><td>728.05 ms (0.48×)</td><td>442.20 ms (0.70×)</td><td>241.53 ms (0.32×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.32 ms (0.59×)</td><td>3.08 ms (0.35×)</td><td>18.16 ms (0.73×)</td><td>12.70 ms (0.38×)</td><td>4.08 ms (0.28×)</td><td>12.84 ms (0.45×)</td></tr>
+    <tr><td><code>smith_waterman</code></td><td>24.29 ms (0.93×)</td><td>15.81 ms (0.93×)</td><td>27.62 ms (0.93×)</td><td>38.22 ms (0.96×)</td><td>43.19 ms (1.36×)</td><td>30.46 ms (0.94×)</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. 下载与校验</h2>
+<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">GitHub Releases（<code>v0.21.2</code>）</a>，附带 <a href="https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade xulang-org/tap/xu</code> 升级。</p>

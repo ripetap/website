@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Point the homepage release note at the Xu 0.21.1 release.
+"""Point the homepage release note at the Xu 0.21.2 release.
 
 Run after importing the Actions benchmark run so the bench count matches
 www/benchmarks.json.
@@ -10,20 +10,20 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREV = '/blog/xu-0-21-0'
-BLOG = '/blog/xu-0-21-1'
+PREV = '/blog/xu-0-21-1'
+BLOG = '/blog/xu-0-21-2'
 
 LEAD = {
-    'en': ('ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> with zero-clone <code>MFn</code> handoff, unified <code>post-dfe</code> and parallel ARM64 codegen, <code>g0</code> worker spawn, live-slot coroutine stacks, two-phase ANF lowering, and official ecosystem launches for <a href="https://xullm.xulang.org">xullm</a> and <a href="https://xubox.xulang.org">XuBox</a> (<code>macos-arm64</code> wins vs Clang <code>87 → 96/157</code>, <code>thread_ring -28.1%</code> to <code>-55.7%</code>)'),
-    'zh': ('在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> 中落地零克隆 <code>MFn</code> 移交、统一 <code>post-dfe</code> 与并行 ARM64 代码生成、<code>g0</code> 线程拉起、协程栈按活槽分级与双阶段 ANF 降级，并正式上线 <a href="https://xullm.xulang.org">xullm</a> 与 <a href="https://xubox.xulang.org">XuBox</a> 生态子站（<code>macos-arm64</code> 对 Clang 胜场 <code>87 → 96/157</code>，<code>thread_ring</code> 提速 <code>-28.1% ~ -55.7%</code>）'),
-    'zh-tw': ('於 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> 落地零複製 <code>MFn</code> 移交、統一 <code>post-dfe</code> 與並行 ARM64 程式碼產生、<code>g0</code> 執行緒建立、協程堆疊按活槽分級與雙階段 ANF 降級，並正式上線 <a href="https://xullm.xulang.org">xullm</a> 與 <a href="https://xubox.xulang.org">XuBox</a> 生態子站'),
-    'ja': ('は <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> でゼロクローン <code>MFn</code>、統合 <code>post-dfe</code> と並列 ARM64 コード生成、<code>g0</code> ワーカー起動、2 段階 ANF 降格を提供し、<a href="https://xullm.xulang.org">xullm</a> と <a href="https://xubox.xulang.org">XuBox</a> を公式エコシステムに公開しました'),
-    'ko': ('은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a>에서 제로 클론 <code>MFn</code>, 통합 <code>post-dfe</code> 및 병렬 ARM64 코드 생성, <code>g0</code> 워커 생성, 2단계 ANF를 제공하며 <a href="https://xullm.xulang.org">xullm</a>과 <a href="https://xubox.xulang.org">XuBox</a>를 공식 생태계에 출시했습니다'),
-    'es': ('incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> <code>MFn</code> sin clones, <code>post-dfe</code> unificado y codegen ARM64 paralelo, workers en <code>g0</code>, ANF en dos fases, y lanza <a href="https://xullm.xulang.org">xullm</a> y <a href="https://xubox.xulang.org">XuBox</a> en el ecosistema'),
-    'fr': ('apporte dans <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> <code>MFn</code> zéro-clone, <code>post-dfe</code> unifié et codegen ARM64 parallèle, spawn worker sur <code>g0</code>, ANF en deux phases, et lance <a href="https://xullm.xulang.org">xullm</a> et <a href="https://xubox.xulang.org">XuBox</a> dans l’écosystème'),
-    'de': ('bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> Zero-Clone-<code>MFn</code>, vereinheitlichtes <code>post-dfe</code> und paralleles ARM64-Codegen, <code>g0</code>-Worker-Spawn, 2-Phasen-ANF sowie <a href="https://xullm.xulang.org">xullm</a> und <a href="https://xubox.xulang.org">XuBox</a> im Ökosystem'),
-    'ru': ('внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> zero-clone <code>MFn</code>, единый <code>post-dfe</code> и параллельный кодоген ARM64, запуск воркеров через <code>g0</code>, двухфазный ANF, а также запускает <a href="https://xullm.xulang.org">xullm</a> и <a href="https://xubox.xulang.org">XuBox</a> в экосистеме'),
-    'pt-br': ('traz no <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> <code>MFn</code> zero-clone, <code>post-dfe</code> unificado e codegen ARM64 paralelo, spawn de workers em <code>g0</code>, ANF em duas fases, e lança <a href="https://xullm.xulang.org">xullm</a> e <a href="https://xubox.xulang.org">XuBox</a> no ecossistema'),
+    'en': ('ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> with dual-worklist SCCP, M-local coroutine stack reclamation (<code>&gt;83%</code> under <code>XU_PROCS=4</code>), dead MIR local compaction, <code>--size</code> drop coalescing, Wasm disabled-SIMD checks, and ecosystem releases for <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4, and XuBox v0.3.0 (Peak RSS down across all six platforms, up to <code>-3.76%</code> on <code>linux-x64</code>)'),
+    'zh': ('在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> 中落地双工作表 SCCP、M 本地空闲协程栈回收（<code>XU_PROCS=4</code> 稳定回收 <code>&gt;83%</code>）、MIR 死局部槽压缩、<code>--size</code> arena 析构合并与 Wasm 禁用 SIMD 编译期校验，并同步发布 <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>、Nexus v0.2.4 与 XuBox v0.3.0（六平台峰值 RSS 全面下降，<code>linux-x64 -3.76%</code>）'),
+    'zh-tw': ('於 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> 落地雙工作表 SCCP、M 本地協程堆疊回收、MIR 死區域槽壓縮、<code>--size</code> 解構合併與 Wasm 禁用 SIMD 校驗，並同步發布 <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>、Nexus v0.2.4 與 XuBox v0.3.0'),
+    'ja': ('は <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> で二重ワークリスト SCCP、M ローカルコルーチンスタック回収、MIR 死スロット圧縮、Wasm 無効 SIMD 検証を提供し、<a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>・Nexus v0.2.4・XuBox v0.3.0 を同時公開しました'),
+    'ko': ('은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a>에서 이중 워크리스트 SCCP, M 로컬 코루틴 스택 회수, MIR 죽은 슬롯 압축 및 Wasm 비활성 SIMD 검사를 제공하며 <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4, XuBox v0.3.0을 함께 출시했습니다'),
+    'es': ('incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> SCCP de doble lista, recuperación local de pilas de corrutinas, compactación de locales MIR y validación Wasm SIMD, junto con <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 y XuBox v0.3.0'),
+    'fr': ('apporte dans <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> SCCP à double file, libération locale des piles de coroutines, compactage MIR et validation Wasm SIMD, avec <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 et XuBox v0.3.0'),
+    'de': ('bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> Dual-Worklist-SCCP, M-lokale Coroutine-Stack-Freigabe, MIR-Slot-Kompaktierung und Wasm-SIMD-Prüfung samt <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 und XuBox v0.3.0'),
+    'ru': ('внедряет в <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> двухсписочный SCCP, локальное освобождение стеков корутин, уплотнение слотов MIR и проверку Wasm SIMD вместе с <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 и XuBox v0.3.0'),
+    'pt-br': ('traz no <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> SCCP de fila dupla, liberação local de pilhas de corrotinas, compactação MIR e validação Wasm SIMD junto com <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 e XuBox v0.3.0'),
 }
 
 TAIL = {
@@ -49,12 +49,12 @@ def main() -> int:
     for lang, lead in LEAD.items():
         path = ROOT / f'content/{lang}/home.html'
         text = path.read_text(encoding='utf-8')
-        marker = '<a href="' + PREV + '">Xu 0.21.0</a>'
+        marker = '<a href="' + PREV + '">Xu 0.21.1</a>'
         if marker not in text:
             print(f'{lang}: previous release paragraph not found; skipped')
             continue
         tail = TAIL[lang].format(benches=args.benches, runs=args.runs)
-        paragraph = f'      <p><a href="{BLOG}">Xu 0.21.1</a> {lead}{tail}</p>\n'
+        paragraph = f'      <p><a href="{BLOG}">Xu 0.21.2</a> {lead}{tail}</p>\n'
         lines = text.splitlines(keepends=True)
         for index, line in enumerate(lines):
             if marker in line:

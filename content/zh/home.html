@@ -565,7 +565,7 @@ fn main() int {
     <summary><h3>Xu 的实际性能如何？</h3></summary>
     <div class="faq-answer">
       <p><a href="/benchmarks">横测看板</a>收录 {{benchmark_group_count}} 个项目组、{{benchmark_count}} 个负载变体、六个 ARM64 / x86-64 平台的实测结果，对照 Xu、C、C++、Rust 与 Go，并提供运行耗时、内存、二进制体积和来源记录。</p>
-      <p><a href="/blog/xu-0-21-1">Xu 0.21.1</a> 在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">0.21.1</a> 中落地零克隆 <code>MFn</code> 移交、统一 <code>post-dfe</code> 与并行 ARM64 代码生成、<code>g0</code> 线程拉起、协程栈按活槽分级与双阶段 ANF 降级，并正式上线 <a href="https://xullm.xulang.org">xullm</a> 与 <a href="https://xubox.xulang.org">XuBox</a> 生态子站（<code>macos-arm64</code> 对 Clang 胜场 <code>87 → 96/157</code>，<code>thread_ring</code> 提速 <code>-28.1% ~ -55.7%</code>），并通过六大平台全部 161 项横测（966/966 全量通过）。</p>
+      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> 在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> 中落地双工作表 SCCP、M 本地空闲协程栈回收（<code>XU_PROCS=4</code> 稳定回收 <code>&gt;83%</code>）、MIR 死局部槽压缩、<code>--size</code> arena 析构合并与 Wasm 禁用 SIMD 编译期校验，并同步发布 <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>、Nexus v0.2.4 与 XuBox v0.3.0（六平台峰值 RSS 全面下降，<code>linux-x64 -3.76%</code>），并通过六大平台全部 161 项横测（966/966 全量通过）。</p>
     </div>
   </details>
 </section>

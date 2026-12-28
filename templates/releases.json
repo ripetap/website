@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.21.2",
+    "blog_entry": {
+      "en": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2: Dual-worklist SCCP, M-local coroutine stack reclamation, Wasm hardening &amp; ecosystem releases</a> · 2026-12-28",
+      "zh": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2 · 双工作表 SCCP、M 本地协程栈回收、Wasm 安全校验加固与生态同步发布</a> · 2026-12-28",
+      "zh-tw": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2 · 雙工作表 SCCP、M 本地協程堆疊回收、Wasm 安全校驗加固與生態同步發布</a> · 2026-12-28",
+      "ja": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2: 二重ワークリスト SCCP・M ローカルスタック回収・Wasm 検証強化・エコシステム公開</a> · 2026-12-28",
+      "ko": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2 — 이중 워크리스트 SCCP·M 로컬 스택 회수·Wasm 검증 강화·생태계 출시</a> · 2026-12-28",
+      "es": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2: SCCP de doble lista, recuperación local de pilas, validación Wasm y lanzamientos</a> · 2026-12-28",
+      "fr": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2 : SCCP à double file, libération locale des piles, validation Wasm et versions écosystème</a> · 2026-12-28",
+      "de": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2: Dual-Worklist-SCCP, M-lokale Stack-Freigabe, Wasm-Prüfung &amp; Ökosystem-Releases</a> · 2026-12-28",
+      "ru": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2: двухсписочный SCCP, локальное освобождение стеков, проверка Wasm и релизы экосистемы</a> · 2026-12-28",
+      "pt-br": "<a href=\"/blog/xu-0-21-2\">Xu 0.21.2 — SCCP de fila dupla, liberação local de pilhas, validação Wasm e lançamentos</a> · 2026-12-28"
+    },
+    "notes": {
+      "en": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> adds dual-worklist SCCP, M-local idle coroutine stack reclamation (<code>&gt;83%</code> under <code>XU_PROCS=4</code>), dead MIR local compaction, <code>--size</code> drop coalescing, and Wasm disabled-SIMD checks alongside <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4, and XuBox v0.3.0 (Peak RSS down across all six platforms, up to <code>-3.76%</code> on <code>linux-x64</code>). <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256 checksums</a>.</p>",
+      "zh": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> 新增双工作表 SCCP、M 本地空闲协程栈回收（<code>XU_PROCS=4</code> 回收 <code>&gt;83%</code>）、MIR 死局部槽压缩、<code>--size</code> 析构合并与 Wasm 禁用 SIMD 校验，并同步发布 <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>、Nexus v0.2.4 与 XuBox v0.3.0（六平台峰值 RSS 全面下降，<code>linux-x64 -3.76%</code>）。 <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256 校验摘要</a>。</p>",
+      "zh-tw": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> 新增雙工作表 SCCP、M 本地協程堆疊回收、MIR 死區域槽壓縮、<code>--size</code> 解構合併與 Wasm 禁用 SIMD 校驗，並同步發布 <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>、Nexus v0.2.4 與 XuBox v0.3.0。 <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256 校驗摘要</a>。</p>",
+      "ja": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> は二重ワークリスト SCCP、M ローカルスタック回収、MIR 死スロット圧縮、Wasm 無効 SIMD 検証を追加し、<a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>・Nexus v0.2.4・XuBox v0.3.0 を同時公開しました。 <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256 チェックサム</a>。</p>",
+      "ko": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a>는 이중 워크리스트 SCCP, M 로컬 스택 회수, MIR 죽은 슬롯 압축 및 Wasm 비활성 SIMD 검사를 추가하며 <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4, XuBox v0.3.0을 함께 출시했습니다. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256 체크섬</a>。</p>",
+      "es": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> añade SCCP de doble lista, recuperación local de pilas, compactación MIR y validación Wasm SIMD junto con <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4 y XuBox v0.3.0. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">Sumas SHA-256</a>.</p>",
+      "fr": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> ajoute SCCP à double file, libération locale des piles, compactage MIR et validation Wasm SIMD avec <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4 et XuBox v0.3.0. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">Sommes SHA-256</a>.</p>",
+      "de": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> ergänzt Dual-Worklist-SCCP, M-lokale Stack-Freigabe, MIR-Slot-Kompaktierung und Wasm-SIMD-Prüfung samt <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4 und XuBox v0.3.0. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">SHA-256-Prüfsummen</a>.</p>",
+      "ru": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> добавляет двухсписочный SCCP, локальное освобождение стеков, уплотнение слотов MIR и проверку Wasm SIMD вместе с <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4 и XuBox v0.3.0. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">Контрольные суммы SHA-256</a>.</p>",
+      "pt-br": "<p><a href=\"/blog/xu-0-21-2\">Xu 0.21.2</a> adiciona SCCP de fila dupla, liberação local de pilhas, compactação MIR e validação Wasm SIMD junto com <a href=\"https://github.com/xulang-org/xuos/releases/tag/v0.81.2\">XUOS v0.81.2</a>, Nexus v0.2.4 e XuBox v0.3.0. <a href=\"https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS\">Checksums SHA-256</a>.</p>"
+    }
+  },
+  {
     "version": "0.21.1",
     "blog_entry": {
       "en": "<a href=\"/blog/xu-0-21-1\">Xu 0.21.1: Zero-clone pipeline, parallel ARM64 codegen, concurrency scaling &amp; xullm/XuBox ecosystem launch</a> · 2026-12-27",

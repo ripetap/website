@@ -26,7 +26,7 @@ DEFAULT_XU_MARK = KIT_DIR.parent / 'www/xu_classic.svg'
 
 def detect_versions(repo_root: Path, cfg: dict) -> tuple[str, str]:
     version = str(cfg.get('version', '0.1.0'))
-    xu_sdk = str(cfg.get('xu_sdk', '0.21.1'))
+    xu_sdk = str(cfg.get('xu_sdk', '0.21.2'))
 
     ver_file = repo_root / 'VERSION'
     if ver_file.is_file():

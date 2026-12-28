@@ -1,0 +1,95 @@
+<!--title: Xu 0.21.2: Dual-Worklist SCCP, M-Local Coroutine Stack Reclamation, Wasm Hardening & Ecosystem Releases-->
+<!--desc: Xu 0.21.2 introduces dual-worklist Sparse Conditional Constant Propagation (Wegman & Zadeck 1991), deterministic M-local coroutine stack reclamation (>83% under XU_PROCS=4), dead MIR local-slot compaction, --size single-caller pub inlining, local-arena drop coalescing, wasm32-wasi disabled-SIMD checks, and XUOS v0.81.2 / Nexus v0.2.4 / XuBox v0.3.0 releases. All 161×6=966 cross-language benchmarks pass (0 failures), lowering Peak RSS on all six platforms (up to -3.76% on linux-x64).-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.2: Dual-Worklist SCCP, M-Local Coroutine Stack Reclamation, Wasm Hardening &amp; Ecosystem Releases</h1>
+<p class="meta"><time datetime="2026-12-28">2026-12-28</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">Xu v0.21.2</a></p>
+
+<p>Xu 0.21.2 delivers targeted compiler optimization, runtime memory reclamation, soundness, and WebAssembly capability-validation improvements alongside synchronized releases across the <a href="/en/ecosystem">Xu ecosystem</a>: <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2"><strong>XUOS v0.81.2</strong></a> (Phase 1 batched SQ/CQ <code>xuring</code> async I/O ring), <strong>Nexus v0.2.4</strong> (load-time Wasm disabled-capability rejection &amp; Surface Nets skinning), and <strong>XuBox v0.3.0</strong> (SHA-256 verified self-update &amp; live container resource updates). Across all <code>161 × 6 = 966</code> cross-language benchmarks (Actions run <code>52366112971</code>, <code>0</code> failures), Peak RSS decreased on all six platforms (up to <strong><code>-3.76%</code></strong> on <code>linux-x64</code>), with x86_64 geomean ratios vs best Clang improving across <code>macos-x64</code> (<code>0.885× → 0.859×</code>, wins <code>89 → 93/157</code>), <code>windows-x64</code> (<code>0.888× → 0.869×</code>, wins <code>102 → 107/157</code>), and <code>linux-x64</code> (<code>0.860× → 0.849×</code>, wins <code>103 → 104/157</code>).</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-1">Xu 0.21.1 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.2</h2>
+<ul>
+  <li><strong>Compile Speed, MIR Optimization &amp; <code>--size</code> Codegen</strong>:
+    <ul>
+      <li>Added dual-worklist Sparse Conditional Constant Propagation (<code>FlowWorkList</code> + <code>SSAWorkList</code> over a 3-level lattice <code>{Top, Const, Bottom}</code>, Wegman &amp; Zadeck, ACM TOPLAS 1991) ahead of GVN/VRP (<code>src/xu/opt/opt_sccp.xu</code>, <code>opt_fold_sink.xu</code>, <code>REFERENCES.md</code>).</li>
+      <li>Added dead MIR local-slot compaction (<code>mfn_compact_dead_locals</code> in <code>src/xu/mir/mir.xu</code>, <code>pm_par_post.xu</code>), borrowed map-key string-clone elision, generalized multi-candidate bit-condition <code>xor</code> folding (<code>src/xu/opt/opt_bit_algebra.xu</code>), retired dead pass <code>PS_SROA</code> (<code>100 → 99</code> passes in <code>scripts/anti_overfit_baseline.json</code>), and added <code>xu check --timings</code> (<code>XU_TIMINGS=1</code>) phase instrumentation (<code>src/xu/driver/driver_subcmds.xu</code>).</li>
+      <li>Enabled <code>--size</code> single-caller <code>pub</code> function inlining (<code>src/xu/opt/opt_inl.xu</code>, <code>opt_inl_body.xu</code>) and <code>RT_STR_FREE</code>/<code>RT_SLICE_FREE</code> local-arena drop coalescing (<code>src/xu/opt/opt_local_arena.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Runtime Concurrency &amp; Scheduling</strong>:
+    <ul>
+      <li>Added M-local idle coroutine stack reclamation (<code>sched_stack_shrink_m_local</code> on <code>g0</code> before <code>M0</code> returns to idle <code>main</code> and before blocking <code>netpoll_poll_mt</code> in <code>src/runtime/core/sched.xu</code>), deterministically reclaiming <code>&gt;83%</code> of peak coroutine stack footprint under <code>XU_PROCS=4</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Correctness, Soundness &amp; Wasm Hardening</strong>:
+    <ul>
+      <li>Fixed overflow-aware GVN value-range bounds (<code>src/xu/opt/opt_gvn_ranges.xu</code>, <code>opt_gvn_mem.xu</code>), guarded <code>INT64_MIN / -1</code> in signed-division diamond folding (<code>src/xu/opt/opt_ifconv_ext.xu</code>), fixed early-exit <code>catch</code> drop elaboration (<code>src/xu/lower/anf_expr.xu</code>, <code>anf_place.xu</code>, <code>drop_elab.xu</code>), fixed parallel <code>XU_JOBS&gt;=2</code> <code>lp_promote_once</code> <code>w.reach</code> bounds, and normalized Windows path separators in <code>fn_cache</code>.</li>
+      <li>Rejected <code>MI_V*128</code> SIMD instructions at compile time on <code>wasm32-wasi</code> when SIMD128 is disabled (<code>--no-sse</code> in <code>src/xu/codegen/wasm_base.xu</code>, <code>src/xu/driver/driver.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Ecosystem Releases Aligned on Xu 0.21.2</strong>:
+    <ul>
+      <li><strong>XUOS v0.81.2</strong>: Phase 1 batched SQ/CQ <code>xuring</code> async I/O ring helpers and 4-op selftest (Jens Axboe, 2019), verified across 60 kernel subsystems in QEMU (<code>xucoretest: reclaim=OK / rc=0 PASS</code>) and 4-arch release images.</li>
+      <li><strong>Nexus v0.2.4</strong>: Load-time Wasm capability validation (rejecting disabled threads/atomics, shared memory, SIMD, and bulk memory cleanly before instantiation) plus constrained elastic Surface Nets skinning (<code>v0.2.3</code>).</li>
+      <li><strong>XuBox v0.3.0</strong>: SHA-256 verified self-update with atomic rollback (<code>internal/updater/updater.xu</code>) and live container resource updates.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmark Summary (v0.21.2)</h2>
+<p>All <code>161 × 6 = 966</code> workloads completed cleanly (<code>0</code> failures, Actions run <code>52366112971</code>). Geometric means across all 161 benchmarks (<code>0.21.1 → 0.21.2</code>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Xu / Best Clang (0.21.1 → 0.21.2)</th>
+      <th>Binary Size Geomean (21.1 → 21.2)</th>
+      <th>Peak RSS Geomean (21.1 → 21.2)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.891× → 0.908× (wins 96 → 86/157)</td><td>21,910 → 21,910 B (+0.00%)</td><td>1.639 → 1.638 MiB (-0.03%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.885× → 0.859× (wins 89 → 93/157)</td><td>16,440 → 16,465 B (+0.15%)</td><td>0.852 → 0.841 MiB (-1.23%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.836× → 0.835× (wins 113 → 113/157)</td><td>11,819 → 11,819 B (+0.01%)</td><td>0.142 → 0.141 MiB (-0.65%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.860× → 0.849× (wins 103 → 104/157)</td><td>15,267 → 15,307 B (+0.27%)</td><td>0.153 → 0.148 MiB (-3.76%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.888× → 0.896× (wins 118 → 110/157)</td><td>22,177 → 22,188 B (+0.05%)</td><td>4.817 → 4.809 MiB (-0.16%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.888× → 0.869× (wins 102 → 107/157)</td><td>27,197 → 27,208 B (+0.04%)</td><td>3.398 → 3.382 MiB (-0.46%)</td></tr>
+  </tbody>
+</table></div>
+
+<p>Selected <code>macos-arm64</code> workload improvements (<code>0.21.1 → 0.21.2</code>):</p>
+<ul>
+  <li><code>riscv32_emulator</code>: <code>29.17 → 14.99 ms</code> (<code>-48.6%</code>).</li>
+  <li><code>onebrc_parallel</code>: <code>31.03 → 22.44 ms</code> (<code>-27.7%</code>).</li>
+  <li><code>timing_wheel</code>: <code>23.47 → 17.29 ms</code> (<code>-26.3%</code>).</li>
+  <li><code>flexbox_layout</code>: <code>19.76 → 15.32 ms</code> (<code>-22.5%</code>), <code>word_frequency</code>: <code>9.89 → 7.68 ms</code> (<code>-22.4%</code>).</li>
+  <li><code>base64_codec</code>: <code>6.91 → 5.80 ms</code> (<code>-16.0%</code>), <code>markdown_render</code>: <code>8.34 → 7.06 ms</code> (<code>-15.4%</code>), <code>mlkem_ntt</code>: <code>10.52 → 9.16 ms</code> (<code>-12.8%</code>).</li>
+</ul>
+
+<p>Representative workload medians (parentheses show ratio vs best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.73 ms (1.07×)</td><td>0.41 ms (0.60×)</td><td>14.07 ms (0.93×)</td><td>8.15 ms (1.03×)</td><td>0.19 ms (0.42×)</td><td>7.06 ms (0.89×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>12.09 ms (1.19×)</td><td>11.96 ms (0.99×)</td><td>25.78 ms (0.95×)</td><td>13.53 ms (0.49×)</td><td>7.27 ms (0.81×)</td><td>17.54 ms (0.88×)</td></tr>
+    <tr><td><code>fib</code></td><td>20.68 ms (0.99×)</td><td>11.41 ms (1.17×)</td><td>26.05 ms (1.00×)</td><td>25.00 ms (1.14×)</td><td>18.61 ms (1.54×)</td><td>31.90 ms (1.19×)</td></tr>
+    <tr><td><code>thread_ring</code></td><td>18.47 ms (0.03×)</td><td>53.55 ms (0.06×)</td><td>42.66 ms (0.06×)</td><td>27.90 ms (0.01×)</td><td>17.81 ms (0.02×)</td><td>23.07 ms (0.02×)</td></tr>
+    <tr><td><code>osprey_binarytrees</code></td><td>347.00 ms (0.70×)</td><td>334.95 ms (0.81×)</td><td>245.28 ms (0.56×)</td><td>728.05 ms (0.48×)</td><td>442.20 ms (0.70×)</td><td>241.53 ms (0.32×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.32 ms (0.59×)</td><td>3.08 ms (0.35×)</td><td>18.16 ms (0.73×)</td><td>12.70 ms (0.38×)</td><td>4.08 ms (0.28×)</td><td>12.84 ms (0.45×)</td></tr>
+    <tr><td><code>smith_waterman</code></td><td>24.29 ms (0.93×)</td><td>15.81 ms (0.93×)</td><td>27.62 ms (0.93×)</td><td>38.22 ms (0.96×)</td><td>43.19 ms (1.36×)</td><td>30.46 ms (0.94×)</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">GitHub Releases (<code>v0.21.2</code>)</a> with <a href="https://github.com/xulang-org/xu/releases/download/v0.21.2/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade xulang-org/tap/xu</code>.</p>
