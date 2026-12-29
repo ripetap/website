@@ -1,7 +1,7 @@
 <!--title: Xu 0.10.7：修复 SDK 覆盖重装与旧版升级-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.10.7：修复 SDK 覆盖重装与旧版升级</h1>
-<p class="meta">2026-10-26 · <a href="https://github.com/xulang-org/xu/releases/tag/v0.10.7">Xu v0.10.7</a></p>
+<p class="meta">2026-10-26 · <a href="https://github.com/xu-language/xu/releases/tag/v0.10.7">Xu v0.10.7</a></p>
 <p>Xu 0.10.7 修复了已有 SDK 无法可靠覆盖重装的问题。旧版逐文件复制遇到只读标准库时可能中断，留下新旧文件混合；本版本会准备完整的新目录，核验全部文件和十个工具，再替换 SDK，并保留原目录备份。替换或校验失败时会恢复原安装。</p>
 <h2>安装与更新</h2>
 <p>请使用<a href="/download">下载页</a>上的安装命令升级或修复。在线脚本会优先选择 PATH 中已有 SDK，也可显式指定安装目录；Bash、PowerShell、原生 Setup 和 macOS PKG 使用相同的完整替换流程。SDK 管理范围以外的用户数据会保留。备份路径会显示在安装输出中。</p>

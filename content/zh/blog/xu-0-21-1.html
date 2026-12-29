@@ -2,7 +2,7 @@
 <!--desc: Xu 0.21.1 带来零克隆 MFn 移交、统一 post-dfe 与并行 ARM64 代码生成、8 字节 ARM64 PC 相对寻址、g0 线程拉起、协程栈按活槽分级、双阶段 ANF 降级与四点格析构展开，并正式将 xullm（xullm.xulang.org）与 XuBox（xubox.xulang.org）纳入官方生态与独立二级域名。六平台 161×6=966 次横测全量通过（macOS ARM64 对 Clang 胜场 87→96/157，thread_ring 提速最高 55.7%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.21.1 发布：零拷贝管线、并行 ARM64 代码生成、并发加速与 xullm/XuBox 生态上线</h1>
-<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">Xu v0.21.1</a></p>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.1">Xu v0.21.1</a></p>
 
 <p>Xu 0.21.1 进一步提升编译吞吐、运行效率与语言安全性，同时正式将两项核心生态项目纳入 <a href="/zh/ecosystem">Xu 官方生态</a> 并上线独立二级域名：<a href="https://xullm.xulang.org"><strong>xullm</strong></a>（纯 Xu 本地大模型推理、服务、量化、多模态视觉与 LoRA 后训练引擎）和 <a href="https://xubox.xulang.org"><strong>XuBox</strong></a>（零 GC 跨平台容器引擎、内置 HVF/WHPX 微虚拟机、XUN K8s 编排器与零 WebView 原生桌面端）。六平台全部 <code>161 × 6 = 966</code> 次横测零失败通过（Actions run <code>52172175778</code>），<code>macOS ARM64</code> 相对最优 Clang 几何均值由 <code>0.900×</code> 优化至 <strong><code>0.891×</code></strong>（胜场 <strong><code>87 → 96 / 157</code></strong>），<code>thread_ring</code> 在 <code>windows-x64</code> 提速 <strong><code>-55.7%</code></strong>（<code>50.83 → 22.50 ms</code>）、<code>macos-arm64</code> <strong><code>-28.1%</code></strong>（<code>20.91 → 15.04 ms</code>）、<code>linux-x64</code> <strong><code>-24.4%</code></strong>（<code>23.25 → 17.57 ms</code>）。</p>
 
@@ -105,4 +105,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>平台 SDK、图形安装器与 <a href="https://github.com/xulang-org/xu/releases/download/v0.21.1/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.1">Xu v0.21.1 GitHub Release</a> 获取，或通过 Homebrew 升级（<code>brew upgrade xulang-org/tap/xu</code>）。全部 30 个发布资产均已通过端到端 CI 验证（<code>Gen2 == Gen3</code> 不动点、<code>check-anti-overfit</code>、六平台 <code>release.yml</code>、<code>windows.yml</code> 与六平台 <code>bench.yml</code>）。</p>
+<p>平台 SDK、图形安装器与 <a href="https://github.com/xu-language/xu/releases/download/v0.21.1/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.21.1">Xu v0.21.1 GitHub Release</a> 获取，或通过 Homebrew 升级（<code>brew upgrade xu-language/tap/xu</code>）。全部 30 个发布资产均已通过端到端 CI 验证（<code>Gen2 == Gen3</code> 不动点、<code>check-anti-overfit</code>、六平台 <code>release.yml</code>、<code>windows.yml</code> 与六平台 <code>bench.yml</code>）。</p>

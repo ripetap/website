@@ -2,18 +2,18 @@
 <p class="crumb"><a href="/en/blog">Blog</a> / Ecosystem progress</p>
 <p class="meta">2026-10-13 · External packages</p>
 <h1>packages 0.1.1: 29 packages, one root module</h1>
-<p class="banner"><code>github.com/xulang-org/packages</code> · module 0.1.1 · targets Xu 0.8.3. Module and compiler versions are managed separately.</p>
-<p>Concrete drivers for databases, messaging, search, and object storage now live in the separate <a href="https://github.com/xulang-org/packages">packages repository</a>. The standard library retains shared contracts such as database/sql pooling, transactions, and driver interfaces. Each application declares the services it needs.</p>
+<p class="banner"><code>github.com/xu-language/packages</code> · module 0.1.1 · targets Xu 0.8.3. Module and compiler versions are managed separately.</p>
+<p>Concrete drivers for databases, messaging, search, and object storage now live in the separate <a href="https://github.com/xu-language/packages">packages repository</a>. The standard library retains shared contracts such as database/sql pooling, transactions, and driver interfaces. Each application declares the services it needs.</p>
 <h2>Versions belong to the root module; imports select packages</h2>
-<p>The root xu.xun manages the entire <code>github.com/xulang-org/packages</code> module. mysql, postgres, and other directories are internal packages with no independent module manifests. Declare the root module in require and import the full subpackage path with an explicit alias.</p>
+<p>The root xu.xun manages the entire <code>github.com/xu-language/packages</code> module. mysql, postgres, and other directories are internal packages with no independent module manifests. Declare the root module in require and import the full subpackage path with an explicit alias.</p>
 <pre><code>module: app
 version: !ver 0.1.0
 xu: !ver 0.8.4
 require:
-  "github.com/xulang-org/packages": file:../packages</code></pre>
+  "github.com/xu-language/packages": file:../packages</code></pre>
 <pre><code>@main
-mysql #github.com/xulang-org/packages/mysql
-postgres #github.com/xulang-org/packages/postgres
+mysql #github.com/xu-language/packages/mysql
+postgres #github.com/xu-language/packages/postgres
 
 fn main() {
     _ := mysql.driver()

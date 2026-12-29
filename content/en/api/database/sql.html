@@ -10,12 +10,12 @@
 <p><code>open</code> takes a driver object and a driver-specific DSN; it opens connections lazily. This example uses SQLite in memory, checks operation errors and closes the pool explicitly.</p>
 <p>Prerequisite: use the official packages checkout and build the <a href="/en/docs/packages#sqlite-native">SQLite native bridge</a> for your target. Add this dependency to your project’s <code>xu.xun</code>, replacing the path with that checkout:</p>
 <pre><code class="language-xun">require:
-  "github.com/xulang-org/packages": file:/path/to/packages</code></pre>
+  "github.com/xu-language/packages": file:/path/to/packages</code></pre>
 <p>See the <a href="/en/docs/packages">MySQL quickstart</a> for a server-backed driver and its DSN. MySQL service integration here: 待验 (not verified).</p>
 <p>Save the complete program as <code>main.xu</code> and check it with <code>xu check main.xu</code>. One-step linking of native static libraries is supported on macOS arm64/x64, where you can use <code>xu run main.xu</code>; Linux requires object emission and a separate linker step. This example passed the SDK check; native execution is 待验 (not verified).</p>
 <div class="code-block-wrapper xu-local-only"><pre><code class="language-xu">@main
 #database/sql
-sqlite #github.com/xulang-org/packages/sqlite
+sqlite #github.com/xu-language/packages/sqlite
 
 fn main() int {
     $db := sql.open(sqlite.driver(), ":memory:")
@@ -41,11 +41,11 @@ fn main() int {
 <p>These sources come from the official examples repository and can be copied or downloaded. Run them with a local Xu SDK in the complete project; network, database, and desktop examples require the corresponding services or assets.</p>
 <details class="api-example" id="example-4b554c63d478" open>
 <summary><code>18_database_mysql/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/18_database_mysql">Complete project</a> · <a href="/api-examples/sources/18_database_mysql/main.xu" download>Download source</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/18_database_mysql">Complete project</a> · <a href="/api-examples/sources/18_database_mysql/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="18_database_mysql/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql</span>
-mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/mysql
+mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/mysql
 <span class="syn-import"><span class="hash">#</span>os</span>
 
 <span class="syn-cmt">// MySQL/MariaDB：XU_MYSQL_DSN 可覆盖本地开发默认值。</span>
@@ -149,11 +149,11 @@ mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/xula
 </details>
 <details class="api-example" id="example-2a3de39f8f2d">
 <summary><code>17_database_postgres/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">Complete project</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>Download source</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">Complete project</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="17_database_postgres/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql</span>
-postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/postgres
+postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/postgres
 <span class="syn-import"><span class="hash">#</span>os</span>
 
 <span class="syn-cmt">// PostgreSQL：XU_POSTGRES_DSN 可覆盖本地开发默认值。</span>

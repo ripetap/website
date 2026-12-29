@@ -2,7 +2,7 @@
 <!--summary: Xu 0.13.2 bounds HTTP buffers, reads only the requested static ranges, batches socket waits, and reduces file and string overhead.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.13.2 — HTTP buffering, socket scheduling, and file I/O</h1>
-<p class="meta"><time datetime="2026-11-22">2026-11-22</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.13.2">Xu v0.13.2</a></p>
+<p class="meta"><time datetime="2026-11-22">2026-11-22</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.13.2">Xu v0.13.2</a></p>
 <p>Xu 0.13.2 improves the HTTP and file paths that run for every request. It also changes how the cooperative scheduler waits for sockets when no task is ready to run.</p>
 
 <h2>HTTP and file I/O</h2>
@@ -13,5 +13,5 @@
 <p>The scheduler waits for multiple sockets in one poll when the runnable queue is empty. This release also reduces hash map memory use and reuses AES initialization tables. ARM64 and x64 can scan shorter byte sequences a word at a time, and prefix and suffix checks have a single-byte path. Split strings retain their own bytes when the result slice grows.</p>
 
 <h2>Benchmarks and SDK downloads</h2>
-<p>The official <a href="/benchmarks">benchmark dashboard</a> is updated with 72 workloads across all six platforms from the <a href="https://github.com/xulang-org/bench/actions/runs/45006897421">verified Actions run</a>. Native SDK installation and execution passed on Linux, macOS, and Windows on ARM64 and x86-64. The Linux LoongArch64 and RISC-V SDKs are cross-built.</p>
-<p><a href="/download">Download the SDK</a> · <a href="https://github.com/xulang-org/xu/releases/download/v0.13.2/SHA256SUMS">SHA-256 checksums</a> · <a href="https://github.com/xulang-org/xu/blob/v0.13.2/RELEASES.md#xu-0132">Release notes</a></p>
+<p>The official <a href="/benchmarks">benchmark dashboard</a> is updated with 72 workloads across all six platforms from the <a href="https://github.com/xu-language/bench/actions/runs/45006897421">verified Actions run</a>. Native SDK installation and execution passed on Linux, macOS, and Windows on ARM64 and x86-64. The Linux LoongArch64 and RISC-V SDKs are cross-built.</p>
+<p><a href="/download">Download the SDK</a> · <a href="https://github.com/xu-language/xu/releases/download/v0.13.2/SHA256SUMS">SHA-256 checksums</a> · <a href="https://github.com/xu-language/xu/blob/v0.13.2/RELEASES.md#xu-0132">Release notes</a></p>

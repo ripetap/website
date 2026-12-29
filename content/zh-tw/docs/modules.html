@@ -13,11 +13,11 @@
 version: !ver 0.1.0
 xu: !ver {{xu_version}}
 require:
-  "github.com/xulang-org/packages": file:../xu-v{{xu_version}}/packages</code></pre>
+  "github.com/xu-language/packages": file:../xu-v{{xu_version}}/packages</code></pre>
 <h3>方式 B：獲取對應原始碼提交</h3>
 <p>將上述本地來源替換為 SDK 使用的固定原始碼快照：</p>
 <pre><code class="language-xun">require:
-  "github.com/xulang-org/packages": git:https://github.com/xulang-org/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
+  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
 <p>隨後在專案目錄執行：</p>
 <pre><code class="language-shell">xu install</code></pre>
 <p>對已經確認釋出 SemVer 標籤的模組，可使用 <code>xu get &lt;module&gt;@&lt;version&gt;</code> 新增或更新相依性、安裝原始碼並更新 <code>xu.lock</code>。請將兩個佔位符替換為真實模組標識及釋出標籤。SDK 相容性與原生橋準備見<a href="/docs/packages">官方擴充套件包</a>。</p>
@@ -27,7 +27,7 @@ require:
 
 <pre><code class="language-xu">@main
 #fmt
-mysql #github.com/xulang-org/packages/mysql
+mysql #github.com/xu-language/packages/mysql
 
 fn main() int {
     _ := mysql.driver()
@@ -35,18 +35,18 @@ fn main() int {
     &lt;&lt; 0
 }</code></pre>
 
-<p>在 <code>require:</code> 中宣告的是官方根模組 <code>github.com/xulang-org/packages</code>，程式碼中則透過完整的子路徑匯入具體包（如 <code>mysql</code>、<code>redis</code>、<code>postgres</code>、<code>s3</code> 等）。完整擴充套件包清單請查閱 <a href="/docs/packages">官方擴充套件包 (Packages)</a>。</p>
+<p>在 <code>require:</code> 中宣告的是官方根模組 <code>github.com/xu-language/packages</code>，程式碼中則透過完整的子路徑匯入具體包（如 <code>mysql</code>、<code>redis</code>、<code>postgres</code>、<code>s3</code> 等）。完整擴充套件包清單請查閱 <a href="/docs/packages">官方擴充套件包 (Packages)</a>。</p>
 
 <h2>2. 版本選擇與來源定位</h2>
 <p>除 SemVer 發行版外，還可以指定已審查的不可變 Git 提交，或在本地協同研發時使用相對路徑：</p>
 
 <pre><code class="language-xun"># 選項 A：鎖定到指定 Git 提交
 require:
-  "github.com/xulang-org/packages": git:https://github.com/xulang-org/packages.git@&lt;commit&gt;
+  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@&lt;commit&gt;
 
 # 選項 B：本地協同開發（讓 app 與 packages 目錄同級放置）
 require:
-  "github.com/xulang-org/packages": file:../packages</code></pre>
+  "github.com/xu-language/packages": file:../packages</code></pre>
 
 <p>Xu 採用 <strong>MVS（最小版本選擇，Minimal Version Selection）</strong> 演算法讀取全部可達版本的清單，為每個模組選擇圖中最高的最低要求。MVS 不查詢 <code>latest</code>，也不接受不可控的浮動版本範圍。v2 及以上主版本模組使用匹配的 <code>/vN</code> 路徑字尾。顯式 file / Git / tar 來源繼續獲得原生支援，來源衝突時編譯器會明確報錯。</p>
 

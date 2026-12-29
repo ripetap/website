@@ -2,9 +2,9 @@
 <!--summary: Xu 0.18.5 consolidates the 0.18.3, 0.18.4, and 0.18.5 upgrades across standard library modules, SIMD SwissTable/string/sort kernels, MIR R18–R31, backend phases 20–31, XuOS v0.50–v0.57, soundness gates R16–R18, and the wasm32 MI_NOP lowering fix, paired with 161×6 benchmarks (966/966 runs).-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.18.5 Released: Stdlib &amp; SIMD Upgrades, MIR R18–R31 &amp; Six-Platform Benchmarks</h1>
-<p class="meta"><time datetime="2026-12-13">2026-12-13</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.5">Xu v0.18.5</a></p>
+<p class="meta"><time datetime="2026-12-13">2026-12-13</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.5">Xu v0.18.5</a></p>
 
-<p>Xu 0.18.5 consolidates the standard library, algorithm, compiler optimization, and soundness upgrades delivered across <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.3">Xu 0.18.3</a>, <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.4">Xu 0.18.4</a>, and <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.5">Xu 0.18.5</a>, pairing them with the full 161-workload six-platform cross-language benchmark suite.</p>
+<p>Xu 0.18.5 consolidates the standard library, algorithm, compiler optimization, and soundness upgrades delivered across <a href="https://github.com/xu-language/xu/releases/tag/v0.18.3">Xu 0.18.3</a>, <a href="https://github.com/xu-language/xu/releases/tag/v0.18.4">Xu 0.18.4</a>, and <a href="https://github.com/xu-language/xu/releases/tag/v0.18.5">Xu 0.18.5</a>, pairing them with the full 161-workload six-platform cross-language benchmark suite.</p>
 
 <p>Explore the updated <a href="/docs/start">documentation</a>, <a href="/api">API reference</a>, and <a href="/benchmarks">six-platform benchmark explorer</a>, or review the <a href="/blog/xu-0-18-2">Xu 0.18.2 release notes</a>.</p>
 
@@ -17,7 +17,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured on <code>Xu v0.18.4</code> (commit <code>bfaf8efc</code>, whose native ARM64 and x86_64 code generation is identical to <code>Xu v0.18.5</code>) across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/49130472766">xulang-org/bench Actions Run #49130472766</a> (2026-12-13), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured on <code>Xu v0.18.4</code> (commit <code>bfaf8efc</code>, whose native ARM64 and x86_64 code generation is identical to <code>Xu v0.18.5</code>) across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/49130472766">xu-language/bench Actions Run #49130472766</a> (2026-12-13), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -94,4 +94,4 @@
 </table></div>
 
 <h2>3. Upgrade &amp; Downloads</h2>
-<p><code>Xu 0.18.5</code> is backward-compatible with the <code>Xu 0.18.x</code> language and standard library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.5">GitHub Releases v0.18.5</a>, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.18.5/SHA256SUMS">SHA256SUMS</a>.</p>
+<p><code>Xu 0.18.5</code> is backward-compatible with the <code>Xu 0.18.x</code> language and standard library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.18.5">GitHub Releases v0.18.5</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.18.5/SHA256SUMS">SHA256SUMS</a>.</p>

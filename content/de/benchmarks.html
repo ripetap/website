@@ -13,20 +13,20 @@
     </div>
     <div class="bench-repo-bar">
       <div class="bench-repo-links">
-        <a class="bench-repo-cta" href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer">
+        <a class="bench-repo-cta" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
           <i class="xi xi-github"></i>
-          <span>Benchmark Suite Repository: <strong>github.com/xulang-org/bench</strong></span>
+          <span>Benchmark Suite Repository: <strong>github.com/xu-language/bench</strong></span>
           <i class="xi xi-external-link"></i>
         </a>
-        <a class="bench-repo-pill" href="https://github.com/xulang-org/bench/tree/cced04ab159b351fd5562414bcff0973f597d140" target="_blank" rel="noopener noreferrer"><i class="xi xi-code"></i> <span>Suite Commit <code>cced04ab15</code></span></a>
-        <a class="bench-repo-pill" href="https://github.com/xulang-org/bench/actions/runs/52511366445" target="_blank" rel="noopener noreferrer">
+        <a class="bench-repo-pill" href="https://github.com/xu-language/bench/tree/cced04ab159b351fd5562414bcff0973f597d140" target="_blank" rel="noopener noreferrer"><i class="xi xi-code"></i> <span>Suite Commit <code>cced04ab15</code></span></a>
+        <a class="bench-repo-pill" href="https://github.com/xu-language/bench/actions/runs/52511366445" target="_blank" rel="noopener noreferrer">
           <i class="xi xi-server"></i> <span>Source CI Run</span>
         </a>
         <a class="bench-repo-pill" href="/benchmarks.json">
           <i class="xi xi-database"></i> <span>Raw Dataset: benchmarks.json</span>
         </a>
       </div>
-      <p class="bench-provenance-note">Continuous benchmarks run automatically in GitHub Actions CI across macOS, Linux, and Windows (ARM64 + x86_64). Suite source code and test harness are fully open-source in the <a href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer">bench repository</a>. Raw dataset: <a href="/benchmarks.json">benchmarks.json</a>. <a href="https://github.com/xulang-org/bench/actions/runs/52511366445">Source Actions run</a> · Xu <code>0659967c356237ddc90918bcf61658a63477b79b</code>. Ratios use the lowest same-platform C/C++/Rust O1–O3 median. A dash means no measurement. Different runner timings are not speedup evidence. In fairness v2, AES workloads use symmetric pure-software byte algebra in the Core cohort, while stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>; ARM64 hardware SHA-256), anti-folded microbenchmarks (<code>startup</code>/<code>fib</code>/<code>loop_sum</code>/<code>method_sum</code>), and mixed-model concurrency (Xu M:N coroutines vs Go goroutines, Rust <code>std::thread</code>, and C pthreads/Win32 threads) are separated from the Core Single-Threaded cohort. Related workloads share a display group. Each algorithm, input size, source and result remains separate; variants are never pooled.</p>
+      <p class="bench-provenance-note">Continuous benchmarks run automatically in GitHub Actions CI across macOS, Linux, and Windows (ARM64 + x86_64). Suite source code and test harness are fully open-source in the <a href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">bench repository</a>. Raw dataset: <a href="/benchmarks.json">benchmarks.json</a>. <a href="https://github.com/xu-language/bench/actions/runs/52511366445">Source Actions run</a> · Xu <code>0659967c356237ddc90918bcf61658a63477b79b</code>. Ratios use the lowest same-platform C/C++/Rust O1–O3 median. A dash means no measurement. Different runner timings are not speedup evidence. In fairness v2, AES workloads use symmetric pure-software byte algebra in the Core cohort, while stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>; ARM64 hardware SHA-256), anti-folded microbenchmarks (<code>startup</code>/<code>fib</code>/<code>loop_sum</code>/<code>method_sum</code>), and mixed-model concurrency (Xu M:N coroutines vs Go goroutines, Rust <code>std::thread</code>, and C pthreads/Win32 threads) are separated from the Core Single-Threaded cohort. Related workloads share a display group. Each algorithm, input size, source and result remains separate; variants are never pooled.</p>
     </div>
 
 
@@ -84,8 +84,8 @@
     <span class="meta bench-dock-stats">11 Domains · 142 Groups · 161 Workloads</span>
   </div>
   <div class="bench-explorer-actions">
-    <a class="bench-repo-inline-link" href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer">
-      <i class="xi xi-github"></i> <span>github.com/xulang-org/bench</span> <i class="xi xi-external-link"></i>
+    <a class="bench-repo-inline-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
+      <i class="xi xi-github"></i> <span>github.com/xu-language/bench</span> <i class="xi xi-external-link"></i>
     </a>
   <button type="button" class="bench-jump-link" onclick="jumpToBenchSection('radar')">
     <svg class="bench-icon bench-icon-radar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/><polyline points="2 15.5 12 8.5 22 15.5"/><line x1="12" y1="2" x2="12" y2="8.5"/></svg> <span>Coverage & Footprint</span>
@@ -17338,7 +17338,7 @@
     </h2>
     <p class="bench-charter-desc">Every benchmark runs automatically inside GitHub Actions cloud runners across isolated OS environments. Test implementations, compilation flags, execution environments, and raw metrics are 100% open-source and publicly auditable, with known path or model asymmetries (HW vs SW crypto, compiler recurrence/periodic folding, M:N coroutines vs OS threads) disclosed per workload and separated from the Core Single-Threaded cohort.</p>
     <div class="bench-charter-meta-row">
-      <span class="bench-charter-pill"><i class="xi xi-server"></i> <span>Automated CI: GitHub Actions</span></span><span class="bench-charter-pill"><i class="xi xi-check-circle"></i> <span>Compiler Bootstrap Verified: Gen2 = Gen3</span></span><a class="bench-charter-pill pill-link" href="https://github.com/xulang-org/bench/actions/runs/52511366445" target="_blank" rel="noopener noreferrer"><i class="xi xi-external-link"></i> <span>Source Actions Run (<code>0659967c356237ddc90918bcf61658a63477b79b</code>)</span></a><a class="bench-charter-pill pill-link" href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer"><i class="xi xi-github"></i> <span>github.com/xulang-org/bench</span></a><a class="bench-charter-pill pill-link" href="/benchmarks.json" target="_blank"><i class="xi xi-download"></i> <span>Raw Dataset: benchmarks.json</span></a>
+      <span class="bench-charter-pill"><i class="xi xi-server"></i> <span>Automated CI: GitHub Actions</span></span><span class="bench-charter-pill"><i class="xi xi-check-circle"></i> <span>Compiler Bootstrap Verified: Gen2 = Gen3</span></span><a class="bench-charter-pill pill-link" href="https://github.com/xu-language/bench/actions/runs/52511366445" target="_blank" rel="noopener noreferrer"><i class="xi xi-external-link"></i> <span>Source Actions Run (<code>0659967c356237ddc90918bcf61658a63477b79b</code>)</span></a><a class="bench-charter-pill pill-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer"><i class="xi xi-github"></i> <span>github.com/xu-language/bench</span></a><a class="bench-charter-pill pill-link" href="/benchmarks.json" target="_blank"><i class="xi xi-download"></i> <span>Raw Dataset: benchmarks.json</span></a>
     </div>
   </div>
   <div class="bench-charter-grid">
@@ -17381,7 +17381,7 @@
       <i class="xi xi-shield-check xi-brand"></i>
       <span>Benchmark Methodology & Execution Environment</span>
     </h3>
-    <p class="bench-audit-desc">Seven whole-program executions per implementation; reported wall time is the median including process launch. The rankings use default Xu optimization. C, C++, and Rust select the lowest measured median among O1/O2/O3. Compile time records the best of 5 invocations of already-built compilers (with C, C++, and Rust matched to their fastest-wall-time O1–O3 artifact). Linux peak RSS is collected in a separate post-exec run; tracing is excluded from wall time. macOS uses wait4 and Windows uses peak working set; these OS accounting methods differ. Only successful, output-verified runs carry metrics. Failures retain their status and diagnostics. Compiler identities and source closures were verified. Bootstrap fixed point: Gen2 = Gen3. The upstream xulang-org/bench repository also evolves with additional engineering-domain workloads (Web protocols & serialization, storage/databases, systems/tooling, graphics/AI, GAPBS, Transformer/HNSW, RISC-V/DEFLATE, Raft, ML-KEM, PLB2, SciMark2, AWFY, and concurrency); new domains and suites appear here automatically once measured across all six CI platforms.</p>
+    <p class="bench-audit-desc">Seven whole-program executions per implementation; reported wall time is the median including process launch. The rankings use default Xu optimization. C, C++, and Rust select the lowest measured median among O1/O2/O3. Compile time records the best of 5 invocations of already-built compilers (with C, C++, and Rust matched to their fastest-wall-time O1–O3 artifact). Linux peak RSS is collected in a separate post-exec run; tracing is excluded from wall time. macOS uses wait4 and Windows uses peak working set; these OS accounting methods differ. Only successful, output-verified runs carry metrics. Failures retain their status and diagnostics. Compiler identities and source closures were verified. Bootstrap fixed point: Gen2 = Gen3. The upstream xu-language/bench repository also evolves with additional engineering-domain workloads (Web protocols & serialization, storage/databases, systems/tooling, graphics/AI, GAPBS, Transformer/HNSW, RISC-V/DEFLATE, Raft, ML-KEM, PLB2, SciMark2, AWFY, and concurrency); new domains and suites appear here automatically once measured across all six CI platforms.</p>
   </div>
 
   <div class="bench-audit-grid">
@@ -17412,8 +17412,8 @@
 
   <p class="meta">Replace both /path/to paths: XU_ROOT is the Xu source checkout at 0659967c356237ddc90918bcf61658a63477b79b; --xu is the matching published SDK executable (xu.exe on Windows).</p>
   <div class="bench-repro-console">
-    <div><span style="opacity: 0.6; user-select: none;">$ </span><span>git clone https://github.com/xulang-org/bench.git &amp;&amp; cd bench &amp;&amp; git checkout cced04ab159b351fd5562414bcff0973f597d140 &amp;&amp; XU_ROOT=/path/to/xu-source-0.21.3 python3 scripts/bench_crosslang.py --xu /path/to/xu-sdk-0.21.3/bin/xu --iters 7 --out reports/crosslang.txt</span></div>
-    <button type="button" class="bench-repro-btn" onclick="copyBenchReproCmd(this, 'git clone https://github.com/xulang-org/bench.git &amp;&amp; cd bench &amp;&amp; git checkout cced04ab159b351fd5562414bcff0973f597d140 &amp;&amp; XU_ROOT=/path/to/xu-source-0.21.3 python3 scripts/bench_crosslang.py --xu /path/to/xu-sdk-0.21.3/bin/xu --iters 7 --out reports/crosslang.txt')">
+    <div><span style="opacity: 0.6; user-select: none;">$ </span><span>git clone https://github.com/xu-language/bench.git &amp;&amp; cd bench &amp;&amp; git checkout cced04ab159b351fd5562414bcff0973f597d140 &amp;&amp; XU_ROOT=/path/to/xu-source-0.21.3 python3 scripts/bench_crosslang.py --xu /path/to/xu-sdk-0.21.3/bin/xu --iters 7 --out reports/crosslang.txt</span></div>
+    <button type="button" class="bench-repro-btn" onclick="copyBenchReproCmd(this, 'git clone https://github.com/xu-language/bench.git &amp;&amp; cd bench &amp;&amp; git checkout cced04ab159b351fd5562414bcff0973f597d140 &amp;&amp; XU_ROOT=/path/to/xu-source-0.21.3 python3 scripts/bench_crosslang.py --xu /path/to/xu-sdk-0.21.3/bin/xu --iters 7 --out reports/crosslang.txt')">
       <i class="xi xi-copy"></i> <span>Copy Command</span>
     </button>
   </div>
@@ -17425,7 +17425,7 @@
 <p class="meta">
   <a href="/docs/status">View Limitations & Status</a> ·
   <a href="/download">Download Compiler</a> ·
-  <a href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer">Benchmark Suite on GitHub</a>
+  <a href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">Benchmark Suite on GitHub</a>
 </p>
 
 <!-- 源码查看弹窗模态框 (Source Code Modal) -->
@@ -17455,7 +17455,7 @@
         <i class="xi xi-info"></i>
         <span id="bench-modal-footer-desc">Workload implementations and available language ports</span>
       </div>
-      <a id="bench-modal-github-link" class="bench-modal-repo-link" href="https://github.com/xulang-org/bench" target="_blank" rel="noopener noreferrer">
+      <a id="bench-modal-github-link" class="bench-modal-repo-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
         <span>View Full Suite on GitHub</span> <i class="xi xi-external-link"></i>
       </a>
     </div>
@@ -18661,7 +18661,7 @@ function updateBenchModalRepoLink() {
   var ghLink = document.getElementById('bench-modal-github-link');
   if (!ghLink) return;
   if (!currentBenchWorkload) {
-    ghLink.href = 'https://github.com/xulang-org/bench';
+    ghLink.href = 'https://github.com/xu-language/bench';
     return;
   }
   var matched = null;
@@ -18674,7 +18674,7 @@ function updateBenchModalRepoLink() {
   var relPath = matched
     ? matched.pathTpl.replace('{w}', currentBenchWorkload)
     : ('tests/bench/' + currentBenchWorkload + '.xu');
-  ghLink.href = 'https://github.com/xulang-org/bench/blob/main/' + relPath;
+  ghLink.href = 'https://github.com/xu-language/bench/blob/main/' + relPath;
 }
 
 function updateBenchModalCodeDisplay() {

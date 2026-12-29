@@ -1,7 +1,7 @@
 ---
 ---
 <h1>AI 开发与本地推理</h1>
-<p class="lead">使用纯 Xu 从底层原语构建端到端 AI 系统：提供低精度 <code>#tensor</code> 存储与数值原语、编译器 MIR SIMD 张量融合（ARM64 NEON/SDOT 与 x86-64 SSE2/SSSE3）、从原 <code>examples/llm_engine</code> 独立出的纯 Xu 本地推理与训练引擎 <a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>（零拷贝 <code>mmap</code> 多核 CPU + 纯 Xu Metal <code>--gpu</code>、GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama 服务）、跨平台 GPU 计算栈（<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>），以及覆盖 55 个官方包的纯 Xu LLM 客户端、网关、Agent/MCP/A2A、GraphRAG 与评测安全生态。</p>
+<p class="lead">使用纯 Xu 从底层原语构建端到端 AI 系统：提供低精度 <code>#tensor</code> 存储与数值原语、编译器 MIR SIMD 张量融合（ARM64 NEON/SDOT 与 x86-64 SSE2/SSSE3）、从原 <code>examples/llm_engine</code> 独立出的纯 Xu 本地推理与训练引擎 <a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>（零拷贝 <code>mmap</code> 多核 CPU + 纯 Xu Metal <code>--gpu</code>、GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama 服务）、跨平台 GPU 计算栈（<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>），以及覆盖 55 个官方包的纯 Xu LLM 客户端、网关、Agent/MCP/A2A、GraphRAG 与评测安全生态。</p>
 
 <div class="doc-process-flow">
   <div class="flow-header">
@@ -47,7 +47,7 @@
 </div>
 
 <h2 id="run">构建与运行独立 LLM 引擎（<code>xullm</code>）</h2>
-<p><a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>github.com/xulang-org/xullm</code></a> 是从原 <code>examples/llm_engine</code> 独立出的纯 Xu 本地大模型推理、服务、离线量化与 LoRA 后训练引擎（按纯标准库子包拆分为 <code>mt</code>、<code>gpu_metal</code>、<code>models</code>、<code>vision</code>、<code>gbnf</code>、<code>quantize</code>，macOS 下仅链接系统库 <code>libSystem.B.dylib</code>，零非系统动态库依赖），同时保留核心 MIR 融合核，支持从权重检查、量化打包、约束采样、PEFT 微调对齐到多槽连续批处理服务的全流程；<code>Xu v0.14.3+</code> 已内置 Mach-O ad-hoc 签名，无需手动执行 <code>codesign</code>。</p>
+<p><a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>github.com/xu-language/xullm</code></a> 是从原 <code>examples/llm_engine</code> 独立出的纯 Xu 本地大模型推理、服务、离线量化与 LoRA 后训练引擎（按纯标准库子包拆分为 <code>mt</code>、<code>gpu_metal</code>、<code>models</code>、<code>vision</code>、<code>gbnf</code>、<code>quantize</code>，macOS 下仅链接系统库 <code>libSystem.B.dylib</code>，零非系统动态库依赖），同时保留核心 MIR 融合核，支持从权重检查、量化打包、约束采样、PEFT 微调对齐到多槽连续批处理服务的全流程；<code>Xu v0.14.3+</code> 已内置 Mach-O ad-hoc 签名，无需手动执行 <code>codesign</code>。</p>
 
 <h3>1. 支持的模型格式、架构与量化</h3>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="模型格式与量化支持表">
@@ -107,7 +107,7 @@
 </table>
 </div>
 
-<pre><code>git clone https://github.com/xulang-org/xullm.git &amp;&amp; cd xullm
+<pre><code>git clone https://github.com/xu-language/xullm.git &amp;&amp; cd xullm
 make build           # 使用 --tensor-fusion --tensor-fast-math 编译 build/xullm（严格 IEEE 浮点模式可用 make build-strict）
 # Xu v0.14.3+ 已内置 Mach-O 签名，Apple Silicon 编译后可直接运行
 
@@ -142,7 +142,7 @@ make build           # 使用 --tensor-fusion --tensor-fast-math 编译 build/xu
 </ul>
 
 <h2 id="tensor-ops"><code>#tensor</code> 模块与数值计算原语</h2>
-<p>标准库模块 <a href="/api/tensor"><code>#tensor</code></a> 在 <a href="https://github.com/xulang-org/xu/blob/main/src/tensor/ops.xu"><code>src/tensor/ops.xu</code></a> 中提供低精度标量编码、零拷贝视图、GGML 块解码与 47 个纯 Xu 算子及训练反向原语：</p>
+<p>标准库模块 <a href="/api/tensor"><code>#tensor</code></a> 在 <a href="https://github.com/xu-language/xu/blob/main/src/tensor/ops.xu"><code>src/tensor/ops.xu</code></a> 中提供低精度标量编码、零拷贝视图、GGML 块解码与 47 个纯 Xu 算子及训练反向原语：</p>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="#tensor 原语分层表">
 <table>
   <thead>
@@ -227,7 +227,7 @@ fn run_block(w &amp;[]f32, x &amp;[]f32) []f32 {
 </ul>
 
 <h2 id="gpu-metal">多后端 GPU 计算与本地 GPU LLM（<code>packages</code>）</h2>
-<p>官方扩展仓 <a href="https://github.com/xulang-org/packages"><code>github.com/xulang-org/packages</code></a>建立了覆盖 Apple Silicon、NVIDIA CUDA、跨平台 Vulkan（纯 Xu SPIR-V 1.0）与 CPU 参照的多后端 GPU 栈，并提供端到端 Apple Silicon GPU Transformer 推理库 <code>llm_metal</code>：</p>
+<p>官方扩展仓 <a href="https://github.com/xu-language/packages"><code>github.com/xu-language/packages</code></a>建立了覆盖 Apple Silicon、NVIDIA CUDA、跨平台 Vulkan（纯 Xu SPIR-V 1.0）与 CPU 参照的多后端 GPU 栈，并提供端到端 Apple Silicon GPU Transformer 推理库 <code>llm_metal</code>：</p>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="多后端 GPU 对比表">
 <table>
   <thead>
@@ -243,8 +243,8 @@ fn run_block(w &amp;[]f32, x &amp;[]f32) []f32 {
 </table>
 </div>
 <pre><code>@main
-gpu #"github.com/xulang-org/packages/gpu"
-llm_metal #"github.com/xulang-org/packages/llm_metal"
+gpu #"github.com/xu-language/packages/gpu"
+llm_metal #"github.com/xu-language/packages/llm_metal"
 
 fn run_gpu_inference(model_path string) {
     println(gpu.detect_backends().join(", "))

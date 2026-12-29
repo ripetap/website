@@ -3,7 +3,7 @@
 <h1>Xu 0.10.2</h1>
 <p class="meta">2026-10-24 · 正式发布</p>
 <p>Xu 0.10.2 正式发布！本次更新彻底解决了编译器与工具链的路径自感知及全局环境变量劫持问题，为所有主流平台带来了原生的非阻塞 Socket 就绪等待能力（epoll / kqueue / IOCP），集成了符合 RFC1951 的固定 Huffman DEFLATE 压缩实现，并引入了更加人体工学的高级 UI Screen 抽象与全量自举定点验证。</p>
-<p><a class="btn pri" href="https://github.com/xulang-org/xu/releases/tag/v0.10.2">下载 SDK 与校验摘要</a></p>
+<p><a class="btn pri" href="https://github.com/xu-language/xu/releases/tag/v0.10.2">下载 SDK 与校验摘要</a></p>
 
 <h2>工具链自感知与环境隔离</h2>
 <p>此前在全局配置（例如 <code>~/.xu/env.sh</code>）存在的情况下，本地独立构建或工作区的 <code>xu env</code> 及内部标准库路径探测可能会被全局环境变量劫持。0.10.2 重构了自感知逻辑：</p>

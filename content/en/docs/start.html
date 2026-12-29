@@ -243,7 +243,7 @@ version: !ver 0.1.0
 xu: !ver {{xu_version}}
 
 require:
-  "github.com/xulang-org/packages": git:https://github.com/xulang-org/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
+  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
 <p>Install the declared sources, or use the <a href="/docs/packages">SDK bundle</a> as a local dependency:</p>
 <pre><code class="language-shell">xu install</code></pre>
 
@@ -251,7 +251,7 @@ require:
 
 <pre><code class="language-xu">@main
 #fmt
-mysql #github.com/xulang-org/packages/mysql
+mysql #github.com/xu-language/packages/mysql
 
 fn main() int {
     _ := mysql.driver()

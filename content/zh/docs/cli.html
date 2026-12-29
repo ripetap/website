@@ -107,7 +107,7 @@ xu build src/calc.xu --target wasm32-wasi -o dist/calc.wasm
 xu build . --frozen -o release/server</code></pre>
 
 <h2 id="xacp">XACP 控制通道（<code>xu xacp</code> / <code>xu-xacp</code>）</h2>
-<p><a href="/api/xacp"><code>#xacp</code> API</a> 已包含在正式 {{xu_version}} SDK 提取结果中。本节依据对应发布源码。<code>xu xacp</code> 执行伴生工具 <code>xu-xacp</code>，源码树用 <code>make xu-xacp</code> 构建。导入 <code>#xacp</code> 不会嵌入发现信息或控制循环。契约以<a href="https://github.com/xulang-org/xu/tree/v{{xu_version}}/src/xacp">发布源码</a>和冒烟脚本为准；旧样例 README/设计说明的分帧、权限和超时描述可能过时。POSIX（macOS/Linux）原生 stdio 与本机回环 TCP 会话、<code>proc.output</code>、<code>Screen</code> 附着、RGBA8 PNG 截图与 XAR1 <code>ui.record</code> 已通过原生冒烟验证；Windows <code>record</code> 支持最多 1 MiB 的有界 stdout 采集，但 Windows 限时 stdio 读取尚待实机验证。</p>
+<p><a href="/api/xacp"><code>#xacp</code> API</a> 已包含在正式 {{xu_version}} SDK 提取结果中。本节依据对应发布源码。<code>xu xacp</code> 执行伴生工具 <code>xu-xacp</code>，源码树用 <code>make xu-xacp</code> 构建。导入 <code>#xacp</code> 不会嵌入发现信息或控制循环。契约以<a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">发布源码</a>和冒烟脚本为准；旧样例 README/设计说明的分帧、权限和超时描述可能过时。POSIX（macOS/Linux）原生 stdio 与本机回环 TCP 会话、<code>proc.output</code>、<code>Screen</code> 附着、RGBA8 PNG 截图与 XAR1 <code>ui.record</code> 已通过原生冒烟验证；Windows <code>record</code> 支持最多 1 MiB 的有界 stdout 采集，但 Windows 限时 stdio 读取尚待实机验证。</p>
 <p><code>xu --help</code> 把该工具概括为 “inspect, run, and debug”。<code>xu xacp --help</code> 才是完整模式：<code>inspect</code>、<code>run</code>、<code>debug</code>、<code>record</code>、<code>control</code>、<code>attach</code>、<code>connect PORT</code> 以及 <code>call PORT OP [ARGS]</code>。</p>
 
 <h3>构建与发现</h3>

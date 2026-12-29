@@ -10,7 +10,7 @@ Official site: https://xulang.org · Docs: https://xulang.org/docs/ · API: http
 
 - **macOS / Linux:** `curl -fsSL https://xulang.org/install.sh | bash -s -- --online --version 0.21.3 --yes`
 - **Windows (PowerShell):** `& ([scriptblock]::Create((irm https://xulang.org/install.ps1))) -Online -Version "0.21.3"`
-- **Homebrew:** `brew tap xulang-org/tap && brew install xu`
+- **Homebrew:** `brew tap xu-language/tap && brew install xu`
 - **Verify:** `xu --version`
 
 ## Essential CLI Commands
@@ -33,7 +33,7 @@ Official site: https://xulang.org · Docs: https://xulang.org/docs/ · API: http
 
 ## Syntax & Anti-Hallucination Cheat Sheet
 
-- **File header & imports:** Start entry files with `@main`. Stdlib imports use `#`: `#fmt`, `#errors`, `#strings`, `#sync`, `#io`, `#time`, `#net/http`, `#simd`, `#bytes/span`. External packages use `alias #github.com/xulang-org/packages/<pkg>` (e.g. `redis #github.com/xulang-org/packages/redis`).
+- **File header & imports:** Start entry files with `@main`. Stdlib imports use `#`: `#fmt`, `#errors`, `#strings`, `#sync`, `#io`, `#time`, `#net/http`, `#simd`, `#bytes/span`. External packages use `alias #github.com/xu-language/packages/<pkg>` (e.g. `redis #github.com/xu-language/packages/redis`).
 - **No colons in declarations:** Write `fn add(a int, b int) int` and struct field `x int`, never `a: int` or `x: int`.
 - **Bindings & mutability:** `x := 1` is immutable. Declare mutable bindings with `$`: `$x := 1`, then reassign with `x = 2`.
 - **Control & error flow (symbolic):**

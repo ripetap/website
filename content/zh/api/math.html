@@ -16,13 +16,13 @@
 <p>以下源码来自官方 examples 仓库，可复制或下载。请在完整工程中使用本地 Xu SDK 运行；网络、数据库和桌面示例需要对应的服务或资源。</p>
 <details class="api-example" id="example-db913b38e439" open>
 <summary><code>16_ui_webview/webview_component/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/webview_component">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/events.xu" download>events.xu</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/webview_component">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="16_ui_webview/webview_component/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
 <span class="syn-import"><span class="hash">#</span>ui/webview</span>
 <span class="syn-import"><span class="hash">#</span>math</span>
-demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
 
 <span class="syn-kw">fn</span> document(title <span class="syn-type">string</span>, tone <span class="syn-type">string</span>) <span class="syn-type">string</span> {
     <span class="syn-flow">&lt;&lt;</span> <span class="syn-str">"&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;title&gt;"</span> + title + <span class="syn-str">"&lt;/title&gt;&lt;style&gt;body{margin:0;padding:28px;font:15px -apple-system,system-ui;color:#252521;background:#faf9f6}small{letter-spacing:.14em;color:#797970}h1{font-size:28px;font-weight:600;letter-spacing:-.04em;margin:16px 0}p{line-height:1.65;color:#6b6b63}input,button{box-sizing:border-box;font:inherit;border-radius:8px;padding:12px;width:100%;margin:8px 0}input{border:1px solid #d8d8cf;background:white;outline-color:"</span> + tone + <span class="syn-str">"}button{border:0;background:"</span> + tone + <span class="syn-str">";color:white;cursor:pointer}output{display:block;min-height:42px;padding:12px 0;line-height:1.5;color:"</span> + tone + <span class="syn-str">"}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;small&gt;EMBEDDED WEBVIEW&lt;/small&gt;&lt;h1&gt;"</span> + title + <span class="syn-str">"&lt;/h1&gt;&lt;p&gt;This document has its own viewport, focus and request identity.&lt;/p&gt;&lt;input aria-label='Message' value='Hello from "</span> + title + <span class="syn-str">"'&gt;&lt;button onclick='send()'&gt;Ask native Xu&lt;/button&gt;&lt;output aria-live='polite'&gt;Ready for an independent native request.&lt;/output&gt;&lt;p&gt;Tab moves inside this document.&lt;br&gt;Ctrl + Tab returns to the native controls.&lt;/p&gt;&lt;script&gt;async function send(){let out=document.querySelector('output');out.textContent='Waiting…';try{out.textContent=await window.__XU__.invoke('echo',document.querySelector('input').value)}catch(e){out.textContent=e.message}}&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"</span>
@@ -106,13 +106,13 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </details>
 <details class="api-example" id="example-d4075701e39b">
 <summary><code>16_ui_webview/text_input/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/text_input">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/text_input/main.xu" download>下载源码</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/text_input">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/text_input/main.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="16_ui_webview/text_input/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
 <span class="syn-import"><span class="hash">#</span>ui/layout</span>
 <span class="syn-import"><span class="hash">#</span>math</span>
-demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
 
 <span class="syn-kw">fn</span> paint(context &amp;draw.Context,frame <span class="syn-borrow">$&amp;</span>draw.Frame,input &amp;ui.TextInput) <span class="syn-type">int</span> {
     state <span class="syn-flow">:=</span> input.snapshot() <span class="syn-flow">&gt;&gt;&gt;</span>
@@ -202,14 +202,14 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 </details>
 <details class="api-example" id="example-c0dd2a941344">
 <summary><code>16_ui_webview/component_catalog/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/component_catalog">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/style.xu" download>style.xu</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/component_catalog">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/style.xu" download>style.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="16_ui_webview/component_catalog/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
 <span class="syn-import"><span class="hash">#</span>time</span>
 <span class="syn-import"><span class="hash">#</span>math</span>
-demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
 
 <span class="syn-cmt">// The model contains business choices and screen-local handles only.</span>
 <span class="syn-kw">struct</span> Model{
@@ -376,14 +376,14 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-185c04cf69ef">
 <summary><code>16_ui_webview/workbench/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/workbench/events.xu" download>events.xu</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/workbench/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="16_ui_webview/workbench/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
 <span class="syn-import"><span class="hash">#</span>ui/layout</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
 <span class="syn-import"><span class="hash">#</span>math</span>
-demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
 
 <span class="syn-kw">struct</span> Model{
     button widgets.Button
@@ -660,13 +660,13 @@ demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-2a7b6d652352">
 <summary><code>16_ui_webview/component_workshop/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/component_workshop">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events_tools.xu" download>events_tools.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/layout.xu" download>layout.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/model.xu" download>model.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/style.xu" download>style.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/view.xu" download>view.xu</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/component_workshop">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events_tools.xu" download>events_tools.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/layout.xu" download>layout.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/model.xu" download>model.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/style.xu" download>style.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/view.xu" download>view.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/component_workshop/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
 <span class="syn-import"><span class="hash">#</span>time</span>
-demo #<span class="syn-str">"github.com/xulang-org/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
 
 <span class="syn-kw">fn</span> scene(events <span class="syn-kw">chan</span> ui.Event) <span class="syn-type">int</span> {
     ready <span class="syn-flow">:=</span> demo.ready(events) <span class="syn-flow">&gt;&gt;&gt;</span>

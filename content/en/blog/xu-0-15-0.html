@@ -2,7 +2,7 @@
 <!--summary: Xu 0.15.0 (combining 0.14.4–0.15.0 advances) removes legacy or error syntax to free `or` as an identifier, lands MIR/codegen/runtime optimization Batches A–P with default M:N multi-core scheduling, rewrites #encoding/xun with a zero-slice span arena, adds symbolized panic backtraces, DWARF compound types, and expanded #core OS primitives, and passes all 121 cross-language benchmarks across six platforms with zero failures.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.15.0 Released: Legacy <code>or</code> Removal, Optimizer Batches A–P, Arena XUN, and Bare-Metal OS Primitives</h1>
-<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.15.0">Xu v0.15.0</a></p>
+<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.15.0">Xu v0.15.0</a></p>
 
 <p>Xu 0.15.0 is officially released! Building on the runtime and UI milestones of <code>0.14.4</code>, this release completes the transition to unified error handling by removing the legacy <code>or</code> error keyword, delivers MIR, codegen, and runtime optimization Batches A–P alongside default Linux/macOS M:N multi-core coroutine scheduling, rebuilds <code>#encoding/xun</code> around a zero-slice span arena parser with XUN v0.2.0-dev parity, lands v1.0 readiness tooling (symbolized panic backtraces, DWARF compound types, enhanced <code>xu-lsp</code>, differential fuzzing, and conformance gates), and substantially expands <code>#core</code> bare-metal OS primitives. All six native platforms passed self-hosted fixed-point builds and the <strong>121-workload</strong> cross-language benchmark matrix with <strong>0 failures</strong> across 726 runs.</p>
 
@@ -35,7 +35,7 @@
 </ul>
 
 <h2>5. Verified Six-Platform Cross-Language Benchmarks (121 Workloads)</h2>
-<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/xulang-org/bench/actions/runs/46167554358">xulang-org/bench Actions Run #46167554358</a> (Xu commit <code>c07b4688</code>, 2026-11-28), with <strong>0 failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/46167554358">xu-language/bench Actions Run #46167554358</a> (Xu commit <code>c07b4688</code>, 2026-11-28), with <strong>0 failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -87,4 +87,4 @@
 </table></div>
 
 <h2>6. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.15.0">GitHub Releases v0.15.0</a>, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.15.0/SHA256SUMS">SHA256SUMS</a>. Migrate any remaining <code>or (err) { }</code> / <code>or &gt;&gt;</code> code to <code>&gt;&gt;&gt; (err) { }</code> / <code>&gt;&gt;&gt;</code>.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.15.0">GitHub Releases v0.15.0</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.15.0/SHA256SUMS">SHA256SUMS</a>. Migrate any remaining <code>or (err) { }</code> / <code>or &gt;&gt;</code> code to <code>&gt;&gt;&gt; (err) { }</code> / <code>&gt;&gt;&gt;</code>.</p>

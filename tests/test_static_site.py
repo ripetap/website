@@ -141,7 +141,7 @@ class StaticSiteTests(unittest.TestCase):
             self.assertEqual(html.count('src="/xu-play.js?'), 1, page)
             self.assertIn('data-wasm-available="false"', html, page)
         self.assertNotIn('href="http://127.0.0.1', home)
-        self.assertIn('https://github.com/xulang-org/xu/releases', (output / 'download/index.html').read_text())
+        self.assertIn('https://github.com/xu-language/xu/releases', (output / 'download/index.html').read_text())
         history = output / 'releases/index.html'
         self.assertTrue(history.is_file())
         self.assertEqual({p.relative_to(output / 'releases').as_posix()
@@ -249,21 +249,21 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_project_path_and_rebuild_remove_stale_pages(self):
         output = self.workspace / 'project'
-        site.build(self.source, output, '/xulang-org/')
+        site.build(self.source, output, '/website/')
         home = (output / 'index.html').read_text()
-        self.assertIn('href="/xulang-org/docs/start/"', home)
-        self.assertIn('href="/xulang-org/zh/" hreflang="zh-CN"', home)
-        self.assertRegex((output / 'playground/index.html').read_text(), r'src="/xulang-org/xu-play\.js\?v=[0-9a-f]{16}"')
-        self.assertRegex((output / 'playground/index.html').read_text(), r'src="/xulang-org/xu-play-webgl\.js\?v=[0-9a-f]{16}"')
-        self.assertRegex((output / 'zh/api/fmt/index.html').read_text(), r'src="/xulang-org/xu-play\.js\?v=[0-9a-f]{16}" defer data-wasm-available="false"')
-        self.assertRegex(home, r'href="/xulang-org/site\.css\?v=[0-9a-f]{16}"')
-        self.assertIn('class="btn pri" href="/xulang-org/download/"', home)
-        self.assertIn('class="btn pri" href="/xulang-org/zh/download/"', (output / 'zh/index.html').read_text())
-        self.assertIn('href="/xulang-org/"', home)
+        self.assertIn('href="/website/docs/start/"', home)
+        self.assertIn('href="/website/zh/" hreflang="zh-CN"', home)
+        self.assertRegex((output / 'playground/index.html').read_text(), r'src="/website/xu-play\.js\?v=[0-9a-f]{16}"')
+        self.assertRegex((output / 'playground/index.html').read_text(), r'src="/website/xu-play-webgl\.js\?v=[0-9a-f]{16}"')
+        self.assertRegex((output / 'zh/api/fmt/index.html').read_text(), r'src="/website/xu-play\.js\?v=[0-9a-f]{16}" defer data-wasm-available="false"')
+        self.assertRegex(home, r'href="/website/site\.css\?v=[0-9a-f]{16}"')
+        self.assertIn('class="btn pri" href="/website/download/"', home)
+        self.assertIn('class="btn pri" href="/website/zh/download/"', (output / 'zh/index.html').read_text())
+        self.assertIn('href="/website/"', home)
         chinese = (output / 'zh/docs/start/index.html').read_text()
-        self.assertIn('href="/xulang-org/docs/start/" hreflang="en"', chinese)
+        self.assertIn('href="/website/docs/start/" hreflang="en"', chinese)
         (output / 'stale.html').write_text('old page')
-        site.build(self.source, output, '/xulang-org')
+        site.build(self.source, output, '/website')
         self.assertFalse((output / 'stale.html').exists())
 
     def test_released_ui_navigation_and_legacy_preview_bookmarks(self):
@@ -661,9 +661,9 @@ class StaticSiteTests(unittest.TestCase):
 
         # Base-path build rewrites agent-quickstart alternate link properly
         prefixed = self.workspace / 'hlang-inspired-prefixed'
-        site.build(self.source, prefixed, base='/xulang-org')
+        site.build(self.source, prefixed, base='/website')
         pref_home = (prefixed / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('<link rel="alternate" type="text/markdown" href="/xulang-org/agent-quickstart.md"', pref_home)
+        self.assertIn('<link rel="alternate" type="text/markdown" href="/website/agent-quickstart.md"', pref_home)
 
         # All 10 localized homepages embed lazy pure-Xu 3D WASM showcase
         for lang in ('en', 'zh', 'zh-tw', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt-br'):

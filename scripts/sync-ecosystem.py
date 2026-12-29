@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate sub-site manifests and federated search indexes into xulang-org."""
+"""Aggregate sub-site manifests and federated search indexes into xu-language/website."""
 from __future__ import annotations
 
 import argparse
@@ -40,7 +40,7 @@ def validate_manifest(data: object, expected_id: str | None = None) -> dict:
 
 
 def _fetch_json(url: str, timeout: float = 5.0) -> object | None:
-    req = urllib.request.Request(url, headers={'User-Agent': 'xulang-org-sync/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'xu-language-website-sync/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if resp.status != 200:

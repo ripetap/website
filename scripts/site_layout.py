@@ -358,11 +358,11 @@ def release_entries(root: Path) -> list[dict]:
     return json.loads((root / 'templates/releases.json').read_text(encoding='utf-8'))
 
 HEADER_SOCIAL_PROFILES = [
-    ('GitHub', 'xulang-org/xu', 'https://github.com/xulang-org/xu', 'github'),
+    ('GitHub', 'xu-language/xu', 'https://github.com/xu-language/xu', 'github'),
     ('X', 'xulang_org', 'https://x.com/xulang_org', 'x'),
 ]
 FOOTER_SOCIAL_PROFILES = [
-    ('GitHub', 'xulang-org', 'https://github.com/xulang-org/xu', 'github'),
+    ('GitHub', 'website', 'https://github.com/xu-language/xu', 'github'),
     ('X', 'xulang_org', 'https://x.com/xulang_org', 'x'),
 ]
 SOCIAL_PROFILES = FOOTER_SOCIAL_PROFILES
@@ -1185,7 +1185,7 @@ def get_seo_meta(route: str, title: str, en: bool | str, xu_version: str, body: 
                     "url": f"{origin}/",
                     "logo": f"{origin}/xu_classic.svg",
                     "sameAs": [
-                        "https://github.com/xulang-org",
+                        "https://github.com/xu-language",
                         "https://x.com/xulang_org"
                     ]
                 },
@@ -1197,7 +1197,7 @@ def get_seo_meta(route: str, title: str, en: bool | str, xu_version: str, body: 
                     "operatingSystem": "macOS, Linux, Windows, WebAssembly",
                     "applicationCategory": "DeveloperApplication",
                     "softwareVersion": xu_version,
-                    "license": "https://github.com/xulang-org/xu/blob/main/LICENSE",
+                    "license": "https://github.com/xu-language/xu/blob/main/LICENSE",
                     "offers": {
                         "@type": "Offer",
                         "price": "0",

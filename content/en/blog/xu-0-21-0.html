@@ -2,7 +2,7 @@
 <!--desc: Xu 0.21.0 introduces a per-M lock-free mcache (12.1× 4-worker box scaling), block-slack reuse (-46.1% append RSS), vectorized limited byte replace (7.6×), Map/borrow/unwind/ELF/Mach-O/Win64/headless-stdio correctness fixes, GPU depth-stencil passes, and Android/iOS host backends—passing all 161×6=966 cross-language benchmarks with -11.39% macOS ARM64 Peak RSS geomean.-->
 <p class="crumb"><a href="/en/blog">Blog</a></p>
 <h1>Xu 0.21.0: Lock-Free mcache, Block-Slack Reuse, Correctness Hardening &amp; GPU Depth-Stencil</h1>
-<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
 
 <p>Xu 0.21.0 builds on our four-axis compiler/runtime/stdlib engineering audit with a per-M lock-free <code>mcache</code> allocator, allocator block-slack reuse, vectorized limited byte replacement, power-of-two Map probing with inline 64-byte string hashing, compact MIR/summary layouts, deep correctness hardening across compiler/linker/Windows/macOS targets, GPU depth-stencil render passes, and Android/iOS host audio, window, and WebView backends. Across all 161 canonical benchmarks, <code>macOS ARM64</code> Peak RSS geomean dropped by <strong><code>-11.39%</code></strong> (<code>1.849 → 1.639 MiB</code>), <code>linux-x64</code> <code>map_ops</code> shrank by <strong><code>-21.9%</code></strong> (<code>16,760 → 13,088 B</code>), and all <code>161 × 6 = 966</code> cross-language workloads pass cleanly.</p>
 
@@ -93,4 +93,4 @@
 </table></div>
 
 <h2>3. Downloads &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a>. All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, <code>Installed SDK</code> across 6 platforms, <code>ci</code>, <code>windows</code>, and <code>product-nightly</code>).</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a>. All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, <code>Installed SDK</code> across 6 platforms, <code>ci</code>, <code>windows</code>, and <code>product-nightly</code>).</p>

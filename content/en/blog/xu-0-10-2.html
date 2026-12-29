@@ -3,7 +3,7 @@
 <h1>Xu 0.10.2</h1>
 <p class="meta">2026-10-24 · Official release</p>
 <p>Xu 0.10.2 is officially released! This update completely resolves toolchain path discovery and ambient environment hijacking, brings native nonblocking socket readiness waiting (epoll / kqueue / IOCP) across all major platforms, integrates a compliant RFC 1951 fixed-Huffman DEFLATE compressor, introduces ergonomic high-level UI Screen abstractions, and achieves full three-generation bootstrap fixed-point verification.</p>
-<p><a class="btn pri" href="https://github.com/xulang-org/xu/releases/tag/v0.10.2">Download SDKs and checksums</a></p>
+<p><a class="btn pri" href="https://github.com/xu-language/xu/releases/tag/v0.10.2">Download SDKs and checksums</a></p>
 
 <h2>Toolchain Discovery and Environment Isolation</h2>
 <p>Previously, global configuration (e.g. <code>~/.xu/env.sh</code>) could hijack <code>xu env</code> and internal standard library resolution in standalone local checkouts or workspace builds. Xu 0.10.2 refactors path discovery:</p>

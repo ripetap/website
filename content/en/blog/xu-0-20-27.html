@@ -2,9 +2,9 @@
 <!--desc: Xu 0.20.27 completes RT_ALLOC_ZEROED_TAGGED recognition across checker/lower/opt (recovering Unix Peak RSS by -3.0% to -9.1% geomean vs 0.20.26), keeps the 0.20.26 x64 leaf-register restoration and macOS ARM64 16 KiB slab compaction, and passes all 161×6=966 cross-language benchmarks.-->
 <p class="crumb"><a href="/en/blog">Blog</a></p>
 <h1>Xu 0.20.27: Full-Pipeline Tagged Allocation, x64 Leaf Recovery &amp; Slab Compaction</h1>
-<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.27">Xu v0.20.27</a></p>
+<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.27">Xu v0.20.27</a></p>
 
-<p>Xu 0.20.27 builds on <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.26">Xu 0.20.26</a> with a targeted, general compiler correctness and memory-efficiency fix: completing full-pipeline recognition of <code>RT_ALLOC_ZEROED_TAGGED</code> across the checker, lowering, and optimizer passes. Combined with 0.20.26's x86_64 leaf-register restoration, slab runtime compaction, and <code>shared_worker</code> race fix, all <code>161 × 6 = 966</code> cross-language benchmarks pass with lower Unix Peak RSS and smaller Linux/macOS x64 binaries than both 0.20.25 and 0.20.26.</p>
+<p>Xu 0.20.27 builds on <a href="https://github.com/xu-language/xu/releases/tag/v0.20.26">Xu 0.20.26</a> with a targeted, general compiler correctness and memory-efficiency fix: completing full-pipeline recognition of <code>RT_ALLOC_ZEROED_TAGGED</code> across the checker, lowering, and optimizer passes. Combined with 0.20.26's x86_64 leaf-register restoration, slab runtime compaction, and <code>shared_worker</code> race fix, all <code>161 × 6 = 966</code> cross-language benchmarks pass with lower Unix Peak RSS and smaller Linux/macOS x64 binaries than both 0.20.25 and 0.20.26.</p>
 
 <p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-20-25">Xu 0.20.25 release post</a>.</p>
 
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>3. Downloads &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.20.27/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.27">Xu v0.20.27 GitHub Release</a>. All 30 release assets passed end-to-end CI verification.</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.27/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.27">Xu v0.20.27 GitHub Release</a>. All 30 release assets passed end-to-end CI verification.</p>

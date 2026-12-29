@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.7 lands Waves 1–10 across compile speed (O(1) zero-clone parallel MIR & codegen handoff — self-host 26.48s to 20.1–23.0s, best 20.05s), binary size (x86_64 dead-spill elision & cmpq folding, versioned push-loop BCE — cdcl_sat_solver bounds 142 to 97, __text -9.78% arm64 / -9.11% x64), runtime efficiency (HTTP/1.1 response packet coalescing, Wegener bottom-up heap sift-down, ARM64 tst hoist, opt_fold_dom_mod, cyclic-dec GVN — aes256_encrypt x64 -28.2%), memory footprint (4 KiB micro-stack slabs, drop hoisting before host_read_file, eager checker/PM release — thread_ring arm64 RSS -56.2%, self-host footprint -106.2 MiB), and synchronized UI palette tokens.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.7 Released: Zero-Clone Parallel MIR, 4 KiB Micro-Stacks, x86_64/ARM64 Codegen &amp; Push-Loop VRP</h1>
-<p class="meta"><time datetime="2026-12-23">2026-12-23</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.7">Xu v0.20.7</a></p>
+<p class="meta"><time datetime="2026-12-23">2026-12-23</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.7">Xu v0.20.7</a></p>
 
 <p>Xu 0.20.7 lands Waves 1–10 of our four-dimensional optimization campaign across <strong>compile speed</strong>, <strong>binary size</strong>, <strong>runtime efficiency</strong>, and <strong>memory footprint</strong>, plus synchronized <strong>UI design tokens</strong>. Fixed-point self-hosting (<code>Gen2 == Gen3</code>), contract gates, conformance suites, and six-platform release SDK packaging all pass verification.</p>
 
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/51257837494">xulang-org/bench Actions Run #51257837494</a> (Xu commit <code>93359f2f</code>, 2026-12-23), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/51257837494">xu-language/bench Actions Run #51257837494</a> (Xu commit <code>93359f2f</code>, 2026-12-23), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -113,4 +113,4 @@
 </table></div>
 
 <h2>3. Download &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.20.7/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.7">Xu v0.20.7 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.7/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.7">Xu v0.20.7 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>

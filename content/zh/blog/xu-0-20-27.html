@@ -2,9 +2,9 @@
 <!--desc: Xu 0.20.27 在 checker/lower/opt 全链路完整识别 RT_ALLOC_ZEROED_TAGGED（Unix 峰值 RSS 几何均值较 0.20.26 下降 -3.0% ~ -9.1%），完整保留 0.20.26 的 x64 叶函数寄存器恢复与 macOS ARM64 16 KiB Slab 紧致化，六平台 161×6=966 次横测全量通过。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.20.27 发布：全链路带标签分配识别、x64 叶函数寄存器恢复与 Slab 紧致化</h1>
-<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.27">Xu v0.20.27</a></p>
+<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.27">Xu v0.20.27</a></p>
 
-<p>Xu 0.20.27 在 <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.26">Xu 0.20.26</a> 的基础上修复了全链路带标签分配原语 <code>RT_ALLOC_ZEROED_TAGGED</code> 的识别缺失（覆盖 checker、lowering 与 18 个优化 Pass），同时完整保留 0.20.26 的 x86_64 叶函数寄存器恢复、Slab 运行时紧致化与 <code>shared_worker</code> 竞态修复。六大平台全部 <code>161 × 6 = 966</code> 次横测全量通过，所有 Unix 平台峰值 RSS 与 Linux / macOS x64 产物体积均优于 0.20.25 与 0.20.26。</p>
+<p>Xu 0.20.27 在 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.26">Xu 0.20.26</a> 的基础上修复了全链路带标签分配原语 <code>RT_ALLOC_ZEROED_TAGGED</code> 的识别缺失（覆盖 checker、lowering 与 18 个优化 Pass），同时完整保留 0.20.26 的 x86_64 叶函数寄存器恢复、Slab 运行时紧致化与 <code>shared_worker</code> 竞态修复。六大平台全部 <code>161 × 6 = 966</code> 次横测全量通过，所有 Unix 平台峰值 RSS 与 Linux / macOS x64 产物体积均优于 0.20.25 与 0.20.26。</p>
 
 <p>可浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>与<a href="/zh/benchmarks">六大平台基准横测</a>，或回顾 <a href="/zh/blog/xu-0-20-25">Xu 0.20.25 发布说明</a>。</p>
 
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>平台 SDK、图形安装器与 <a href="https://github.com/xulang-org/xu/releases/download/v0.20.27/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.27">Xu v0.20.27 GitHub Release</a> 获取。全部 30 个发布资产均已通过端到端 CI 验证。</p>
+<p>平台 SDK、图形安装器与 <a href="https://github.com/xu-language/xu/releases/download/v0.20.27/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.27">Xu v0.20.27 GitHub Release</a> 获取。全部 30 个发布资产均已通过端到端 CI 验证。</p>

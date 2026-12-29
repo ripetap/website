@@ -311,7 +311,7 @@ Input timestamps use a deterministic replay clock.
 The build records the compiler version, optimizer version/flags, initial and
 maximum memory, pre/post-optimization size, gzip size, WASM digest and widget-source manifest digest in
 `build/playground/build.json`. Generated WASM and site output remain ignored.
-For deployment below a prefix, pass `--base-path /xulang-org` and an optional
+For deployment below a prefix, pass `--base-path /website` and an optional
 `--output` directory to the static builder. Canvas, Worker, examples, and WASM
 participate in the same content-derived cache key and path rewriting.
 

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 SITES = {
-    'xu': 'xulang-org/dist',
+    'xu': 'website/dist',
     'os': 'xuos/site/dist',
     'xubox': 'xubox/site/dist',
     'xullm': 'xullm/site/dist',
@@ -22,7 +22,7 @@ SITES = {
 
 
 def audit(workspace: Path) -> None:
-    eco_file = workspace / 'xulang-org/dist/ecosystem.json'
+    eco_file = workspace / 'website/dist/ecosystem.json'
     if not eco_file.is_file():
         raise AssertionError(f'Missing {eco_file}')
     eco = json.loads(eco_file.read_text(encoding='utf-8'))
@@ -51,8 +51,8 @@ def audit(workspace: Path) -> None:
             assert 'https://xulang.org/' in home_html, f'{sid}: missing link back to xulang.org'
 
     # Check federated search on xulang.org covers all 8 subdomains
-    en_search = json.dumps(json.loads((workspace / 'xulang-org/dist/search-index-en.json').read_text(encoding='utf-8')))
-    zh_search = json.dumps(json.loads((workspace / 'xulang-org/dist/search-index-zh.json').read_text(encoding='utf-8')))
+    en_search = json.dumps(json.loads((workspace / 'website/dist/search-index-en.json').read_text(encoding='utf-8')))
+    zh_search = json.dumps(json.loads((workspace / 'website/dist/search-index-zh.json').read_text(encoding='utf-8')))
     for domain in ('os.xulang.org', 'xubox.xulang.org', 'xullm.xulang.org', 'xum.xulang.org', 'nexus.xulang.org', 'horizon.xulang.org', 'forge.xulang.org', 'prompt.xulang.org', 'xun.xulang.org', 'ui.xulang.org'):
         assert domain in en_search, f'xulang.org EN search missing {domain}'
         assert domain in zh_search, f'xulang.org ZH search missing {domain}'

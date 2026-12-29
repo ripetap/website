@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/zh-tw">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-light.svg" alt="XU — 底層自有秩序，表達再無束縛。" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — 底層自有秩序，表達再無束縛。" width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/zh-tw/playground"><strong>線上體驗</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/zh-tw/docs/start">閱讀指南</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/zh-tw/download">下載 XU</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xulang-org/xu">編譯器原始碼</a>
+  <a href="https://github.com/xu-language/xu">編譯器原始碼</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-接著閱讀 [入門指南](https://xulang.org/zh-tw/docs/start)、[語言參考](https://xulang.org/zh-tw/docs/lang/syntax)，或執行 [官方示例](https://github.com/xulang-org/examples)。
+接著閱讀 [入門指南](https://xulang.org/zh-tw/docs/start)、[語言參考](https://xulang.org/zh-tw/docs/lang/syntax)，或執行 [官方示例](https://github.com/xu-language/examples)。
 
-XU 正在 **0.x 階段**持續演進。已釋出 SDK 見 [Releases](https://github.com/xulang-org/xu/releases)，平臺與執行時覆蓋見 [限制與現狀](https://xulang.org/zh-tw/docs/status)。[基準看板](https://xulang.org/zh-tw/benchmarks) 保留實測負載、編譯器版本與原始碼來源。
+XU 正在 **0.x 階段**持續演進。已釋出 SDK 見 [Releases](https://github.com/xu-language/xu/releases)，平臺與執行時覆蓋見 [限制與現狀](https://xulang.org/zh-tw/docs/status)。[基準看板](https://xulang.org/zh-tw/benchmarks) 保留實測負載、編譯器版本與原始碼來源。
 
 開啟 [API 文件](https://xulang.org/zh/api/)，使用「搜尋 API」查詢包或直達本頁宣告。在輸入框外按 `/` 開啟搜尋，方向鍵和 Enter 操作結果，Escape 關閉。手機上目錄預設收起，便於直接閱讀正文；宣告標題可直達對應位置，「複製連結」可分享當前頁面或宣告。
 
@@ -92,9 +92,9 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 
 | 專案 | 入口 |
 | :--- | :--- |
-| **語言與編譯器** | [xu](https://github.com/xulang-org/xu) — 自舉 AOT 編譯器、標準庫與命令列工具。 |
-| **從示例入手** | [examples](https://github.com/xulang-org/examples) — 語法基礎、併發、網路、資料庫與 UI 示例。 |
-| **庫與服務整合** | [packages](https://github.com/xulang-org/packages) — 55 個官方擴充套件包，涵蓋資料庫、訊息/RPC、AI/Agent/MCP/RAG 協議與多後端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **語言與編譯器** | [xu](https://github.com/xu-language/xu) — 自舉 AOT 編譯器、標準庫與命令列工具。 |
+| **從示例入手** | [examples](https://github.com/xu-language/examples) — 語法基礎、併發、網路、資料庫與 UI 示例。 |
+| **庫與服務整合** | [packages](https://github.com/xu-language/packages) — 55 個官方擴充套件包，涵蓋資料庫、訊息/RPC、AI/Agent/MCP/RAG 協議與多後端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
 | **作業系統** | [XUOS](https://os.xulang.org/zh/) — 獨立編譯零 GC 六層能力微核心作業系統（`--profile=freestanding`），涵蓋 6 大硬體架構（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）、PID-1 `XuHerald` 託管的 11 個使用者態守護程序與 Linux/macOS/Windows 相容 ABI 橋。 |
 | **容器與編排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 單一二進位跨平台容器引擎，內建 HVF/WHPX 微虛擬機、混合 `Ed25519 + ML-DSA-65` 後量子簽章、`cluster.xun` 宣告式 K8s 編排與零 WebView 桌面工作台。 |
 | **本機 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、服務、離線量化、多模態 VLM、GBNF/Schema 與 LoRA 後訓練引擎（零拷貝 `mmap` 多核 CPU + 純 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama 介面）。 |
@@ -106,10 +106,10 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 | **設定記法** | [XUN](https://xun.xulang.org/zh/) — 無引號現代設定記法（`.xun`、`application/xun`）：顯式 `!tag` 型別、嚴格 2 格縮排、零隱式轉換、20 種內建標籤與 7 個官方 SDK。 |
 | **設計系統** | [XUUI](https://ui.xulang.org/zh/) — 官方 UI 設計規範，提供明暗語義 Token、60 枚 SVG 圖示、18 項 WCAG AA 可互動元件契約與 `#ui/widgets` 繫結。 |
 | **後量子聯邦協議** | [Fatext](https://fatext.com) — 面向人類與 AI Agent 的聯邦 E2EE 社交協議與對等網路（`ristretto255` 環簽章、混合 `X25519 + ML-KEM-768` `PQ-TreeKEM`、零 JS 靜態信任錨與單二進位 `fatext-cli` Homeserver）。 |
-| **平臺與 GPU 擴充層** | [xudl](https://github.com/xulang-org/xudl) — 純 Xu、零 libSDL3 的跨平台擴充與孵化層（視窗、幀緩衝表面、音訊、GPU/Vulkan/D3D12、手把輸入與系統對話方塊，涵蓋 macOS/Linux/Windows/XUOS）。 |
-| **編輯器支援與 Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor 語法高亮與 `xu-lsp` 語言服務，以及官方 Homebrew 軟體源。 |
-| **效能與橫測** | [bench](https://github.com/xulang-org/bench) — 涵蓋 6 大 OS × 架構平臺的跨語言負載與可復現基準原始碼。 |
-| **官網與文件** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/zh-tw)、[生態目錄](https://xulang.org/zh/ecosystem/)、文件中心與 WebAssembly 演練場。 |
+| **平臺與 GPU 擴充層** | [xudl](https://github.com/xu-language/xudl) — 純 Xu、零 libSDL3 的跨平台擴充與孵化層（視窗、幀緩衝表面、音訊、GPU/Vulkan/D3D12、手把輸入與系統對話方塊，涵蓋 macOS/Linux/Windows/XUOS）。 |
+| **編輯器支援與 Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — VS Code / Cursor 語法高亮與 `xu-lsp` 語言服務，以及官方 Homebrew 軟體源。 |
+| **效能與橫測** | [bench](https://github.com/xu-language/bench) — 涵蓋 6 大 OS × 架構平臺的跨語言負載與可復現基準原始碼。 |
+| **官網與文件** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/zh-tw)、[生態目錄](https://xulang.org/zh/ecosystem/)、文件中心與 WebAssembly 演練場。 |
 
 ## 參考文獻與致謝
 
@@ -117,11 +117,11 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 
 ## 一起建設 XU
 
-執行一個示例、反饋編譯器問題、完善文件，或貢獻一個庫。可以從 [編譯器 Issues](https://github.com/xulang-org/xu/issues) 和 [官網 Issues](https://github.com/xulang-org/xulang-org/issues) 開始。
+執行一個示例、反饋編譯器問題、完善文件，或貢獻一個庫。可以從 [編譯器 Issues](https://github.com/xu-language/xu/issues) 和 [官網 Issues](https://github.com/xu-language/website/issues) 開始。
 
 參與開發前請閱讀 [貢獻指南](CONTRIBUTING.md) 與 [統一倉庫管理規範](.github/REPOSITORY_RULES.md)；維護者可按 [GitHub 配置清單](.github/GITHUB_SETTINGS.md) 啟用並驗收後臺規則。
 
-[官網](https://xulang.org/zh-tw) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [參考文獻](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[官網](https://xulang.org/zh-tw) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [參考文獻](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -139,7 +139,7 @@ make build                       # 建置 dist/，校驗內部連結與資源
 make run                         # 預覽：http://127.0.0.1:8080
 make run PORT=18080               # 指定預覽埠
 make check                       # 執行靜態站點回歸檢查
-make build BASE_PATH=/xulang-org  # 建置到專案子路徑
+make build BASE_PATH=/website  # 建置到專案子路徑
 make clean                       # 清理 dist/ 與 build/playground/
 ```
 

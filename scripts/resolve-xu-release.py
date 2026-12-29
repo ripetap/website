@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-REPO = 'xulang-org/xu'
+REPO = 'xu-language/xu'
 
 
 def api(path):

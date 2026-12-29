@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.6 delivers major improvements across compile speed (14-stage LPT function-parallel MIR pipeline up to 8 workers, 56-package lazy .xub deferral, shared single-parse @xu/frontend — self-host 50s to 25s), binary size (regexp ASCII/UTF-8 DFA specialization -30.7%, SWAR ce_slash_copy_short, 16B Linux static ELF alignment), runtime efficiency (ARM64 adds/subs + b.pl/b.mi fusion, multi-use shl to add cloning, opt_sink_local_iv_step — plb2_nqueen -22.2% instructions), memory footprint (dynamic and clamp-diamond slice narrowing -34% to -47.6% RSS, medium-block OS page reclamation), and runtime hardening (futex/ulock/WaitOnAddress parking, WASI bounds guards, opt_loop_vrp borrow fix).-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.6 Released: LPT Parallel MIR Pipeline, <code>regexp</code> Specialization, Slice Narrowing &amp; Runtime Hardening</h1>
-<p class="meta"><time datetime="2026-12-22">2026-12-22</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.6">Xu v0.20.6</a></p>
+<p class="meta"><time datetime="2026-12-22">2026-12-22</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.6">Xu v0.20.6</a></p>
 
 <p>Xu 0.20.6 delivers cumulative engineering improvements across <strong>compile speed</strong>, <strong>binary size</strong>, <strong>runtime efficiency</strong>, <strong>memory footprint</strong>, and <strong>runtime/correctness hardening</strong>. Fixed-point self-hosting (<code>Gen2 == Gen3</code>), contract gates, conformance suites, and six-platform release SDK packaging all pass verification.</p>
 
@@ -45,7 +45,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/51068701417">xulang-org/bench Actions Run #51068701417</a> (Xu commit <code>b929e2bf</code>, 2026-12-22), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/51068701417">xu-language/bench Actions Run #51068701417</a> (Xu commit <code>b929e2bf</code>, 2026-12-22), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -118,4 +118,4 @@
 </table></div>
 
 <h2>3. Download &amp; Verification</h2>
-<p>Download platform SDK archives, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.20.6/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.6">Xu v0.20.6 GitHub Release</a>. All 30 published release assets are verified end-to-end by CI before publication.</p>
+<p>Download platform SDK archives, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.6/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.6">Xu v0.20.6 GitHub Release</a>. All 30 published release assets are verified end-to-end by CI before publication.</p>

@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/ko">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-light.svg" alt="XU — 밑바탕에 깃든 질서, 거침없는 표현." width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — 밑바탕에 깃든 질서, 거침없는 표현." width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/ko/playground"><strong>온라인 플레이그라운드 (무설치)</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ko/docs/start">30초 빠른 시작</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ko/download">설치 프로그램 다운로드</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xulang-org/xu">컴파일러 소스</a>
+  <a href="https://github.com/xu-language/xu">컴파일러 소스</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-이어서 [시작하기 가이드](https://xulang.org/ko/docs/start), [언어 레퍼런스](https://xulang.org/ko/docs/lang/syntax), 또는 [실행 가능한 공식 예제](https://github.com/xulang-org/examples)를 확인하세요.
+이어서 [시작하기 가이드](https://xulang.org/ko/docs/start), [언어 레퍼런스](https://xulang.org/ko/docs/lang/syntax), 또는 [실행 가능한 공식 예제](https://github.com/xu-language/examples)를 확인하세요.
 
-XU는 현재 **0.x 시리즈**에서 활발히 진화하고 있습니다. 출시된 SDK는 [Releases](https://github.com/xulang-org/xu/releases)를, 지원 플랫폼 및 런타임 현황은 [상태 및 제한 사항](https://xulang.org/ko/docs/status)을 확인하세요. [벤치마크 대시보드](https://xulang.org/ko/benchmarks)에는 실측 워크로드, 컴파일러 버전, 소스 출처가 기록되어 있습니다.
+XU는 현재 **0.x 시리즈**에서 활발히 진화하고 있습니다. 출시된 SDK는 [Releases](https://github.com/xu-language/xu/releases)를, 지원 플랫폼 및 런타임 현황은 [상태 및 제한 사항](https://xulang.org/ko/docs/status)을 확인하세요. [벤치마크 대시보드](https://xulang.org/ko/benchmarks)에는 실측 워크로드, 컴파일러 버전, 소스 출처가 기록되어 있습니다.
 
 [API 문서](https://xulang.org/api/)를 열고 "API 검색"을 통해 패키지를 찾거나 페이지 내 선언으로 바로 이동할 수 있습니다. 입력창 밖에서 `/` 키를 눌러 검색창을 열고 방향키와 Enter로 결과를 탐색하며 Escape로 닫습니다. 모바일에서는 목차가 자동으로 접혀 본문을 쾌적하게 읽을 수 있습니다. 선언 제목은 영구 링크이며 "링크 복사"로 현재 페이지나 선언을 공유할 수 있습니다.
 
@@ -92,9 +92,9 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 
 | 프로젝트 | 바로가기 |
 | :--- | :--- |
-| **언어 및 컴파일러** | [xu](https://github.com/xulang-org/xu) — 자체 호스팅 AOT 컴파일러, 표준 라이브러리, CLI 도구. |
-| **예제로 배우기** | [examples](https://github.com/xulang-org/examples) — 언어 기초, 동시성, 네트워킹, 데이터베이스, UI 예제. |
-| **라이브러리 및 연동** | [packages](https://github.com/xulang-org/packages) — 55개 공식 확장 패키지(DB, 메시징/RPC, AI/Agent/MCP/RAG 프로토콜, 멀티 백엔드 GPU: `gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **언어 및 컴파일러** | [xu](https://github.com/xu-language/xu) — 자체 호스팅 AOT 컴파일러, 표준 라이브러리, CLI 도구. |
+| **예제로 배우기** | [examples](https://github.com/xu-language/examples) — 언어 기초, 동시성, 네트워킹, 데이터베이스, UI 예제. |
+| **라이브러리 및 연동** | [packages](https://github.com/xu-language/packages) — 55개 공식 확장 패키지(DB, 메시징/RPC, AI/Agent/MCP/RAG 프로토콜, 멀티 백엔드 GPU: `gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
 | **운영체제** | [XUOS](https://os.xulang.org) — 6개 아키텍처(x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4)를 지원하는 제로 GC 6계층 역량 마이크로커널 OS(`--profile=freestanding`). PID-1 `XuHerald`가 관리하는 11개 데몬과 Linux/macOS/Windows ABI 브리지 포함. |
 | **컨테이너 엔진** | [XuBox](https://xubox.xulang.org) — 제로 GC 단일 바이너리 크로스플랫폼 컨테이너 엔진, 내장 HVF/WHPX 마이크로 VMM, 혼합 `Ed25519 + ML-DSA-65` PQ 서명, 선언형 `cluster.xun` K8s 오케스트레이션 및 제로 WebView 네이티브 GUI. |
 | **로컬 LLM 엔진** | [xullm](https://xullm.xulang.org) — 순수 Xu 로컬 LLM 추론·서빙·양자화·멀티모달 VLM·GBNF/Schema·LoRA 학습 엔진(`mmap` 멀티코어 CPU + 순수 Xu Metal `--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama API). |
@@ -106,10 +106,10 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 | **설정 표기법** | [XUN](https://xun.xulang.org) — 따옴표 없는 현대적 설정 표기법(`.xun`, `application/xun`). 명시적 `!tag` 타입, 엄격한 2칸 들여쓰기, 암묵적 변환 제로, 20개 내장 태그, 7개 공식 SDK. |
 | **디자인 시스템** | [XUUI](https://ui.xulang.org) — 시맨틱 라이트/다크 토큰, 60개 SVG 아이콘, 18개 WCAG AA 컴포넌트 계약, `#ui/widgets` 바인딩을 제공하는 공식 UI 표준. |
 | **양자내성 연합 프로토콜** | [Fatext](https://fatext.com) — 사람과 AI 에이전트를 위한 연합 E2EE 소셜 프로토콜 및 P2P 메시(`ristretto255` 링 서명, 혼합 `X25519 + ML-KEM-768` `PQ-TreeKEM`, 제로 JS 정적 신뢰 앵커, 단일 바이너리 `fatext-cli` 홈서버). |
-| **플랫폼 & GPU 계층** | [xudl](https://github.com/xulang-org/xudl) — 순수 Xu, libSDL3 없는 플랫폼 확장 및 크로스플랫폼 인큐베이션 계층(macOS/Linux/Windows/XUOS용 윈도우, 프레임버퍼 서피스, 오디오, GPU/Vulkan/D3D12, 게임패드 입력, 시스템 대화상자). |
-| **에디터 지원 & Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor용 구문 강조 및 `xu-lsp` 언어 서버, 공식 Homebrew 포뮬러. |
-| **성능 및 벤치마크** | [bench](https://github.com/xulang-org/bench) — 6개 OS × 아키텍처 기반 언어 간 비교 워크로드 및 재현 가능한 벤치마크 소스. |
-| **웹사이트 및 문서** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/ko), [생태계 디렉터리](https://xulang.org/ecosystem/), 문서 센터, WebAssembly 플레이그라운드. |
+| **플랫폼 & GPU 계층** | [xudl](https://github.com/xu-language/xudl) — 순수 Xu, libSDL3 없는 플랫폼 확장 및 크로스플랫폼 인큐베이션 계층(macOS/Linux/Windows/XUOS용 윈도우, 프레임버퍼 서피스, 오디오, GPU/Vulkan/D3D12, 게임패드 입력, 시스템 대화상자). |
+| **에디터 지원 & Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — VS Code / Cursor용 구문 강조 및 `xu-lsp` 언어 서버, 공식 Homebrew 포뮬러. |
+| **성능 및 벤치마크** | [bench](https://github.com/xu-language/bench) — 6개 OS × 아키텍처 기반 언어 간 비교 워크로드 및 재현 가능한 벤치마크 소스. |
+| **웹사이트 및 문서** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/ko), [생태계 디렉터리](https://xulang.org/ecosystem/), 문서 센터, WebAssembly 플레이그라운드. |
 
 ## 참고문헌 및 감사의 말
 
@@ -117,11 +117,11 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 
 ## 함께 XU 만들기
 
-예제를 실행해 보거나, 컴파일러 버그를 제보하거나, 문서를 개선하거나, 라이브러리를 기여해 주세요. [컴파일러 Issues](https://github.com/xulang-org/xu/issues) 또는 [공식 웹사이트 Issues](https://github.com/xulang-org/xulang-org/issues)에서 시작할 수 있습니다.
+예제를 실행해 보거나, 컴파일러 버그를 제보하거나, 문서를 개선하거나, 라이브러리를 기여해 주세요. [컴파일러 Issues](https://github.com/xu-language/xu/issues) 또는 [공식 웹사이트 Issues](https://github.com/xu-language/website/issues)에서 시작할 수 있습니다.
 
 기여하기 전에 [기여 가이드](CONTRIBUTING.md)와 [공통 저장소 규칙](.github/REPOSITORY_RULES.md)을 확인해 주세요. 관리자는 [GitHub 설정 체크리스트](.github/GITHUB_SETTINGS.md)를 참고하시기 바랍니다.
 
-[공식 웹사이트](https://xulang.org/ko) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[공식 웹사이트](https://xulang.org/ko) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -139,7 +139,7 @@ make build                       # dist/ 빌드 및 내부 링크/애셋 검증
 make run                         # 미리보기: http://127.0.0.1:8080
 make run PORT=18080               # 특정 포트로 미리보기
 make check                       # 정적 사이트 회귀 테스트 실행
-make build BASE_PATH=/xulang-org  # 하위 경로용 빌드
+make build BASE_PATH=/website  # 하위 경로용 빌드
 make clean                       # dist/ 및 build/playground/ 정리
 ```
 

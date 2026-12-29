@@ -250,7 +250,7 @@ class APIGenerationTests(unittest.TestCase):
     def test_example_import_aliases_ignore_comments_and_strings(self):
         uses = api.example_uses('''@main
 #io
-db #github.com/xulang-org/packages/mysql
+db #github.com/xu-language/packages/mysql
 // #net
 /*
 #os
@@ -262,7 +262,7 @@ fn main() {
     db.driver()
 }
 ''')
-        self.assertEqual(uses, {'io': {'read'}, 'github.com/xulang-org/packages/mysql': {'driver'}})
+        self.assertEqual(uses, {'io': {'read'}, 'github.com/xu-language/packages/mysql': {'driver'}})
 
     def test_scoped_refresh_preserves_other_sources_and_immutable_refs(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -321,7 +321,7 @@ fn main() {
             root = Path(temporary)
             checkout = root / 'examples'
             relative = 'examples/01_io/main.xu'
-            source = '@main\n#io\ndb #github.com/xulang-org/packages/mysql\n// "fn" and <html> remain comments\nfn main() {\n    io.read("http://localhost/<script> & string")\n    db.driver()\n}\n'
+            source = '@main\n#io\ndb #github.com/xu-language/packages/mysql\n// "fn" and <html> remain comments\nfn main() {\n    io.read("http://localhost/<script> & string")\n    db.driver()\n}\n'
             original = checkout / relative
             original.parent.mkdir(parents=True)
             original.write_text(source)
@@ -332,7 +332,7 @@ fn main() {
             guide.parent.mkdir(parents=True)
             guide.write_text('<p>Curated guide stays.</p>')
             packages = [api.Package('io', '#io', items=[api.Item('fn', 'read', 'pub fn read(s string)')]),
-                        api.Package('packages/mysql', 'db #github.com/xulang-org/packages/mysql', module='github.com/xulang-org/packages')]
+                        api.Package('packages/mysql', 'db #github.com/xu-language/packages/mysql', module='github.com/xu-language/packages')]
             api.refresh_examples(str(site), str(checkout), 'a' * 40, '0.9.4')
             original.unlink()
             for _ in range(2):
@@ -343,7 +343,7 @@ fn main() {
                     self.assertNotIn('<script>', page)
                     self.assertIn('class="code-block-wrapper xu-local-only"', page)
                     self.assertIn('href="/api-examples/sources/' + relative + '" download', page)
-                    self.assertIn('https://github.com/xulang-org/examples/tree/' + 'a' * 40, page)
+                    self.assertIn('https://github.com/xu-language/examples/tree/' + 'a' * 40, page)
                     self.assertIn('href="#example-', page)
                     if lang == 'en':
                         self.assertIn('Curated guide stays.', page)
@@ -400,8 +400,8 @@ fn private_helper() {}
             (internal / 'mod.xu').write_text('pub const private_data = 1\n')
             external = root / 'packages'
             (external / 'mysql').mkdir(parents=True)
-            (external / 'xu.xun').write_text('module: "github.com/xulang-org/packages"\nversion: !ver 0.1.1\nxu: !ver 0.8.3\n')
-            (external / 'mysql/mod.xu').write_text('@"github.com/xulang-org/packages/mysql"\npub fn driver() int { << 1 }\n')
+            (external / 'xu.xun').write_text('module: "github.com/xu-language/packages"\nversion: !ver 0.1.1\nxu: !ver 0.8.3\n')
+            (external / 'mysql/mod.xu').write_text('@"github.com/xu-language/packages/mysql"\npub fn driver() int { << 1 }\n')
             site = root / 'site'
             css = site / 'www/site.css'
             css.parent.mkdir(parents=True)
@@ -426,8 +426,8 @@ fn private_helper() {}
                 package = (site / f'content/{lang}/api/packages/mysql.html').read_text()
                 prefix = '' if lang == 'en' else '/zh'
                 self.assertIn(f'href="{prefix}/docs/packages"', package)
-                self.assertIn('mysql #github.com/xulang-org/packages/mysql', package)
-                self.assertIn('github.com/xulang-org/packages · ', package)
+                self.assertIn('mysql #github.com/xu-language/packages/mysql', package)
+                self.assertIn('github.com/xu-language/packages · ', package)
                 self.assertNotIn('0.1.1', package)
                 self.assertIn('<!--xu-api-version: 0.8.4-->', package)
                 self.assertIn('Xu {{xu_version}}', package)

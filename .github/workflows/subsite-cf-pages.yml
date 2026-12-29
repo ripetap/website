@@ -28,19 +28,19 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: site-repo
-      - name: Checkout shared xulang-org site-kit
+      - name: Checkout shared xu-language site-kit
         uses: actions/checkout@v4
         with:
-          repository: xulang-org/xulang-org
+          repository: xu-language/website
           ref: main
-          path: xulang-org
+          path: website
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Install librsvg for 1200x630 OG PNG rendering
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Build static subsite
-        run: python3 xulang-org/site-kit/build.py --repo site-repo --output site-repo/site/dist
+        run: python3 website/site-kit/build.py --repo site-repo --output site-repo/site/dist
       - name: Upload built subsite artifact
         uses: actions/upload-artifact@v4
         with:
@@ -75,6 +75,6 @@ jobs:
             echo "ECOSYSTEM_DISPATCH_TOKEN not configured; skipping hub dispatch."
             exit 0
           fi
-          gh api repos/xulang-org/xulang-org/dispatches \
+          gh api repos/xu-language/website/dispatches \
             -f event_type=subsite-deployed \
             -f "client_payload[project]=${{ inputs.project_name }}"

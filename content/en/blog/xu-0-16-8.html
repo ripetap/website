@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.8 persists GVN call summaries in fn_cache, expands MIR narrowing, divc, if-conversion, and early-exit loop unrolling optimizations, fixes narrow-slice instruction reallocation and M:N scheduler entry retention, and embeds release provenance metadata in SDK bundles.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.16.8 Released: Persistent GVN Summaries, Expanded MIR Optimizations &amp; M:N Scheduler Fixes</h1>
-<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.8">Xu v0.16.8</a></p>
+<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.8">Xu v0.16.8</a></p>
 
 <p>Xu 0.16.8 is now available! Building directly on <a href="/blog/xu-0-16-7">Xu 0.16.7</a>, this release persists interprocedural GVN call summaries inside <code>fn_cache</code>, expands MIR byte-slice narrowing, strength reduction, if-conversion, and small-loop unrolling optimizations, hardens MIR lowering and M:N multi-core worker scheduling retention, and embeds verified provenance metadata in SDK bundles.</p>
 
@@ -27,7 +27,7 @@
 </ul>
 
 <h2>4. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/xulang-org/bench/actions/runs/47176695794">xulang-org/bench Actions Run #47176695794</a> (Xu commit <code>c33609cb</code>, 2026-12-03), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/47176695794">xu-language/bench Actions Run #47176695794</a> (Xu commit <code>c33609cb</code>, 2026-12-03), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -79,4 +79,4 @@
 </table></div>
 
 <h2>5. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.8">GitHub Releases v0.16.8</a>, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.16.8/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.16.8">GitHub Releases v0.16.8</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.16.8/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>

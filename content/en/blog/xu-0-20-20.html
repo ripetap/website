@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.20 replaces 29 zero-hit or single-benchmark overfit passes (~18.5k lines removed from src/xu/opt/) with general compiler infrastructure: iterative Tarjan SCC cycle detection, lazy DomTree, canonical loop preheaders, unified affine SCEV+VRA with ownership masks, O(B+I) CSR linearization across narrow_slice/jump_thread/seb_late, zero-alloc pre-scans, general ownership-based overwrite drop hoisting, and x86_64 RIP-relative FP constant pooling. Real Dogfood 13-target compile wall time drops -39.98% (nexus up to 2.66x faster), four-platform compiler binaries shrink -6.14% to -6.74%, and 152 non-pruned benchmarks hold 0.9983x CPU geomean with 0 regressions >3%.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.20 Released: Unified SCEV+VRA, Anti-Overfitting Audit, O(B+I) Optimizer &amp; Ownership Drop Hoisting</h1>
-<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.20">Xu v0.20.20</a></p>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.20">Xu v0.20.20</a></p>
 
 <p>Xu 0.20.20 delivers a comprehensive optimizer architecture refactoring across <strong>compile speed</strong>, <strong>binary size</strong>, <strong>runtime efficiency</strong>, and <strong>memory footprint</strong>—removing 29 zero-hit or single-benchmark overfit passes (<code>src/xu/opt/</code> trimmed from <code>175,573</code> to <code>157,040</code> lines) and replacing them with general, orthogonal compiler infrastructure audited against real codebases (<code>xu</code>, <code>nexus</code>, and <code>xuos</code>). Fixed-point self-hosting (<code>Gen2 == Gen3</code>), <code>v0.20.7</code> hosted seed bootstrap compatibility, contract gates, conformance suites, and six-platform release SDK packaging all pass verification.</p>
 
@@ -35,7 +35,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/51491857707">xulang-org/bench Actions Run #51491857707</a> (Xu commit <code>43ca72fa</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/51491857707">xu-language/bench Actions Run #51491857707</a> (Xu commit <code>43ca72fa</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -110,4 +110,4 @@
 </table></div>
 
 <h2>3. Download &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.20.20/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.20">Xu v0.20.20 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.20/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.20">Xu v0.20.20 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>

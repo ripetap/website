@@ -3,7 +3,7 @@
 <p>Xu {{xu_version}} 可生成 iOS 真機、iOS 模擬器和 Android 的 ARM64 應用專案。編譯器輸出原生應用目標檔案，生成目錄同時包含平臺宿主、本地 Canvas 渲染器和構建指令碼。</p>
 
 <h2 id="generate">生成專案</h2>
-<p>安裝包含 <code>xu-phone</code> 的<a href="/download">完整 SDK</a>。輸入目錄必須包含 <code>xu.xun</code>。在 <a href="https://github.com/xulang-org/xu/tree/v{{xu_version}}">Xu {{xu_version}} 原始碼樹</a>根目錄執行以下命令，每次選用一個尚不存在的輸出目錄。</p>
+<p>安裝包含 <code>xu-phone</code> 的<a href="/download">完整 SDK</a>。輸入目錄必須包含 <code>xu.xun</code>。在 <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}">Xu {{xu_version}} 原始碼樹</a>根目錄執行以下命令，每次選用一個尚不存在的輸出目錄。</p>
 <pre><code class="language-shell">xu build examples/phone_gallery --phone --target ios-simulator-arm64 --bundle-id org.example.gallery -o build/gallery-sim
 xu build examples/phone_gallery --phone --target ios-arm64 --bundle-id org.example.gallery -o build/gallery-ios
 xu build examples/phone_gallery --phone --target android-arm64 --bundle-id org.example.gallery -o build/gallery-android
@@ -23,5 +23,5 @@ xu build examples/phone_game --phone --phone-profile game --target android-arm64
 
 <h2 id="ui">繪製介面與處理輸入</h2>
 <p>建立一個根 <code>ui.Window</code>，掛接 <code>#ui/draw</code>，收到 <code>EV_CANVAS_READY</code> 後錄製完整幀。平臺宿主在本地系統 WebView Canvas 繪製幀，應用邏輯以原生 ARM64 程式碼執行。</p>
-<p>讀取 <code>phone.host_insets()</code>，並將結果傳入 <code>phone.scaffold_with</code>，避免控制元件被系統安全區和鍵盤遮擋。移動元件庫還提供路由、滾動與下拉重新整理、系統輸入法文字編輯、觸覺反饋及剪貼簿整合。詳見 <a href="/api/ui/phone"><code>#ui/phone</code> API</a>、<a href="/api/app"><code>#app</code> API</a> 以及<a href="https://github.com/xulang-org/xu/tree/v{{xu_version}}/examples/phone_gallery">介面示例</a> / <a href="https://github.com/xulang-org/xu/tree/v{{xu_version}}/examples/phone_game">遊戲示例</a>。</p>
-<p>移動宿主使用單視窗，桌面選單和對話方塊、嵌入式 WebView 控制元件、離屏表面及逐控制元件無障礙語義超出當前範圍。釋出驗證覆蓋專案生成和 ARM64 目標檔案格式，真機和應用商店驗收需另行測試。<a href="https://github.com/xulang-org/xu/blob/v{{xu_version}}/src/ui/host/phone/README.md">宿主要求與限制</a></p>
+<p>讀取 <code>phone.host_insets()</code>，並將結果傳入 <code>phone.scaffold_with</code>，避免控制元件被系統安全區和鍵盤遮擋。移動元件庫還提供路由、滾動與下拉重新整理、系統輸入法文字編輯、觸覺反饋及剪貼簿整合。詳見 <a href="/api/ui/phone"><code>#ui/phone</code> API</a>、<a href="/api/app"><code>#app</code> API</a> 以及<a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/examples/phone_gallery">介面示例</a> / <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/examples/phone_game">遊戲示例</a>。</p>
+<p>移動宿主使用單視窗，桌面選單和對話方塊、嵌入式 WebView 控制元件、離屏表面及逐控制元件無障礙語義超出當前範圍。釋出驗證覆蓋專案生成和 ARM64 目標檔案格式，真機和應用商店驗收需另行測試。<a href="https://github.com/xu-language/xu/blob/v{{xu_version}}/src/ui/host/phone/README.md">宿主要求與限制</a></p>

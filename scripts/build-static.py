@@ -21,7 +21,7 @@ from benchmark_groups import platform_groups
 from benchmark_fairness import compute_scope_metrics, dataset_fairness_version
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASES_URL = 'https://github.com/xulang-org/xu/releases'
+RELEASES_URL = 'https://github.com/xu-language/xu/releases'
 URL_ATTR = re.compile(r'''(\s(?:href|src|action|poster)\s*=\s*)(["'])(.*?)\2''', re.IGNORECASE | re.DOTALL)
 TITLE = re.compile(r'\A<!--title:\s*(.*?)-->\s*', re.DOTALL)
 
@@ -74,7 +74,7 @@ def normalize_base(value: str) -> str:
     if value in ('', '/'):
         return ''
     if not re.fullmatch(r'/?[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/?', value):
-        raise ValueError('base path must be a URL path such as /xulang-org')
+        raise ValueError('base path must be a URL path such as /website')
     return '/' + value.strip('/')
 
 
@@ -638,8 +638,8 @@ def emit_ecosystem_and_cf_artifacts(root: Path, output: Path, xu_version: str) -
         'id': 'xu',
         'name': 'XU',
         'domain': 'https://xulang.org',
-        'repo': 'https://github.com/xulang-org/xu',
-        'site_repo': 'https://github.com/xulang-org/xulang-org',
+        'repo': 'https://github.com/xu-language/xu',
+        'site_repo': 'https://github.com/xu-language/website',
         'version': xu_version,
         'xu_sdk': xu_version,
         'status': 'active',

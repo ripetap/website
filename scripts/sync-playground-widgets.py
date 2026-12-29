@@ -143,7 +143,7 @@ SOURCES = {
 
 
 def generate(xu):
-    files, manifest = {}, {'upstream': 'xulang-org/xu', 'commit': '', 'declarations': []}
+    files, manifest = {}, {'upstream': 'xu-language/xu', 'commit': '', 'declarations': []}
     import subprocess
     manifest['commit'] = subprocess.check_output(['git', '-C', str(xu), 'rev-parse', 'HEAD'], text=True).strip()
     adaptation_path = ROOT / 'playground/stdlib/desktop-adaptations.json'

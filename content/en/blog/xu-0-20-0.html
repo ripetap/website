@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.0 simplifies the language by removing let and ?: in favor of := and exhaustive bool match subjects, ships R65–R70 cross-arch optimizations and compile-time cuts, lands P0–P2 checker/runtime/optimizer/stdlib hardening, and adopts the Xu Commercial License 1.0.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.0 Released: Removed <code>let</code> &amp; <code>?:</code>, <code>bool</code> <code>match</code> Subjects, <code>R65</code>–<code>R70</code>, Quality Hardening &amp; <code>Xu Commercial License 1.0</code></h1>
-<p class="meta"><time datetime="2026-12-20">2026-12-20</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.0">Xu v0.20.0</a></p>
+<p class="meta"><time datetime="2026-12-20">2026-12-20</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.0">Xu v0.20.0</a></p>
 
 <p>Xu 0.20.0 delivers a focused language simplification alongside the cumulative <strong>0.19.3–0.19.5</strong> cross-architecture optimizations and compile-time cuts, a full <strong>P0–P2 quality hardening</strong> sweep across the checker, runtime, optimizer, and standard library, and the adoption of the <strong>Xu Commercial License 1.0</strong> across the Xu ecosystem.</p>
 
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/50682384562">xulang-org/bench Actions Run #50682384562</a> (Xu commit <code>abb85ae7</code>, 2026-12-20), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/50682384562">xu-language/bench Actions Run #50682384562</a> (Xu commit <code>abb85ae7</code>, 2026-12-20), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -113,4 +113,4 @@
 </table></div>
 
 <h2>3. Upgrade &amp; Download</h2>
-<p><code>Xu 0.20.0</code> is the current official release and includes breaking syntax removals (<code>let</code> and <code>?:</code>). Please visit the <a href="/download">download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.0">GitHub Releases v0.20.0</a> to update your compiler, standard library, and SDK toolchain, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.20.0/SHA256SUMS">SHA256SUMS</a>. Migrate legacy bindings with <code>:=</code> / <code>$name :=</code> and ternary expressions with <code>match cond { true { a } false { b } }</code>.</p>
+<p><code>Xu 0.20.0</code> is the current official release and includes breaking syntax removals (<code>let</code> and <code>?:</code>). Please visit the <a href="/download">download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.20.0">GitHub Releases v0.20.0</a> to update your compiler, standard library, and SDK toolchain, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.20.0/SHA256SUMS">SHA256SUMS</a>. Migrate legacy bindings with <code>:=</code> / <code>$name :=</code> and ternary expressions with <code>match cond { true { a } false { b } }</code>.</p>

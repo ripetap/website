@@ -2,7 +2,7 @@
 <!--desc: Xu 0.21.3 清零 src/xu/ 内全部超 2,000 行单文件模块（3 -> 0），新增 @noalloc 传递性零堆分配检查、统一 str(x)/"${x}" 插值、析构安全 []T.clear()/pop()、testing.SimClock 与 testing.Tape 缩减回放、增量测试影响分析、零 Clang C99/C11 xu cbind --from-c、Levenshtein CLI 纠错提示以及多项循环/SLP/ARM64 优化。六大平台 161×6=966 项横测全量通过（0 失败），全平台几何均值领先 C、C++、Rust 与 Go（polybench_fdtd_2d 提速 -65.6%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.21.3：编译器零巨型文件架构、<code>@noalloc</code>、确定性测试、零 Clang C FFI 与跨语言优化</h1>
-<p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
+<p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
 
 <p>Xu 0.21.3 围绕编译器模块化、心智负担降低与 CLI 体验升级展开，同时落地新一代语言安全/测试原语及面向跨语言基准的 MIR/ARM64 优化，并与 <a href="/zh/ecosystem">Xu 生态</a>核心项目同步对齐（<strong>XUOS v0.81.2</strong>、<strong>XuBox v0.3.2</strong>、<strong>xullm v0.2.0</strong>、<strong>Nexus v0.2.6</strong> 与 <strong>vscode-xu v0.6.3</strong>）。在六大平台全部 <code>161 × 6 = 966</code> 项跨语言基准横测中（Actions run <code>52511366445</code>，<code>0</code> 失败），Xu 几何均值全面领先 C（<code>0.855×–0.938×</code>）、C++（<code>0.784×–0.901×</code>）、Rust（<code>0.788×–0.866×</code>）与 Go（<code>0.526×–0.666×</code>）；六大平台对 C++ 胜场全面增长（如 <code>macos-x64</code> <code>84 → 103/161</code>、<code>windows-arm64</code> <code>117 → 126/161</code>），<code>macos-arm64</code> 上 <code>polybench_fdtd_2d</code> 提速 <strong><code>-65.6%</code></strong>。</p>
 
@@ -99,4 +99,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">GitHub Releases（<code>v0.21.3</code>）</a>，附带 <a href="https://github.com/xulang-org/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade xulang-org/tap/xu</code> 升级。</p>
+<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/xu-language/xu/releases/tag/v0.21.3">GitHub Releases（<code>v0.21.3</code>）</a>，附带 <a href="https://github.com/xu-language/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade xu-language/tap/xu</code> 升级。</p>

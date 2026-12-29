@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.24 enforces the anti-overfitting compiler gate (XU-OPT-31–34), cuts optimizer passes from 113 down to 100 (-7,917 net lines, 2 deleted pass files, 24 dead helpers swept), and absorbs nonneg comparisons, even-step IV modulo folding, and single-block OR range guards into SCEV+VRA and CFG/GVN. macos-arm64 compiler binary shrinks -3.14% (-297 KB), all 161×6=966 cross-language benchmarks pass, and 0 perturbation cliffs remain.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.24 Released: Anti-Overfitting Gates, 100-Pass Optimizer &amp; Unified SCEV+VRA Hardening</h1>
-<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.24">Xu v0.20.24</a></p>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.24">Xu v0.20.24</a></p>
 
 <p>Xu 0.20.24 consolidates the anti-overfitting refactor begun in 0.20.20: between <code>v0.20.20</code> and <code>v0.20.24</code>, <strong>53 files changed (+1,777 / -9,694 lines, net -7,917 lines)</strong>, cutting the optimizer from <strong>113 passes down to 100</strong> with zero confirmed perturbation cliffs (<code>known_cliffs: []</code>), zero skew allowlist entries (<code>overfit_skew_allowlist: []</code>), and <code>161 × 6 = 966</code> passing benchmark runs across all six platforms. Fixed-point self-hosting (<code>Gen2 == Gen3</code>), <code>v0.20.20</code> hosted seed bootstrap compatibility, contract gates, conformance suites, and all 30 release assets pass end-to-end CI verification.</p>
 
@@ -32,7 +32,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/51580007425">xulang-org/bench Actions Run #51580007425</a> (Xu commit <code>775545e2</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster.</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/51580007425">xu-language/bench Actions Run #51580007425</a> (Xu commit <code>775545e2</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster.</p>
 
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
@@ -113,4 +113,4 @@
 </table></div>
 
 <h2>3. Download &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xulang-org/xu/releases/download/v0.20.24/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xulang-org/xu/releases/tag/v0.20.24">Xu v0.20.24 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.24/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.24">Xu v0.20.24 GitHub Release</a>. All 30 release assets pass end-to-end CI verification.</p>

@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/zh">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-light.svg" alt="XU — 底层自有秩序，表达再无束缚。" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — 底层自有秩序，表达再无束缚。" width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/zh/playground"><strong>在线体验</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/zh/docs/start">阅读指南</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/zh/download">下载 XU</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xulang-org/xu">编译器源码</a>
+  <a href="https://github.com/xu-language/xu">编译器源码</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-接着阅读 [入门指南](https://xulang.org/zh/docs/start)、[语言参考](https://xulang.org/zh/docs/lang/syntax)，或运行 [官方示例](https://github.com/xulang-org/examples)。
+接着阅读 [入门指南](https://xulang.org/zh/docs/start)、[语言参考](https://xulang.org/zh/docs/lang/syntax)，或运行 [官方示例](https://github.com/xu-language/examples)。
 
-XU 正在 **0.x 阶段**持续演进（最新发布：**0.21.3**，将 `src/xu/` 内全部超 2,000 行单文件清零（`3 → 0`），新增 `@noalloc`、统一 `str(x)`/`"${x}"` 插值、析构安全 `[]T.clear()`/`pop()`、`testing.SimClock`/`Tape`、`xu test --cached`、零 Clang `xu cbind --from-c`、Levenshtein CLI 纠错提示与多项循环/SLP/ARM64 优化）。已发布 SDK 见 [Releases](https://github.com/xulang-org/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
+XU 正在 **0.x 阶段**持续演进（最新发布：**0.21.3**，将 `src/xu/` 内全部超 2,000 行单文件清零（`3 → 0`），新增 `@noalloc`、统一 `str(x)`/`"${x}"` 插值、析构安全 `[]T.clear()`/`pop()`、`testing.SimClock`/`Tape`、`xu test --cached`、零 Clang `xu cbind --from-c`、Levenshtein CLI 纠错提示与多项循环/SLP/ARM64 优化）。已发布 SDK 见 [Releases](https://github.com/xu-language/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
 
 打开 [API 文档](https://xulang.org/zh/api/)，使用「搜索 API」查找包或直达本页声明。在输入框外按 `/` 打开搜索，方向键和 Enter 操作结果，Escape 关闭。手机上目录默认收起，便于直接阅读正文；声明标题可直达对应位置，「复制链接」可分享当前页面或声明。
 
@@ -92,9 +92,9 @@ API 索引提供常用任务入口、主题用途说明和页内包搜索，可�
 
 | 项目 | 入口 |
 | :--- | :--- |
-| **语言与编译器** | [xu](https://github.com/xulang-org/xu) — 自举 AOT 编译器、标准库与命令行工具。 |
-| **从示例入手** | [examples](https://github.com/xulang-org/examples) — 语法基础、并发、网络、数据库与 UI 示例。 |
-| **库与服务集成** | [packages](https://github.com/xulang-org/packages) — 55 个官方扩展包，覆盖数据库、消息/RPC、AI/Agent/MCP/RAG 协议与多后端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **语言与编译器** | [xu](https://github.com/xu-language/xu) — 自举 AOT 编译器、标准库与命令行工具。 |
+| **从示例入手** | [examples](https://github.com/xu-language/examples) — 语法基础、并发、网络、数据库与 UI 示例。 |
+| **库与服务集成** | [packages](https://github.com/xu-language/packages) — 55 个官方扩展包，覆盖数据库、消息/RPC、AI/Agent/MCP/RAG 协议与多后端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
 | **操作系统** | [XUOS](https://os.xulang.org/zh/) — 独立编译零 GC 六层能力微内核操作系统（`--profile=freestanding`），覆盖 6 大硬件架构（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）、PID-1 `XuHerald` 托管的 11 个用户态守护进程与 Linux/macOS/Windows 兼容 ABI 桥。 |
 | **容器与编排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 单二进制跨平台容器引擎，内置 HVF/WHPX 微虚拟机、混合 `Ed25519 + ML-DSA-65` 后量子镜像签名、`cluster.xun` 声明式 K8s 编排与零 WebView 原生桌面工作台。 |
 | **本地 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 独立纯 Xu 本地大模型推理、服务、离线量化、多模态 VLM、GBNF/Schema 与 LoRA 后训练引擎（零拷贝 `mmap` 多核 CPU + 纯 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama 接口）。 |
@@ -106,10 +106,10 @@ API 索引提供常用任务入口、主题用途说明和页内包搜索，可�
 | **配置记法** | [XUN](https://xun.xulang.org/zh/) — 无引号现代配置记法（`.xun`、`application/xun`）：显式 `!tag` 类型、严格 2 格缩进、零隐式转换、20 种内置标签与 7 个官方 SDK。 |
 | **设计系统** | [XUUI](https://ui.xulang.org/zh/) — 官方 UI 设计规范，提供明暗语义 Token、60 枚 SVG 图标、18 项 WCAG AA 可交互组件契约与 `#ui/widgets` 绑定。 |
 | **后量子联邦协议** | [Fatext](https://fatext.com) — 面向人类与 AI Agent 的联邦 E2EE 社交协议与对等网络（`ristretto255` 环签名、混合 `X25519 + ML-KEM-768` `PQ-TreeKEM`、零 JS 静态信任锚与单二进制 `fatext-cli` Homeserver）。 |
-| **平台与 GPU 扩展层** | [xudl](https://github.com/xulang-org/xudl) — 纯 Xu、零 libSDL3 的跨平台扩展与孵化层（窗口、帧缓冲表面、音频、GPU/Vulkan/D3D12、手柄输入与系统对话框，覆盖 macOS/Linux/Windows/XUOS）。 |
-| **编辑器支持与 Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor 语法高亮与 `xu-lsp` 语言服务，以及官方 Homebrew 软件源。 |
-| **性能与横测** | [bench](https://github.com/xulang-org/bench) — 覆盖 6 大 OS × 架构平台的跨语言负载与可复现基准源码。 |
-| **官网与文档** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/zh)、[生态目录](https://xulang.org/zh/ecosystem/)、文档中心与 WebAssembly 演练场。 |
+| **平台与 GPU 扩展层** | [xudl](https://github.com/xu-language/xudl) — 纯 Xu、零 libSDL3 的跨平台扩展与孵化层（窗口、帧缓冲表面、音频、GPU/Vulkan/D3D12、手柄输入与系统对话框，覆盖 macOS/Linux/Windows/XUOS）。 |
+| **编辑器支持与 Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — VS Code / Cursor 语法高亮与 `xu-lsp` 语言服务，以及官方 Homebrew 软件源。 |
+| **性能与横测** | [bench](https://github.com/xu-language/bench) — 覆盖 6 大 OS × 架构平台的跨语言负载与可复现基准源码。 |
+| **官网与文档** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/zh)、[生态目录](https://xulang.org/zh/ecosystem/)、文档中心与 WebAssembly 演练场。 |
 
 ## 参考文献与致谢
 
@@ -117,11 +117,11 @@ API 索引提供常用任务入口、主题用途说明和页内包搜索，可�
 
 ## 一起建设 XU
 
-运行一个示例、反馈编译器问题、完善文档，或贡献一个库。可以从 [编译器 Issues](https://github.com/xulang-org/xu/issues) 和 [官网 Issues](https://github.com/xulang-org/xulang-org/issues) 开始。
+运行一个示例、反馈编译器问题、完善文档，或贡献一个库。可以从 [编译器 Issues](https://github.com/xu-language/xu/issues) 和 [官网 Issues](https://github.com/xu-language/website/issues) 开始。
 
 参与开发前请阅读 [贡献指南](CONTRIBUTING.md) 与 [统一仓库管理规范](.github/REPOSITORY_RULES.md)；维护者可按 [GitHub 配置清单](.github/GITHUB_SETTINGS.md) 启用并验收后台规则。
 
-[官网](https://xulang.org/zh) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [参考文献](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[官网](https://xulang.org/zh) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [参考文献](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -139,7 +139,7 @@ make build                       # 构建 dist/，校验内部链接与资源
 make run                         # 预览：http://127.0.0.1:8080
 make run PORT=18080               # 指定预览端口
 make check                       # 执行静态站点回归检查
-make build BASE_PATH=/xulang-org  # 构建到项目子路径
+make build BASE_PATH=/website  # 构建到项目子路径
 make clean                       # 清理 dist/ 与 build/playground/
 ```
 
@@ -216,7 +216,7 @@ python3 scripts/gen-benchmarks.py
 python3 scripts/gen_llms.py
 ```
 
-上游 `xulang-org/bench` 维护覆盖基础机制、标准库/I/O、编码压缩、密码学、并发调度、Osprey、PLB2、SciMark2 及 AWFY/进阶负载的跨语言基准套件；`scripts/benchmark_groups.py` 仅做同主题展示分组而不合并统计数值。导入会验证编译器身份、源闭包、自举定点、完整注册负载清单与 stdout。未测项保留空缺，C、Rust 行取 O1/O2/O3 中位数最小值（Unix C 编译附加 `-lm`）。
+上游 `xu-language/bench` 维护覆盖基础机制、标准库/I/O、编码压缩、密码学、并发调度、Osprey、PLB2、SciMark2 及 AWFY/进阶负载的跨语言基准套件；`scripts/benchmark_groups.py` 仅做同主题展示分组而不合并统计数值。导入会验证编译器身份、源闭包、自举定点、完整注册负载清单与 stdout。未测项保留空缺，C、Rust 行取 O1/O2/O3 中位数最小值（Unix C 编译附加 `-lm`）。
 
 `VERSION` 指定下载页、API 文档和浏览器运行时使用的正式 SDK。Cloudflare Pages 工作流校验 SDK 的 SHA-256、测试构建产物，推送到 `main` 时部署生产环境，推送到 `dev` 时部署预览环境。
 

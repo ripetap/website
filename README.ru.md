@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/ru">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xulang-org/xulang-org/main/brand/xu-profile-light.svg" alt="XU — Порядок на уровне железа. Свобода в каждой строке." width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — Порядок на уровне железа. Свобода в каждой строке." width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/ru/playground"><strong>Попробовать в браузере</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ru/docs/start">Руководство</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ru/download">Скачать XU</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xulang-org/xu">Исходный код компилятора</a>
+  <a href="https://github.com/xu-language/xu">Исходный код компилятора</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-Продолжите знакомство с [руководством для начинающих](https://xulang.org/ru/docs/start), [справочником по синтаксису](https://xulang.org/ru/docs/lang/syntax) или [запускаемыми примерами](https://github.com/xulang-org/examples).
+Продолжите знакомство с [руководством для начинающих](https://xulang.org/ru/docs/start), [справочником по синтаксису](https://xulang.org/ru/docs/lang/syntax) или [запускаемыми примерами](https://github.com/xu-language/examples).
 
-XU активно развивается в линейке **версий 0.x**. См. [Releases](https://github.com/xulang-org/xu/releases) для загрузки официальных релизов SDK и [статус и ограничения](https://xulang.org/ru/docs/status) для информации о поддержке платформ и сред выполнения. [Панель бенчмарков](https://xulang.org/ru/benchmarks) фиксирует измеренные нагрузки, версии компиляторов и подтверждение источников.
+XU активно развивается в линейке **версий 0.x**. См. [Releases](https://github.com/xu-language/xu/releases) для загрузки официальных релизов SDK и [статус и ограничения](https://xulang.org/ru/docs/status) для информации о поддержке платформ и сред выполнения. [Панель бенчмарков](https://xulang.org/ru/benchmarks) фиксирует измеренные нагрузки, версии компиляторов и подтверждение источников.
 
 Воспользуйтесь функцией [Поиск по API](https://xulang.org/api/), чтобы быстро найти нужный пакет или перейти к объявлению на странице. Нажмите клавишу `/` вне полей ввода для открытия строки поиска; стрелки и Enter служат для перехода по результатам, а клавиша Escape закрывает окно. Каталог API компактно сворачивается на мобильных устройствах. Заголовки объявлений являются постоянными ссылками, а кнопка «Copy link» позволяет скопировать ссылку на страницу или конкретный символ.
 
@@ -92,9 +92,9 @@ XU активно развивается в линейке **версий 0.x**.
 
 | Проект | Назначение |
 | :--- | :--- |
-| **Язык и компилятор** | [xu](https://github.com/xulang-org/xu) — самохостируемый AOT-компилятор, стандартная библиотека и CLI-инструменты. |
-| **Обучение на практике** | [examples](https://github.com/xulang-org/examples) — основы языка, конкурентность, работа с сетью, базами данных и UI. |
-| **Библиотеки и интеграции** | [packages](https://github.com/xulang-org/packages) — 55 официальных пакетов: базы данных, брокеры сообщений/RPC, протоколы AI/Agent/MCP/RAG и мультибэкендный GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Язык и компилятор** | [xu](https://github.com/xu-language/xu) — самохостируемый AOT-компилятор, стандартная библиотека и CLI-инструменты. |
+| **Обучение на практике** | [examples](https://github.com/xu-language/examples) — основы языка, конкурентность, работа с сетью, базами данных и UI. |
+| **Библиотеки и интеграции** | [packages](https://github.com/xu-language/packages) — 55 официальных пакетов: базы данных, брокеры сообщений/RPC, протоколы AI/Agent/MCP/RAG и мультибэкендный GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
 | **Операционная система** | [XUOS](https://os.xulang.org) — автономная 6-слойная Zero-GC микроядерная ОС на базе capability (`--profile=freestanding`) для 6 архитектур (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4) с 11 пользовательскими демонами под PID-1 `XuHerald` и мостами ABI Linux/macOS/Windows. |
 | **Контейнерный движок** | [XuBox](https://xubox.xulang.org) — однобинарный контейнерный движок без GC, встроенные micro-VMM HVF/WHPX, гибридная PQ-подпись `Ed25519 + ML-DSA-65`, декларативная оркестрация `cluster.xun` и нативный GUI без WebView. |
 | **Локальный LLM-движок** | [xullm](https://xullm.xulang.org) — самостоятельный движок на чистом Xu для локального инференса LLM, HTTP-сервинга, квантизации, мультимодального VLM, GBNF/Schema и LoRA дообучения (`mmap` CPU + чистый Xu Metal `--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama API). |
@@ -106,10 +106,10 @@ XU активно развивается в линейке **версий 0.x**.
 | **Нотация конфигурации** | [XUN](https://xun.xulang.org) — современная нотация без кавычек (`.xun`, `application/xun`) с явными типами `!tag`, строгим отступом в 2 пробела, нулём неявных преобразований, 20 встроенными тегами и 7 официальными SDK. |
 | **Дизайн-система** | [XUUI](https://ui.xulang.org) — официальные UI-стандарты: семантические светлые/тёмные токены, 60 SVG-иконок, 18 контрактов компонентов WCAG AA и привязки `#ui/widgets`. |
 | **Постквантовый протокол** | [Fatext](https://fatext.com) — федеративный E2EE-протокол и P2P-сеть для людей и ИИ-агентов (кольцевые подписи `ristretto255`, гибридный `X25519 + ML-KEM-768` `PQ-TreeKEM`, статический якорь доверия без JS и однобинарный homeserver `fatext-cli`). |
-| **Платформенный и GPU-слой** | [xudl](https://github.com/xulang-org/xudl) — кроссплатформенное расширение и слой инкубации на чистом Xu без libSDL3 (окна, framebuffer surface, аудио, GPU/Vulkan/D3D12, геймпады и системные диалоги для macOS/Linux/Windows/XUOS). |
-| **Редакторы и Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — подсветка синтаксиса и языковой сервер `xu-lsp` для VS Code / Cursor, а также официальные формулы Homebrew. |
-| **Производительность** | [bench](https://github.com/xulang-org/bench) — кросс-языковые тесты на 6 платформах OS × архитектура и воспроизводимые исходники бенчмарков. |
-| **Сайт и документация** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/ru), [каталог экосистемы](https://xulang.org/ecosystem/), документация и песочница на WebAssembly. |
+| **Платформенный и GPU-слой** | [xudl](https://github.com/xu-language/xudl) — кроссплатформенное расширение и слой инкубации на чистом Xu без libSDL3 (окна, framebuffer surface, аудио, GPU/Vulkan/D3D12, геймпады и системные диалоги для macOS/Linux/Windows/XUOS). |
+| **Редакторы и Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — подсветка синтаксиса и языковой сервер `xu-lsp` для VS Code / Cursor, а также официальные формулы Homebrew. |
+| **Производительность** | [bench](https://github.com/xu-language/bench) — кросс-языковые тесты на 6 платформах OS × архитектура и воспроизводимые исходники бенчмарков. |
+| **Сайт и документация** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/ru), [каталог экосистемы](https://xulang.org/ecosystem/), документация и песочница на WebAssembly. |
 
 ## Литература и благодарности
 
@@ -117,11 +117,11 @@ XU активно развивается в линейке **версий 0.x**.
 
 ## Участие в разработке
 
-Запустите пример, сообщите об ошибке в компиляторе, улучшите документацию или предложите библиотеку. Начните с раздела [issues компилятора](https://github.com/xulang-org/xu/issues) или [issues сайта](https://github.com/xulang-org/xulang-org/issues).
+Запустите пример, сообщите об ошибке в компиляторе, улучшите документацию или предложите библиотеку. Начните с раздела [issues компилятора](https://github.com/xu-language/xu/issues) или [issues сайта](https://github.com/xu-language/website/issues).
 
 Перед началом работы ознакомьтесь с [руководством по участию (CONTRIBUTING.md)](CONTRIBUTING.md) и [общими правилами репозиториев (.github/REPOSITORY_RULES.md)](.github/REPOSITORY_RULES.md). Мейнтейнеры могут свериться с [чеклистом настроек GitHub](.github/GITHUB_SETTINGS.md).
 
-[Официальный сайт](https://xulang.org/ru) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[Официальный сайт](https://xulang.org/ru) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -139,7 +139,7 @@ make build                       # Сборка dist/ с валидацией в
 make run                         # Локальный предпросмотр на http://127.0.0.1:8080
 make run PORT=18080               # Предпросмотр на пользовательском порту
 make check                       # Запуск регрессионных тестов статического сайта
-make build BASE_PATH=/xulang-org  # Сборка под пользовательский подпуть URL
+make build BASE_PATH=/website  # Сборка под пользовательский подпуть URL
 make clean                       # Очистка dist/ и build/playground/
 ```
 

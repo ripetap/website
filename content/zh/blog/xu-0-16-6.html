@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.6 汇集 0.16.4–0.16.6 稳定化成果，交付标准库 Phase 6–7（ML-DSA、HPKE、Brotli、CBOR、YAML、fsnotify、io/fs、testing、embedded/hal、ESP32-C3 HAL 与 runtime/pprof），落地 MIR/寄存器分配 Wave 4–5 与全局 DFE / XUSYMTB2 / --strip 体积裁剪，升级 XACP 至 XUN v0.2.0-dev 线协议，并加固类型化只读 const 与常量时间密码边界。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.16.6 发布 · 标准库 Phase 6–7、MIR 优化 Wave 4–5、体积裁剪、XACP v0.2.0-dev 与六大平台实测</h1>
-<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.6">Xu v0.16.6</a></p>
+<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.6">Xu v0.16.6</a></p>
 
 <p>Xu 0.16.6 正式发布！本版本将 <code>0.16.4</code>–<code>0.16.6</code> 的稳定化与优化成果汇集为官方公开 SDK：交付标准库 Phase 6 与 Phase 7（包括 NIST FIPS 204 ML-DSA、RFC 9180 HPKE、RFC 7932 Brotli、CBOR/YAML 编解码器、<code>embedded/hal</code>、ESP32-C3 外设驱动与 <code>runtime/pprof</code>），落地 MIR 与寄存器分配优化 Wave 4–5 以及二进制体积裁剪（<code>XUSYMTB2</code> / <code>--strip</code> 与代码生成前全局 DFE），将 XACP 升级至 <code>XUN v0.2.0-dev</code> 线协议，并加固类型化只读 <code>const</code> 与常量时间密码边界。</p>
 
@@ -39,7 +39,7 @@
 </ul>
 
 <h2>5. 跨语言基准横测（六大平台 <code>v0.16.6</code> 实测验收）</h2>
-<p>在六大平台对全部 121 项标准工作负载完成实测（<a href="https://github.com/xulang-org/bench/actions/runs/46788695797">xulang-org/bench Actions Run #46788695797</a>，Xu commit <code>be9dbf96</code>，2026-12-02），<strong>Xu 与对手全量通过，合计 <code>121 × 6 = 726</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 121 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/46788695797">xu-language/bench Actions Run #46788695797</a>，Xu commit <code>be9dbf96</code>，2026-12-02），<strong>Xu 与对手全量通过，合计 <code>121 × 6 = 726</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -91,4 +91,4 @@
 </table></div>
 
 <h2>6. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.6">GitHub Releases v0.16.6</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xulang-org/xu/releases/download/v0.16.6/SHA256SUMS">SHA256SUMS</a>。建议整体重编译工程以保持编译器、标准库与工具链版本一致。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.16.6">GitHub Releases v0.16.6</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.16.6/SHA256SUMS">SHA256SUMS</a>。建议整体重编译工程以保持编译器、标准库与工具链版本一致。</p>

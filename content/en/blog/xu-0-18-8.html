@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.8 unifies check/lint/test/debug/LSP workflows with resident xu-lsp diagnostics, xu lint (XL001–XL008), ?? coalescing, and @no_send/@no_sync, lands MIR/VRP/SIMD rounds R32–R42 and --size/--opt-size native/WASM passes, redesigns the xu-setup GUI installer, and adds C++20 (clang++) across all 161 six-platform benchmarks.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.18.8 Released: DX &amp; LSP Evolution, R32–R42 Optimizations &amp; 161×6 C++20 Benchmarks</h1>
-<p class="meta"><time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.8">Xu v0.18.8</a></p>
+<p class="meta"><time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.8">Xu v0.18.8</a></p>
 
 <p>Xu 0.18.8 brings a major developer-experience and language-tooling upgrade—separating hard correctness checks (<code>xu check</code>) from style/anti-pattern lints (<code>xu lint</code>, <code>XL001</code>–<code>XL008</code>), wiring <code>xu debug --test</code> and resident <code>xu-lsp</code> diagnostics over <code>xu introspect --jsonl</code>—alongside compiler optimization rounds R32–R42, <code>--size</code> / <code>--opt-size</code> native and WASM size reductions, a redesigned <code>xu-setup</code> GUI installer, and our first 161-workload six-platform benchmark dataset adding full <strong>C++20 (<code>clang++</code>)</strong> comparisons.</p>
 
@@ -17,7 +17,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/49962153411">xulang-org/bench Actions Run #49962153411</a> (Xu commit <code>69d424a9</code>, 2026-12-17), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/49962153411">xu-language/bench Actions Run #49962153411</a> (Xu commit <code>69d424a9</code>, 2026-12-17), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -92,4 +92,4 @@
 </table></div>
 
 <h2>3. Upgrade &amp; Downloads</h2>
-<p><code>Xu 0.18.8</code> is backward-compatible with the <code>Xu 0.18.x</code> language and standard library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.18.8">GitHub Releases v0.18.8</a>, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.18.8/SHA256SUMS">SHA256SUMS</a>.</p>
+<p><code>Xu 0.18.8</code> is backward-compatible with the <code>Xu 0.18.x</code> language and standard library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.18.8">GitHub Releases v0.18.8</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.18.8/SHA256SUMS">SHA256SUMS</a>.</p>

@@ -1,23 +1,23 @@
-<!--title: #github.com/xulang-org/packages/postgres-->
+<!--title: #github.com/xu-language/packages/postgres-->
 <p class="crumb">API</p>
-<h1><code>#github.com/xulang-org/packages/postgres</code></h1>
+<h1><code>#github.com/xu-language/packages/postgres</code></h1>
 <!--xu-api-version: 0.21.3-->
 <p class="banner">Xu {{xu_version}} API</p>
-<p class="meta">import: <code>postgres #github.com/xulang-org/packages/postgres</code></p>
+<p class="meta">import: <code>postgres #github.com/xu-language/packages/postgres</code></p>
 <p class="meta">counts: 45 functions, 41 methods, 8 types, 11 constants, 0 method sets</p>
 <p class="lead">PostgreSQL database/sql driver. This is a small, dependency-free wire driver. It deliberately uses the extended query protocol for arguments (parameters never get interpolated into SQL) and supports the authentication methods that PostgreSQL servers commonly advertise: trust, cleartext, MD5 and SCRAM-SHA-256. TLS upgrades use PostgreSQL&#x27;s SSLRequest and preserve the same connection for startup. DSNs accepted by parse_dsn/open postgres://user:password@host:5432/database?sslmode=disable host=127.0.0.1 port=5432 user=postgres password=secret dbname=postgres Defaults are host=127.0.0.1, port=5432, database=user, sslmode=disable.</p>
-<p class="note">github.com/xulang-org/packages · <a href="/docs/packages">Install and use</a></p>
+<p class="note">github.com/xu-language/packages · <a href="/docs/packages">Install and use</a></p>
 <p><a href="#examples">Examples</a> · <a href="#api-declarations">API declarations</a></p>
 <section class="api-examples" id="examples">
 <h2>Examples</h2>
 <p>These sources come from the official examples repository and can be copied or downloaded. Run them with a local Xu SDK in the complete project; network, database, and desktop examples require the corresponding services or assets.</p>
 <details class="api-example" id="example-2a3de39f8f2d" open>
 <summary><code>17_database_postgres/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">Complete project</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>Download source</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">Complete project</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="17_database_postgres/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql</span>
-postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/postgres
+postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/postgres
 <span class="syn-import"><span class="hash">#</span>os</span>
 
 <span class="syn-cmt">// PostgreSQL：XU_POSTGRES_DSN 可覆盖本地开发默认值。</span>
@@ -127,10 +127,10 @@ postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/x
 </details>
 <details class="api-example" id="example-9ec3ead30624">
 <summary><code>34_standalone_postgres/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xulang-org/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/34_standalone_postgres">Complete project</a> · <a href="/api-examples/sources/34_standalone_postgres/main.xu" download>Download source</a></p>
+<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/34_standalone_postgres">Complete project</a> · <a href="/api-examples/sources/34_standalone_postgres/main.xu" download>Download source</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="34_standalone_postgres/main.xu"><code class="language-xu">@main
 
-postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xulang-org/packages/postgres
+postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/postgres
 <span class="syn-import"><span class="hash">#</span>database/sql/driver</span>
 <span class="syn-import"><span class="hash">#</span>context</span>
 

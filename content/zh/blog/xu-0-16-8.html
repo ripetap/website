@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.8 在 fn_cache 中持久化 GVN 过程间摘要，扩展 MIR 窄化、divc、If-Conversion 与小循环展开优化，修复指令切片扩容写回风险与 M:N 多核调度入口裁剪问题，并在 SDK 工件中内嵌溯源元数据。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.16.8 发布 · <code>fn_cache</code> GVN 摘要持久化、MIR 优化扩展与 M:N 调度器修复</h1>
-<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.8">Xu v0.16.8</a></p>
+<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.8">Xu v0.16.8</a></p>
 
 <p>Xu 0.16.8 正式发布！本版本在 <a href="/blog/xu-0-16-7">Xu 0.16.7</a> 的基础上，将过程间 GVN 调用摘要持久化进 <code>fn_cache</code>，进一步扩展了 MIR 字节切片窄化、<code>divc</code> 非负传播、If-Conversion 与带提前退出的小循环展开优化，修复了窄化插指时的切片重分配写回风险及 M:N 多核调度入口在内联与 DFE 下的保留问题，并在 SDK 压缩包元数据中内嵌了经过校验的溯源信息。</p>
 
@@ -27,7 +27,7 @@
 </ul>
 
 <h2>4. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/xulang-org/bench/actions/runs/47176695794">xulang-org/bench Actions Run #47176695794</a>，Xu commit <code>c33609cb</code>，2026-12-03），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/47176695794">xu-language/bench Actions Run #47176695794</a>，Xu commit <code>c33609cb</code>，2026-12-03），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -79,4 +79,4 @@
 </table></div>
 
 <h2>5. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.8">GitHub Releases v0.16.8</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xulang-org/xu/releases/download/v0.16.8/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.16.8">GitHub Releases v0.16.8</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.16.8/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>

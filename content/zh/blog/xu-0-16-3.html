@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.3 让 Xu 成为可以写裸机内核的语言（OS 属性、自定义段、中断处理程序、cfg 标签与内联汇编），完成标准库 Phase 5 批次（RFC 8878 zstd、原生 bzip2、多哈希 PBKDF2、RFC 4514/5280 pkix 编解码、Unicode 正则字符类与零循环 image 编解码分发器），新增 ristretto255、环签名与 ML-KEM，并落地 MIR 与代码生成优化 Wave 2–3。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.16.3 发布 · OS 底座阶段 0–3、标准库 Phase 5、后量子密码学与 MIR 优化 Wave 2–3</h1>
-<p class="meta"><time datetime="2026-12-01">2026-12-01</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.3">Xu v0.16.3</a></p>
+<p class="meta"><time datetime="2026-12-01">2026-12-01</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.3">Xu v0.16.3</a></p>
 
 <p>Xu 0.16.3 正式发布！本版本完成 OS 底座工作 —— Xu 现在是一门可以用来编写裸机内核的语言；补齐标准库 Phase 5 批次；引入首批后量子与隐私友好密码学原语；并在 0.16.2 的基础上落地 MIR 与代码生成优化 Wave 2–3。</p>
 
@@ -50,7 +50,7 @@
 </ul>
 
 <h2>6. 跨语言基准横测（六大平台 <code>v0.16.3</code> 实测验收）</h2>
-<p>在六大平台对全部 121 项标准工作负载完成实测（<a href="https://github.com/xulang-org/bench/actions/runs/46572490732">xulang-org/bench Actions Run #46572490732</a>，Xu commit <code>17b00304</code>，2026-12-01），<strong>Xu 与对手全量通过，合计 <code>121 × 6 = 726</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 121 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/46572490732">xu-language/bench Actions Run #46572490732</a>，Xu commit <code>17b00304</code>，2026-12-01），<strong>Xu 与对手全量通过，合计 <code>121 × 6 = 726</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -102,4 +102,4 @@
 </table></div>
 
 <h2>7. 升级与下载</h2>
-<p>编译器、标准库与 SDK 工具需一并升级，请从<a href="/download">下载中心</a>或 <a href="https://github.com/xulang-org/xu/releases/tag/v0.16.3">GitHub Releases v0.16.3</a> 获取，并用 <a href="https://github.com/xulang-org/xu/releases/download/v0.16.3/SHA256SUMS">SHA256SUMS</a> 校验。本版本未改动语言语法、未删除已文档化的公开 API，既有程序可原样编译；请整体重建工具链，保持编译器、标准库与 SDK 工具同版本。</p>
+<p>编译器、标准库与 SDK 工具需一并升级，请从<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.16.3">GitHub Releases v0.16.3</a> 获取，并用 <a href="https://github.com/xu-language/xu/releases/download/v0.16.3/SHA256SUMS">SHA256SUMS</a> 校验。本版本未改动语言语法、未删除已文档化的公开 API，既有程序可原样编译；请整体重建工具链，保持编译器、标准库与 SDK 工具同版本。</p>

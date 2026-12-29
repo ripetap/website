@@ -2,7 +2,7 @@
 
 本文是 [XU 仓库管理规范](REPOSITORY_RULES.md) 的管理员操作清单。以下复选框均表示**待逐仓库验收的目标配置**，不是已启用状态。文档或模板不能代替后台设置。
 
-适用活跃仓库：`xu`、`packages`、`examples`、`bench`、`vscode-xu`、`xulang-org`。`bootstrap` 保持现有归档状态。设置按仓库执行，不假设账号已具备组织级规则功能。
+适用活跃仓库：`xu`、`packages`、`examples`、`bench`、`vscode-xu`、`website`。`bootstrap` 保持现有归档状态。设置按仓库执行，不假设账号已具备组织级规则功能。
 
 ## 1. 启用前核对
 
@@ -67,7 +67,7 @@ Contributors 由 GitHub 按提交历史生成。上述步骤控制新增署名�
 | 仓库 | 检查来源与前置核对 |
 | --- | --- |
 | `xu` | 从 `ci.yml` 的源码契约、产品编译器验证及适用的平台或 SDK 工作流选择；先补齐 `dev` 的触发覆盖。 |
-| `xulang-org` | 从 `pages.yml` 选择 PR 上实际出现的 `build` 检查；`deploy` 只在部署时运行，不设为 PR 必需。 |
+| `xu-language` | 从 `pages.yml` 选择 PR 上实际出现的 `build` 检查；`deploy` 只在部署时运行，不设为 PR 必需。 |
 | `bench` | 核查 `bench.yml` 的触发器与 job；仅手动或发布后产生的测量不设为每个 PR 的必需检查。 |
 | `packages`、`examples`、`vscode-xu` | 先建立与本仓库公开构建入口匹配的 PR 验证并成功运行，再配置必需检查；没有检查时明确记录，不能填一个不存在的名称。 |
 

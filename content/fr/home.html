@@ -18,7 +18,7 @@
       <a class="btn pri" href="/download"><i class="xi xi-download"></i> Télécharger le compilateur</a>
       <a class="btn ghost" href="/docs/start"><i class="xi xi-book"></i> Démarrer</a>
       <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> Essayer dans le navigateur</a>
-      <a class="btn ghost" href="https://github.com/xulang-org/xu" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="vertical-align: text-bottom; margin-right: 4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.48l-.01 2.34c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      <a class="btn ghost" href="https://github.com/xu-language/xu" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="vertical-align: text-bottom; margin-right: 4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.48l-.01 2.34c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
     </div>
 
   </div>
@@ -180,7 +180,7 @@
   <article class="research-card research-card-ai">
     <div class="research-card-top"><i class="xi xi-layers" aria-hidden="true"></i><span>Pile IA 4 couches en pur Xu</span></div>
     <h2>R&amp;D IA, inférence locale & affinage</h2>
-    <p>47 primitives <code>#tensor</code> et fusion SIMD K-quant <code>--tensor-fusion</code> pour le projet autonome <a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a> (<code>--threads N</code> CPU et Metal <code>--gpu</code> en Xu pur, VLM, GBNF/Schema, LoRA/RLVR), <code>llm_metal</code> / <code>cuda_native</code> / <code>vulkan_native</code> et MCP/A2A/GraphRAG.</p>
+    <p>47 primitives <code>#tensor</code> et fusion SIMD K-quant <code>--tensor-fusion</code> pour le projet autonome <a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a> (<code>--threads N</code> CPU et Metal <code>--gpu</code> en Xu pur, VLM, GBNF/Schema, LoRA/RLVR), <code>llm_metal</code> / <code>cuda_native</code> / <code>vulkan_native</code> et MCP/A2A/GraphRAG.</p>
     <ul class="research-tags"><li><code>GGUF</code></li><li><code>Safetensors</code></li><li><code>#tensor</code></li><li><code>Metal / CUDA / Vulkan</code></li></ul>
     <a class="research-link" href="/docs/ai">Guide IA & inférence <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
   </article>
@@ -327,7 +327,7 @@ fn sum(buf &amp;[]int) int</code>
         <a class="atlas-group-link" href="/docs/packages">Matrice des paquets <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
       </div>
       <ul class="atlas-list">
-        <li class="atlas-item"><strong>Moteur LLM autonome &amp; VLM</strong> <code>xullm</code> (<code>github.com/xulang-org/xullm</code>) exécute l’inférence CPU <code>mmap</code> zéro copie et Metal <code>--gpu</code> sur GGUF/SafeTensors, Llama/Qwen/Gemma-4/DeepSeek MLA/MoE/SSM, VLM <code>mmproj.gguf</code>, GBNF/Schema Trie &amp; décodage spéculatif.</li>
+        <li class="atlas-item"><strong>Moteur LLM autonome &amp; VLM</strong> <code>xullm</code> (<code>github.com/xu-language/xullm</code>) exécute l’inférence CPU <code>mmap</code> zéro copie et Metal <code>--gpu</code> sur GGUF/SafeTensors, Llama/Qwen/Gemma-4/DeepSeek MLA/MoE/SSM, VLM <code>mmproj.gguf</code>, GBNF/Schema Trie &amp; décodage spéculatif.</li>
         <li class="atlas-item"><strong>Fine-tuning pur Xu & serveur HTTP</strong> LoRA SFT (checkpoints), DPO, GRPO, RLVR, distillation et serveur continu OpenAI/Anthropic/Ollama.</li>
         <li class="atlas-item"><strong>Pile GPU multi-backend unifiée</strong> <code>gpu</code> pilote <code>llm_metal</code>/<code>metal</code> (176 symboles/FlashAttention), <code>cuda_native</code> (<code>dlopen</code>) et SPIR-V <code>vulkan_native</code>.</li>
         <li class="atlas-item"><strong>Passerelle LLM & protocoles Agents</strong> <code>openai</code> (11 préréglages), <code>anthropic</code>, <code>gemini</code>, <code>cohere</code>, <code>gateway</code>, <code>agent</code> Swarm/StateGraph, <code>mcp</code> et <code>a2a</code>.</li>
@@ -554,7 +554,7 @@ fn main() int {
   <article class="ecosystem-card ecosystem-card-packages">
     <div class="ecosystem-card-top"><i class="xi xi-xupkg" aria-hidden="true"></i><span>Paquets officiels · 55 modules</span></div>
     <h3>Official Packages</h3>
-    <p><code>github.com/xulang-org/packages</code> regroupe 55 paquets : bases relationnelles, vectorielles, graphes &amp; séries temporelles, caches, messagerie &amp; RPC/découverte (Kafka/RabbitMQ/NATS/gRPC/etcd/Consul/Nacos), OpenAI/Anthropic/Gemini/Gateway/MCP/A2A/Agent/GraphRAG et GPU multi-backend (<code>gpu</code>, <code>metal</code>, <code>llm_metal</code>, <code>cuda_native</code>, <code>vulkan_native</code>).</p>
+    <p><code>github.com/xu-language/packages</code> regroupe 55 paquets : bases relationnelles, vectorielles, graphes &amp; séries temporelles, caches, messagerie &amp; RPC/découverte (Kafka/RabbitMQ/NATS/gRPC/etcd/Consul/Nacos), OpenAI/Anthropic/Gemini/Gateway/MCP/A2A/Agent/GraphRAG et GPU multi-backend (<code>gpu</code>, <code>metal</code>, <code>llm_metal</code>, <code>cuda_native</code>, <code>vulkan_native</code>).</p>
     <ul class="ecosystem-tags"><li><code>55 modules</code></li><li><code>gpu / llm_metal</code></li><li><code>cuda / vulkan</code></li><li><code>agent / mcp / a2a</code></li></ul>
     <a class="ecosystem-link" href="/docs/packages">Explorer les 55 paquets <i class="xi xi-arrow-right" aria-hidden="true"></i></a>
   </article>
@@ -613,7 +613,7 @@ fn main() int {
   <div class="ctas">
     <a class="btn pri" href="/docs/start">Démarrer</a>
     <a class="btn ghost" href="/playground">Ouvrir le Playground</a>
-    <a class="btn ghost" href="https://github.com/xulang-org/xu" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>
+    <a class="btn ghost" href="https://github.com/xu-language/xu" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>
   </div>
 </section>
 
@@ -641,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> apporte dans <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a> une architecture sans monolithe dans <code>src/xu/</code> (<code>3 → 0</code>), <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code>, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, <code>xu cbind --from-c</code> sans Clang et des optimisations boucles/SLP/ARM64 et réussit les 161 benchmarks sur six plateformes (966/966, tous réussis).</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> apporte dans <a href="https://github.com/xu-language/xu/releases/tag/v0.21.3">0.21.3</a> une architecture sans monolithe dans <code>src/xu/</code> (<code>3 → 0</code>), <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code>, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, <code>xu cbind --from-c</code> sans Clang et des optimisations boucles/SLP/ARM64 et réussit les 161 benchmarks sur six plateformes (966/966, tous réussis).</p>
     </div>
   </details>
 </section>

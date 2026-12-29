@@ -1,7 +1,7 @@
 <!--title: Instalação do compilador e configuração-->
 <p class="crumb"><a href="/en/docs/start">Docs</a></p>
 <h1>Install</h1>
-<p class="banner">These docs target Xu {{xu_version}}. Download availability is determined by the actual assets on <a href="https://github.com/xulang-org/xu/releases">GitHub Releases</a>.</p>
+<p class="banner">These docs target Xu {{xu_version}}. Download availability is determined by the actual assets on <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a>.</p>
 <p>Use a complete SDK with <code>bin/</code>, <code>src/</code>, and the tools. Standard-library sources are required to compile imports; placing a renamed compiler on PATH alone does not provide a complete development environment.</p>
 <h2>Option 1: Instant Browser Sandbox (Zero Install)</h2>
 <p>Try the <a href="/playground/">Online Playground</a> without installing anything. It runs a WebAssembly subset in your browser through scanning, parsing, borrow checking, and MIR interpretation. For the full native AOT toolchain, install the local SDK below.</p>
@@ -12,14 +12,14 @@
 <h3>macOS / Linux (One command in terminal)</h3>
 <pre><code># Detects architecture (ARM64 / x86_64), downloads, and configures environment automatically
 curl -fsSL https://xulang.org/install.sh | bash -s -- --online --version {{xu_version}} --yes</code></pre>
-<p>Or download standalone unprivileged CLI installers (self-contained binaries without third-party dependencies) directly from <a href="https://github.com/xulang-org/xu/releases">GitHub Releases</a>:</p>
+<p>Or download standalone unprivileged CLI installers (self-contained binaries without third-party dependencies) directly from <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a>:</p>
 <pre><code>chmod +x xu-setup-linux-x64 &amp;&amp; ./xu-setup-linux-x64 -y</code></pre>
 
 <h3>Windows (PowerShell or GUI Wizard)</h3>
 <p><strong>PowerShell One-Liner:</strong></p>
 <pre><code class="language-shell">&amp; ([scriptblock]::Create((irm https://xulang.org/install.ps1))) -Online -Version "{{xu_version}}"</code></pre>
 <p><strong>Native GUI Wizard:</strong><br>
-Download <code>xu-setup-windows-x64.exe</code> or <code>xu-setup-windows-arm64.exe</code> from <a href="https://github.com/xulang-org/xu/releases">GitHub Releases</a> and double-click to run the zero-dependency self-rendered wizard. Automatically configures user <code>Path</code> and <code>XU_ROOT</code>.</p>
+Download <code>xu-setup-windows-x64.exe</code> or <code>xu-setup-windows-arm64.exe</code> from <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a> and double-click to run the zero-dependency self-rendered wizard. Automatically configures user <code>Path</code> and <code>XU_ROOT</code>.</p>
 
 <p class="banner"><i class="xi xi-check"></i> Open a <strong>new terminal window</strong> and type <code>xu --version</code> to run from anywhere.</p>
 
@@ -82,4 +82,4 @@ xu build hello.xu --output hello</code></pre>
 <p>macOS / Linux executables already have execute permission. In PowerShell, prefer <code>--output</code> for output paths.</p>
 <h2>Environment and source builds</h2>
 <p><code>XU_ROOT</code> selects the SDK or compiler checkout; <code>XU_STDLIB_ROOT</code> explicitly selects its <code>src/</code>. <code>XUPATH</code> adds search roots and does not replace external-module <code>require:</code> declarations. Keep <code>xu-fmt</code>, <code>xu-doc</code>, <code>xu-map</code>, <code>xu-doctor</code>, <code>xu-desktop</code>, and <code>xu-lsp</code> beside <code>xu</code> in bin.</p>
-<p>Sources are in the <a href="https://github.com/xulang-org/xu">xu repository</a>. <code>make xu</code> self-hosts with an existing hosted product seed and rebuilds the tools. A clean checkout requires a product seed and the bootstrap companion repository first. packages, examples, and vscode-xu are maintained separately.</p>
+<p>Sources are in the <a href="https://github.com/xu-language/xu">xu repository</a>. <code>make xu</code> self-hosts with an existing hosted product seed and rebuilds the tools. A clean checkout requires a product seed and the bootstrap companion repository first. packages, examples, and vscode-xu are maintained separately.</p>

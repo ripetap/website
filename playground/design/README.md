@@ -1,6 +1,6 @@
 # WASM UI design reference
 
-The reference is `https://github.com/xulang-org/xu-ui-design`, version `0.1.1-dev.4`,
+The reference is `https://github.com/xu-language/xu-ui-design`, version `0.1.1-dev.4`,
 commit `3203d371d0add6320ebc2c1e0e2c6b9b65388908`.
 `tokens.json` is an unchanged copy of its `tokens/tokens.json`; see LICENSE.
 

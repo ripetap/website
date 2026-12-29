@@ -1,7 +1,7 @@
 <!--title: Xu 0.10.7: reliable SDK reinstall and legacy upgrades-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.10.7: reliable SDK reinstall and legacy upgrades</h1>
-<p class="meta">2026-10-26 · <a href="https://github.com/xulang-org/xu/releases/tag/v0.10.7">Xu v0.10.7</a></p>
+<p class="meta">2026-10-26 · <a href="https://github.com/xu-language/xu/releases/tag/v0.10.7">Xu v0.10.7</a></p>
 <p>Xu 0.10.7 repairs unreliable reinstalls over an existing SDK. Older installers could stop at a read-only standard-library file after replacing binaries, leaving mixed versions. This release stages a complete new directory, verifies its full file inventory and ten tools, then replaces the SDK while retaining the original backup. Failed replacement or verification restores the original installation.</p>
 <h2>Install and update</h2>
 <p>Upgrade or repair with the commands on the <a href="/download">download page</a>. Online scripts prefer the SDK selected by PATH; an explicit prefix selects another destination. Bash, PowerShell, native Setup and macOS PKG share the complete replacement process. User data outside managed SDK components is preserved. Installation output records the original backup path.</p>

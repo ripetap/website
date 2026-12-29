@@ -2483,7 +2483,7 @@ class Example:
 
     @property
     def project_url(self) -> str:
-        return f'https://github.com/xulang-org/examples/tree/{self.ref}/{Path(self.path).parent.as_posix()}'
+        return f'https://github.com/xu-language/examples/tree/{self.ref}/{Path(self.path).parent.as_posix()}'
 
 
 def example_uses(source: str) -> dict[str, set[str]]:

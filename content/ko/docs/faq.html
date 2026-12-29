@@ -221,7 +221,7 @@ fn main() int {
     <div class="faq-answer">
       <p>SDK에는 버튼, 체크박스, 스위치, 라디오 버튼, 슬라이더, 스테퍼, 탭, 리스트 및 선택기(selector)가 포함되어 있습니다. Input / TextArea는 IME, 선택 영역 및 클립보드 편집을 지원하는 네이티브 텍스트 세션을 사용합니다. 그 외 Table, TreeView, Pagination, ComboBox, MultiSelect, DatePicker, TimePicker, ColorPicker, Popover, Tooltip, Toast 및 Modal 컴포넌트도 제공됩니다.</p>
       <p>컨트롤은 다크, 라이트, 고대비 테마를 공유하며 글꼴 및 텍스트 크기 조정, 밀도(density), 상태별 스타일 및 로컬 재정의를 지원합니다. 유지형 레이아웃(retained layout)과 <code>Screen</code> 컨텍스트는 컨트롤, 포커스, 이벤트 및 재그리기(repainting)를 관리하는 데 도움을 줍니다. 드로잉, 편집 및 테마에 대해서는 <a href="/docs/ui#styles">스타일 가이드</a>와 <a href="/api/ui/widgets#examples">실행 가능한 예제</a>를 참조하세요.</p>
-      <p><code>widgets.ActionDispatcher</code>는 타입이 지정된 함수 테이블을 사용하여 컨트롤 ID와 액션 종류별로 시맨틱 액션을 디스패치합니다. 애플리케이션은 등록된 <code>Screen</code>에서 XACP <code>ui.act</code>가 생성한 액션을 동일한 디스패처로 전달할 수 있습니다. <a href="/api/ui/widgets">컨트롤 API</a> 및 <a href="https://github.com/xulang-org/xu/blob/dev/src/ui/widgets/README.md">ActionDispatcher 가이드</a>를 참조하세요.</p>
+      <p><code>widgets.ActionDispatcher</code>는 타입이 지정된 함수 테이블을 사용하여 컨트롤 ID와 액션 종류별로 시맨틱 액션을 디스패치합니다. 애플리케이션은 등록된 <code>Screen</code>에서 XACP <code>ui.act</code>가 생성한 액션을 동일한 디스패처로 전달할 수 있습니다. <a href="/api/ui/widgets">컨트롤 API</a> 및 <a href="https://github.com/xu-language/xu/blob/dev/src/ui/widgets/README.md">ActionDispatcher 가이드</a>를 참조하세요.</p>
     </div>
   </details>
 
@@ -320,7 +320,7 @@ fn test_add() {
     <summary><h3>XACP란 무엇인가요?</h3></summary>
     <div class="faq-answer">
       <p>XACP(Xu Agent Control Protocol)는 <code>xu build --xacp</code> 및/또는 <code>--xacp-port PORT</code>로 빌드된 호스티드 네이티브 프로그램용 프레이밍된 제어 채널입니다. 해당 빌드에는 디스커버리 정보가 내장됩니다. <code>./app --xacp-help</code>는 <code>capabilities</code> 줄이 <code>stdio</code>이며 TCP 활성화 여부와 바인딩할 주소를 알리는 기계 판독 가능 요약을 출력합니다. 이는 이전의 도움말 전용 디스커버리 텍스트를 대체합니다.</p>
-      <p><code>#xacp</code>(<code>src/xacp</code>)는 전송 방식에 중립적인 안전 코어로, 프레임 및 XUN 검사, 권한 및 세션 수명을 담당합니다. <code>#xacp</code>를 임포트한다고 해서 시작 제어 진입점이 설치되지는 않습니다. stdio와 루프백 TCP는 <code>--xacp</code> 빌드가 삽입하는 런타임 훅입니다. 런처는 형제 도구 <code>xu-xacp</code>를 실행하는 <code>xu xacp</code>이며, 모드는 <code>inspect</code>, <code>run</code>, <code>debug</code>, <code>record</code>, <code>control</code>, <code>attach</code>, <code>connect</code>, <code>call</code>입니다. 이 API는 배포된 {{xu_version}} SDK 발췌본에 포함되어 있으며 계약은 해당 릴리스 소스를 따릅니다. POSIX(macOS/Linux) 네이티브 stdio 및 루프백 TCP 세션, <code>proc.output</code>, <code>Screen</code> 연결(attach), RGBA8 PNG 스크린샷, XAR1 <code>ui.record</code>는 네이티브 스모크 검증을 통과했으며, Windows 런처 <code>record</code>는 미지원이고 Windows 시간 제한 stdio 읽기는 Windows 호스트에서 아직 검증되지 않았습니다. <a href="/docs/cli#xacp">CLI 레퍼런스</a>, <a href="/api/xacp"><code>#xacp</code> API</a> 및 <a href="https://github.com/xulang-org/xu/tree/v{{xu_version}}/src/xacp">해당 릴리스 소스</a>를 참조하세요.</p>
+      <p><code>#xacp</code>(<code>src/xacp</code>)는 전송 방식에 중립적인 안전 코어로, 프레임 및 XUN 검사, 권한 및 세션 수명을 담당합니다. <code>#xacp</code>를 임포트한다고 해서 시작 제어 진입점이 설치되지는 않습니다. stdio와 루프백 TCP는 <code>--xacp</code> 빌드가 삽입하는 런타임 훅입니다. 런처는 형제 도구 <code>xu-xacp</code>를 실행하는 <code>xu xacp</code>이며, 모드는 <code>inspect</code>, <code>run</code>, <code>debug</code>, <code>record</code>, <code>control</code>, <code>attach</code>, <code>connect</code>, <code>call</code>입니다. 이 API는 배포된 {{xu_version}} SDK 발췌본에 포함되어 있으며 계약은 해당 릴리스 소스를 따릅니다. POSIX(macOS/Linux) 네이티브 stdio 및 루프백 TCP 세션, <code>proc.output</code>, <code>Screen</code> 연결(attach), RGBA8 PNG 스크린샷, XAR1 <code>ui.record</code>는 네이티브 스모크 검증을 통과했으며, Windows 런처 <code>record</code>는 미지원이고 Windows 시간 제한 stdio 읽기는 Windows 호스트에서 아직 검증되지 않았습니다. <a href="/docs/cli#xacp">CLI 레퍼런스</a>, <a href="/api/xacp"><code>#xacp</code> API</a> 및 <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">해당 릴리스 소스</a>를 참조하세요.</p>
     </div>
   </details>
 
@@ -357,14 +357,14 @@ fn test_add() {
       <p><code>events</code>는 현재 실제 입력 이벤트 로그 없이 <code>state=true</code>로 레이블링된 현재 <code>window/canvas/generation/open</code> 상태 관측치만 보고하며, 샘플링은 입력을 주입하거나 애플리케이션의 이벤트 루프를 펌핑하지 않습니다. <code>frames</code>는 픽셀 없이 <code>redacted=true</code>와 함께 크기(dimensions)만 반환합니다. CLI <code>xu xacp record</code>는 <code>ui.record</code>를 통한 UI 샘플링과는 별개로 stdout을 기록합니다. 인수 범위, 잘림(truncation) 및 오류에 대해서는 <a href="/api/xacp#ui-record">API 녹화 가이드</a>를 참조하세요.</p>
       <p><code>--xacp</code> 계측이 적용된 64비트 POSIX 생성 호스트에서 <code>proc.output</code>은 런타임 fd 쓰기 경로를 통한 Xu 런타임 <code>print</code> / <code>eprint</code> 및 fd 1/2 쓰기를 캡처합니다. 외부 네이티브 코드나 자식 프로세스의 쓰기는 캡처하지 않습니다. Windows 및 비계측 빌드는 <code>not_implemented</code>를 반환하며, attach API만 호출해서는 출력 캡처가 추가되지 않습니다.</p>
       <p><code>XU_XACP_WRITE_TIMEOUT_MS</code>의 기본값은 10000 ms(범위 1..600000)입니다. 각 완전한 송신 프레임에 대해 시간을 측정하며, 부분 쓰기 진행으로 데드라인이 갱신되지 않습니다. 시간 만료는 전송 실패로 처리되어 이후 프레임이 전송되지 않고 세션이 닫힙니다. 배타적 stdio는 0이 아닌 코드로 종료하며, TCP는 해당 피어만 끊고 리슨을 계속합니다. stderr에는 설정값 W를 포함한 <code>xacp: write timed out after W ms</code>가 출력됩니다. Windows 파이프 또는 콘솔 stdio 쓰기 데드라인은 최선 노력(best effort) 방식이므로 블로킹 쓰기가 무기한 대기할 수 있습니다.</p>
-      <p>쓰기 데드라인은 읽기 측 <code>XU_XACP_HELLO_TIMEOUT_MS</code>(기본 5000 ms), <code>XU_XACP_IDLE_TIMEOUT_MS</code>(기본 60000 ms, 0이면 비활성화), 그리고 연결된 UI 대기 데드라인 <code>XU_XACP_REQUEST_TIMEOUT_MS</code>(기본 5000 ms)와 독립적입니다. <code>xu xacp connect</code> 자체에는 애플리케이션 수준 응답 데드라인이 없으므로 전체 프로세스 타임아웃은 호출자가 책임져야 합니다. 전체 계약은 <a href="/api/xacp"><code>#xacp</code> API</a> 및 <a href="https://github.com/xulang-org/examples/blob/dev/xacp/PROTOCOL.md">XACP 프로토콜 명세</a>를 참조하세요.</p>
+      <p>쓰기 데드라인은 읽기 측 <code>XU_XACP_HELLO_TIMEOUT_MS</code>(기본 5000 ms), <code>XU_XACP_IDLE_TIMEOUT_MS</code>(기본 60000 ms, 0이면 비활성화), 그리고 연결된 UI 대기 데드라인 <code>XU_XACP_REQUEST_TIMEOUT_MS</code>(기본 5000 ms)와 독립적입니다. <code>xu xacp connect</code> 자체에는 애플리케이션 수준 응답 데드라인이 없으므로 전체 프로세스 타임아웃은 호출자가 책임져야 합니다. 전체 계약은 <a href="/api/xacp"><code>#xacp</code> API</a> 및 <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md">XACP 프로토콜 명세</a>를 참조하세요.</p>
     </div>
   </details>
 
   <details class="faq-item" id="ai-inference" data-category="ai">
     <summary><h3>Xu는 C/C++ 바인딩 없이 로컬 LLM 추론을 어떻게 실행하나요?</h3></summary>
     <div class="faq-answer">
-      <p>독립 프로젝트 <a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>(기존 <code>examples/llm_engine</code>에서 분리되어 <code>main.xu</code>에 MIR 퓨전 커널을 유지한 채 순수 표준 라이브러리 서브패키지 <code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>로 모듈화됨)은 자체 완결형 순수 Xu 로컬 LLM 엔진입니다:</p>
+      <p>독립 프로젝트 <a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>(기존 <code>examples/llm_engine</code>에서 분리되어 <code>main.xu</code>에 MIR 퓨전 커널을 유지한 채 순수 표준 라이브러리 서브패키지 <code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>로 모듈화됨)은 자체 완결형 순수 Xu 로컬 LLM 엔진입니다:</p>
       <ul>
         <li><strong>형식 및 아키텍처:</strong> GGUF v2/v3(<code>F32</code>/<code>F16</code>/<code>BF16</code>/<code>FP8</code>, <code>Q4_0</code>/<code>Q4_1</code>/<code>Q5_0</code>/<code>Q5_1</code>/<code>Q8_0</code>, K-quant <code>Q2_K</code>–<code>Q8_K</code>), 단일/샤딩된 HuggingFace SafeTensors, 그리고 Llama/Qwen/Gemma-2/Gemma-4/Mistral/DeepSeek MLA/MoE/Mamba SSM 아키텍처를 지원합니다.</li>
         <li><strong>멀티스레딩, Metal GPU, VLM 및 제약 디코딩:</strong> 제로 카피 <code>mmap</code> + <code>--threads N</code> 멀티코어 CPU 실행과 표준 라이브러리 <code>#gpu</code> 기반 순수 Xu Apple Silicon Metal 백엔드(<code>--gpu</code> / <code>-ngl N</code>), 멀티모달 VLM(<code>mmproj.gguf</code> &amp; SafeTensors + PNG/JPEG/PPM/BMP + 인라인 <code>&lt;image&gt;</code>), <code>VocabIndex</code> Trie + <code>GbnfMaskCache</code>(JSON Schema <code>$ref</code>/<code>$defs</code>/<code>allOf</code>/<code>pattern</code> 포함), 그리고 무손실 <code>--draft</code> 추측 디코딩(speculative decoding)을 제공합니다.</li>
@@ -387,7 +387,7 @@ fn test_add() {
   <details class="faq-item" id="ai-gpu-metal" data-category="ai">
     <summary><h3>Xu는 AI 워크로드에 GPU 가속을 지원하나요?</h3></summary>
     <div class="faq-answer">
-      <p><strong>네 — <code>xullm</code> 내장 Metal과 멀티 백엔드 GPU 패키지(<code>packages</code>)를 통해 지원합니다:</strong> 독립 프로젝트 <a href="https://github.com/xulang-org/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>은 표준 라이브러리 <code>#gpu</code>를 통한 순수 Xu Apple Silicon Metal 가속(<code>--gpu</code> / <code>-ngl N</code>)을 기본 지원하며, <code>packages</code>는 Metal, CUDA, Vulkan, CPU 폴백과 라이브러리 수준 GPU Transformer 추론을 아우릅니다:</p>
+      <p><strong>네 — <code>xullm</code> 내장 Metal과 멀티 백엔드 GPU 패키지(<code>packages</code>)를 통해 지원합니다:</strong> 독립 프로젝트 <a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a>은 표준 라이브러리 <code>#gpu</code>를 통한 순수 Xu Apple Silicon Metal 가속(<code>--gpu</code> / <code>-ngl N</code>)을 기본 지원하며, <code>packages</code>는 Metal, CUDA, Vulkan, CPU 폴백과 라이브러리 수준 GPU Transformer 추론을 아우릅니다:</p>
       <ul>
         <li><strong>통합 파사드 및 GPU LLM:</strong> <code>packages/gpu</code>는 <code>BACKEND_METAL</code> / <code>CUDA</code> / <code>VULKAN</code> / <code>CPU</code>를 추상화하고, <code>packages/llm_metal</code>은 엔드투엔드 Apple Silicon GPU Transformer 추론, PagedAttention 및 LoRA 학습을 실행합니다.</li>
         <li><strong>네이티브 GPU 드라이버:</strong> <code>metal</code>(<code>metal_native</code>)은 176개의 Metal GPU 연산 + K-quant SIMD GEMV를 내보내고, <code>cuda_native</code>는 순수 Xu <code>dlopen</code>을 통해 CUDA Driver/NVRTC/cuBLAS를 로드하며, <code>vulkan_native</code>는 Vulkan 1.1 컴퓨트를 위해 순수 Xu로 SPIR-V 1.0을 직접 생성합니다. <a href="/en/docs/ai#gpu-metal">멀티 백엔드 GPU 컴퓨팅</a>을 참조하세요.</li>
@@ -422,7 +422,7 @@ fn test_add() {
   <details class="faq-item" id="stability" data-category="project">
     <summary><h3>Xu는 안정적이고 프로덕션에 사용할 수 있나요? 버전 관리 정책은 무엇인가요?</h3></summary>
     <div class="faq-answer">
-      <p>Xu는 1.0 이전 <code>0.x</code> 시리즈에 있으며 유의적 버전 관리(SemVer)를 따릅니다. <a href="https://github.com/xulang-org/xu/blob/main/STABILITY.md"><code>STABILITY.md</code></a>에 따라 <code>v1.0.0</code>부터는 핵심 언어 문법과 시맨틱, 오류 처리 시맨틱, 소유권/대여 검사 규칙, 핵심 CLI 하위 명령/플래그, 그리고 <code>xu.xun</code> 매니페스트 스키마에 대해 <code>1.x</code> 전반에 걸친 엄격한 하위 호환성 보장이 확립될 예정입니다. <code>1.0.0</code> 이전에는 호환성이 깨지는 변경이 발생할 수 있으므로(예: <code>0.15.0</code>에서 구형 <code>or</code> 오류 문법 제거) 업그레이드 시 <a href="/releases">릴리스 노트</a>를 확인하세요.</p>
+      <p>Xu는 1.0 이전 <code>0.x</code> 시리즈에 있으며 유의적 버전 관리(SemVer)를 따릅니다. <a href="https://github.com/xu-language/xu/blob/main/STABILITY.md"><code>STABILITY.md</code></a>에 따라 <code>v1.0.0</code>부터는 핵심 언어 문법과 시맨틱, 오류 처리 시맨틱, 소유권/대여 검사 규칙, 핵심 CLI 하위 명령/플래그, 그리고 <code>xu.xun</code> 매니페스트 스키마에 대해 <code>1.x</code> 전반에 걸친 엄격한 하위 호환성 보장이 확립될 예정입니다. <code>1.0.0</code> 이전에는 호환성이 깨지는 변경이 발생할 수 있으므로(예: <code>0.15.0</code>에서 구형 <code>or</code> 오류 문법 제거) 업그레이드 시 <a href="/releases">릴리스 노트</a>를 확인하세요.</p>
       <ul>
         <li><strong>플랫폼 티어:</strong> Tier 1은 게이트 검증된 호스티드 <code>macos-arm64</code>/<code>x64</code>, <code>linux-arm64</code>/<code>x64</code>, <code>windows-x64</code>/<code>arm64</code>를 포함하고, Tier 2는 크로스 컴파일 및 패키징된 타겟(<code>linux-riscv64</code>, <code>linux-loong64</code>, <code>wasm32</code>, iOS, Android)을, Tier 3은 프리스탠딩, UEFI 및 실험적 타겟을 포함합니다.</li>
         <li><strong>프로덕션 권장 사항:</strong> <code>xu.xun</code>에 <code>xu:</code> 버전을 고정하고, <code>xu.lock</code>을 커밋하며, <code>xu build . --frozen</code>으로 빌드하고, 타겟 머신에서 검증한 뒤 <a href="/docs/status">현황 및 제한 사항</a>을 확인하세요.</li>
@@ -433,7 +433,7 @@ fn test_add() {
   <details class="faq-item" id="license" data-category="project">
     <summary><h3>Xu는 어떤 라이선스로 배포되나요?</h3></summary>
     <div class="faq-answer">
-      <p>Xu 컴파일러 및 표준 라이브러리(<code>xu</code>), 공식 <code>packages</code>, <code>examples</code>, <code>vscode-xu</code>, 웹사이트 저장소는 <a href="https://github.com/xulang-org/xu/blob/main/LICENSE">Xu Commercial License 1.0</a>에 따라 제공됩니다(개인·비상업·평가 목적 무료. 상업적·프로덕션 사용 및 AI/ML 학습·데이터 마이닝에는 별도의 서면 상업 라이선스가 필요합니다).</p>
+      <p>Xu 컴파일러 및 표준 라이브러리(<code>xu</code>), 공식 <code>packages</code>, <code>examples</code>, <code>vscode-xu</code>, 웹사이트 저장소는 <a href="https://github.com/xu-language/xu/blob/main/LICENSE">Xu Commercial License 1.0</a>에 따라 제공됩니다(개인·비상업·평가 목적 무료. 상업적·프로덕션 사용 및 AI/ML 학습·데이터 마이닝에는 별도의 서면 상업 라이선스가 필요합니다).</p>
       <p>호스트 툴체인 및 시스템 의존성(WebView2, GTK4/WebKitGTK, Xcode, Android SDK/NDK, LLDB/GDB, C 컴파일러 등)은 각자의 해당 라이선스를 따릅니다.</p>
     </div>
   </details>
@@ -441,10 +441,10 @@ fn test_add() {
   <details class="faq-item" id="contribute" data-category="project">
     <summary><h3>버그 제보, 기능 요청 또는 기여는 어떻게 하나요?</h3></summary>
     <div class="faq-answer">
-      <p>해당 <a href="https://github.com/xulang-org">xulang-org 저장소</a>(<code>xu</code>, <code>packages</code>, <code>examples</code>, <code>vscode-xu</code> 또는 <code>xulang-org</code>)의 이슈 양식을 통해 버그를 제보하거나 기능을 제안하세요. 이때 <code>xu --version</code>, 타겟 플랫폼 및 최소 재현 예제를 함께 포함해 주세요.</p>
-      <p>커뮤니티 포크와 풀 리퀘스트를 환영하며(보통 <code>dev</code> 브랜치 대상), 각 저장소의 <code>CONTRIBUTING.md</code>를 따라 주세요. <strong>보안 취약점은 공개 이슈나 풀 리퀘스트에 보고하면 안 되며</strong> <a href="https://github.com/xulang-org/xu/security/advisories/new">GitHub Security Advisories</a>를 통해 비공개로 제출해야 합니다.</p>
+      <p>해당 <a href="https://github.com/xu-language">xu-language 저장소</a>(<code>xu</code>, <code>packages</code>, <code>examples</code>, <code>vscode-xu</code> 또는 <code>xu-language</code>)의 이슈 양식을 통해 버그를 제보하거나 기능을 제안하세요. 이때 <code>xu --version</code>, 타겟 플랫폼 및 최소 재현 예제를 함께 포함해 주세요.</p>
+      <p>커뮤니티 포크와 풀 리퀘스트를 환영하며(보통 <code>dev</code> 브랜치 대상), 각 저장소의 <code>CONTRIBUTING.md</code>를 따라 주세요. <strong>보안 취약점은 공개 이슈나 풀 리퀘스트에 보고하면 안 되며</strong> <a href="https://github.com/xu-language/xu/security/advisories/new">GitHub Security Advisories</a>를 통해 비공개로 제출해야 합니다.</p>
     </div>
   </details>
 </section>
 
-<p class="faq-footer-nav"><a href="/docs/install">설치</a> · <a href="/docs/start">빠른 시작</a> · <a href="/playground">플레이그라운드</a> · <a href="/docs/ui">UI / WebView</a> · <a href="/docs/modules">모듈 및 종속성</a> · <a href="/docs/native">네이티브 모듈 및 .xulib</a> · <a href="https://github.com/xulang-org/xu/tree/main/examples/baremetal/kernel_poc">커널 및 베어메탈 POC</a> · <a href="/docs/vscode">에디터 지원</a> · <a href="/docs/cli#xacp">CLI / XACP</a> · <a href="/api/xacp"><code>#xacp</code> API</a> · <a href="/docs/status">현황</a></p>
+<p class="faq-footer-nav"><a href="/docs/install">설치</a> · <a href="/docs/start">빠른 시작</a> · <a href="/playground">플레이그라운드</a> · <a href="/docs/ui">UI / WebView</a> · <a href="/docs/modules">모듈 및 종속성</a> · <a href="/docs/native">네이티브 모듈 및 .xulib</a> · <a href="https://github.com/xu-language/xu/tree/main/examples/baremetal/kernel_poc">커널 및 베어메탈 POC</a> · <a href="/docs/vscode">에디터 지원</a> · <a href="/docs/cli#xacp">CLI / XACP</a> · <a href="/api/xacp"><code>#xacp</code> API</a> · <a href="/docs/status">현황</a></p>

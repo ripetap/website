@@ -2,7 +2,7 @@
 <!--summary: Xu 0.15.0（汇集 0.14.4–0.15.0 演进）正式移除旧版 or 错误处理关键字释放普通标识符，落地编译器/MIR/代码生成/运行时优化批次 A–P 与默认启用的 M:N 多核协程调度，采用零切片 Span Arena 重构 #encoding/xun，新增符号化 Panic 回溯、DWARF 复合类型与 #core 裸机 OS 原语，并通过六平台 121 项工作负载跨语言横测（726/726 全量通过）。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.15.0 发布 · 移除旧版 <code>or</code> 错误语法、优化批次 A–P、Arena XUN 与裸机 OS 原语扩展</h1>
-<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.15.0">Xu v0.15.0</a></p>
+<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.15.0">Xu v0.15.0</a></p>
 
 <p>Xu 0.15.0 正式发布！本版本汇集 <code>0.14.4</code>–<code>0.15.0</code> 阶段的全部核心进展：在语言前端正式移除旧版 <code>or</code> 错误处理语法，将 <code>or</code> 释放为普通标识符；在编译器与运行时落地优化批次 A–P 并默认启用 Linux/macOS M:N 多核协程调度；以零切片 Span Arena 重构 <code>#encoding/xun</code> 并对齐 XUN v0.2.0-dev 规范；补齐面向 v1.0 的符号化 Panic 回溯、DWARF 复合类型、增强型 <code>xu-lsp</code> 与差分模糊/一致性门禁；同时大幅扩展 <code>#core</code> 裸机与系统原语。全部六大平台均已通过自举不动点验收与 <strong>121 项标准工作负载</strong>跨语言横测（<code>121 × 6 = 726</code> 次运行 <strong>0 失败</strong>）。</p>
 
@@ -35,7 +35,7 @@
 </ul>
 
 <h2>5. 六平台 121 项工作负载跨语言横测实测</h2>
-<p>下表基于 <a href="https://github.com/xulang-org/bench/actions/runs/46167554358">xulang-org/bench Actions Run #46167554358</a>（Xu 提交 <code>c07b4688</code>，2026-11-28）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项测试 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>），比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
+<p>下表基于 <a href="https://github.com/xu-language/bench/actions/runs/46167554358">xu-language/bench Actions Run #46167554358</a>（Xu 提交 <code>c07b4688</code>，2026-11-28）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项测试 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>），比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -87,4 +87,4 @@
 </table></div>
 
 <h2>6. 升级与下载</h2>
-<p>请从<a href="/download">官网下载中心</a>或 <a href="https://github.com/xulang-org/xu/releases/tag/v0.15.0">GitHub Releases v0.15.0</a> 统一更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xulang-org/xu/releases/download/v0.15.0/SHA256SUMS">SHA256SUMS</a>。若现有代码仍包含旧版 <code>or (err) { }</code> 或 <code>or &gt;&gt;</code>，请迁移至 <code>&gt;&gt;&gt; (err) { }</code> / <code>&gt;&gt;&gt;</code>。</p>
+<p>请从<a href="/download">官网下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.15.0">GitHub Releases v0.15.0</a> 统一更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.15.0/SHA256SUMS">SHA256SUMS</a>。若现有代码仍包含旧版 <code>or (err) { }</code> 或 <code>or &gt;&gt;</code>，请迁移至 <code>&gt;&gt;&gt; (err) { }</code> / <code>&gt;&gt;&gt;</code>。</p>

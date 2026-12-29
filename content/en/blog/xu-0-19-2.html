@@ -2,7 +2,7 @@
 <!--summary: Xu 0.19.2 delivers the full 0.19.1 feature cycle—Nim-inspired 3-stage compiler evolution, Three-Pillar formal verification & MC byte diffing, @pcc supersonic LZ4/Zlib/AES-GCM/ChaCha20-Poly1305, Optimizer R55–R64 & 3-axis slimming—plus the opt_const_stack_arr soundness hotfix verified with 966/966 passing six-platform benchmarks.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.19.2 Released: Nim-Inspired Compiler Evolution, Three-Pillar Verification, <code>@pcc</code> Supersonic Stdlib &amp; Six-Platform Benchmarks</h1>
-<p class="meta"><time datetime="2026-12-19">2026-12-19</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.19.2">Xu v0.19.2</a></p>
+<p class="meta"><time datetime="2026-12-19">2026-12-19</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.19.2">Xu v0.19.2</a></p>
 
 <p>Xu 0.19.2 delivers the complete <strong>Xu 0.19.1</strong> feature cycle together with the <strong>Xu 0.19.2</strong> optimizer soundness hotfix. During post-release six-platform benchmarking of <code>v0.19.1</code>, the full cross-language suite caught a dead-store cleanup bug in <code>opt_const_stack_arr.xu</code> affecting <code>jpeg_dct_rle</code>; fixing it in <code>v0.19.2</code> brought all six platforms back to <strong>161/161 passing workloads (966/966 total runs, zero failures)</strong>.</p>
 
@@ -24,7 +24,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xulang-org/bench/actions/runs/50522794237">xulang-org/bench Actions Run #50522794237</a> (Xu commit <code>3a175174</code>, 2026-12-19), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/50522794237">xu-language/bench Actions Run #50522794237</a> (Xu commit <code>3a175174</code>, 2026-12-19), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -99,4 +99,4 @@
 </table></div>
 
 <h2>3. Upgrade &amp; Downloads</h2>
-<p><code>Xu 0.19.2</code> supersedes <code>v0.19.1</code> and is recommended for all users. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xulang-org/xu/releases/tag/v0.19.2">GitHub Releases v0.19.2</a>, and verify <a href="https://github.com/xulang-org/xu/releases/download/v0.19.2/SHA256SUMS">SHA256SUMS</a>.</p>
+<p><code>Xu 0.19.2</code> supersedes <code>v0.19.1</code> and is recommended for all users. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.19.2">GitHub Releases v0.19.2</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.19.2/SHA256SUMS">SHA256SUMS</a>.</p>
