@@ -33,7 +33,7 @@ XU는 컴파일 타임 소유권 및 대여 검사, 경량 코루틴, 타입 안
 | :--- | :--- |
 | **GC 없는 소유권 모델** | 컴파일 타임 이동 및 대여 검사, 수명 주기 자동 추론, 결정론적 리소스 정리. |
 | **언어 내장 동시성** | `xu`로 경량 코루틴을 시작하고 타입 안전 `chan` 채널을 통해 안전하게 값을 교환. |
-| **눈에 보이는 제어 흐름** | `<<`로 값을 반환하고, `>>>`로 오류를 발생시키며, 호출부에서 `>>> (err) { … }`로 명시적 처리. |
+| **눈에 보이는 제어 흐름** | `<<`로 값을 반환하고, `>>`로 오류를 발생시키며, 호출부에서 `>>> (err) { … }`로 명시적 처리. |
 | **통합 도구 체인** | `xu` 명령어 하나로 빌드, 실행, 검사, 테스트, 포맷팅, 문서 생성 및 언어 서버 지원. |
 
 ## XU 코드 읽어보기
@@ -92,16 +92,28 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 
 | 프로젝트 | 바로가기 |
 | :--- | :--- |
-| **언어 및 컴파일러** | [xu](https://github.com/xulang-org/xu) — 자체 호스팅 컴파일러, 표준 라이브러리, CLI 도구. |
+| **언어 및 컴파일러** | [xu](https://github.com/xulang-org/xu) — 자체 호스팅 AOT 컴파일러, 표준 라이브러리, CLI 도구. |
 | **예제로 배우기** | [examples](https://github.com/xulang-org/examples) — 언어 기초, 동시성, 네트워킹, 데이터베이스, UI 예제. |
-| **라이브러리 및 연동** | [packages](https://github.com/xulang-org/packages) — 데이터베이스 드라이버, 메시징, 스토리지 및 서비스 연동. |
-| **컨테이너 엔진** | [XuBox](https://xubox.xulang.org) — 제로 GC 단일 바이너리 컨테이너 엔진, 내장 HVF/WHPX 마이크로 VMM, PQ 서명, `cluster.xun` 오케스트레이션 및 네이티브 GUI. |
-| **로컬 LLM 엔진** | [xullm](https://xullm.xulang.org) — 순수 Xu 로컬 LLM 추론, Metal GPU, GGUF v3, VLM, GBNF 및 LoRA 엔진. |
-| **코드 & 텍스트 편집기** | [Forge](https://forge.xulang.org) — 순수 Xu 크로스플랫폼 편집기(MIT). Piece Table, 30개 언어 구문 강조, UTF-8/GBK, Skin Studio(`.skin.xun`), Metal GPU, XUOS Ring-3 지원. |
-| **터미널 & Shell** | [Prompt](https://prompt.xulang.org) — 순수 Xu 크로스플랫폼 GPU/프레임버퍼 터미널 에뮬레이터(MIT). DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY, `xush` 셸 포함. |
-| **에디터 지원** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 및 Cursor용 구문 강조 및 XU 언어 서비스. |
-| **성능 및 벤치마크** | [bench](https://github.com/xulang-org/bench) — 언어 간 비교 워크로드 및 재현 가능한 벤치마크 소스. |
-| **웹사이트 및 문서** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org 공식 웹사이트, 문서 센터, WebAssembly 플레이그라운드. |
+| **라이브러리 및 연동** | [packages](https://github.com/xulang-org/packages) — 55개 공식 확장 패키지(DB, 메시징/RPC, AI/Agent/MCP/RAG 프로토콜, 멀티 백엔드 GPU: `gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **운영체제** | [XUOS](https://os.xulang.org) — 6개 아키텍처(x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4)를 지원하는 제로 GC 6계층 역량 마이크로커널 OS(`--profile=freestanding`). PID-1 `XuHerald`가 관리하는 11개 데몬과 Linux/macOS/Windows ABI 브리지 포함. |
+| **컨테이너 엔진** | [XuBox](https://xubox.xulang.org) — 제로 GC 단일 바이너리 크로스플랫폼 컨테이너 엔진, 내장 HVF/WHPX 마이크로 VMM, 혼합 `Ed25519 + ML-DSA-65` PQ 서명, 선언형 `cluster.xun` K8s 오케스트레이션 및 제로 WebView 네이티브 GUI. |
+| **로컬 LLM 엔진** | [xullm](https://xullm.xulang.org) — 순수 Xu 로컬 LLM 추론·서빙·양자화·멀티모달 VLM·GBNF/Schema·LoRA 학습 엔진(`mmap` 멀티코어 CPU + 순수 Xu Metal `--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama API). |
+| **미디어 & AI 엔진** | [xum](https://xum.xulang.org) — 제로 GC, GPU 우선 AOT 멀티미디어·라이브 게이트웨이(RTMP/SRT/LL-HLS)·AI 엔진(제로카피 컨테이너, Metal HDR10/VFX, 방송 오디오 DSP, MCP 2.0 173개 도구). |
+| **2D/3D 게임 엔진** | [Nexus Engine](https://nexus.xulang.org) — 순수 Xu 2D/3D 게임 엔진(`#gpu` + `#window`, Meshlet VisBuffer, Clustered Forward 1024 조명, XPBD 물리, 병렬 ECS, XuScript VM/AOT, 네이티브 에디터). |
+| **브라우저 & WebView** | [Horizon](https://horizon.xulang.org) — 무의존 순수 Xu 웹 브라우저 및 임베디드 WebView 엔진(13개 비순환 패키지, HTML5/CSS4, ES2026 바이트코드 VM, Wasm 2.0 + SIMD128, WebGL, 데스크톱/XUOS/헤드리스). |
+| **코드 & 텍스트 편집기** | [Forge](https://forge.xulang.org) — 순수 Xu 크로스플랫폼 편집기(MIT). Piece Table, 30개 언어 구문 강조, UTF-8/GBK, Skin Studio(`.skin.xun`), Metal GPU/헤드리스, XUOS Ring-3 지원. |
+| **터미널 & Shell** | [Prompt](https://prompt.xulang.org) — 순수 Xu 크로스플랫폼 GPU/프레임버퍼 터미널 에뮬레이터(MIT). DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY, `#ui/widgets` 설정, POSIX 호환 `xush` 셸 포함. |
+| **설정 표기법** | [XUN](https://xun.xulang.org) — 따옴표 없는 현대적 설정 표기법(`.xun`, `application/xun`). 명시적 `!tag` 타입, 엄격한 2칸 들여쓰기, 암묵적 변환 제로, 20개 내장 태그, 7개 공식 SDK. |
+| **디자인 시스템** | [XUUI](https://ui.xulang.org) — 시맨틱 라이트/다크 토큰, 60개 SVG 아이콘, 18개 WCAG AA 컴포넌트 계약, `#ui/widgets` 바인딩을 제공하는 공식 UI 표준. |
+| **양자내성 연합 프로토콜** | [Fatext](https://fatext.com) — 사람과 AI 에이전트를 위한 연합 E2EE 소셜 프로토콜 및 P2P 메시(`ristretto255` 링 서명, 혼합 `X25519 + ML-KEM-768` `PQ-TreeKEM`, 제로 JS 정적 신뢰 앵커, 단일 바이너리 `fatext-cli` 홈서버). |
+| **플랫폼 & GPU 계층** | [xudl](https://github.com/xulang-org/xudl) — 순수 Xu, libSDL3 없는 플랫폼 확장 및 크로스플랫폼 인큐베이션 계층(macOS/Linux/Windows/XUOS용 윈도우, 프레임버퍼 서피스, 오디오, GPU/Vulkan/D3D12, 게임패드 입력, 시스템 대화상자). |
+| **에디터 지원 & Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor용 구문 강조 및 `xu-lsp` 언어 서버, 공식 Homebrew 포뮬러. |
+| **성능 및 벤치마크** | [bench](https://github.com/xulang-org/bench) — 6개 OS × 아키텍처 기반 언어 간 비교 워크로드 및 재현 가능한 벤치마크 소스. |
+| **웹사이트 및 문서** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/ko), [생태계 디렉터리](https://xulang.org/ecosystem/), 문서 센터, WebAssembly 플레이그라운드. |
+
+## 참고문헌 및 감사의 말
+
+전체 생태계의 학술 논문, 기술 명세 및 개방형 표준 총색인은 [REFERENCES.md](REFERENCES.md)에서 확인할 수 있습니다(매 정식 릴리스 전 감사 및 업데이트).
 
 ## 함께 XU 만들기
 
@@ -145,29 +157,19 @@ make clean                       # dist/ 및 build/playground/ 정리
 
 ### 공유 사이트 메타데이터
 
-`templates/site-metadata.json`은 모든 언어에서 공유되는 사이트 전체 메타데이터를 관리합니다.
+상태 페이지의 패키지 수는 생성된 `content/{en,zh}/api/index.html` 인벤토리에서 가져옵니다. 빌더는 두 언어 인벤토리의 일치 여부와 각 패키지 페이지 존재 여부를 검증합니다.
 
-- 사이트 이름, 기본 제목, 설명
-- 테마 색상, 작성자, 소셜 미리보기 카드 (Open Graph / Twitter)
-- 검색 키워드, 다국어 설정 (기본 언어, 지원 언어 목록)
-- 언어 전환 네비게이션 (언어별 라벨 및 URL 접두사)
-- 소셜 링크 및 라이선스 정보
+`templates/releases.json`은 릴리스 노트, 블로그의 최근 릴리스 목록, 사이드바 릴리스 링크를 제공합니다. `templates/ecosystem.json`은 생태계 사이트와 검색 인덱스를 관리하며, `VERSION`은 다운로드·API 레퍼런스·플레이그라운드에서 사용하는 공식 SDK를 지정합니다.
 
-언어를 추가하거나 수정할 때는 이 메타데이터 파일 및 `scripts/build-static.py`의 언어 설정을 업데이트하세요.
+수동으로 선택한 언어 설정은 `localStorage`와 1년 만료 `SameSite=Lax` 쿠키에 저장되며 `?lang=...` 쿼리 매개변수로도 지정할 수 있습니다. 사이트맵은 변경 없는 재빌드가 새 콘텐츠로 오해되지 않도록 의도적으로 `lastmod`를 생략합니다.
 
 ### API 문서 생성
 
-정적 사이트는 `VERSION`에 명시된 공식 SDK의 스냅샷을 사용합니다.
+정적 사이트는 `VERSION`에 명시된 공식 SDK의 스냅샷을 사용합니다. 선언과 예제를 갱신하려면 선택한 SDK와 `examples` 체크아웃 및 전체 커밋 SHA를 지정하세요:
 
 ```sh
-make api
-make api XU_SRC=/path/to/released-sdk/src
-```
-
-외부 `examples` 저장소의 UI 예제를 병합하는 경우:
-
-```sh
-make api XU_EXAMPLES=/path/to/examples XU_EXAMPLES_REF=FULL_EXAMPLES_COMMIT_SHA
+make api XU_ROOT=/path/to/selected-sdk XU_PACKAGES_ROOT=/path/to/selected-sdk/packages \
+  XU_EXAMPLES_ROOT=../examples XU_EXAMPLES_REF=FULL_EXAMPLES_COMMIT_SHA
 ```
 
 ### WebAssembly 플레이그라운드
@@ -190,17 +192,19 @@ make build             # 러너를 dist/에 번들링
 벤치마크를 갱신할 때 동일한 6개 플랫폼 Actions 아티팩트를 다운로드한 후 다음을 실행합니다:
 
 ```sh
-python3 scripts/import-benchmarks.py --artifacts DIR --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/import-benchmarks.py --artifacts DIR --bench-root PINNED_BENCH_CHECKOUT --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/sync_all_benches.py --bench-root PINNED_BENCH_CHECKOUT
 python3 scripts/gen-benchmarks.py
+python3 scripts/gen_llms.py
 ```
 
-`VERSION`은 다운로드 페이지, API 문서, 브라우저 런타임에서 사용하는 공식 SDK를 지정합니다. Pages 워크플로는 SDK의 SHA-256을 검증하고 빌드 결과물을 테스트한 후 `main`에 푸시될 때 배포합니다.
+`VERSION`은 다운로드 페이지, API 문서, 브라우저 런타임에서 사용하는 공식 SDK를 지정합니다. Cloudflare Pages 워크플로는 SDK의 SHA-256을 검증하고 빌드 결과물을 테스트한 후 `main` 푸시 시 프로덕션 배포, `dev` 푸시 시 프리뷰 배포를 수행합니다.
 
 </details>
 
 ### UI API 및 예제
 
-[한국어 UI 가이드](content/ko/docs/ui.html)와 [영어 가이드](content/en/docs/ui.html)는 `VERSION`에 선정된 공식 Xu SDK에 대응합니다. `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/widgets`, `ui/webview` 6개 패키지 모두 공식 API 네비게이션에 포함되어 있습니다.
+[한국어 UI 가이드](content/ko/docs/ui.html)와 [영어 가이드](content/en/docs/ui.html)는 `VERSION`에 선정된 공식 Xu SDK에 대응합니다. `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/phone`, `ui/widgets`, `ui/webview`, `ui/font` 8개 패키지 모두 공식 API 네비게이션에 포함되어 있습니다.
 
 브라우저 플레이그라운드에서는 [3페이지 컨트롤 갤러리](https://xulang.org/ko/playground?example=ui-gallery)를 제공합니다.
 

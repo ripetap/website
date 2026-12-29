@@ -92,16 +92,28 @@ El índice de la API ofrece accesos directos a tareas comunes, descripciones tem
 
 | Proyecto | Dónde ir |
 | :--- | :--- |
-| **Lenguaje y compilador** | [xu](https://github.com/xulang-org/xu) — compilador auto-hospedado, biblioteca estándar y herramientas CLI. |
+| **Lenguaje y compilador** | [xu](https://github.com/xulang-org/xu) — compilador AOT autoalojado, biblioteca estándar y herramientas CLI. |
 | **Aprender ejecutando** | [examples](https://github.com/xulang-org/examples) — fundamentos del lenguaje, concurrencia, redes, bases de datos y ejemplos de UI. |
-| **Bibliotecas e integraciones** | [packages](https://github.com/xulang-org/packages) — controladores de bases de datos, mensajería, almacenamiento e integraciones de servicios. |
-| **Motor de contenedores** | [XuBox](https://xubox.xulang.org) — motor de contenedores sin GC en binario único, micro-VMM HVF/WHPX, firma PQ, orquestación `cluster.xun` y GUI nativa. |
-| **Motor LLM local** | [xullm](https://xullm.xulang.org) — motor independiente en Xu puro para inferencia LLM local, Metal GPU, GGUF v3, VLM, GBNF y LoRA. |
-| **Editor de código y texto** | [Forge](https://forge.xulang.org) — editor multiplataforma en Xu puro (MIT) con Piece Table, 30 lenguajes, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU y XUOS Ring-3. |
-| **Terminal y Shell** | [Prompt](https://prompt.xulang.org) — emulador de terminal GPU/framebuffer multiplataforma en Xu puro (MIT) con DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY y shell `xush`. |
-| **Soporte de editor** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — resaltado de sintaxis y servidor de lenguaje XU para VS Code y Cursor. |
-| **Rendimiento** | [bench](https://github.com/xulang-org/bench) — cargas de trabajo multilenguaje y fuentes de benchmark reproducibles. |
-| **Sitio web y documentación** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, documentación y playground WebAssembly. |
+| **Bibliotecas e integraciones** | [packages](https://github.com/xulang-org/packages) — 55 paquetes oficiales para bases de datos, mensajería/RPC, protocolos AI/Agent/MCP/RAG y GPU multibackend (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Sistema operativo** | [XUOS](https://os.xulang.org) — sistema operativo microkernel de capacidades de 6 capas sin GC (`--profile=freestanding`) en 6 arquitecturas (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4), con 11 demonios bajo PID-1 `XuHerald` y puentes ABI Linux/macOS/Windows. |
+| **Motor de contenedores** | [XuBox](https://xubox.xulang.org) — motor de contenedores sin GC en binario único, micro-VMM HVF/WHPX integrada, firma PQ híbrida `Ed25519 + ML-DSA-65`, orquestación declarativa `cluster.xun` y GUI nativa sin WebView. |
+| **Motor LLM local** | [xullm](https://xullm.xulang.org) — motor independiente en Xu puro para inferencia LLM local, servicio HTTP, cuantización, VLM multimodal, GBNF/Schema y post-entrenamiento LoRA (CPU multinúcleo `mmap` + Metal `--gpu`, GGUF/SafeTensors, APIs OpenAI/Anthropic/Ollama). |
+| **Motor multimedia e IA** | [xum](https://xum.xulang.org) — motor AOT multimedia, pasarela en vivo (RTMP/SRT/LL-HLS) e IA sin GC con prioridad GPU, contenedores zero-copy, HDR10/VFX Metal, DSP de audio de emisión y MCP 2.0 (173 herramientas). |
+| **Motor de juegos 2D/3D** | [Nexus Engine](https://nexus.xulang.org) — motor de juegos 2D/3D en Xu puro (`#gpu` + `#window`, Meshlet VisBuffer, Clustered Forward 1024 luces, física XPBD, ECS paralelo, XuScript VM/AOT y editor nativo). |
+| **Navegador y WebView** | [Horizon](https://horizon.xulang.org) — navegador web y motor WebView embebible sin dependencias en Xu puro (13 paquetes acíclicos, HTML5/CSS4, VM bytecode ES2026, Wasm 2.0 + SIMD128, WebGL, escritorio/XUOS/headless). |
+| **Editor de código y texto** | [Forge](https://forge.xulang.org) — editor multiplataforma en Xu puro (MIT) con Piece Table, resaltado para 30 lenguajes, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU/headless y backend XUOS Ring-3. |
+| **Terminal y Shell** | [Prompt](https://prompt.xulang.org) — emulador de terminal GPU/framebuffer multiplataforma en Xu puro (MIT) con analizador DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY, ajustes `#ui/widgets` y shell `xush` compatible con POSIX. |
+| **Notación de configuración** | [XUN](https://xun.xulang.org) — notación moderna sin comillas (`.xun`, `application/xun`) con tipos `!tag` explícitos, sangría estricta de 2 espacios, cero coerción implícita, 20 etiquetas integradas y 7 SDK oficiales. |
+| **Sistema de diseño** | [XUUI](https://ui.xulang.org) — estándares oficiales de UI con tokens semánticos claro/oscuro, 60 iconos SVG, 18 contratos de componentes WCAG AA y enlaces `#ui/widgets`. |
+| **Protocolo federado poscuántico** | [Fatext](https://fatext.com) — protocolo social E2EE federado y malla P2P para humanos y agentes de IA (firmas en anillo `ristretto255`, `PQ-TreeKEM` híbrido `X25519 + ML-KEM-768`, ancla de confianza estática sin JS y servidor doméstico `fatext-cli` en binario único). |
+| **Capa de plataforma y GPU** | [xudl](https://github.com/xulang-org/xudl) — extensión de plataforma e incubación multiplataforma en Xu puro sin libSDL3 (ventanas, superficie framebuffer, audio, GPU/Vulkan/D3D12, mandos y diálogos del sistema en macOS/Linux/Windows/XUOS). |
+| **Soporte de editor y Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — resaltado de sintaxis y servidor de lenguaje `xu-lsp` para VS Code / Cursor, además de fórmulas oficiales de Homebrew. |
+| **Rendimiento** | [bench](https://github.com/xulang-org/bench) — cargas de trabajo multilenguaje en 6 plataformas OS × arquitectura y fuentes de benchmark reproducibles. |
+| **Sitio web y documentación** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/es), [directorio del ecosistema](https://xulang.org/ecosystem/), documentación y playground WebAssembly. |
+
+## Referencias y agradecimientos
+
+Consulta [REFERENCES.md](REFERENCES.md) para ver la bibliografía global del ecosistema de artículos académicos, especificaciones y estándares (auditada y actualizada antes de cada lanzamiento).
 
 ## Construye XU con nosotros
 
@@ -201,15 +213,16 @@ Para actualizar benchmarks, descarga una ejecución completa de seis plataformas
 python3 scripts/import-benchmarks.py --artifacts DIR --bench-root PINNED_BENCH_CHECKOUT --commit FULL_SHA --run-id ID --date YYYY-MM-DD
 python3 scripts/sync_all_benches.py --bench-root PINNED_BENCH_CHECKOUT
 python3 scripts/gen-benchmarks.py
+python3 scripts/gen_llms.py
 ```
 
-La versión en `VERSION` controla las descargas, la referencia de la API y el runtime del navegador. El flujo de trabajo de Pages verifica el SHA-256 del SDK publicado, prueba su salida y despliega en GitHub Pages en los push a `main`.
+La versión en `VERSION` controla las descargas, la referencia de la API y el runtime del navegador. El flujo de trabajo de Cloudflare Pages verifica el SHA-256 del SDK publicado, prueba su salida, despliega producción en los push a `main` y vistas previas en `dev`.
 
 </details>
 
 ### API y ejemplos de UI
 
-La [guía de UI en inglés](content/en/docs/ui.html) y la [guía en chino](content/zh/docs/ui.html) documentan el SDK oficial de Xu seleccionado en `VERSION`. Los seis paquetes — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/widgets` y `ui/webview` — aparecen en la navegación de la API publicada.
+La [guía de UI en inglés](content/en/docs/ui.html) y la [guía en chino](content/zh/docs/ui.html) documentan el SDK oficial de Xu seleccionado en `VERSION`. Los ocho paquetes — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/phone`, `ui/widgets`, `ui/webview` y `ui/font` — aparecen en la navegación de la API publicada.
 
 Las guías manuscritas viven en `templates/api-guides/{en,zh}/ui*`; los contratos semánticos y descripciones de campos viven en `templates/api-contracts.json`. Ejecuta `make api` con el SDK seleccionado para regenerar las declaraciones.
 

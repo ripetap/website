@@ -352,6 +352,68 @@ fn sum(buf &amp;[]int) int</code>
   </div>
 </section>
 
+<section class="home-wasm-live" id="wasm-showcase" data-reveal aria-labelledby="wasm-showcase-title">
+  <div class="mascot-embed-grid" data-mascot-studio data-mascot-embed="1" data-mascot-lazy="1"
+       data-msg-wasm-active="Xu AOT WASM · 0 GC"
+       data-msg-js-fallback="Pure-Xu 3D WASM module is not built in this checkout"
+       data-msg-no-webgl="WebGL2 is required for the live 3D showcase."
+       data-cat-labels="U-Cradle Frame,Vinyl Head & Body,>< LED Eyes,Paws & Pads,Ears · Nose · Tail">
+    <div class="mascot-viewport-card mascot-embed-viewport" aria-label="Interactive 3D WebAssembly Viewport">
+      <div class="mascot-toolbar-top">
+        <div class="mascot-btn-group" role="toolbar" aria-label="Camera Presets">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-preset="1">Front</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="3">45° Iso</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="4">LED Eyes</button>
+        </div>
+        <div class="mascot-btn-group" role="toolbar" aria-label="Render Modes">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-mode="0">PBR</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="1">Clay</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="3">Wireframe</button>
+        </div>
+      </div>
+      <div class="mascot-canvas-wrap mascot-embed-canvas-wrap">
+        <canvas class="mascot-canvas" data-mascot-canvas></canvas>
+        <div class="mascot-overlay" data-mascot-overlay>
+          <img class="mascot-embed-poster" src="/img/xu-panda-mascot.png" alt="Xu Totem Cradle Panda" width="96" height="96" loading="lazy" decoding="async">
+          <span data-mascot-status>Loading Xu AOT WebAssembly 3D demo…</span>
+        </div>
+        <div class="mascot-picked-hud" data-mascot-picked-hud hidden></div>
+        <div class="mascot-gesture-bar">
+          <span>Drag to orbit · Click any part to ray-pick · Ctrl+Scroll to zoom</span>
+          <span><code>wasm32-wasi · 0 GC</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-embed-info">
+      <p class="home-kicker">Live WebAssembly · Zero GC</p>
+      <h2 id="wasm-showcase-title">3D Procedural Geometry Compiled Straight from Xu</h2>
+      <p>Rotate, explode, switch pose, and ray-pick 35 clearcoat PBR parts generated at runtime by an 86 KiB <code>wasm32-wasi</code> binary compiled from pure Xu and Nexus Engine — zero external binary assets and zero steady-state heap growth.</p>
+      <div class="mascot-embed-telemetry" aria-live="polite">
+        <span class="mascot-stat-pill is-engine" data-mascot-engine>Xu AOT WASM · 0 GC</span>
+        <span class="mascot-stat-pill"><span>WASM</span> <strong data-mascot-step-ms>—</strong></span>
+        <span class="mascot-stat-pill"><span>Heap</span> <strong data-mascot-heap>—</strong></span>
+        <span class="mascot-stat-pill"><strong data-mascot-fps>—</strong></span>
+      </div>
+      <div class="mascot-embed-controls">
+        <div class="mascot-toggles-row" role="group" aria-label="Model Variant">
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-model="hug">Hug figure</button>
+          <button type="button" class="mascot-toggle-btn" aria-pressed="false" data-mascot-model="run">Quadruped run</button>
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-turntable>Auto orbit</button>
+        </div>
+        <div class="mascot-embed-explode-head">
+          <label for="home-mascot-explode">Exploded view</label>
+          <span class="mascot-slider-val" data-mascot-explode-val>0%</span>
+        </div>
+        <input id="home-mascot-explode" type="range" min="0" max="100" value="0" step="1" data-mascot-explode>
+      </div>
+      <div class="mascot-embed-actions">
+        <a class="btn pri" href="/mascot"><i class="xi xi-cube"></i> Open Full 3D Studio</a>
+        <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> Open Playground</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-playground" data-reveal>
 <h2><i class="xi xi-play xi-brand"></i> Experience XU in Browser (WebAssembly Playground)</h2>
 <p class="play-note">Compile and execute Xu code instantly in your browser without local installation. The runner is written in Xu and self-compiled to WASM, covering lexical analysis, borrow checking, and runtime execution.</p>
@@ -579,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> with dual-worklist SCCP, M-local coroutine stack reclamation (<code>&gt;83%</code> under <code>XU_PROCS=4</code>), dead MIR local compaction, <code>--size</code> drop coalescing, Wasm disabled-SIMD checks, and ecosystem releases for <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4, and XuBox v0.3.0 (Peak RSS down across all six platforms, up to <code>-3.76%</code> on <code>linux-x64</code>) and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> ships <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a> eliminating all <code>&gt;2,000</code>-line compiler monoliths in <code>src/xu/</code> (<code>3 → 0</code>), adding <code>@noalloc</code>, universal <code>str(x)</code>/<code>"${x}"</code> interpolation, drop-safe <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, incremental <code>xu test --cached</code>, zero-Clang <code>xu cbind --from-c</code>, Levenshtein CLI hints, and new loop/SLP/ARM64 optimizations alongside XuBox v0.3.2, xullm v0.2.0, Nexus v0.2.6, and vscode-xu v0.6.3 and passes all 161 canonical benchmarks across six platforms (966/966, all passed).</p>
     </div>
   </details>
 </section>

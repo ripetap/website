@@ -42,12 +42,67 @@
   $schema_json_ld
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plaintext Documentation">
+  <link rel="alternate" type="text/markdown" href="/agent-quickstart.md" title="Coding Agent Quickstart">
   <link rel="icon" href="/xu_classic.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/xu-icons.css">
   <link rel="stylesheet" href="/site.css">
   $page_assets
   <script src="/theme.js"></script>
   $playground_assets
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.wasm" } },
+              { "not": { "href_matches": "/*.json" } },
+              { "not": { "href_matches": "/*.xml" } },
+              { "not": { "href_matches": "/*.txt" } },
+              { "not": { "href_matches": "/*.md" } },
+              { "not": { "href_matches": "/*.sh" } },
+              { "not": { "href_matches": "/*.ps1" } },
+              { "not": { "href_matches": "/*.tar.gz" } },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/en" } },
+              { "not": { "href_matches": "/en/*" } },
+              { "not": { "href_matches": "*\\?*" } },
+              { "not": { "selector_matches": "[download], [target=_blank], #language-switch, .lang-opt, #xu-lang-toggle" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ],
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*.wasm" } },
+              { "not": { "href_matches": "/*.json" } },
+              { "not": { "href_matches": "/*.xml" } },
+              { "not": { "href_matches": "/*.txt" } },
+              { "not": { "href_matches": "/*.md" } },
+              { "not": { "href_matches": "/*.sh" } },
+              { "not": { "href_matches": "/*.ps1" } },
+              { "not": { "href_matches": "/*.tar.gz" } },
+              { "not": { "href_matches": "/*.zip" } },
+              { "not": { "href_matches": "/en" } },
+              { "not": { "href_matches": "/en/*" } },
+              { "not": { "href_matches": "/playground/*" } },
+              { "not": { "href_matches": "/*/playground/*" } },
+              { "not": { "href_matches": "/mascot/*" } },
+              { "not": { "href_matches": "/*/mascot/*" } },
+              { "not": { "href_matches": "*\\?*" } },
+              { "not": { "selector_matches": "[download], [target=_blank], #language-switch, .lang-opt, #xu-lang-toggle" } }
+            ]
+          },
+          "eagerness": "conservative"
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <header class="header-bar">

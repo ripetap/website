@@ -49,4 +49,5 @@ Sitemap: https://xulang.org/sitemap.xml
 # LLM & Ecosystem Directives (llmstxt.org specification)
 # llms.txt: https://xulang.org/llms.txt
 # llms-full.txt: https://xulang.org/llms-full.txt
+# agent-quickstart.md: https://xulang.org/agent-quickstart.md
 # ecosystem.json: https://xulang.org/ecosystem.json

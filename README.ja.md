@@ -33,7 +33,7 @@ XU はコンパイル時の所有権・借用チェック、軽量コルーチ�
 | :--- | :--- |
 | **GC 不要の所有権モデル** | コンパイル時にムーブと借用を検証し、ライフタイムを自動推論。リソースを決定論的に回収。 |
 | **言語組み込みの並行処理** | `xu` で軽量コルーチンを起動し、型付き `chan` チャネルを介して安全に値を送受信。 |
-| **可視化された制御フロー** | `<<` で値を返し、`>>>` でエラーを送出。呼び出し元の `>>> (err) { … }`（または `>>>`）で明示的にエラー処理。 |
+| **可視化された制御フロー** | `<<` で値を返し、`>>` でエラーを送出。呼び出し元の `>>> (err) { … }`（または `>>>`）で明示的にエラー処理。 |
 | **統合ツールチェーン** | `xu` コマンドだけでビルド、実行、チェック、テスト、フォーマット、ドキュメント生成、言語サーバーを利用可能。 |
 
 ## XU コードを読む
@@ -92,16 +92,28 @@ API インデックスには、よく使うタスクへのショートカット�
 
 | プロジェクト | リンク |
 | :--- | :--- |
-| **言語とコンパイラ** | [xu](https://github.com/xulang-org/xu) — セルフホストコンパイラ、標準ライブラリ、CLI ツール。 |
+| **言語とコンパイラ** | [xu](https://github.com/xulang-org/xu) — セルフホスト AOT コンパイラ、標準ライブラリ、CLI ツール。 |
 | **サンプルから学ぶ** | [examples](https://github.com/xulang-org/examples) — 構文の基本、並行処理、ネットワーク、データベース、UI サンプル。 |
-| **ライブラリと統合** | [packages](https://github.com/xulang-org/packages) — データベースドライバ、メッセージング、ストレージ、各種サービス統合。 |
-| **コンテナエンジン** | [XuBox](https://xubox.xulang.org) — ゼロ GC 単一バイナリコンテナエンジン、内蔵 HVF/WHPX マイクロ VMM、耐量子署名、`cluster.xun` 編排、ゼロ WebView デスクトップ GUI。 |
-| **ローカル LLM エンジン** | [xullm](https://xullm.xulang.org) — 純 Xu ローカル LLM 推論・Metal GPU・GGUF v3 量子化・VLM・GBNF・LoRA エンジン。 |
-| **コード＆テキストエディタ** | [Forge](https://forge.xulang.org) — 純 Xu 製クロスプラットフォームエディタ（MIT）。Piece Table、30 言語ハイライト、UTF-8/GBK、Skin Studio（`.skin.xun`）、Metal GPU、XUOS Ring-3 対応。 |
-| **ターミナル & Shell** | [Prompt](https://prompt.xulang.org) — 純 Xu 製クロスプラットフォーム GPU/フレームバッファ端末エミュレータ（MIT）。DEC VT500 + SIMD、POSIX/ConPTY/XUOS PTY、`xush` シェル搭載。 |
-| **エディタ対応** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code および Cursor 向けの構文ハイライトと XU 言語サーバー。 |
-| **パフォーマンスとベンチマーク** | [bench](https://github.com/xulang-org/bench) — 他言語との比較ワークロードと再現可能なベンチマークソース。 |
-| **公式サイトとドキュメント** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org 公式サイト、ドキュメントセンター、WebAssembly プレイグラウンド。 |
+| **ライブラリと統合** | [packages](https://github.com/xulang-org/packages) — 55 の公式拡張パッケージ（DB、メッセージング/RPC、AI/Agent/MCP/RAG プロトコル、マルチバックエンド GPU: `gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **オペレーティングシステム** | [XUOS](https://os.xulang.org) — 6 アーキテクチャ（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）対応のゼロ GC 6 層ケーパビリティマイクロカーネル OS（`--profile=freestanding`）。PID-1 `XuHerald` 配下の 11 デーモンと Linux/macOS/Windows ABI ブリッジを搭載。 |
+| **コンテナエンジン** | [XuBox](https://xubox.xulang.org) — ゼロ GC 単一バイナリのクロスプラットフォームコンテナエンジン。内蔵 HVF/WHPX マイクロ VMM、`Ed25519 + ML-DSA-65` 耐量子署名、`cluster.xun` 宣言的 K8s オーケストレーション、ゼロ WebView デスクトップ GUI。 |
+| **ローカル LLM エンジン** | [xullm](https://xullm.xulang.org) — 純 Xu 製ローカル LLM 推論・サービング・量子化・マルチモーダル VLM・GBNF/Schema・LoRA 学習エンジン（`mmap` マルチコア CPU + 純 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama API）。 |
+| **メディア & AI エンジン** | [xum](https://xum.xulang.org) — ゼロ GC・GPU ファーストの AOT マルチメディア、ライブゲートウェイ（RTMP/SRT/LL-HLS）、AI エンジン（ゼロコピーコンテナ、Metal HDR10/VFX、放送オーディオ DSP、MCP 2.0 173 ツール）。 |
+| **2D/3D ゲームエンジン** | [Nexus Engine](https://nexus.xulang.org) — 純 Xu 製 2D/3D ゲームエンジン（`#gpu` + `#window`、Meshlet VisBuffer、Clustered Forward 1024 光源、XPBD 物理、並列 ECS、XuScript VM/AOT、ネイティブエディタ）。 |
+| **ブラウザ & WebView** | [Horizon](https://horizon.xulang.org) — ゼロ依存の純 Xu ブラウザおよび組込み WebView エンジン（13 非巡回パッケージ、HTML5/CSS4、ES2026 バイトコード VM、Wasm 2.0 + SIMD128、WebGL、デスクトップ/XUOS/ヘッドレス）。 |
+| **コード＆テキストエディタ** | [Forge](https://forge.xulang.org) — 純 Xu 製クロスプラットフォームエディタ（MIT）。Piece Table、30 言語ハイライト、UTF-8/GBK、Skin Studio（`.skin.xun`）、Metal GPU/ヘッドレス、XUOS Ring-3 対応。 |
+| **ターミナル & Shell** | [Prompt](https://prompt.xulang.org) — 純 Xu 製クロスプラットフォーム GPU/フレームバッファ端末エミュレータ（MIT）。DEC VT500 + SIMD、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定、POSIX 互換 `xush` シェル搭載。 |
+| **設定記法** | [XUN](https://xun.xulang.org) — 引用符不要のモダン設定記法（`.xun`、`application/xun`）。明示的な `!tag` 型、厳密な 2 スペースインデント、暗黙変換ゼロ、20 組み込みタグ、7 公式 SDK。 |
+| **デザインシステム** | [XUUI](https://ui.xulang.org) — セマンティックライト/ダークトークン、60 SVG アイコン、18 の WCAG AA コンポーネント契約、`#ui/widgets` バインディングを提供する公式 UI 規約。 |
+| **耐量子連合プロトコル** | [Fatext](https://fatext.com) — 人間と AI エージェント向けの連合 E2EE ソーシャルプロトコル＆P2P メッシュ（`ristretto255` リング署名、`X25519 + ML-KEM-768` `PQ-TreeKEM`、ゼロ JS 静的トラストアンカー、単一バイナリ `fatext-cli` ホームサーバー）。 |
+| **プラットフォーム & GPU 層** | [xudl](https://github.com/xulang-org/xudl) — 純 Xu・libSDL3 不要のプラットフォーム拡張＆クロスプラットフォーム孵化層（macOS/Linux/Windows/XUOS 向けウィンドウ、フレームバッファ、オーディオ、GPU/Vulkan/D3D12、ゲームパッド入力、システムダイアログ）。 |
+| **エディタ対応 & Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor 向け構文ハイライトと `xu-lsp` 言語サーバー、および公式 Homebrew フォーミュラ。 |
+| **パフォーマンスとベンチマーク** | [bench](https://github.com/xulang-org/bench) — 6 OS × アーキテクチャ対応の他言語比較ワークロードと再現可能なベンチマークソース。 |
+| **公式サイトとドキュメント** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/ja)、[エコシステム一覧](https://xulang.org/ecosystem/)、ドキュメントセンター、WebAssembly プレイグラウンド。 |
+
+## 参考文献と謝辞
+
+エコシステム全体の学術論文、技術仕様、オープン標準の総索引は [REFERENCES.md](REFERENCES.md) を参照してください（毎回の正式リリース前に監査・更新されます）。
 
 ## 一緒に XU を開発する
 
@@ -145,29 +157,19 @@ make clean                       # dist/ と build/playground/ をクリーン�
 
 ### 共有サイトメタデータ
 
-`templates/site-metadata.json` は、すべての言語共通でサイト全体のメタデータを管理します。
+ステータスページのパッケージ数は生成された `content/{en,zh}/api/index.html` インベントリから取得されます。ビルダーは両言語のインベントリ一致と各パッケージページの存在を検証します。
 
-- サイト名、ベースタイトル、説明
-- テーマカラー、作成者、ソーシャルプレビューカード（Open Graph / Twitter）
-- 検索キーワード、言語対応設定（デフォルト言語、サポート言語一覧）
-- 言語切り替えナビゲーション（各言語のラベルと URL プレフィックス）
-- ソーシャルリンクとライセンス情報
+`templates/releases.json` はリリースノート、ブログの最新リリース一覧、サイドバーのリリースリンクを提供します。`templates/ecosystem.json` はエコシステムサイトと検索インデックスを管理し、`VERSION` はダウンロード・API リファレンス・プレイグラウンドが使用する公式 SDK を指定します。
 
-言語を追加または変更する際は、このメタデータファイルおよび `scripts/build-static.py` の言語設定を更新してください。
+手動で選択した言語設定は `localStorage` と 1 年有効な `SameSite=Lax` Cookie に保存され、`?lang=...` クエリパラメータでも指定できます。サイトマップは未変更の再ビルドで更新日時を偽装しないよう、意図的に `lastmod` を省略しています。
 
 ### API ドキュメントの生成
 
-静的サイトは `VERSION` で指定されたリリース済み SDK のスナップショットを使用します。
+静的サイトは `VERSION` で指定されたリリース済み SDK のスナップショットを使用します。宣言とサンプルを更新するには、選択した SDK と `examples` チェックアウトおよびその完全なコミット SHA を指定します：
 
 ```sh
-make api
-make api XU_SRC=/path/to/released-sdk/src
-```
-
-外部の `examples` リポジトリから UI サンプルを結合する場合：
-
-```sh
-make api XU_EXAMPLES=/path/to/examples XU_EXAMPLES_REF=FULL_EXAMPLES_COMMIT_SHA
+make api XU_ROOT=/path/to/selected-sdk XU_PACKAGES_ROOT=/path/to/selected-sdk/packages \
+  XU_EXAMPLES_ROOT=../examples XU_EXAMPLES_REF=FULL_EXAMPLES_COMMIT_SHA
 ```
 
 選択されたファイルはそのコミットと一致している必要があります。両方のサンプル変数が指定されていない場合、`make api` は既存のスナップショットを再利用して検証します。
@@ -192,21 +194,23 @@ make build             # ランナーを dist/ にバンドル
 ベンチマークを更新する際は、同一の 6 プラットフォーム完全 Actions 成果物をダウンロードし、以下を実行します：
 
 ```sh
-python3 scripts/import-benchmarks.py --artifacts DIR --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/import-benchmarks.py --artifacts DIR --bench-root PINNED_BENCH_CHECKOUT --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/sync_all_benches.py --bench-root PINNED_BENCH_CHECKOUT
 python3 scripts/gen-benchmarks.py
+python3 scripts/gen_llms.py
 ```
 
 インポート処理では、コンパイラの識別情報、ソースクロージャ、ブートストラップ固定点、完全なワークロード、標準出力を検証します。
 
-`VERSION` はダウンロードページ、API ドキュメント、ブラウザランタイムが使用する公式 SDK を指定します。Pages ワークフローは SDK の SHA-256 を検証し、ビルド成果物をテストした上で、`main` へのプッシュ時にデプロイします。
+`VERSION` はダウンロードページ、API ドキュメント、ブラウザランタイムが使用する公式 SDK を指定します。Cloudflare Pages ワークフローは SDK の SHA-256 を検証し、ビルド成果物をテストした上で、`main` へのプッシュ時に本番デプロイ、`dev` へのプッシュ時にプレビューデプロイを行います。
 
 </details>
 
 ### UI API とサンプル
 
-[日本語 UI ガイド](content/ja/docs/ui.html) と [英語ガイド](content/en/docs/ui.html) は、`VERSION` で選定された公式 Xu SDK に対応しています。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/widgets`、`ui/webview` の 6 パッケージすべてが公式 API ナビゲーションに含まれています。
+[日本語 UI ガイド](content/ja/docs/ui.html) と [英語ガイド](content/en/docs/ui.html) は、`VERSION` で選定された公式 Xu SDK に対応しています。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/phone`、`ui/widgets`、`ui/webview`、`ui/font` の 8 パッケージすべてが公式 API ナビゲーションに含まれています。
 
-公式の手書きガイドは `templates/api-guides/{en,ja}/ui*` にあり、セマンティック規約とフィールド説明は `templates/api-contracts.json` に配置されています。
+公式の手書きガイドは `templates/api-guides/{en,zh}/ui*` にあり、セマンティック規約とフィールド説明は `templates/api-contracts.json` に配置されています。
 
 ブラウザプレイグラウンドでは [3ページのコントロールギャラリー](https://xulang.org/ja/playground?example=ui-gallery) を提供しています。
 

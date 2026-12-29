@@ -33,7 +33,7 @@ XU vereint zur Kompilierzeit geprüfte Ownership- und Borrowing-Regeln mit leich
 | :--- | :--- |
 | **Ownership ohne GC** | Move- und Borrow-Prüfungen zur Kompilierzeit, inferierte Lebensdauern und deterministische Ressourcenfreigabe. |
 | **Nebenläufigkeit in der Sprache** | Starten Sie eine Koroutine mit `xu` und tauschen Sie Werte über typisierte `chan`-Kanäle aus. |
-| **Sichtbarer Kontrollfluss** | `<<` gibt einen Wert zurück, `>>>` meldet einen Fehler und `>>> (err) { … }` behandelt ihn direkt am Aufrufort. |
+| **Sichtbarer Kontrollfluss** | `<<` gibt einen Wert zurück, `>>` meldet einen Fehler und `>>> (err) { … }` behandelt ihn direkt am Aufrufort. |
 | **Integrierte Toolchain** | Bauen, ausführen, prüfen, testen, formatieren, Dokumentation erzeugen und Sprachdienste nutzen – alles über `xu`. |
 
 ## Ein wenig XU lesen
@@ -92,16 +92,28 @@ Der API-Index bietet Schnellzugriffe für häufige Aufgaben, Themenbeschreibunge
 
 | Projekt | Wohin |
 | :--- | :--- |
-| **Sprache & Compiler** | [xu](https://github.com/xulang-org/xu) — Self-Hosted-Compiler, Standardbibliothek und CLI-Werkzeuge. |
+| **Sprache & Compiler** | [xu](https://github.com/xulang-org/xu) — selbstgehosteter AOT-Compiler, Standardbibliothek und CLI-Werkzeuge. |
 | **Durch Ausführen lernen** | [examples](https://github.com/xulang-org/examples) — Sprachgrundlagen, Nebenläufigkeit, Netzwerk, Datenbanken und UI-Beispiele. |
-| **Bibliotheken & Integrationen** | [packages](https://github.com/xulang-org/packages) — Datenbanktreiber, Messaging, Speicher und Dienstintegrationen. |
-| **Container-Engine** | [XuBox](https://xubox.xulang.org) — Zero-GC-Einzel-Binary-Container-Engine, integrierte HVF/WHPX-Micro-VMM, PQ-Signierung, `cluster.xun`-Orchestrierung und native Desktop-GUI. |
-| **Lokale LLM-Engine** | [xullm](https://xullm.xulang.org) — eigenständige reine Xu-Engine für lokale LLM-Inferenz, Metal-GPU-Offload, GGUF v3, VLM, GBNF und LoRA. |
-| **Code- & Texteditor** | [Forge](https://forge.xulang.org) — eigenständiger reiner Xu-Code- und Texteditor (MIT) mit Piece Table, 30 Sprachen, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU und XUOS Ring-3. |
-| **Terminal & Shell** | [Prompt](https://prompt.xulang.org) — eigenständiger reiner Xu-GPU/Framebuffer-Terminalemulator (MIT) mit DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY und `xush`-Shell. |
-| **Editor-Unterstützung** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — Syntaxhervorhebung und XU-Sprachdienste für VS Code und Cursor. |
-| **Leistung** | [bench](https://github.com/xulang-org/bench) — sprachübergreifende Workloads und reproduzierbare Benchmark-Quellen. |
-| **Website & Dokumentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, Dokumentation und WebAssembly-Playground. |
+| **Bibliotheken & Integrationen** | [packages](https://github.com/xulang-org/packages) — 55 offizielle Pakete für Datenbanken, Messaging/RPC, AI/Agent/MCP/RAG-Protokolle und Multi-Backend-GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Betriebssystem** | [XUOS](https://os.xulang.org) — freistehendes Zero-GC-6-Schichten-Capability-Mikrokernel-OS (`--profile=freestanding`) für 6 Architekturen (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4) mit 11 Userspace-Daemons unter PID-1 `XuHerald` und Linux/macOS/Windows-ABI-Brücken. |
+| **Container-Engine** | [XuBox](https://xubox.xulang.org) — Zero-GC-Einzel-Binary-Container-Engine, integrierte HVF/WHPX-Micro-VMM, hybride `Ed25519 + ML-DSA-65`-PQ-Signierung, deklarative `cluster.xun`-K8s-Orchestrierung und native Desktop-GUI ohne WebView. |
+| **Lokale LLM-Engine** | [xullm](https://xullm.xulang.org) — eigenständige reine Xu-Engine für lokale LLM-Inferenz, HTTP-Serving, Quantisierung, multimodales VLM, GBNF/Schema und LoRA-Post-Training (`mmap`-Multi-Core-CPU + reines Xu-Metal-`--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama-APIs). |
+| **Medien- & KI-Engine** | [xum](https://xum.xulang.org) — Zero-GC-, GPU-First-AOT-Multimedia-, Live-Gateway- (RTMP/SRT/LL-HLS) und KI-Engine mit Zero-Copy-Containern, Metal-HDR10/VFX, Broadcast-Audio-DSP und MCP 2.0 (173 Tools). |
+| **2D/3D-Spiel-Engine** | [Nexus Engine](https://nexus.xulang.org) — reine Xu-2D/3D-Spiel-Engine (`#gpu` + `#window`, Meshlet VisBuffer, Clustered Forward 1024 Lichter, XPBD-Physik, paralleles ECS, XuScript-VM/AOT und nativer Editor). |
+| **Browser & WebView** | [Horizon](https://horizon.xulang.org) — abhängigkeitsfreier reiner Xu-Browser und einbettbares Multi-End-WebView (13 azyklische Pakete, HTML5/CSS4, ES2026-Bytecode-VM, Wasm 2.0 + SIMD128, WebGL, Desktop/XUOS/Headless). |
+| **Code- & Texteditor** | [Forge](https://forge.xulang.org) — eigenständiger reiner Xu-Code- und Texteditor (MIT) mit Piece Table, Syntaxhervorhebung für 30 Sprachen, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU/Headless und XUOS Ring-3. |
+| **Terminal & Shell** | [Prompt](https://prompt.xulang.org) — eigenständiger reiner Xu-GPU/Framebuffer-Terminalemulator (MIT) mit DEC VT500 + SIMD-Parser, POSIX/ConPTY/XUOS PTY, `#ui/widgets`-Einstellungen und POSIX-kompatibler `xush`-Shell. |
+| **Konfigurationsnotation** | [XUN](https://xun.xulang.org) — moderne Konfigurationsnotation ohne Anführungszeichen (`.xun`, `application/xun`) mit expliziten `!tag`-Typen, strikter 2-Leerzeichen-Einrückung, null impliziter Typumwandlung, 20 eingebauten Tags und 7 offiziellen SDKs. |
+| **Designsystem** | [XUUI](https://ui.xulang.org) — offizielle UI-Standards mit semantischen Hell/Dunkel-Tokens, 60 SVG-Icons, 18 interaktiven WCAG-AA-Komponentenverträgen und `#ui/widgets`-Bindings. |
+| **Post-Quantum-Protokoll** | [Fatext](https://fatext.com) — föderiertes E2EE-Sozialprotokoll & P2P-Mesh für Menschen und KI-Agenten (`ristretto255`-Ringsignaturen, hybrides `X25519 + ML-KEM-768` `PQ-TreeKEM`, statischer Zero-JS-Vertrauensanker und Einzel-Binary-`fatext-cli`-Homeserver). |
+| **Plattform- & GPU-Schicht** | [xudl](https://github.com/xulang-org/xudl) — reine Xu-Plattformerweiterung und plattformübergreifende Inkubationsschicht ohne libSDL3 (Fenster, Framebuffer-Surface, Audio, GPU/Vulkan/D3D12, Gamepad-Eingabe und Systemdialoge unter macOS/Linux/Windows/XUOS). |
+| **Editor-Support & Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — Syntaxhervorhebung und `xu-lsp`-Sprachdienste für VS Code / Cursor sowie offizielle Homebrew-Formeln. |
+| **Leistung** | [bench](https://github.com/xulang-org/bench) — sprachübergreifende Workloads auf 6 OS × Architektur-Plattformen und reproduzierbare Benchmark-Quellen. |
+| **Website & Dokumentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/de), [Ökosystem-Verzeichnis](https://xulang.org/ecosystem/), Dokumentation und WebAssembly-Playground. |
+
+## Referenzen & Danksagungen
+
+Siehe [REFERENCES.md](REFERENCES.md) für die ökosystemweite Bibliografie wissenschaftlicher Arbeiten, Spezifikationen und Standards (vor jedem Release geprüft und aktualisiert).
 
 ## XU gemeinsam weiterentwickeln
 
@@ -197,15 +209,16 @@ Um Benchmarks zu aktualisieren, laden Sie einen vollständigen Sechs-Plattform-A
 python3 scripts/import-benchmarks.py --artifacts DIR --bench-root PINNED_BENCH_CHECKOUT --commit FULL_SHA --run-id ID --date YYYY-MM-DD
 python3 scripts/sync_all_benches.py --bench-root PINNED_BENCH_CHECKOUT
 python3 scripts/gen-benchmarks.py
+python3 scripts/gen_llms.py
 ```
 
-Die Version in `VERSION` steuert Downloads, API-Referenz und Browser-Laufzeit. Der Pages-Workflow prüft die SHA-256-Prüfsumme des veröffentlichten SDKs, testet dessen Ausgabe und deployt bei Pushes auf `main` zu GitHub Pages.
+Die Version in `VERSION` steuert Downloads, API-Referenz und Browser-Laufzeit. Der Cloudflare Pages-Workflow prüft die SHA-256-Prüfsumme des veröffentlichten SDKs, testet dessen Ausgabe, deployt Produktion bei Pushes auf `main` und Vorschauen auf `dev`.
 
 </details>
 
 ### UI-API und Beispiele
 
-Der [englische UI-Leitfaden](content/en/docs/ui.html) und der [chinesische Leitfaden](content/zh/docs/ui.html) dokumentieren das in `VERSION` gewählte offizielle Xu SDK. Alle sechs Pakete — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/widgets` und `ui/webview` — erscheinen in der veröffentlichten API-Navigation.
+Der [englische UI-Leitfaden](content/en/docs/ui.html) und der [chinesische Leitfaden](content/zh/docs/ui.html) dokumentieren das in `VERSION` gewählte offizielle Xu SDK. Alle acht Pakete — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/phone`, `ui/widgets`, `ui/webview` und `ui/font` — erscheinen in der veröffentlichten API-Navigation.
 
 Für eine künftige unveröffentlichte API unterstützt der Generator weiterhin eine explizite Entwicklungsvorschau, ohne das gewählte Release zu ändern:
 

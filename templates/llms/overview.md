@@ -3,6 +3,7 @@
 > Xu (序语言 — "序" stands for program, order, and start: *Order at the metal. Freedom in every line.*) is a systems programming language for operating system kernels, multi-core concurrency, AI, and native/WebAssembly applications. It combines compile-time inferred ownership and deterministic zero-GC cleanup (without manual lifetime annotations), colorless M:N coroutines with typed channels, symbolic control flow, and self-hosted custom native AOT backends.
 
 Official website: https://xulang.org
+Coding Agent Quickstart: https://xulang.org/agent-quickstart.md
 Language repository: https://github.com/xulang-org/xu
 Selected released SDK: {{xu_version}}
 License: Xu Commercial License 1.0 (SPDX: LicenseRef-Xu-Commercial-1.0 — see LICENSE; free for personal, non-commercial, and evaluation use; commercial, production, and AI/ML training uses require a written commercial license).
@@ -121,4 +122,5 @@ Headline cross-language geometric means are computed over the {{benchmark_core_c
 - Standard library and package API: https://xulang.org/api/
 - FAQ: https://xulang.org/docs/faq/
 - Release notes: https://xulang.org/blog/
+- Coding agent quickstart: https://xulang.org/agent-quickstart.md
 - Expanded LLM reference: https://xulang.org/llms-full.txt

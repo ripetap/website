@@ -1,10 +1,10 @@
 <!--title: Xu 0.21.3：编译器零巨型文件架构、@noalloc、确定性测试、零 Clang C FFI 与跨语言优化-->
-<!--desc: Xu 0.21.3 清零 src/xu/ 内全部超 2,000 行单文件模块（3 -> 0），新增 @noalloc 传递性零堆分配检查、统一 str(x)/"${x}" 插值、析构安全 []T.clear()/pop()、testing.SimClock 与 testing.Tape 缩减回放、增量测试影响分析、零 Clang C99/C11 xu cbind --from-c、Levenshtein CLI 纠错提示以及多项循环/SLP/ARM64 优化。{{BENCH_DESC_SUMMARY}}-->
+<!--desc: Xu 0.21.3 清零 src/xu/ 内全部超 2,000 行单文件模块（3 -> 0），新增 @noalloc 传递性零堆分配检查、统一 str(x)/"${x}" 插值、析构安全 []T.clear()/pop()、testing.SimClock 与 testing.Tape 缩减回放、增量测试影响分析、零 Clang C99/C11 xu cbind --from-c、Levenshtein CLI 纠错提示以及多项循环/SLP/ARM64 优化。六大平台 161×6=966 项横测全量通过（0 失败），全平台几何均值领先 C、C++、Rust 与 Go（polybench_fdtd_2d 提速 -65.6%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.21.3：编译器零巨型文件架构、<code>@noalloc</code>、确定性测试、零 Clang C FFI 与跨语言优化</h1>
 <p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
 
-<p>Xu 0.21.3 围绕编译器模块化、心智负担降低与 CLI 体验升级展开，同时落地新一代语言安全/测试原语及面向跨语言基准的 MIR/ARM64 优化，并与 <a href="/zh/ecosystem">Xu 生态</a>核心项目同步对齐（<strong>XUOS v0.81.2</strong>、<strong>XuBox v0.3.2</strong>、<strong>xullm v0.2.0</strong>、<strong>Nexus v0.2.6</strong> 与 <strong>vscode-xu v0.6.3</strong>）。{{BENCH_INTRO_SUMMARY}}</p>
+<p>Xu 0.21.3 围绕编译器模块化、心智负担降低与 CLI 体验升级展开，同时落地新一代语言安全/测试原语及面向跨语言基准的 MIR/ARM64 优化，并与 <a href="/zh/ecosystem">Xu 生态</a>核心项目同步对齐（<strong>XUOS v0.81.2</strong>、<strong>XuBox v0.3.2</strong>、<strong>xullm v0.2.0</strong>、<strong>Nexus v0.2.6</strong> 与 <strong>vscode-xu v0.6.3</strong>）。在六大平台全部 <code>161 × 6 = 966</code> 项跨语言基准横测中（Actions run <code>52511366445</code>，<code>0</code> 失败），Xu 几何均值全面领先 C（<code>0.855×–0.938×</code>）、C++（<code>0.784×–0.901×</code>）、Rust（<code>0.788×–0.866×</code>）与 Go（<code>0.526×–0.666×</code>）；六大平台对 C++ 胜场全面增长（如 <code>macos-x64</code> <code>84 → 103/161</code>、<code>windows-arm64</code> <code>117 → 126/161</code>），<code>macos-arm64</code> 上 <code>polybench_fdtd_2d</code> 提速 <strong><code>-65.6%</code></strong>。</p>
 
 <p>浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六平台基准看板</a>，或回顾 <a href="/zh/blog/xu-0-21-2">Xu 0.21.2 发布公告</a>。</p>
 
@@ -44,7 +44,59 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测汇总（v0.21.3）</h2>
-{{BENCH_SECTION_ZH}}
+<p>全部 <code>161 × 6 = 966</code> 项负载均通过验证（<code>0</code> 失败，Actions run <code>52511366445</code>）。对比 <code>0.21.2 → 0.21.3</code> 全量几何均值：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>Xu / 最优 Clang（C，0.21.2 → 0.21.3）</th>
+      <th>Xu / C++ · Rust · Go（0.21.3）</th>
+      <th>二进制体积几何均值（21.2 → 21.3）</th>
+      <th>峰值 RSS 几何均值（21.2 → 21.3）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>0.907× → 0.938×（胜场 84 → 81/157）</td><td>0.901× · 0.866× · 0.554×</td><td>21,910 → 22,661 B (+3.43%)</td><td>1.638 → 1.640 MiB (+0.11%)</td></tr>
+    <tr><td>macOS x86_64</td><td>0.860× → 0.890×（胜场 93 → 96/157）</td><td>0.851× · 0.788× · 0.593×</td><td>16,465 → 16,818 B (+2.15%)</td><td>0.841 → 0.839 MiB (-0.29%)</td></tr>
+    <tr><td>Linux ARM64</td><td>0.835× → 0.859×（胜场 112 → 107/157）</td><td>0.784× · 0.789× · 0.526×</td><td>11,819 → 12,375 B (+4.70%)</td><td>0.141 → 0.141 MiB (+0.27%)</td></tr>
+    <tr><td>Linux x86_64</td><td>0.849× → 0.855×（胜场 103 → 97/157）</td><td>0.791× · 0.797× · 0.535×</td><td>15,307 → 15,735 B (+2.79%)</td><td>0.148 → 0.148 MiB (+0.06%)</td></tr>
+    <tr><td>Windows ARM64</td><td>0.895× → 0.909×（胜场 108 → 113/157）</td><td>0.842× · 0.843× · 0.666×</td><td>22,188 → 23,134 B (+4.26%)</td><td>4.809 → 4.815 MiB (+0.12%)</td></tr>
+    <tr><td>Windows x86_64</td><td>0.870× → 0.883×（胜场 107 → 107/157）</td><td>0.808× · 0.826× · 0.617×</td><td>27,208 → 27,965 B (+2.78%)</td><td>3.382 → 3.387 MiB (+0.14%)</td></tr>
+  </tbody>
+</table></div>
+
+<p><code>macos-arm64</code> 代表性提速负载（<code>0.21.2 → 0.21.3</code>）：</p>
+<ul>
+  <li><code>polybench_fdtd_2d</code>：<code>20.28 → 6.98 ms</code>（<code>-65.6%</code>）。</li>
+  <li><code>toml_config_parse</code>：<code>23.07 → 13.28 ms</code>（<code>-42.4%</code>）、<code>image_sobel_blur</code>：<code>14.63 → 8.71 ms</code>（<code>-40.4%</code>）。</li>
+  <li><code>parallel_mapreduce</code>：<code>10.41 → 6.36 ms</code>（<code>-38.9%</code>）、<code>http_router_parse</code>：<code>60.62 → 37.34 ms</code>（<code>-38.4%</code>）。</li>
+  <li><code>reed_solomon_gf256</code>：<code>19.13 → 11.94 ms</code>（<code>-37.6%</code>）、<code>bpe_tokenizer</code>：<code>22.96 → 16.31 ms</code>（<code>-29.0%</code>）。</li>
+  <li><code>mlp_inference</code>：<code>24.29 → 17.47 ms</code>（<code>-28.1%</code>）、<code>order_book_match</code>：<code>9.45 → 6.81 ms</code>（<code>-27.9%</code>）、<code>jpeg_dct_rle</code>：<code>20.04 → 14.76 ms</code>（<code>-26.3%</code>）。</li>
+</ul>
+
+<p>代表性负载中位数（括号内为相对同平台最优 Clang <code>O1</code>/<code>O2</code>/<code>O3</code> 的耗时比）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>负载</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.68 ms (1.07×)</td><td>0.37 ms (0.53×)</td><td>15.19 ms (0.95×)</td><td>4.88 ms (0.98×)</td><td>0.28 ms (0.45×)</td><td>5.13 ms (0.97×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>16.37 ms (1.58×)</td><td>11.48 ms (0.86×)</td><td>23.97 ms (1.00×)</td><td>12.59 ms (0.95×)</td><td>6.29 ms (0.70×)</td><td>9.72 ms (0.58×)</td></tr>
+    <tr><td><code>fib</code></td><td>29.78 ms (1.35×)</td><td>12.52 ms (0.97×)</td><td>21.53 ms (1.03×)</td><td>32.12 ms (1.80×)</td><td>19.27 ms (1.11×)</td><td>16.73 ms (0.99×)</td></tr>
+    <tr><td><code>thread_ring</code></td><td>16.08 ms (0.03×)</td><td>53.81 ms (0.06×)</td><td>55.19 ms (0.06×)</td><td>34.35 ms (0.01×)</td><td>20.05 ms (0.03×)</td><td>31.01 ms (0.02×)</td></tr>
+    <tr><td><code>osprey_binarytrees</code></td><td>365.12 ms (0.86×)</td><td>335.63 ms (0.81×)</td><td>345.86 ms (0.56×)</td><td>535.11 ms (0.42×)</td><td>220.75 ms (0.65×)</td><td>472.77 ms (0.42×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.94 ms (0.63×)</td><td>4.82 ms (0.37×)</td><td>15.38 ms (0.74×)</td><td>10.37 ms (0.34×)</td><td>5.19 ms (0.36×)</td><td>8.15 ms (0.59×)</td></tr>
+    <tr><td><code>smith_waterman</code></td><td>22.37 ms (1.02×)</td><td>18.47 ms (0.93×)</td><td>34.36 ms (1.00×)</td><td>38.64 ms (1.01×)</td><td>23.93 ms (0.91×)</td><td>52.54 ms (1.34×)</td></tr>
+  </tbody>
+</table></div>
 
 <h2>3. 下载与校验</h2>
 <p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">GitHub Releases（<code>v0.21.3</code>）</a>，附带 <a href="https://github.com/xulang-org/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade xulang-org/tap/xu</code> 升级。</p>

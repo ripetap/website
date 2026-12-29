@@ -352,6 +352,68 @@ fn sum(buf &amp;[]int) int</code>
   </div>
 </section>
 
+<section class="home-wasm-live" id="wasm-showcase" data-reveal aria-labelledby="wasm-showcase-title">
+  <div class="mascot-embed-grid" data-mascot-studio data-mascot-embed="1" data-mascot-lazy="1"
+       data-msg-wasm-active="Xu AOT WASM · 0 GC"
+       data-msg-js-fallback="이 체크아웃에는 3D WASM 모듈이 포함되어 있지 않습니다"
+       data-msg-no-webgl="라이브 3D 데모를 실행하려면 WebGL2가 필요합니다."
+       data-cat-labels="U 크래들 프레임,아이보리 바디,>< LED 눈,발바닥 패드,귀·코·꼬리">
+    <div class="mascot-viewport-card mascot-embed-viewport" aria-label="대화형 3D WebAssembly 뷰포트">
+      <div class="mascot-toolbar-top">
+        <div class="mascot-btn-group" role="toolbar" aria-label="카메라 프리셋">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-preset="1">정면</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="3">45° 아이소</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="4">LED 눈</button>
+        </div>
+        <div class="mascot-btn-group" role="toolbar" aria-label="렌더 모드">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-mode="0">PBR</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="1">클레이</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="3">와이어</button>
+        </div>
+      </div>
+      <div class="mascot-canvas-wrap mascot-embed-canvas-wrap">
+        <canvas class="mascot-canvas" data-mascot-canvas></canvas>
+        <div class="mascot-overlay" data-mascot-overlay>
+          <img class="mascot-embed-poster" src="/img/xu-panda-mascot.png" alt="Xu 토템 크래들 판다" width="96" height="96" loading="lazy" decoding="async">
+          <span data-mascot-status>Xu AOT WebAssembly 3D 데모 불러오는 중…</span>
+        </div>
+        <div class="mascot-picked-hud" data-mascot-picked-hud hidden></div>
+        <div class="mascot-gesture-bar">
+          <span>드래그 회전 · 클릭 레이피킹 · Ctrl+스크롤 줌</span>
+          <span><code>wasm32-wasi · 0 GC</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-embed-info">
+      <p class="home-kicker">라이브 WebAssembly · 제로 GC</p>
+      <h2 id="wasm-showcase-title">순수 Xu로 컴파일된 실시간 3D 프로시저럴 지오메트리</h2>
+      <p>86 KiB <code>wasm32-wasi</code> 바이너리(Xu + Nexus Engine)가 35개의 클리어코트 PBR 파트를 실시간 합성합니다. 외부 바이너리 에셋 없이 회전, 분해도, 포즈 전환, 레이피킹을 바로 체험하세요.</p>
+      <div class="mascot-embed-telemetry" aria-live="polite">
+        <span class="mascot-stat-pill is-engine" data-mascot-engine>Xu AOT WASM · 0 GC</span>
+        <span class="mascot-stat-pill"><span>WASM</span> <strong data-mascot-step-ms>—</strong></span>
+        <span class="mascot-stat-pill"><span>Heap</span> <strong data-mascot-heap>—</strong></span>
+        <span class="mascot-stat-pill"><strong data-mascot-fps>—</strong></span>
+      </div>
+      <div class="mascot-embed-controls">
+        <div class="mascot-toggles-row" role="group" aria-label="모델 전환">
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-model="hug">허그 피겨</button>
+          <button type="button" class="mascot-toggle-btn" aria-pressed="false" data-mascot-model="run">사족 주행</button>
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-turntable>자동 회전</button>
+        </div>
+        <div class="mascot-embed-explode-head">
+          <label for="home-mascot-explode">분해도</label>
+          <span class="mascot-slider-val" data-mascot-explode-val>0%</span>
+        </div>
+        <input id="home-mascot-explode" type="range" min="0" max="100" value="0" step="1" data-mascot-explode>
+      </div>
+      <div class="mascot-embed-actions">
+        <a class="btn pri" href="/mascot"><i class="xi xi-cube"></i> 3D 스튜디오 열기</a>
+        <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> 플레이그라운드 열기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-playground" data-reveal>
 <h2><i class="xi xi-play xi-brand"></i> Experience XU in Browser (WebAssembly Playground)</h2>
 <p class="play-note">Compile and execute Xu code instantly in your browser without local installation. The runner is written in Xu and self-compiled to WASM, covering lexical analysis, borrow checking, and runtime execution.</p>
@@ -579,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> 은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a>에서 이중 워크리스트 SCCP, M 로컬 코루틴 스택 회수, MIR 죽은 슬롯 압축 및 Wasm 비활성 SIMD 검사를 제공하며 <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4, XuBox v0.3.0을 함께 출시했습니다, 6개 플랫폼 161개 벤치마크(966/966, 전량 통과)를 통과했습니다.</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> 은 <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a>에서 <code>src/xu/</code>의 2,000줄 초과 파일을 제거(<code>3 → 0</code>)하고 <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code> 보간, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, Clang 없는 <code>xu cbind --from-c</code> 및 최적화를 추가했습니다, 6개 플랫폼 161개 벤치마크(966/966, 전량 통과)를 통과했습니다.</p>
     </div>
   </details>
 </section>

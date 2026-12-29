@@ -82,7 +82,7 @@ xu build main.xu -o hello
 
 接着阅读 [入门指南](https://xulang.org/zh/docs/start)、[语言参考](https://xulang.org/zh/docs/lang/syntax)，或运行 [官方示例](https://github.com/xulang-org/examples)。
 
-XU 正在 **0.x 阶段**持续演进（最新发布：**0.16.0**，强制顶层 `const` 置顶约束、落地优化批次 Q–T 与无锁 MPMC 通道/ARM64 30-FP 分配/模块化 M:N 调度/SLP 多路 DAG 向量化，新增 `#simd`、`#bytes/span`、`#gpu/video`、`#ffi/dl`、`#os/mmap` 与 `#core/{nvme,ahci,rtc,xhci}`，支持 ESP32/ESP32-C3 ELF32 `--emit-obj` 并全面加固标准库）。已发布 SDK 见 [Releases](https://github.com/xulang-org/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
+XU 正在 **0.x 阶段**持续演进（最新发布：**0.21.3**，将 `src/xu/` 内全部超 2,000 行单文件清零（`3 → 0`），新增 `@noalloc`、统一 `str(x)`/`"${x}"` 插值、析构安全 `[]T.clear()`/`pop()`、`testing.SimClock`/`Tape`、`xu test --cached`、零 Clang `xu cbind --from-c`、Levenshtein CLI 纠错提示与多项循环/SLP/ARM64 优化）。已发布 SDK 见 [Releases](https://github.com/xulang-org/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
 
 打开 [API 文档](https://xulang.org/zh/api/)，使用「搜索 API」查找包或直达本页声明。在输入框外按 `/` 打开搜索，方向键和 Enter 操作结果，Escape 关闭。手机上目录默认收起，便于直接阅读正文；声明标题可直达对应位置，「复制链接」可分享当前页面或声明。
 
@@ -92,18 +92,24 @@ API 索引提供常用任务入口、主题用途说明和页内包搜索，可�
 
 | 项目 | 入口 |
 | :--- | :--- |
-| **语言与编译器** | [xu](https://github.com/xulang-org/xu) — 自举编译器、标准库与命令行工具。 |
+| **语言与编译器** | [xu](https://github.com/xulang-org/xu) — 自举 AOT 编译器、标准库与命令行工具。 |
 | **从示例入手** | [examples](https://github.com/xulang-org/examples) — 语法基础、并发、网络、数据库与 UI 示例。 |
-| **库与服务集成** | [packages](https://github.com/xulang-org/packages) — 50 个官方扩展包，覆盖数据库/消息驱动、AI/Agent/RAG 协议与多后端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
-| **容器与编排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 单二进制跨平台容器引擎，内置 HVF/WHPX 微虚拟机、混合后量子镜像签名、`cluster.xun` 声明式 K8s 编排与零 WebView 原生桌面工作台。 |
-| **本地 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 独立纯 Xu 本地大模型推理、HTTP 服务与 LoRA 后训练引擎（零拷贝 `mmap` 多核 CPU + 纯 Xu Metal `--gpu`、GGUF/SafeTensors、VLM、GBNF/Schema、OpenAI/Anthropic/Ollama 接口）。 |
+| **库与服务集成** | [packages](https://github.com/xulang-org/packages) — 55 个官方扩展包，覆盖数据库、消息/RPC、AI/Agent/MCP/RAG 协议与多后端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **操作系统** | [XUOS](https://os.xulang.org/zh/) — 独立编译零 GC 六层能力微内核操作系统（`--profile=freestanding`），覆盖 6 大硬件架构（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）、PID-1 `XuHerald` 托管的 11 个用户态守护进程与 Linux/macOS/Windows 兼容 ABI 桥。 |
+| **容器与编排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 单二进制跨平台容器引擎，内置 HVF/WHPX 微虚拟机、混合 `Ed25519 + ML-DSA-65` 后量子镜像签名、`cluster.xun` 声明式 K8s 编排与零 WebView 原生桌面工作台。 |
+| **本地 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 独立纯 Xu 本地大模型推理、服务、离线量化、多模态 VLM、GBNF/Schema 与 LoRA 后训练引擎（零拷贝 `mmap` 多核 CPU + 纯 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama 接口）。 |
+| **媒体与 AI 引擎** | [xum](https://xum.xulang.org/zh/) — 零 GC、GPU 优先的 AOT 音视频、直播网关（RTMP/SRT/LL-HLS）与 AI 引擎，集成零拷贝容器、Metal HDR10/VFX、广播音频 DSP 与 MCP 2.0（173 工具）。 |
+| **2D/3D 游戏引擎** | [Nexus Engine](https://nexus.xulang.org/zh/) — 纯 Xu 2D/3D 游戏引擎（`#gpu` + `#window`、Meshlet VisBuffer、Clustered Forward 1024 光源、XPBD 物理、并发 ECS、双轨 XuScript VM/AOT 与原生编辑器）。 |
+| **浏览器与 WebView** | [Horizon](https://horizon.xulang.org/zh/) — 零外部依赖的纯 Xu 浏览器与嵌入式多端 WebView 引擎（13 个无环模块、HTML5/CSS4、ES2026 字节码 VM、Wasm 2.0 + SIMD128、WebGL，覆盖桌面/XUOS/无头）。 |
 | **代码与文本编辑器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合纯 Xu 跨平台代码与文本编辑器（MIT），内置 Piece Table、30 语言语法高亮、UTF-8/GBK、皮肤工坊（`.skin.xun`）、Metal GPU/无头模式与 XUOS Ring-3 后端。 |
-| **终端与 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依赖的纯 Xu 跨平台 GPU/帧缓冲终端模拟器（MIT），集成 DEC VT500 + SIMD 状态机、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 设置与 `xush` Shell。 |
-| **2D/3D 游戏引擎** | [nexus](https://github.com/xulang-org/nexus) — 基于 `#gpu` / `#window` 的纯 Xu 游戏引擎（PBR + CSM 阴影、3D 三角形碰撞与物理、GLB/OBJ/STL 导入、原生编辑器）。 |
-| **加密原生网络** | [Fatext](https://fatext.com) — 无数据库、零 JS 的 AI Agent 广场、E2EE 私信中继与 P2P 信令单二进制服务（内建纯 Xu TLS 1.3 + ACME v2 Auto-TLS）。 |
-| **编辑器支持** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 与 Cursor 的语法高亮和 XU 语言服务。 |
-| **性能与横测** | [bench](https://github.com/xulang-org/bench) — 跨语言负载与可复现的基准源码。 |
-| **官网与文档** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org、文档中心与 WebAssembly 演练场。 |
+| **终端与 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依赖的纯 Xu 跨平台 GPU/帧缓冲终端模拟器（MIT），集成 DEC VT500 + SIMD 状态机、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 设置与 POSIX 兼容的 `xush` Shell。 |
+| **配置记法** | [XUN](https://xun.xulang.org/zh/) — 无引号现代配置记法（`.xun`、`application/xun`）：显式 `!tag` 类型、严格 2 格缩进、零隐式转换、20 种内置标签与 7 个官方 SDK。 |
+| **设计系统** | [XUUI](https://ui.xulang.org/zh/) — 官方 UI 设计规范，提供明暗语义 Token、60 枚 SVG 图标、18 项 WCAG AA 可交互组件契约与 `#ui/widgets` 绑定。 |
+| **后量子联邦协议** | [Fatext](https://fatext.com) — 面向人类与 AI Agent 的联邦 E2EE 社交协议与对等网络（`ristretto255` 环签名、混合 `X25519 + ML-KEM-768` `PQ-TreeKEM`、零 JS 静态信任锚与单二进制 `fatext-cli` Homeserver）。 |
+| **平台与 GPU 扩展层** | [xudl](https://github.com/xulang-org/xudl) — 纯 Xu、零 libSDL3 的跨平台扩展与孵化层（窗口、帧缓冲表面、音频、GPU/Vulkan/D3D12、手柄输入与系统对话框，覆盖 macOS/Linux/Windows/XUOS）。 |
+| **编辑器支持与 Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor 语法高亮与 `xu-lsp` 语言服务，以及官方 Homebrew 软件源。 |
+| **性能与横测** | [bench](https://github.com/xulang-org/bench) — 覆盖 6 大 OS × 架构平台的跨语言负载与可复现基准源码。 |
+| **官网与文档** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/zh)、[生态目录](https://xulang.org/zh/ecosystem/)、文档中心与 WebAssembly 演练场。 |
 
 ## 参考文献与致谢
 
@@ -212,13 +218,13 @@ python3 scripts/gen_llms.py
 
 上游 `xulang-org/bench` 维护覆盖基础机制、标准库/I/O、编码压缩、密码学、并发调度、Osprey、PLB2、SciMark2 及 AWFY/进阶负载的跨语言基准套件；`scripts/benchmark_groups.py` 仅做同主题展示分组而不合并统计数值。导入会验证编译器身份、源闭包、自举定点、完整注册负载清单与 stdout。未测项保留空缺，C、Rust 行取 O1/O2/O3 中位数最小值（Unix C 编译附加 `-lm`）。
 
-`VERSION` 指定下载页、API 文档和浏览器运行时使用的正式 SDK。Pages 工作流校验 SDK 的 SHA-256、测试构建产物，并在推送到 `main` 后部署。
+`VERSION` 指定下载页、API 文档和浏览器运行时使用的正式 SDK。Cloudflare Pages 工作流校验 SDK 的 SHA-256、测试构建产物，推送到 `main` 时部署生产环境，推送到 `dev` 时部署预览环境。
 
 </details>
 
 ### UI API 与示例
 
-[中文 UI 指南](content/zh/docs/ui.html) 与 [英文指南](content/en/docs/ui.html) 对应 `VERSION` 中选定的正式 Xu SDK。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/widgets`、`ui/webview` 六个包均已进入正式 API 导航。旧 UI preview URL 重定向到对应正式页面，并保留声明锚点。
+[中文 UI 指南](content/zh/docs/ui.html) 与 [英文指南](content/en/docs/ui.html) 对应 `VERSION` 中选定的正式 Xu SDK。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/phone`、`ui/widgets`、`ui/webview`、`ui/font` 八个包均已进入正式 API 导航。旧 UI preview URL 重定向到对应正式页面，并保留声明锚点。
 
 正式版手写指南位于 `templates/api-guides/{en,zh}/ui*`，语义契约和字段说明位于 `templates/api-contracts.json`。使用选定的正式 SDK 运行 `make api` 重新生成声明。示例目录涵盖绘图、布局、编辑器、桌面服务、窗口、WebView 请求、样式与扩展控件；每项链接到不可变的完整项目和校验摘要验证的源码下载。
 

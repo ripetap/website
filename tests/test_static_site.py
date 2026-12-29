@@ -617,6 +617,61 @@ class StaticSiteTests(unittest.TestCase):
             main_html = re.search(r'<main\b.*?</main>', (output / rel).read_text(encoding='utf-8'), re.S)[0]
             self.assertEqual(len(re.findall(r'<h1\b', main_html)), 1, rel)
 
+    def test_agent_quickstart_transitions_404_search_and_home_wasm_embed(self):
+        output = self.workspace / 'hlang-inspired-root'
+        site.build(self.source, output)
+
+        # Agent quickstart artifact & discovery wiring
+        self.assertTrue((output / 'agent-quickstart.md').is_file())
+        qs_text = (output / 'agent-quickstart.md').read_text(encoding='utf-8')
+        self.assertIn('# Xu Programming Language — Coding Agent Quickstart', qs_text)
+        self.assertNotIn('{{', qs_text)
+        self.assertIn('agent-quickstart.md', (output / 'robots.txt').read_text(encoding='utf-8'))
+        manifest = json.loads((output / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest.get('agent_quickstart'), 'https://xulang.org/agent-quickstart.md')
+        for idx_name in ('search-index-en.json', 'search-index-zh.json'):
+            rows = json.loads((output / idx_name).read_text(encoding='utf-8'))
+            self.assertTrue(any(r.get('href') == '/agent-quickstart.md' for r in rows), idx_name)
+
+        # Speculation rules JSON validity & CSS @view-transition
+        home = (output / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<link rel="alternate" type="text/markdown" href="/agent-quickstart.md"', home)
+        spec_match = re.search(r'<script type="speculationrules">(.*?)</script>', home, re.S)
+        self.assertIsNotNone(spec_match)
+        spec_data = json.loads(spec_match[1])
+        self.assertIn('prefetch', spec_data)
+        self.assertIn('prerender', spec_data)
+        spec_raw = spec_match[1]
+        self.assertIn('*\\\\?*', spec_raw)
+        self.assertIn('#language-switch', spec_raw)
+        self.assertIn('.lang-opt', spec_raw)
+        site_css = (output / 'site.css').read_text(encoding='utf-8')
+        self.assertIn('@view-transition', site_css)
+        self.assertIn('prefers-reduced-motion: reduce', site_css)
+        shell_css = (output / 'shell/v1/shell.css').read_text(encoding='utf-8')
+        self.assertIn('@view-transition', shell_css)
+
+        # Upgraded 404 page with route search and no sidebar
+        page_404 = (output / '404.html').read_text(encoding='utf-8')
+        self.assertIn('<main class="home not-found-page">', page_404)
+        self.assertNotIn('page-with-side', page_404)
+        for marker in ('id="xu-404-shell"', 'id="xu-404-search"', 'id="xu-404-results"',
+                       'href="/"', 'href="/zh/"', 'noindex, nofollow'):
+            self.assertIn(marker, page_404, marker)
+
+        # Base-path build rewrites agent-quickstart alternate link properly
+        prefixed = self.workspace / 'hlang-inspired-prefixed'
+        site.build(self.source, prefixed, base='/xulang-org')
+        pref_home = (prefixed / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<link rel="alternate" type="text/markdown" href="/xulang-org/agent-quickstart.md"', pref_home)
+
+        # All 10 localized homepages embed lazy pure-Xu 3D WASM showcase
+        for lang in ('en', 'zh', 'zh-tw', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt-br'):
+            rel = 'index.html' if lang == 'en' else f'{lang}/index.html'
+            html = (output / rel).read_text(encoding='utf-8')
+            for marker in ('id="wasm-showcase"', 'data-mascot-embed="1"', 'data-mascot-lazy="1"', 'xu-mascot-3d.js'):
+                self.assertIn(marker, html, (rel, marker))
+
 
 if __name__ == '__main__':
     unittest.main()

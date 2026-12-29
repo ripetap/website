@@ -24,8 +24,6 @@ The Xu ecosystem stands on decades of foundational research across programming l
 | [`bench`](https://github.com/xulang-org/bench) | Fleming & Wallace geometric-mean benchmark methodology, Benchmarks Game, NIST/IETF crypto workload standards | [`REFERENCES.md`](https://github.com/xulang-org/bench/blob/main/REFERENCES.md) |
 | [`xudl`](https://github.com/xulang-org/xudl) | Vulkan/OpenGL/Metal/D3D12, Wayland/X11/AppKit/Win32, CoreAudio/WASAPI/ALSA/PulseAudio, USB-IF HID, SDL3 parity | [`REFERENCES.md`](https://github.com/xulang-org/xudl/blob/main/REFERENCES.md) |
 | [`xun`](https://github.com/xulang-org/xun) | RFC 8259 (JSON), RFC 4648 (Base64), RFC 3339 (timestamps), RFC 3629 (UTF-8), SemVer 2.0.0 | [`REFERENCES.md`](https://github.com/xulang-org/xun/blob/main/REFERENCES.md) |
-| [`xuplay`](https://github.com/xulang-org/xuplay) | mDNS/DNS-SD, RTSP/SDP/RTP, H.264/AAC-ELD/ALAC, SRP-6a, X25519/Ed25519 | [`REFERENCES.md`](https://github.com/xulang-org/xuplay/blob/main/REFERENCES.md) |
-| [`xuesp`](https://github.com/xulang-org/xuesp) | Bluetooth LE GATT/HOGP, MQTT, WebSocket/HTTP, JSON-RPC 2.0, MCP | [`REFERENCES.md`](https://github.com/xulang-org/xuesp/blob/main/REFERENCES.md) |
 
 ## Archival Note
 

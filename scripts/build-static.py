@@ -219,7 +219,7 @@ def check_links(output: Path, base: str) -> None:
 
 def playground_asset_key(root: Path, wasm: Path) -> str:
     digest = hashlib.sha256()
-    for name in ('site.css', 'theme.js', 'xu-play.js', 'xu-play-webgl.js', 'xu-play-canvas.js', 'xu-play-workspace.js', 'xu-play-library.js', 'xu-play-preview.js', 'playground.css', 'widget-experience.js', 'widgets.css', 'playground-design.css', 'widgets.json', 'xu-play-worker.js', 'xu-play-runtime.mjs', 'xu-play-examples.json', 'xu-play.wasm'):
+    for name in ('site.css', 'theme.js', 'xu-play.js', 'xu-play-webgl.js', 'xu-play-canvas.js', 'xu-play-workspace.js', 'xu-play-library.js', 'xu-play-preview.js', 'xu-mascot-3d.js', 'playground.css', 'widget-experience.js', 'widgets.css', 'playground-design.css', 'widgets.json', 'xu-play-worker.js', 'xu-play-runtime.mjs', 'xu-play-examples.json', 'xu-play.wasm'):
         asset = wasm if name == 'xu-play.wasm' else root / 'www' / name
         if asset.exists():
             digest.update(name.encode())
@@ -576,7 +576,38 @@ def build(root: Path, output: Path, base: str = '', require_playground: bool = F
                 write_redirect(output, route, base + destination + '/', lang)
                 if not prefix:
                     write_redirect(output, '/en' + route, base + destination + '/', lang)
-    body = '<h1>Page not found / 没有这一页</h1><p><a href="/">Home</a> · <a href="/zh">中文首页</a></p>'
+    body = (
+        '<section class="not-found-shell" id="xu-404-shell" aria-labelledby="xu-404-title">'
+        '<div class="not-found-head">'
+        '<span class="not-found-code">404</span>'
+        '<code class="not-found-path" id="xu-404-path">/404</code>'
+        '</div>'
+        '<h1 id="xu-404-title">Page not found · 没有找到该页面</h1>'
+        '<p class="not-found-lead">This URL may have moved or been mistyped. Search docs, API packages, tutorials, and ecosystem pages below. / 该链接可能已移动或输入有误，可直接检索文档、API 包、教程与生态页面。</p>'
+        '<div class="not-found-search-box">'
+        '<i class="xi xi-search" aria-hidden="true"></i>'
+        '<input type="search" id="xu-404-search" placeholder="Search docs, API packages, tutorials, ecosystem... / 搜索文档、API、教程、生态..." autocomplete="off" spellcheck="false" aria-label="Search site routes">'
+        '</div>'
+        '<div class="not-found-filters" role="group" aria-label="Filter scope / 筛选范围">'
+        '<button type="button" class="is-active" data-nf-scope="all">All / 全部</button>'
+        '<button type="button" data-nf-scope="doc">Docs / 文档</button>'
+        '<button type="button" data-nf-scope="pkg">API</button>'
+        '<button type="button" data-nf-scope="ecosystem">Ecosystem / 生态</button>'
+        '<button type="button" data-nf-scope="tool">Tools / 工具</button>'
+        '</div>'
+        '<p class="not-found-status" id="xu-404-status" role="status" aria-live="polite"></p>'
+        '<ul class="not-found-results" id="xu-404-results" aria-label="Matching routes"></ul>'
+        '<div class="not-found-actions">'
+        '<a class="btn pri" href="/">Home</a>'
+        '<a class="btn ghost" href="/zh">中文首页</a>'
+        '<a class="btn ghost" href="/docs">Docs / 文档</a>'
+        '<a class="btn ghost" href="/api">API</a>'
+        '<a class="btn ghost" href="/playground">Playground</a>'
+        '<a class="btn ghost" href="/ecosystem">Ecosystem</a>'
+        '<a class="btn ghost" href="/agent-quickstart.md">Agent Quickstart</a>'
+        '</div>'
+        '</section>'
+    )
     parser = RewriteHTML(base, set(pages), playground, asset_key)
     parser.feed(render(root, '404 · Xu', '/404', body, xu_version))
     (output / '404.html').write_text(''.join(parser.parts), encoding='utf-8')
@@ -620,6 +651,7 @@ def emit_ecosystem_and_cf_artifacts(root: Path, output: Path, xu_version: str) -
         },
         'sitemap': 'https://xulang.org/sitemap.xml',
         'llms_txt': 'https://xulang.org/llms.txt',
+        'agent_quickstart': 'https://xulang.org/agent-quickstart.md',
         'search_index': {
             'en': 'https://xulang.org/search-index-en.json',
             'zh': 'https://xulang.org/search-index-zh.json',
@@ -646,6 +678,9 @@ def emit_ecosystem_and_cf_artifacts(root: Path, output: Path, xu_version: str) -
         '  Access-Control-Allow-Origin: *\n'
         '  Cache-Control: public, max-age=300\n\n'
         '/search-index-*.json\n'
+        '  Access-Control-Allow-Origin: *\n'
+        '  Cache-Control: public, max-age=300\n\n'
+        '/agent-quickstart.md\n'
         '  Access-Control-Allow-Origin: *\n'
         '  Cache-Control: public, max-age=300\n',
         encoding='utf-8',
@@ -679,6 +714,7 @@ def generate_search_indexes(root: Path, output: Path) -> None:
             ('Ecosystem Directory', 'XUOS, xum, Nexus, Horizon, XUN, XUUI and packages', '/ecosystem/'),
             ('Brand & VI Kit', 'Official logos, color system, and syntax palette', '/brand/'),
             ('Blog', 'Release notes and engineering deep dives', '/blog/'),
+            ('Agent Quickstart', 'Compact syntax, CLI & anti-hallucination cheat sheet for coding agents', '/agent-quickstart.md'),
         ],
         'zh': [
             ('在线演练场', '纯浏览器 WebAssembly 客户端沙盒，免安装即时运行代码', '/zh/playground/'),
@@ -688,6 +724,7 @@ def generate_search_indexes(root: Path, output: Path) -> None:
             ('全生态目录', 'XUOS、xum、Nexus、Horizon、XUN、XUUI 与扩展生态', '/zh/ecosystem/'),
             ('品牌规范与 VI', '官方矢量 Logo、双模色板与语法高亮专色', '/zh/brand/'),
             ('技术博客与发布动态', '版本发布说明与核心架构演进技术文章', '/zh/blog/'),
+            ('AI Agent 速查手册', '面向编程 Agent 的精简语法、CLI 与避坑速查单页', '/agent-quickstart.md'),
         ],
     }
     for lang in ('en', 'zh'):

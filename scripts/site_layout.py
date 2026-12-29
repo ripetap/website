@@ -1698,6 +1698,7 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
     is_mascot = any(route == f'/{l}/mascot' for l in ALL_LANGS if l != 'en') or route == '/mascot'
     is_ecosystem = any(route == f'/{l}/ecosystem' for l in ALL_LANGS if l != 'en') or route == '/ecosystem'
     is_brand = any(route == f'/{l}/brand' for l in ALL_LANGS if l != 'en') or route == '/brand'
+    is_404 = route == '/404'
     is_download = route == prefix + '/download'
     is_blog_index = route == prefix + '/blog'
     is_docs_hub = route == prefix + '/docs'
@@ -1714,6 +1715,8 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
         main = '<main class="home ecosystem-page">' + body + '</main>'
     elif is_brand:
         main = '<main class="home brand-page">' + body + '</main>'
+    elif is_404:
+        main = '<main class="home not-found-page">' + body + '</main>'
     else:
         cls = (
             'doc download' if is_download
@@ -1856,7 +1859,7 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
             (prefix + '/playground', '演练场'), (prefix + '/benchmarks', '性能横测'),
             (prefix + '/ecosystem', '全生态'), (prefix + '/brand', '品牌 VI'),
             (prefix + '/download', '下载'), (prefix + '/releases', '版本记录'),
-            (prefix + '/blog', '博客'),
+            (prefix + '/blog', '博客'), ('/agent-quickstart.md', 'Agent 速查'),
         ]
     else:
         api_blog_prefix = ''
@@ -1866,7 +1869,7 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
             (prefix + '/playground', 'Playground'), (prefix + '/benchmarks', 'Benchmarks'),
             (eco_prefix + '/ecosystem', 'Ecosystem'), (eco_prefix + '/brand', 'Brand'),
             (prefix + '/download', 'Download'), (prefix + '/releases', 'Releases'),
-            (api_blog_prefix + '/blog', 'Blog'),
+            (api_blog_prefix + '/blog', 'Blog'), ('/agent-quickstart.md', 'Agent Quickstart'),
         ]
     footer_links = ''.join(f'<a href="{escape(href)}">{escape(label)}</a>' for href, label in footer_nav_items)
 
@@ -1885,7 +1888,7 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
         page_assets=api_assets + ('<script src="/xu-play-webgl.js" defer></script>'
                      '<script src="/xu-play-canvas.js" defer></script>'
                      if is_home else '') + ('<script src="/xu-mascot-3d.js" defer></script>'
-                     if is_mascot else '') + ('<link rel="stylesheet" href="/playground-design.css"><link rel="stylesheet" href="/widgets.css">'
+                     if is_mascot or is_home else '') + ('<link rel="stylesheet" href="/playground-design.css"><link rel="stylesheet" href="/widgets.css">'
                      if '/api/ui/widgets' in route else '') + ('<link rel="stylesheet" href="/playground.css">'
                      '<link rel="stylesheet" href="/playground-design.css">'
                      '<link rel="stylesheet" href="/widgets.css">'

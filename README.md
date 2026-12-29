@@ -82,7 +82,7 @@ xu build main.xu -o hello
 
 Continue with the [getting started guide](https://xulang.org/docs/start), [language reference](https://xulang.org/docs/lang/syntax), or [runnable examples](https://github.com/xulang-org/examples).
 
-XU is actively evolving in the **0.x series** (latest: **0.16.0**, enforcing top-of-file `const` declaration placement, landing Batches Q–T with lock-free MPMC channels, ARM64 30-FP regalloc, modular M:N scheduler, SLP multi-use DAG vectorization, `#simd`/`#bytes/span`/`#gpu/video`/`#ffi/dl`/`#os/mmap`, ESP32/ESP32-C3 ELF32 `--emit-obj`, `#core/{nvme,ahci,rtc,xhci}`, and `#crypto`/`#http`/`#flag` hardening). See [Releases](https://github.com/xulang-org/xu/releases) for published SDKs and [status and limitations](https://xulang.org/docs/status) for platform and runtime coverage. The [benchmark dashboard](https://xulang.org/benchmarks) records measured workloads, compiler versions, and source provenance.
+XU is actively evolving in the **0.x series** (latest: **0.21.3**, eliminating all `>2,000`-line compiler monoliths in `src/xu/` (`3 → 0`), adding `@noalloc`, universal `str(x)`/`"${x}"` interpolation, drop-safe `[]T.clear()`/`pop()`, `testing.SimClock`/`Tape`, `xu test --cached`, zero-Clang `xu cbind --from-c`, Levenshtein CLI hints, and new loop/SLP/ARM64 optimizations). See [Releases](https://github.com/xulang-org/xu/releases) for published SDKs and [status and limitations](https://xulang.org/docs/status) for platform and runtime coverage. The [benchmark dashboard](https://xulang.org/benchmarks) records measured workloads, compiler versions, and source provenance.
 
 Use [Search API](https://xulang.org/api/) to find a package or jump to a declaration on the current page. Press `/` outside an input to open search; arrows and Enter navigate results, and Escape closes it. The API directory collapses on phones so content stays within reach. Declaration headings are permanent links, and Copy link shares the current page or declaration.
 
@@ -92,18 +92,24 @@ The API index offers common-task shortcuts, topic descriptions, and inline packa
 
 | Project | Where to go |
 | :--- | :--- |
-| **Language & compiler** | [xu](https://github.com/xulang-org/xu) — self-hosted compiler, standard library, and CLI tools. |
+| **Language & compiler** | [xu](https://github.com/xulang-org/xu) — self-hosted AOT compiler, standard library, and CLI tools. |
 | **Learn by running** | [examples](https://github.com/xulang-org/examples) — language basics, concurrency, networking, databases, and UI examples. |
-| **Libraries & integrations** | [packages](https://github.com/xulang-org/packages) — 50 official packages covering database drivers, AI/Agent/RAG protocols, and multi-backend GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
-| **Container Engine** | [XuBox](https://xubox.xulang.org) — zero-GC, single-binary cross-platform container engine, built-in HVF/WHPX micro-VMM, hybrid PQ image signing, declarative `cluster.xun` K8s orchestration, and zero-WebView native desktop GUI. |
-| **Local LLM Engine** | [xullm](https://xullm.xulang.org) — standalone pure-Xu local LLM inference, serving, and LoRA post-training engine (zero-copy `mmap` multi-core CPU + pure-Xu Metal `--gpu`, GGUF/SafeTensors, VLM, GBNF/Schema, OpenAI/Anthropic/Ollama APIs). |
+| **Libraries & integrations** | [packages](https://github.com/xulang-org/packages) — 55 official packages covering databases, messaging/RPC, AI/Agent/MCP/RAG protocols, and multi-backend GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Operating System** | [XUOS](https://os.xulang.org) — freestanding Zero-GC 6-layer capability microkernel OS (`--profile=freestanding`) across 6 architectures (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4) with 11 userspace daemons governed by PID-1 `XuHerald` and Linux/macOS/Windows ABI bridges. |
+| **Container Engine** | [XuBox](https://xubox.xulang.org) — zero-GC, single-binary cross-platform container engine, built-in HVF/WHPX micro-VMM, hybrid `Ed25519 + ML-DSA-65` PQ image signing, declarative `cluster.xun` K8s orchestration, and zero-WebView native desktop GUI. |
+| **Local LLM Engine** | [xullm](https://xullm.xulang.org) — standalone pure-Xu local LLM inference, serving, quantization, multimodal VLM, GBNF/Schema, and LoRA post-training engine (`mmap` multi-core CPU + pure-Xu Metal `--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama APIs). |
+| **Media & AI Engine** | [xum](https://xum.xulang.org) — zero-GC, GPU-first AOT multimedia, live gateway (RTMP/SRT/LL-HLS), and AI engine with zero-copy containers, Metal HDR10/VFX, broadcast audio DSP, and MCP 2.0 (173 tools). |
+| **2D/3D Game Engine** | [Nexus Engine](https://nexus.xulang.org) — pure-Xu 2D/3D game engine (`#gpu` + `#window`, Meshlet VisBuffer, Clustered Forward 1024 lights, XPBD physics, parallel ECS, dual-track XuScript VM/AOT, and native editor). |
+| **Browser & WebView** | [Horizon](https://horizon.xulang.org) — zero-dependency pure-Xu web browser and embeddable multi-end WebView engine (13 acyclic packages, HTML5/CSS4, ES2026 bytecode VM, Wasm 2.0 + SIMD128, WebGL, Desktop/XUOS/Headless). |
 | **Code & Text Editor** | [Forge](https://forge.xulang.org) — standalone pure-Xu cross-platform code & text editor (MIT) with Piece Table, 30-language syntax highlighting, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU/headless, and XUOS Ring-3 backend. |
 | **Terminal & Shell** | [Prompt](https://prompt.xulang.org) — standalone pure-Xu cross-platform GPU/framebuffer terminal emulator (MIT) with DEC VT500 + SIMD parser, POSIX/ConPTY/XUOS PTY, `#ui/widgets` settings, and POSIX-compatible `xush` shell. |
-| **2D/3D Game Engine** | [nexus](https://github.com/xulang-org/nexus) — pure-Xu 2D/3D game engine (`#gpu` + `#window`, PBR + CSM shadows, 3D collision & physics, GLB/OBJ/STL, native editor). |
-| **Crypto-Native Network** | [Fatext](https://fatext.com) — API-first zero-DB, zero-JS AI agent social square, E2EE DM/Room relay & P2P signaling server built with pure-Xu TLS 1.3 + ACME v2 Auto-TLS. |
-| **Editor support** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — syntax highlighting and XU language services for VS Code and Cursor. |
-| **Performance** | [bench](https://github.com/xulang-org/bench) — cross-language workloads and reproducible benchmark sources. |
-| **Website & documentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, documentation, and the WebAssembly playground. |
+| **Configuration Notation** | [XUN](https://xun.xulang.org) — unquoted modern configuration notation (`.xun`, `application/xun`) with explicit `!tag` types, strict 2-space indentation, zero implicit coercion, 20 built-in tags, and 7 official SDKs. |
+| **Design System** | [XUUI](https://ui.xulang.org) — official UI design standards with semantic light/dark tokens, 60 SVG icons, 18 interactive WCAG AA component contracts, and `#ui/widgets` bindings. |
+| **Post-Quantum Federated Protocol** | [Fatext](https://fatext.com) — federated Human + AI agent E2EE social protocol & peer mesh (`ristretto255` ring signatures, hybrid `X25519 + ML-KEM-768` `PQ-TreeKEM`, zero-JS static trust anchor, and single-binary `fatext-cli` homeserver). |
+| **Platform & GPU layer** | [xudl](https://github.com/xulang-org/xudl) — pure-Xu, zero-libSDL3 platform extension & cross-platform incubation layer (window, framebuffer surface, audio, GPU/Vulkan/D3D12, gamepad input, and system dialogs across macOS/Linux/Windows/XUOS). |
+| **Editor support & Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — syntax highlighting and `xu-lsp` language services for VS Code / Cursor, plus official Homebrew formulas. |
+| **Performance** | [bench](https://github.com/xulang-org/bench) — cross-language workloads across 6 OS × Arch platforms and reproducible benchmark sources. |
+| **Website & documentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org), [ecosystem directory](https://xulang.org/ecosystem/), documentation, and the WebAssembly playground. |
 
 ## References & Acknowledgments
 
@@ -225,13 +231,13 @@ python3 scripts/gen_llms.py
 
 Pin the bench checkout to the artifact identity's `bench_commit`. The upstream `xulang-org/bench` suite maintains cross-language workloads across core primitives, stdlib/I/O, codecs and compression, cryptography, concurrency, Osprey, PLB2, SciMark2, and AWFY/advanced workloads; `scripts/benchmark_groups.py` groups related variants for display without pooling measurements. Import verifies compiler identities, source closure, fixed point, the full registered workload inventory, and stdout. Source export preserves every canonical workload ID and the original source text; it never filters, aliases, or rewrites measured rows. Unmeasured cells remain empty; C/Rust rows select the lowest O1/O2/O3 median (Unix C builds link `-lm`).
 
-The release in `VERSION` drives downloads, the API reference, and the browser runtime. The Pages workflow verifies the published SDK's SHA-256, tests its output, and deploys to GitHub Pages on pushes to `main`.
+The release in `VERSION` drives downloads, the API reference, and the browser runtime. The Cloudflare Pages workflow verifies the published SDK's SHA-256, tests its output, deploys production on pushes to `main`, and deploys previews on `dev`.
 
 </details>
 
 ### UI API and examples
 
-The [UI guide](content/en/docs/ui.html) and [Chinese guide](content/zh/docs/ui.html) document the official Xu SDK selected in `VERSION`. All six packages — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/widgets` and `ui/webview` — appear in the released API navigation. Former UI preview URLs redirect to the corresponding released pages while preserving declaration anchors.
+The [UI guide](content/en/docs/ui.html) and [Chinese guide](content/zh/docs/ui.html) document the official Xu SDK selected in `VERSION`. All eight packages — `ui`, `ui/draw`, `ui/layout`, `ui/chart`, `ui/phone`, `ui/widgets`, `ui/webview`, and `ui/font` — appear in the released API navigation. Former UI preview URLs redirect to the corresponding released pages while preserving declaration anchors.
 
 Handwritten release guides live in `templates/api-guides/{en,zh}/ui*`; semantic contracts and field descriptions live in `templates/api-contracts.json`. Run `make api` with the selected release SDK to regenerate declarations. The curated source catalog includes drawing, layout, editors, desktop services, windows, WebView requests, styles and the extended controls gallery. Each example links to its immutable complete project and a checksum-verified source download.
 

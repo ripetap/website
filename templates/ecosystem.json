@@ -723,39 +723,15 @@
       }
     },
     {
-      "id": "xuesp",
-      "name": "XuESP",
-      "repo": "https://github.com/xulang-org/xuesp",
-      "href": "https://github.com/xulang-org/xuesp",
+      "id": "xudl",
+      "name": "xudl",
+      "repo": "https://github.com/xulang-org/xudl",
+      "href": "https://github.com/xulang-org/xudl",
       "version": "0.1.0",
-      "category": "embedded",
+      "category": "tooling",
       "tagline": {
-        "en": "Standalone ESP32 BLE HID controller, MQTT arbiter & MCP server in Xu",
-        "zh": "基于 Xu 编写的独立 ESP32 BLE HID 控制器、MQTT 仲裁与 MCP 服务"
-      }
-    },
-    {
-      "id": "xuplay",
-      "name": "XuPlay",
-      "repo": "https://github.com/xulang-org/xuplay",
-      "href": "https://github.com/xulang-org/xuplay",
-      "version": "0.1.0",
-      "category": "app",
-      "tagline": {
-        "en": "Open-source AirPlay screen-mirroring & audio display receiver in Xu",
-        "zh": "纯 Xu 实现的开源 AirPlay 投屏与音频接收端"
-      }
-    },
-    {
-      "id": "lz",
-      "name": "LZ Live Recorder",
-      "repo": "https://github.com/xulang-org/lz",
-      "href": "https://github.com/xulang-org/lz",
-      "version": "",
-      "category": "app",
-      "tagline": {
-        "en": "Crash-safe live stream recorder powered by Xu and xum zero-copy containers",
-        "zh": "基于 Xu 与 xum 零拷贝媒体引擎构建的防坏片直播录制工具"
+        "en": "Pure-Xu, zero-libSDL3 platform extension & cross-platform GPU/audio/window/input layer",
+        "zh": "纯 Xu、零 libSDL3 的跨平台扩展与 GPU/音频/窗口/输入孵化层"
       }
     }
   ],

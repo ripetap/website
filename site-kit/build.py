@@ -26,7 +26,7 @@ DEFAULT_XU_MARK = KIT_DIR.parent / 'www/xu_classic.svg'
 
 def detect_versions(repo_root: Path, cfg: dict) -> tuple[str, str]:
     version = str(cfg.get('version', '0.1.0'))
-    xu_sdk = str(cfg.get('xu_sdk', '0.21.2'))
+    xu_sdk = str(cfg.get('xu_sdk', '0.21.3'))
 
     ver_file = repo_root / 'VERSION'
     if ver_file.is_file():
@@ -166,6 +166,7 @@ def _render_shell(
     other_route: str,
     extra_head: str = '',
     extra_body: str = '',
+    noindex: bool = False,
 ) -> str:
     is_zh = lang == 'zh'
     domain = cfg['domain'].rstrip('/')
@@ -244,6 +245,7 @@ def _render_shell(
     html_lang = 'zh-CN' if is_zh else 'en'
     hub_home = 'https://xulang.org/zh/' if is_zh else 'https://xulang.org/'
 
+    robots_meta = 'noindex, nofollow' if noindex else 'index, follow, max-image-preview:large'
     return f'''<!doctype html>
 <html lang="{html_lang}" data-theme="dark" data-product="{escape(cfg['id'])}">
 <head>
@@ -253,7 +255,7 @@ def _render_shell(
   <meta name="theme-color" content="#09090b">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="{robots_meta}">
   <link rel="canonical" href="{escape(canon)}">
   <link rel="alternate" hreflang="en" href="{escape(en_url)}">
   <link rel="alternate" hreflang="zh-CN" href="{escape(zh_url)}">
@@ -278,6 +280,60 @@ def _render_shell(
   <link rel="stylesheet" href="/assets/shell/shell.css?v={escape(cfg.get('_shell_ver', '1'))}">
   {extra_head}
   <script src="/assets/shell/shell.js?v={escape(cfg.get('_shell_ver', '1'))}" defer></script>
+  <script type="speculationrules">
+    {{
+      "prefetch": [
+        {{
+          "where": {{
+            "and": [
+              {{ "href_matches": "/*" }},
+              {{ "not": {{ "href_matches": "/*.wasm" }} }},
+              {{ "not": {{ "href_matches": "/*.json" }} }},
+              {{ "not": {{ "href_matches": "/*.xml" }} }},
+              {{ "not": {{ "href_matches": "/*.txt" }} }},
+              {{ "not": {{ "href_matches": "/*.md" }} }},
+              {{ "not": {{ "href_matches": "/*.sh" }} }},
+              {{ "not": {{ "href_matches": "/*.ps1" }} }},
+              {{ "not": {{ "href_matches": "/*.tar.gz" }} }},
+              {{ "not": {{ "href_matches": "/*.zip" }} }},
+              {{ "not": {{ "href_matches": "/en" }} }},
+              {{ "not": {{ "href_matches": "/en/*" }} }},
+              {{ "not": {{ "href_matches": "*\\\\?*" }} }},
+              {{ "not": {{ "selector_matches": "[download], [target=_blank], #language-switch, .lang-opt, #xu-lang-toggle" }} }}
+            ]
+          }},
+          "eagerness": "moderate"
+        }}
+      ],
+      "prerender": [
+        {{
+          "where": {{
+            "and": [
+              {{ "href_matches": "/*" }},
+              {{ "not": {{ "href_matches": "/*.wasm" }} }},
+              {{ "not": {{ "href_matches": "/*.json" }} }},
+              {{ "not": {{ "href_matches": "/*.xml" }} }},
+              {{ "not": {{ "href_matches": "/*.txt" }} }},
+              {{ "not": {{ "href_matches": "/*.md" }} }},
+              {{ "not": {{ "href_matches": "/*.sh" }} }},
+              {{ "not": {{ "href_matches": "/*.ps1" }} }},
+              {{ "not": {{ "href_matches": "/*.tar.gz" }} }},
+              {{ "not": {{ "href_matches": "/*.zip" }} }},
+              {{ "not": {{ "href_matches": "/en" }} }},
+              {{ "not": {{ "href_matches": "/en/*" }} }},
+              {{ "not": {{ "href_matches": "/playground/*" }} }},
+              {{ "not": {{ "href_matches": "/zh/playground/*" }} }},
+              {{ "not": {{ "href_matches": "/mascot/*" }} }},
+              {{ "not": {{ "href_matches": "/*/mascot/*" }} }},
+              {{ "not": {{ "href_matches": "*\\\\?*" }} }},
+              {{ "not": {{ "selector_matches": "[download], [target=_blank], #language-switch, .lang-opt, #xu-lang-toggle" }} }}
+            ]
+          }},
+          "eagerness": "conservative"
+        }}
+      ]
+    }}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">{skip_lbl}</a>
@@ -995,17 +1051,67 @@ def build_site(
 
     # 4. 404.html
     body_404 = (
-        '<div class="xu-container" style="text-align:center;padding:72px 20px">'
+        '<div class="xu-container" id="xu-sub-404" style="max-width:760px;margin:0 auto;text-align:center;padding:72px 20px">'
         '<h1>404 · Page Not Found</h1>'
-        '<p class="xu-hero-lead">The page you requested does not exist on this site.</p>'
-        '<div class="xu-cta-row">'
+        '<p class="xu-hero-lead">The page you requested (<code id="xu-sub-404-path">/404</code>) does not exist on this site. Search available pages below.</p>'
+        '<div style="max-width:520px;margin:24px auto 12px">'
+        '<input type="search" id="xu-sub-404-search" placeholder="Search docs & pages... / 搜索文档与页面..." autocomplete="off" spellcheck="false" aria-label="Search site pages" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--xu-border-strong,var(--xu-border));background:var(--xu-surface);color:var(--xu-text);font:inherit">'
+        '</div>'
+        '<p id="xu-sub-404-status" role="status" aria-live="polite" style="font-size:13px;color:var(--xu-muted);min-height:20px;margin:8px 0"></p>'
+        '<ul id="xu-sub-404-results" style="list-style:none;padding:0;margin:0 auto 28px;max-width:520px;display:grid;gap:8px;text-align:left"></ul>'
+        '<div class="xu-cta-row" style="justify-content:center">'
         '<a class="xu-btn primary" href="/?lang=en">English Home</a>'
         '<a class="xu-btn" href="/zh/?lang=zh">中文首页</a>'
         '<a class="xu-btn" href="https://xulang.org/">xulang.org</a>'
         '</div></div>'
     )
+    script_404 = (
+        '<script>(function(){'
+        'var pathEl=document.getElementById("xu-sub-404-path");'
+        'var input=document.getElementById("xu-sub-404-search");'
+        'var status=document.getElementById("xu-sub-404-status");'
+        'var list=document.getElementById("xu-sub-404-results");'
+        'if(!input||!list)return;'
+        'var rawPath=location.pathname||"/404";'
+        'if(pathEl)pathEl.textContent=rawPath;'
+        'var isZh=/^\\/zh(?:\\/|$)/.test(rawPath)||/^zh/i.test(navigator.language||"");'
+        'var primary=isZh?"zh":"en",secondary=isZh?"en":"zh";'
+        'var entries=[];'
+        'function norm(s){return String(s||"").toLowerCase().replace(/[#$&\\/.():_\\-]+/g," ").replace(/\\s+/g," ").trim();}'
+        'function pathTokens(){return rawPath.replace(/\\.html$/i,"").split(/[\\/_\\-.]+/).map(function(t){return t.toLowerCase();}).filter(function(t){return t.length>=2&&t!=="404"&&t!=="index"&&t!=="en"&&t!=="zh";});}'
+        'function render(items,label){'
+        'list.replaceChildren();'
+        'if(status)status.textContent=label;'
+        'items.slice(0,10).forEach(function(e){'
+        'var li=document.createElement("li");'
+        'var a=document.createElement("a");'
+        'a.href=e.href;'
+        'a.style.cssText="display:block;padding:12px 14px;border-radius:10px;border:1px solid var(--xu-border);background:var(--xu-surface);text-decoration:none;color:inherit";'
+        'var t=document.createElement("strong");t.textContent=e.title||e.href;t.style.display="block";'
+        'var d=document.createElement("span");d.textContent=e.desc||e.href;d.style.cssText="display:block;font-size:13px;color:var(--xu-muted);margin-top:2px";'
+        'a.appendChild(t);a.appendChild(d);li.appendChild(a);list.appendChild(li);'
+        '});}'
+        'function update(){'
+        'var q=norm(input.value);'
+        'if(!q){'
+        'var toks=pathTokens();'
+        'if(toks.length){'
+        'var scored=entries.map(function(e){var h=norm(e.title+" "+e.desc+" "+e.href);var s=0;toks.forEach(function(tk){if(h.indexOf(tk)!==-1)s++;});return{e:e,s:s};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});'
+        'if(scored.length){render(scored.map(function(x){return x.e;}),(isZh?"猜您想找 ":"Closest matches for ")+rawPath+" ("+scored.length+")");return;}'
+        '}'
+        'render(entries,entries.length?(isZh?"推荐页面":"Suggested pages"):"");return;}'
+        'var terms=q.split(" ").filter(Boolean);'
+        'var hits=entries.filter(function(e){var h=norm(e.title+" "+e.desc+" "+e.href);return terms.every(function(tk){return h.indexOf(tk)!==-1;});});'
+        'hits.sort(function(a,b){var at=norm(a.title),bt=norm(b.title);var as=at===q?0:at.indexOf(q)===0?1:at.indexOf(q)!==-1?2:3;var bs=bt===q?0:bt.indexOf(q)===0?1:bt.indexOf(q)!==-1?2:3;return as-bs;});'
+        'render(hits,hits.length?(hits.length+(isZh?" 条匹配":" matches")):(isZh?"未找到匹配页面":"No matching pages found"));}'
+        'function merge(lists){var seen=Object.create(null);var out=[];lists.forEach(function(arr){(arr||[]).forEach(function(it){if(!it||!it.href||seen[it.href])return;seen[it.href]=true;out.push(it);});});return out;}'
+        'Promise.allSettled([fetch("/search-index-"+primary+".json").then(function(r){return r.ok?r.json():[];}),fetch("/search-index-"+secondary+".json").then(function(r){return r.ok?r.json():[];})]).then(function(res){'
+        'entries=merge(res.map(function(r){return r.status==="fulfilled"&&Array.isArray(r.value)?r.value:[];}));update();});'
+        'input.addEventListener("input",update);'
+        '})();</script>'
+    )
     (output / '404.html').write_text(
-        _render_shell(cfg, ecosystem, 'en', '/404.html', f'404 — {cfg["name"]}', 'Page not found', body_404, '/zh/'),
+        _render_shell(cfg, ecosystem, 'en', '/404.html', f'404 — {cfg["name"]}', 'Page not found', body_404, '/zh/', extra_body=script_404, noindex=True),
         encoding='utf-8',
     )
 

@@ -92,16 +92,28 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 
 | 專案 | 入口 |
 | :--- | :--- |
-| **語言與編譯器** | [xu](https://github.com/xulang-org/xu) — 自舉編譯器、標準庫與命令列工具。 |
+| **語言與編譯器** | [xu](https://github.com/xulang-org/xu) — 自舉 AOT 編譯器、標準庫與命令列工具。 |
 | **從示例入手** | [examples](https://github.com/xulang-org/examples) — 語法基礎、併發、網路、資料庫與 UI 示例。 |
-| **庫與服務整合** | [packages](https://github.com/xulang-org/packages) — 資料庫驅動、訊息佇列、儲存與服務整合。 |
-| **容器與編排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 單一二進位跨平台容器引擎，內建 HVF/WHPX 微虛擬機、混合後量子簽章、`cluster.xun` 宣告式 K8s 編排與零 WebView 桌面工作台。 |
-| **本機 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、Metal GPU、GGUF v3、VLM、GBNF 與 LoRA 引擎。 |
-| **程式碼與文字編輯器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合純 Xu 跨平台程式碼與文字編輯器（MIT），內建 Piece Table、30 語言語法醒目提示、UTF-8/GBK、皮膚工坊（`.skin.xun`）、Metal GPU 與 XUOS Ring-3 後端。 |
-| **終端與 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依賴的純 Xu 跨平台 GPU/幀緩衝終端模擬器（MIT），整合 DEC VT500 + SIMD 狀態機、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定與 `xush` Shell。 |
-| **編輯器支援** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 與 Cursor 的語法高亮和 XU 語言服務。 |
-| **效能與橫測** | [bench](https://github.com/xulang-org/bench) — 跨語言負載與可復現的基準原始碼。 |
-| **官網與文件** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org、文件中心與 WebAssembly 演練場。 |
+| **庫與服務整合** | [packages](https://github.com/xulang-org/packages) — 55 個官方擴充套件包，涵蓋資料庫、訊息/RPC、AI/Agent/MCP/RAG 協議與多後端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **作業系統** | [XUOS](https://os.xulang.org/zh/) — 獨立編譯零 GC 六層能力微核心作業系統（`--profile=freestanding`），涵蓋 6 大硬體架構（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）、PID-1 `XuHerald` 託管的 11 個使用者態守護程序與 Linux/macOS/Windows 相容 ABI 橋。 |
+| **容器與編排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 單一二進位跨平台容器引擎，內建 HVF/WHPX 微虛擬機、混合 `Ed25519 + ML-DSA-65` 後量子簽章、`cluster.xun` 宣告式 K8s 編排與零 WebView 桌面工作台。 |
+| **本機 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、服務、離線量化、多模態 VLM、GBNF/Schema 與 LoRA 後訓練引擎（零拷貝 `mmap` 多核 CPU + 純 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama 介面）。 |
+| **媒體與 AI 引擎** | [xum](https://xum.xulang.org/zh/) — 零 GC、GPU 優先的 AOT 影音、直播閘道（RTMP/SRT/LL-HLS）與 AI 引擎，整合零拷貝容器、Metal HDR10/VFX、廣播音訊 DSP 與 MCP 2.0（173 工具）。 |
+| **2D/3D 遊戲引擎** | [Nexus Engine](https://nexus.xulang.org/zh/) — 純 Xu 2D/3D 遊戲引擎（`#gpu` + `#window`、Meshlet VisBuffer、Clustered Forward 1024 光源、XPBD 物理、並行 ECS、雙軌 XuScript VM/AOT 與原生編輯器）。 |
+| **瀏覽器與 WebView** | [Horizon](https://horizon.xulang.org/zh/) — 零外部依賴的純 Xu 瀏覽器與嵌入式多端 WebView 引擎（13 個無環模組、HTML5/CSS4、ES2026 位元組碼 VM、Wasm 2.0 + SIMD128、WebGL，涵蓋桌面/XUOS/無頭）。 |
+| **程式碼與文字編輯器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合純 Xu 跨平台程式碼與文字編輯器（MIT），內建 Piece Table、30 語言語法醒目提示、UTF-8/GBK、皮膚工坊（`.skin.xun`）、Metal GPU/無頭模式與 XUOS Ring-3 後端。 |
+| **終端與 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依賴的純 Xu 跨平台 GPU/幀緩衝終端模擬器（MIT），整合 DEC VT500 + SIMD 狀態機、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定與相容 POSIX 的 `xush` Shell。 |
+| **設定記法** | [XUN](https://xun.xulang.org/zh/) — 無引號現代設定記法（`.xun`、`application/xun`）：顯式 `!tag` 型別、嚴格 2 格縮排、零隱式轉換、20 種內建標籤與 7 個官方 SDK。 |
+| **設計系統** | [XUUI](https://ui.xulang.org/zh/) — 官方 UI 設計規範，提供明暗語義 Token、60 枚 SVG 圖示、18 項 WCAG AA 可互動元件契約與 `#ui/widgets` 繫結。 |
+| **後量子聯邦協議** | [Fatext](https://fatext.com) — 面向人類與 AI Agent 的聯邦 E2EE 社交協議與對等網路（`ristretto255` 環簽章、混合 `X25519 + ML-KEM-768` `PQ-TreeKEM`、零 JS 靜態信任錨與單二進位 `fatext-cli` Homeserver）。 |
+| **平臺與 GPU 擴充層** | [xudl](https://github.com/xulang-org/xudl) — 純 Xu、零 libSDL3 的跨平台擴充與孵化層（視窗、幀緩衝表面、音訊、GPU/Vulkan/D3D12、手把輸入與系統對話方塊，涵蓋 macOS/Linux/Windows/XUOS）。 |
+| **編輯器支援與 Homebrew** | [vscode-xu](https://github.com/xulang-org/vscode-xu) · [homebrew-tap](https://github.com/xulang-org/homebrew-tap) — VS Code / Cursor 語法高亮與 `xu-lsp` 語言服務，以及官方 Homebrew 軟體源。 |
+| **效能與橫測** | [bench](https://github.com/xulang-org/bench) — 涵蓋 6 大 OS × 架構平臺的跨語言負載與可復現基準原始碼。 |
+| **官網與文件** | [xulang-org](https://github.com/xulang-org/xulang-org) — [xulang.org](https://xulang.org/zh-tw)、[生態目錄](https://xulang.org/zh/ecosystem/)、文件中心與 WebAssembly 演練場。 |
+
+## 參考文獻與致謝
+
+全生態學術論文、技術規範與開放標準總索引見 [REFERENCES.md](REFERENCES.md)（每次正式釋出前強制核對並更新）。
 
 ## 一起建設 XU
 
@@ -109,7 +121,7 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 
 參與開發前請閱讀 [貢獻指南](CONTRIBUTING.md) 與 [統一倉庫管理規範](.github/REPOSITORY_RULES.md)；維護者可按 [GitHub 配置清單](.github/GITHUB_SETTINGS.md) 啟用並驗收後臺規則。
 
-[官網](https://xulang.org/zh-tw) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [参考文献](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[官網](https://xulang.org/zh-tw) · [GitHub](https://github.com/xulang-org) · [X / @xulang_org](https://x.com/xulang_org) · [參考文獻](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -155,7 +167,7 @@ sitemap 有意省略 `lastmod`：檢出時間和 API 重新生成時間不能證
 
 ### API 內容與示例
 
-手寫說明儲存在 `templates/api-guides/{en,zh-tw}/`，生成時與所選 SDK 的公開宣告合併。示例從官方 examples 倉庫的固定提交匯入；`www/api-examples/` 中的快照支援本地與 CI 獨立建置。
+手寫說明儲存在 `templates/api-guides/{en,zh}/`，生成時與所選 SDK 的公開宣告合併。示例從官方 examples 倉庫的固定提交匯入；`www/api-examples/` 中的快照支援本地與 CI 獨立建置。
 
 逐函式說明儲存在 `templates/api-contracts.json`，按包、接收者型別和名稱定位。中英內容須說明具體用途、引數含義和返回行為；`notes` 補充邊界與前提，`errors` 說明錯誤處理，`examples` 儲存可獨立執行的本機 SDK 程式和可選的預期 `output`。反引號表示行內程式碼。型別成員分別顯示為公開欄位或要求的方法，避免與函式引數混淆。
 
@@ -198,21 +210,23 @@ make build             # 將執行器打包到 dist/
 重新整理基準時，下載同一次完整六平臺 Actions 附件，然後執行：
 
 ```sh
-python3 scripts/import-benchmarks.py --artifacts DIR --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/import-benchmarks.py --artifacts DIR --bench-root PINNED_BENCH_CHECKOUT --commit FULL_SHA --run-id ID --date YYYY-MM-DD
+python3 scripts/sync_all_benches.py --bench-root PINNED_BENCH_CHECKOUT
 python3 scripts/gen-benchmarks.py
+python3 scripts/gen_llms.py
 ```
 
 匯入會驗證編譯器身份、源閉包、自舉定點、完整負載與 stdout。未測項保留空缺，C、Rust 行取 O1/O2/O3 中位數最小值。
 
-`VERSION` 指定下載頁、API 文件和瀏覽器執行時使用的正式 SDK。Pages 工作流校驗 SDK 的 SHA-256、測試建置產物，並在推送到 `main` 後部署。
+`VERSION` 指定下載頁、API 文件和瀏覽器執行時使用的正式 SDK。Cloudflare Pages 工作流校驗 SDK 的 SHA-256、測試建置產物，推送到 `main` 時部署正式環境，推送到 `dev` 時部署預覽環境。
 
 </details>
 
 ### UI API 與示例
 
-[繁體中文 UI 指南](content/zh-tw/docs/ui.html) 與 [英文指南](content/en/docs/ui.html) 對應 `VERSION` 中選定的正式 Xu SDK。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/widgets`、`ui/webview` 六個包均已進入正式 API 導航。舊 UI preview URL 重定向到對應正式頁面，並保留宣告錨點。
+[繁體中文 UI 指南](content/zh-tw/docs/ui.html) 與 [英文指南](content/en/docs/ui.html) 對應 `VERSION` 中選定的正式 Xu SDK。`ui`、`ui/draw`、`ui/layout`、`ui/chart`、`ui/phone`、`ui/widgets`、`ui/webview`、`ui/font` 八個包均已進入正式 API 導航。舊 UI preview URL 重定向到對應正式頁面，並保留宣告錨點。
 
-正式版手寫指南位於 `templates/api-guides/{en,zh-tw}/ui*`，語義契約和欄位說明位於 `templates/api-contracts.json`。使用選定的正式 SDK 執行 `make api` 重新生成宣告。示例目錄涵蓋繪圖、佈局、編輯器、桌面服務、視窗、WebView 請求、樣式與擴充套件控制元件；每項鍊接到不可變的完整專案和校驗摘要驗證的原始碼下載。
+正式版手寫指南位於 `templates/api-guides/{en,zh}/ui*`，語義契約和欄位說明位於 `templates/api-contracts.json`。使用選定的正式 SDK 執行 `make api` 重新生成宣告。示例目錄涵蓋繪圖、佈局、編輯器、桌面服務、視窗、WebView 請求、樣式與擴充套件控制元件；每項鍊接到不可變的完整專案和校驗摘要驗證的原始碼下載。
 
 未來尚未釋出的 API 仍可顯式生成開發預覽：
 
@@ -222,7 +236,7 @@ make build
 make check
 ```
 
-預覽指南與契約位於 `templates/api-guides/{en,zh-tw}/preview/ui*` 和 `templates/api-preview-contracts.json`。顯式生成的預覽標明開發 SDK 版本與原始碼 SHA-256，並優先於舊 URL 重定向。正式建置繼續使用選定的正式 SDK 與已有示例快照。
+預覽指南與契約位於 `templates/api-guides/{en,zh}/preview/ui*` 和 `templates/api-preview-contracts.json`。顯式生成的預覽標明開發 SDK 版本與原始碼 SHA-256，並優先於舊 URL 重定向。正式建置繼續使用選定的正式 SDK 與已有示例快照。
 
 瀏覽器演練場提供[三頁控制元件畫廊](https://xulang.org/zh-tw/playground?example=ui-gallery)：
 基礎控制元件、Radio、ListBox、Scroll、Tabs、StyledLabel、Card、Badge、Progress 與只展示的只讀 Editor

@@ -352,6 +352,68 @@ fn sum(buf &amp;[]int) int</code>
   </div>
 </section>
 
+<section class="home-wasm-live" id="wasm-showcase" data-reveal aria-labelledby="wasm-showcase-title">
+  <div class="mascot-embed-grid" data-mascot-studio data-mascot-embed="1" data-mascot-lazy="1"
+       data-msg-wasm-active="Xu AOT WASM · 0 GC"
+       data-msg-js-fallback="3D-WASM-Modul ist in diesem Checkout nicht gebaut"
+       data-msg-no-webgl="Für die interaktive 3D-Demo wird WebGL2 benötigt."
+       data-cat-labels="U-Cradle-Rahmen,Kopf & Körper,>< LED-Augen,Pfoten & Ballen,Ohren · Nase · Schwanz">
+    <div class="mascot-viewport-card mascot-embed-viewport" aria-label="Interaktiver 3D-WebAssembly-Viewport">
+      <div class="mascot-toolbar-top">
+        <div class="mascot-btn-group" role="toolbar" aria-label="Kamerapresets">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-preset="1">Front</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="3">45° Iso</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="4">LED-Augen</button>
+        </div>
+        <div class="mascot-btn-group" role="toolbar" aria-label="Rendermodi">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-mode="0">PBR</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="1">Ton</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="3">Drahtgitter</button>
+        </div>
+      </div>
+      <div class="mascot-canvas-wrap mascot-embed-canvas-wrap">
+        <canvas class="mascot-canvas" data-mascot-canvas></canvas>
+        <div class="mascot-overlay" data-mascot-overlay>
+          <img class="mascot-embed-poster" src="/img/xu-panda-mascot.png" alt="Xu Totem Cradle Panda" width="96" height="96" loading="lazy" decoding="async">
+          <span data-mascot-status>Lade Xu AOT WebAssembly 3D-Demo…</span>
+        </div>
+        <div class="mascot-picked-hud" data-mascot-picked-hud hidden></div>
+        <div class="mascot-gesture-bar">
+          <span>Ziehen zum Drehen · Klick für Ray-Picking · Strg+Rad Zoom</span>
+          <span><code>wasm32-wasi · 0 GC</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-embed-info">
+      <p class="home-kicker">Live WebAssembly · Zero GC</p>
+      <h2 id="wasm-showcase-title">Prozedurale 3D-Geometrie direkt aus Xu kompiliert</h2>
+      <p>Drehen, explodieren, Pose wechseln und 35 Klarlack-PBR-Teile per Ray-Picking prüfen — erzeugt zur Laufzeit von einem 86 KiB großen <code>wasm32-wasi</code>-Modul aus reinem Xu und Nexus Engine, ohne externe Binärdateien oder Heap-Wachstum.</p>
+      <div class="mascot-embed-telemetry" aria-live="polite">
+        <span class="mascot-stat-pill is-engine" data-mascot-engine>Xu AOT WASM · 0 GC</span>
+        <span class="mascot-stat-pill"><span>WASM</span> <strong data-mascot-step-ms>—</strong></span>
+        <span class="mascot-stat-pill"><span>Heap</span> <strong data-mascot-heap>—</strong></span>
+        <span class="mascot-stat-pill"><strong data-mascot-fps>—</strong></span>
+      </div>
+      <div class="mascot-embed-controls">
+        <div class="mascot-toggles-row" role="group" aria-label="Modellvariante">
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-model="hug">Hug-Figur</button>
+          <button type="button" class="mascot-toggle-btn" aria-pressed="false" data-mascot-model="run">Vierbeiner</button>
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-turntable>Auto-Drehung</button>
+        </div>
+        <div class="mascot-embed-explode-head">
+          <label for="home-mascot-explode">Explosionsansicht</label>
+          <span class="mascot-slider-val" data-mascot-explode-val>0%</span>
+        </div>
+        <input id="home-mascot-explode" type="range" min="0" max="100" value="0" step="1" data-mascot-explode>
+      </div>
+      <div class="mascot-embed-actions">
+        <a class="btn pri" href="/mascot"><i class="xi xi-cube"></i> 3D-Studio öffnen</a>
+        <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> Playground öffnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-playground" data-reveal>
 <h2><i class="xi xi-play xi-brand"></i> Experience XU in Browser (WebAssembly Playground)</h2>
 <p class="play-note">Compile and execute Xu code instantly in your browser without local installation. The runner is written in Xu and self-compiled to WASM, covering lexical analysis, borrow checking, and runtime execution.</p>
@@ -579,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> Dual-Worklist-SCCP, M-lokale Coroutine-Stack-Freigabe, MIR-Slot-Kompaktierung und Wasm-SIMD-Prüfung samt <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 und XuBox v0.3.0 und besteht alle 161 Benchmarks auf sechs Plattformen (966/966, alle bestanden).</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> bringt in <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a> eine monolith-freie Architektur in <code>src/xu/</code> (<code>3 → 0</code>), <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code>, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, Clang-freies <code>xu cbind --from-c</code> sowie Loop-/SLP-/ARM64-Optimierungen und besteht alle 161 Benchmarks auf sechs Plattformen (966/966, alle bestanden).</p>
     </div>
   </details>
 </section>

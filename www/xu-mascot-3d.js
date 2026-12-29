@@ -975,10 +975,11 @@ void main() {
     if (!canvas) return;
 
     const scriptEl = findScriptEl();
+    const isEmbed = rootEl.dataset.mascotEmbed === "1";
     const wasmAvailable = scriptEl?.dataset.mascotWasmAvailable !== "false";
     const wasmUrl = scriptEl?.dataset.mascotWasmSrc || rootEl.dataset.wasmSrc || "/xu-mascot-3d.wasm";
     const params = new URLSearchParams(window.location.search);
-    let currentVariant = params.get("model") === "run" ? 1 : 0;
+    let currentVariant = (!isEmbed && params.get("model") === "run") ? 1 : 0;
 
     if (!wasmAvailable) {
       if (statusEl) {
@@ -1128,11 +1129,12 @@ void main() {
       }
 
       function updateInspector() {
-        if (!inspectorEl) return;
         const idx = uiState.selectedPart;
         if (idx < 0 || idx >= manifest.parts.length) {
-          inspectorEl.innerHTML = `<div class="mascot-inspector-empty">${rootEl.dataset.msgClickHint || "Click any part on the 3D panda to inspect its Nexus mesh & clearcoat PBR material via Xu WASM."}</div>`;
           if (pickedHudEl) pickedHudEl.hidden = true;
+          if (inspectorEl) {
+            inspectorEl.innerHTML = `<div class="mascot-inspector-empty">${rootEl.dataset.msgClickHint || "Click any part on the 3D panda to inspect its Nexus mesh & clearcoat PBR material via Xu WASM."}</div>`;
+          }
           return;
         }
         const pt = manifest.parts[idx];
@@ -1142,6 +1144,7 @@ void main() {
           pickedHudEl.hidden = false;
           pickedHudEl.textContent = `#${pt.index + 1} · ${pt.name}`;
         }
+        if (!inspectorEl) return;
         const badges = [];
         if ((mt.flags & 2) !== 0) badges.push("Procedural Vinyl Normal");
         if ((mt.flags & 4) !== 0) badges.push(`LED Emissive (${mt.emissiveStrength.toFixed(2)}×)`);
@@ -1214,10 +1217,12 @@ void main() {
           uiState.animMode = currentVariant === 1 ? 3 : 2;
           syncModelMetaUi();
 
-          const nextUrl = new URL(window.location.href);
-          if (currentVariant === 1) nextUrl.searchParams.set("model", "run");
-          else nextUrl.searchParams.delete("model");
-          window.history.replaceState(null, "", nextUrl.toString());
+          if (!isEmbed) {
+            const nextUrl = new URL(window.location.href);
+            if (currentVariant === 1) nextUrl.searchParams.set("model", "run");
+            else nextUrl.searchParams.delete("model");
+            window.history.replaceState(null, "", nextUrl.toString());
+          }
         });
       });
 
@@ -1375,6 +1380,9 @@ void main() {
         setExplode(0);
       });
       canvas.addEventListener("wheel", (e) => {
+        if (isEmbed && !(e.ctrlKey || e.metaKey || e.altKey)) {
+          return;
+        }
         e.preventDefault();
         uiState.zoomDelta += e.deltaY;
       }, { passive: false });
@@ -1396,7 +1404,18 @@ void main() {
         return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       }
 
+      let inView = true;
+      let rafId = 0;
+
+      function scheduleNextFrame() {
+        if (rafId || !inView || document.hidden) return;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
       function renderFrame(now) {
+        rafId = 0;
+        if (!inView || document.hidden) return;
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
@@ -1558,10 +1577,35 @@ void main() {
           }
         }
 
-        requestAnimationFrame(renderFrame);
+        scheduleNextFrame();
       }
 
-      requestAnimationFrame(renderFrame);
+      if (typeof IntersectionObserver === "function") {
+        const visObserver = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          inView = !entry || entry.isIntersecting;
+          if (inView) {
+            scheduleNextFrame();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }, { threshold: 0.01 });
+        visObserver.observe(rootEl);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        } else {
+          scheduleNextFrame();
+        }
+      });
+
+      scheduleNextFrame();
     } catch (err) {
       console.error("[xu-mascot-3d] Failed to initialize 3D showcase:", err);
       if (statusEl) statusEl.textContent = "3D Load Error: " + (err && err.message ? err.message : String(err));
@@ -1570,7 +1614,17 @@ void main() {
 
   function init() {
     document.querySelectorAll("[data-mascot-studio]").forEach((el) => {
-      bootMascotStudio(el);
+      if (el.dataset.mascotLazy === "1" && typeof IntersectionObserver === "function") {
+        const lazyObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            lazyObserver.disconnect();
+            bootMascotStudio(el);
+          }
+        }, { rootMargin: "240px 0px" });
+        lazyObserver.observe(el);
+      } else {
+        bootMascotStudio(el);
+      }
     });
   }
 

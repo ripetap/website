@@ -352,6 +352,68 @@ fn sum(buf &amp;[]int) int</code>
   </div>
 </section>
 
+<section class="home-wasm-live" id="wasm-showcase" data-reveal aria-labelledby="wasm-showcase-title">
+  <div class="mascot-embed-grid" data-mascot-studio data-mascot-embed="1" data-mascot-lazy="1"
+       data-msg-wasm-active="Xu AOT WASM · 0 GC"
+       data-msg-js-fallback="El módulo 3D WASM no está compilado en este entorno"
+       data-msg-no-webgl="Se requiere WebGL2 para ejecutar la demostración 3D."
+       data-cat-labels="Marco U-Cradle,Cuerpo y cabeza,Ojos LED ><,Patas y almohadillas,Orejas · Nariz · Cola">
+    <div class="mascot-viewport-card mascot-embed-viewport" aria-label="Visor 3D WebAssembly interactivo">
+      <div class="mascot-toolbar-top">
+        <div class="mascot-btn-group" role="toolbar" aria-label="Vistas de cámara">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-preset="1">Frente</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="3">Iso 45°</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="4">Ojos LED</button>
+        </div>
+        <div class="mascot-btn-group" role="toolbar" aria-label="Modos de render">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-mode="0">PBR</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="1">Arcilla</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="3">Malla</button>
+        </div>
+      </div>
+      <div class="mascot-canvas-wrap mascot-embed-canvas-wrap">
+        <canvas class="mascot-canvas" data-mascot-canvas></canvas>
+        <div class="mascot-overlay" data-mascot-overlay>
+          <img class="mascot-embed-poster" src="/img/xu-panda-mascot.png" alt="Xu Totem Cradle Panda" width="96" height="96" loading="lazy" decoding="async">
+          <span data-mascot-status>Cargando demo 3D en Xu AOT WebAssembly…</span>
+        </div>
+        <div class="mascot-picked-hud" data-mascot-picked-hud hidden></div>
+        <div class="mascot-gesture-bar">
+          <span>Arrastra para rotar · Clic para seleccionar · Ctrl+rueda para zoom</span>
+          <span><code>wasm32-wasi · 0 GC</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-embed-info">
+      <p class="home-kicker">WebAssembly en vivo · Cero GC</p>
+      <h2 id="wasm-showcase-title">Geometría 3D procedural compilada desde Xu</h2>
+      <p>Gira, explosiona, cambia de pose y selecciona con ray-picking 35 piezas PBR generadas en tiempo real por un binario <code>wasm32-wasi</code> de 86 KiB compilado desde Xu puro y Nexus Engine, sin activos binarios externos ni crecimiento del heap.</p>
+      <div class="mascot-embed-telemetry" aria-live="polite">
+        <span class="mascot-stat-pill is-engine" data-mascot-engine>Xu AOT WASM · 0 GC</span>
+        <span class="mascot-stat-pill"><span>WASM</span> <strong data-mascot-step-ms>—</strong></span>
+        <span class="mascot-stat-pill"><span>Heap</span> <strong data-mascot-heap>—</strong></span>
+        <span class="mascot-stat-pill"><strong data-mascot-fps>—</strong></span>
+      </div>
+      <div class="mascot-embed-controls">
+        <div class="mascot-toggles-row" role="group" aria-label="Variante de modelo">
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-model="hug">Abrazo</button>
+          <button type="button" class="mascot-toggle-btn" aria-pressed="false" data-mascot-model="run">Cuadrúpedo</button>
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-turntable>Giro auto</button>
+        </div>
+        <div class="mascot-embed-explode-head">
+          <label for="home-mascot-explode">Vista explosionada</label>
+          <span class="mascot-slider-val" data-mascot-explode-val>0%</span>
+        </div>
+        <input id="home-mascot-explode" type="range" min="0" max="100" value="0" step="1" data-mascot-explode>
+      </div>
+      <div class="mascot-embed-actions">
+        <a class="btn pri" href="/mascot"><i class="xi xi-cube"></i> Abrir estudio 3D completo</a>
+        <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> Abrir playground</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-playground" data-reveal>
 <h2><i class="xi xi-play xi-brand"></i> Experience XU in Browser (WebAssembly Playground)</h2>
 <p class="play-note">Compile and execute Xu code instantly in your browser without local installation. The runner is written in Xu and self-compiled to WASM, covering lexical analysis, borrow checking, and runtime execution.</p>
@@ -579,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> SCCP de doble lista, recuperación local de pilas de corrutinas, compactación de locales MIR y validación Wasm SIMD, junto con <a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>, Nexus v0.2.4 y XuBox v0.3.0 y supera los 161 benchmarks en seis plataformas (966/966, todos aprobados).</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> incorpora en <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a> arquitectura modular sin monolitos en <code>src/xu/</code> (<code>3 → 0</code>), <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code>, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, <code>xu cbind --from-c</code> sin Clang y optimizaciones de bucles/SLP/ARM64 y supera los 161 benchmarks en seis plataformas (966/966, todos aprobados).</p>
     </div>
   </details>
 </section>

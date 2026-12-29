@@ -352,6 +352,68 @@ fn sum(buf &amp;[]int) int</code>
   </div>
 </section>
 
+<section class="home-wasm-live" id="wasm-showcase" data-reveal aria-labelledby="wasm-showcase-title">
+  <div class="mascot-embed-grid" data-mascot-studio data-mascot-embed="1" data-mascot-lazy="1"
+       data-msg-wasm-active="Xu AOT WASM · 0 GC"
+       data-msg-js-fallback="このチェックアウトには 3D WASM モジュールが含まれていません"
+       data-msg-no-webgl="3D デモの実行には WebGL2 が必要です。"
+       data-cat-labels="U クレードルフレーム,アイボリー本体,>< LED アイ,肉球・足裏,耳・鼻・尾">
+    <div class="mascot-viewport-card mascot-embed-viewport" aria-label="インタラクティブ 3D WebAssembly ビューポート">
+      <div class="mascot-toolbar-top">
+        <div class="mascot-btn-group" role="toolbar" aria-label="カメラプリセット">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-preset="1">正面</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="3">45° アイソメ</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-preset="4">LED アイ</button>
+        </div>
+        <div class="mascot-btn-group" role="toolbar" aria-label="描画モード">
+          <button type="button" class="mascot-chip-btn is-active" data-mascot-mode="0">PBR</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="1">クレイ</button>
+          <button type="button" class="mascot-chip-btn" data-mascot-mode="3">ワイヤー</button>
+        </div>
+      </div>
+      <div class="mascot-canvas-wrap mascot-embed-canvas-wrap">
+        <canvas class="mascot-canvas" data-mascot-canvas></canvas>
+        <div class="mascot-overlay" data-mascot-overlay>
+          <img class="mascot-embed-poster" src="/img/xu-panda-mascot.png" alt="Xu トーテムクレイドルパンダ" width="96" height="96" loading="lazy" decoding="async">
+          <span data-mascot-status>Xu AOT WebAssembly 3D デモを読み込み中…</span>
+        </div>
+        <div class="mascot-picked-hud" data-mascot-picked-hud hidden></div>
+        <div class="mascot-gesture-bar">
+          <span>ドラッグで回転 · クリックでレイピッキング · Ctrl+ホイールで拡大</span>
+          <span><code>wasm32-wasi · 0 GC</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-embed-info">
+      <p class="home-kicker">ライブ WebAssembly · ゼロ GC</p>
+      <h2 id="wasm-showcase-title">純粋な Xu から直接コンパイルした 3D ジオメトリ</h2>
+      <p>86 KiB の <code>wasm32-wasi</code> バイナリ（Xu + Nexus Engine）が 35 個のクリアコート PBR パーツをリアルタイム生成。外部モデルファイルなし、定常ヒープ増加なしで回転・分解・ポーズ切替・レイピッキングを体験できます。</p>
+      <div class="mascot-embed-telemetry" aria-live="polite">
+        <span class="mascot-stat-pill is-engine" data-mascot-engine>Xu AOT WASM · 0 GC</span>
+        <span class="mascot-stat-pill"><span>WASM</span> <strong data-mascot-step-ms>—</strong></span>
+        <span class="mascot-stat-pill"><span>Heap</span> <strong data-mascot-heap>—</strong></span>
+        <span class="mascot-stat-pill"><strong data-mascot-fps>—</strong></span>
+      </div>
+      <div class="mascot-embed-controls">
+        <div class="mascot-toggles-row" role="group" aria-label="モデル切替">
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-model="hug">ハグポーズ</button>
+          <button type="button" class="mascot-toggle-btn" aria-pressed="false" data-mascot-model="run">四足ラン</button>
+          <button type="button" class="mascot-toggle-btn is-active" aria-pressed="true" data-mascot-turntable>自動回転</button>
+        </div>
+        <div class="mascot-embed-explode-head">
+          <label for="home-mascot-explode">分解ビュー</label>
+          <span class="mascot-slider-val" data-mascot-explode-val>0%</span>
+        </div>
+        <input id="home-mascot-explode" type="range" min="0" max="100" value="0" step="1" data-mascot-explode>
+      </div>
+      <div class="mascot-embed-actions">
+        <a class="btn pri" href="/mascot"><i class="xi xi-cube"></i> 3D スタジオを開く</a>
+        <a class="btn ghost" href="/playground"><i class="xi xi-play"></i> プレイグラウンドを開く</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-playground" data-reveal>
 <h2><i class="xi xi-play xi-brand"></i> Experience XU in Browser (WebAssembly Playground)</h2>
 <p class="play-note">Compile and execute Xu code instantly in your browser without local installation. The runner is written in Xu and self-compiled to WASM, covering lexical analysis, borrow checking, and runtime execution.</p>
@@ -579,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-2">Xu 0.21.2</a> は <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.2">0.21.2</a> で二重ワークリスト SCCP、M ローカルコルーチンスタック回収、MIR 死スロット圧縮、Wasm 無効 SIMD 検証を提供し、<a href="https://github.com/xulang-org/xuos/releases/tag/v0.81.2">XUOS v0.81.2</a>・Nexus v0.2.4・XuBox v0.3.0 を同時公開しました、全 6 プラットフォーム 161 ベンチマーク（966/966・全件合格）を達成しました。</p>
+      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> は <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">0.21.3</a> で <code>src/xu/</code> の 2,000 行超ファイルを全廃（<code>3 → 0</code>）し、<code>@noalloc</code>、<code>str(x)</code>/<code>"${x}"</code> 補間、<code>[]T.clear()</code>/<code>pop()</code>、<code>testing.SimClock</code>/<code>Tape</code>、Clang 不要の <code>xu cbind --from-c</code> と最適化を追加しました、全 6 プラットフォーム 161 ベンチマーク（966/966・全件合格）を達成しました。</p>
     </div>
   </details>
 </section>

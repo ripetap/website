@@ -238,6 +238,9 @@
 
     // Initialize sidebar quick filter & active-link scroll
     initSidebarNavigation();
+
+    // Initialize live route search on 404 page
+    init404Search();
   });
 
   function initSidebarNavigation() {
@@ -2140,6 +2143,251 @@
     }
 
     selectPlatform(payload.defaultPlatform || platforms[0].id);
+  }
+
+  function init404Search() {
+    if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+    var shell = document.getElementById('xu-404-shell');
+    if (!shell) return;
+    var pathEl = document.getElementById('xu-404-path');
+    var input = document.getElementById('xu-404-search');
+    var statusEl = document.getElementById('xu-404-status');
+    var resultsList = document.getElementById('xu-404-results');
+    var filterBtns = shell.querySelectorAll('[data-nf-scope]');
+    if (!input || !resultsList) return;
+
+    var rawPath = (window.location && window.location.pathname) ? window.location.pathname : '/404';
+    if (pathEl) pathEl.textContent = rawPath;
+
+    var basePath = base || '';
+    var prefLang = (preference || '').toLowerCase();
+    var navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.toLowerCase() : '';
+    var isZh = /^\/zh(?:\/|$)/.test(rawPath.slice(basePath.length)) || prefLang === 'zh' || (!prefLang && /^zh(?:-cn|-hans)?/.test(navLang));
+    var primaryLang = isZh ? 'zh' : 'en';
+    var secondaryLang = isZh ? 'en' : 'zh';
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().replace(/[#$&/.():_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function prefixHref(href) {
+      if (!href || /^https?:\/\//i.test(href) || !href.startsWith('/')) return href;
+      if (basePath && !href.startsWith(basePath + '/')) return basePath + href;
+      return href;
+    }
+
+    function extractPathTokens() {
+      var rel = rawPath;
+      if (basePath && rel.startsWith(basePath)) rel = rel.slice(basePath.length);
+      rel = rel.replace(/\.html$/i, '');
+      var skip = { '404': true, 'index': true, 'en': true, 'zh': true, 'zh-tw': true, 'ja': true, 'ko': true, 'es': true, 'fr': true, 'de': true, 'ru': true, 'pt-br': true };
+      var seen = Object.create(null);
+      var out = [];
+      rel.split(/[\/_\-.]+/).forEach(function (tok) {
+        var t = tok.toLowerCase();
+        if (t.length < 2 || skip[t] || seen[t]) return;
+        seen[t] = true;
+        out.push(t);
+      });
+      return out;
+    }
+
+    var fallback = isZh ? [
+      { title: '文档总览', category: 'doc', desc: '入门、语言规范与核心教程 · /zh/docs/', href: prefixHref('/zh/docs/') },
+      { title: '快速开始', category: 'doc', desc: '安装并运行第一个 Xu 程序 · /zh/docs/start/', href: prefixHref('/zh/docs/start/') },
+      { title: '标准库与扩展包 API', category: 'pkg', desc: '全部标准库、UI 与扩展包索引 · /zh/api/', href: prefixHref('/zh/api/') },
+      { title: '在线演练场', category: 'tool', desc: '纯浏览器 WebAssembly 沙盒 · /zh/playground/', href: prefixHref('/zh/playground/') },
+      { title: '性能实测横测', category: 'tool', desc: '6 平台跨语言基准看板 · /zh/benchmarks/', href: prefixHref('/zh/benchmarks/') },
+      { title: '全生态目录', category: 'ecosystem', desc: 'XUOS、xum、Nexus、Horizon、XUN · /zh/ecosystem/', href: prefixHref('/zh/ecosystem/') },
+      { title: 'AI Agent 速查手册', category: 'tool', desc: '面向编程 Agent 的精简语法与避坑单页 · /agent-quickstart.md', href: prefixHref('/agent-quickstart.md') }
+    ] : [
+      { title: 'Documentation Overview', category: 'doc', desc: 'Start, language guide & tutorials · /docs/', href: prefixHref('/docs/') },
+      { title: 'Getting Started', category: 'doc', desc: 'Install and run your first Xu program · /docs/start/', href: prefixHref('/docs/start/') },
+      { title: 'API Catalog', category: 'pkg', desc: 'Standard library, UI and packages · /api/', href: prefixHref('/api/') },
+      { title: 'Playground', category: 'tool', desc: 'In-browser WebAssembly sandbox · /playground/', href: prefixHref('/playground/') },
+      { title: 'Benchmarks', category: 'tool', desc: 'Six-platform verified benchmark dashboard · /benchmarks/', href: prefixHref('/benchmarks/') },
+      { title: 'Ecosystem Directory', category: 'ecosystem', desc: 'XUOS, xum, Nexus, Horizon, XUN · /ecosystem/', href: prefixHref('/ecosystem/') },
+      { title: 'Agent Quickstart', category: 'tool', desc: 'Compact syntax & CLI cheat sheet · /agent-quickstart.md', href: prefixHref('/agent-quickstart.md') }
+    ];
+
+    var entries = fallback.slice();
+    var activeScope = 'all';
+    var selectedIndex = -1;
+
+    function mergeIndexes(lists) {
+      var seen = Object.create(null);
+      var out = [];
+      lists.forEach(function (list) {
+        (list || []).forEach(function (item) {
+          if (!item || !item.href) return;
+          var href = prefixHref(item.href);
+          var key = href.replace(/\/+$/, '');
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push({
+            title: item.title || href,
+            category: item.category || 'doc',
+            site: item.site || '',
+            desc: item.desc || href,
+            href: href
+          });
+        });
+      });
+      return out;
+    }
+
+    function scopeMatch(entry) {
+      if (activeScope === 'all') return true;
+      if (activeScope === 'doc') return entry.category === 'doc' || entry.category === 'tutorial';
+      return entry.category === activeScope;
+    }
+
+    function badgeInfo(entry) {
+      if (entry.category === 'tutorial') return ['badge-doc', isZh ? '教程' : 'Tutorial'];
+      if (entry.category === 'pkg') return ['badge-pkg', isZh ? '包' : 'API'];
+      if (entry.category === 'ecosystem') return ['badge-tool', entry.site || (isZh ? '生态' : 'Ecosystem')];
+      if (entry.category === 'tool') return ['badge-tool', isZh ? '工具' : 'Tool'];
+      return ['badge-doc', isZh ? '文档' : 'Doc'];
+    }
+
+    function renderItems(items, statusText) {
+      resultsList.replaceChildren();
+      selectedIndex = items.length > 0 ? 0 : -1;
+      if (statusEl) statusEl.textContent = statusText;
+      items.slice(0, 12).forEach(function (entry, idx) {
+        var li = document.createElement('li');
+        if (idx === 0) li.classList.add('is-selected');
+        var a = document.createElement('a');
+        a.href = entry.href;
+
+        var top = document.createElement('div');
+        top.className = 'global-search-res-top';
+        var bi = badgeInfo(entry);
+        var badge = document.createElement('span');
+        badge.className = 'global-search-badge ' + bi[0];
+        badge.textContent = bi[1];
+        var title = document.createElement('span');
+        title.className = 'global-search-title';
+        title.textContent = entry.title;
+        top.appendChild(badge);
+        top.appendChild(title);
+
+        var desc = document.createElement('div');
+        desc.className = 'global-search-desc';
+        desc.textContent = entry.desc;
+
+        a.appendChild(top);
+        a.appendChild(desc);
+        li.appendChild(a);
+        resultsList.appendChild(li);
+      });
+    }
+
+    function runSearch() {
+      var scoped = entries.filter(scopeMatch);
+      var norm = normalizeText(input.value);
+      if (!norm) {
+        var tokens = extractPathTokens();
+        if (tokens.length) {
+          var scored = [];
+          scoped.forEach(function (entry) {
+            var hay = normalizeText(entry.title + ' ' + entry.desc + ' ' + entry.href);
+            var hits = 0;
+            tokens.forEach(function (tk) {
+              if (hay.indexOf(tk) !== -1) hits++;
+            });
+            if (hits > 0) scored.push({ entry: entry, hits: hits });
+          });
+          if (scored.length) {
+            scored.sort(function (a, b) {
+              if (b.hits !== a.hits) return b.hits - a.hits;
+              return normalizeText(a.entry.title).length - normalizeText(b.entry.title).length;
+            });
+            var label = isZh
+              ? '猜您想找 “' + rawPath + '” 的相关页面 (' + scored.length + ')'
+              : 'Closest matches for "' + rawPath + '" (' + scored.length + ')';
+            renderItems(scored.map(function (x) { return x.entry; }), label);
+            return;
+          }
+        }
+        renderItems(scoped.slice(0, 12), isZh ? '推荐页面 · 输入关键词继续检索' : 'Suggested pages · type to filter all routes');
+        return;
+      }
+
+      var terms = norm.split(' ').filter(Boolean);
+      var matches = scoped.filter(function (entry) {
+        var hay = normalizeText(entry.title + ' ' + entry.desc + ' ' + (entry.site || '') + ' ' + entry.href + ' ' + entry.category);
+        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      });
+      matches.sort(function (a, b) {
+        var at = normalizeText(a.title);
+        var bt = normalizeText(b.title);
+        var as = at === norm ? 0 : at.indexOf(norm) === 0 ? 1 : at.indexOf(norm) !== -1 ? 2 : 3;
+        var bs = bt === norm ? 0 : bt.indexOf(norm) === 0 ? 1 : bt.indexOf(norm) !== -1 ? 2 : 3;
+        return as - bs;
+      });
+      var countText = matches.length
+        ? (isZh ? '找到 ' + matches.length + ' 条结果' : 'Found ' + matches.length + ' matching routes')
+        : (isZh ? '未找到匹配页面，请尝试其他关键词。' : 'No matching routes found. Try another keyword.');
+      renderItems(matches, countText);
+    }
+
+    function updateSelected(nextIdx) {
+      var rows = resultsList.querySelectorAll('li');
+      if (!rows.length) return;
+      selectedIndex = (nextIdx + rows.length) % rows.length;
+      rows.forEach(function (li, i) { li.classList.toggle('is-selected', i === selectedIndex); });
+      if (rows[selectedIndex] && typeof rows[selectedIndex].scrollIntoView === 'function') {
+        rows[selectedIndex].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelected(selectedIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelected(selectedIndex - 1);
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        var rows = resultsList.querySelectorAll('li a');
+        if (rows[selectedIndex]) {
+          e.preventDefault();
+          rows[selectedIndex].click();
+        }
+      }
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        activeScope = btn.getAttribute('data-nf-scope') || 'all';
+        runSearch();
+      });
+    });
+
+    runSearch();
+
+    if (typeof window !== 'undefined' && typeof window.fetch === 'function') {
+      var fetchJson = function (url) {
+        return window.fetch(url).then(function (r) { return r && r.ok ? r.json() : []; }).catch(function () { return []; });
+      };
+      Promise.allSettled([
+        fetchJson(basePath + '/search-index-' + primaryLang + '.json'),
+        fetchJson(basePath + '/search-index-' + secondaryLang + '.json')
+      ]).then(function (results) {
+        var lists = results.map(function (res) {
+          return res.status === 'fulfilled' && Array.isArray(res.value) ? res.value : [];
+        });
+        var merged = mergeIndexes(lists.concat([fallback]));
+        if (merged.length) {
+          entries = merged;
+          runSearch();
+        }
+      });
+    }
   }
 })();
 

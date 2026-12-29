@@ -36,3 +36,20 @@ class LLMGenerationTests(unittest.TestCase):
         for block in (worker, counter):
             self.assertEqual(block.count('@main'), 1)
             self.assertIn('fn main()', block)
+
+    def test_agent_quickstart_is_compact_expanded_and_complete(self):
+        version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
+        corpora = render_corpora(ROOT, version)
+        self.assertIn('agent-quickstart.md', corpora)
+        qs = corpora['agent-quickstart.md']
+        self.assertIn(version, qs)
+        self.assertNotIn('{{', qs)
+        self.assertLess(len(qs), 12000)
+        for marker in ('<<', '>>', '>>>', 'xu f()', '@obligation', 'const', 'XU024', '--diag-format=json'):
+            self.assertIn(marker, qs, marker)
+        blocks = re.findall(r'```xu\n(.*?)\n```', qs, re.S)
+        self.assertGreaterEqual(len(blocks), 3)
+        for block in blocks:
+            self.assertEqual(block.count('@main'), 1)
+            self.assertIn('fn main()', block)
+        self.assertIn('https://xulang.org/agent-quickstart.md', corpora['llms.txt'])

@@ -3,8 +3,9 @@
 > Xu (序语言 — "序" stands for program, order, and start: *Order at the metal. Freedom in every line.*) is a systems programming language for operating system kernels, multi-core concurrency, AI, and native/WebAssembly applications. It combines compile-time inferred ownership and deterministic zero-GC cleanup (without manual lifetime annotations), colorless M:N coroutines with typed channels, symbolic control flow, and self-hosted custom native AOT backends.
 
 Official website: https://xulang.org
+Coding Agent Quickstart: https://xulang.org/agent-quickstart.md
 Language repository: https://github.com/xulang-org/xu
-Selected released SDK: 0.21.2
+Selected released SDK: 0.21.3
 License: Xu Commercial License 1.0 (SPDX: LicenseRef-Xu-Commercial-1.0 — see LICENSE; free for personal, non-commercial, and evaluation use; commercial, production, and AI/ML training uses require a written commercial license).
 
 ## License & Commercial Use
@@ -141,7 +142,7 @@ XACP (`#xacp`) provides local process inspection, bounded output reads, and reta
 
 ## Benchmark evidence
 
-Headline cross-language geometric means are computed over the 148 Core Single-Threaded Isomorphic workloads (out of 161 measured workload variants across 142 display groups and 6 platforms, measured with Xu 0.21.2 on 2026-12-28). In fairness v2, AES benchmarks run symmetric pure-software byte algebra inside the Core cohort, while stdlib crypto (`sha256_chain`/`md5_chain`, with ARM64 hardware SHA-256), microbenchmarks (`startup`/`fib`/`loop_sum`/`method_sum` with anti-folding runtime bounds), and mixed-model concurrency (`thread_ring`, `chan_ping`, etc. comparing M:N coroutines vs Go goroutines, Rust OS `std::thread`, and C pthreads/Win32 threads) are kept separate from the core geometric mean. Each algorithm and input size retains its own source and results; display groups do not combine measurements. The measurement identity is independent of the selected SDK. See https://xulang.org/benchmarks/ and the source CI run: https://github.com/xulang-org/bench/actions/runs/52366112971. Consult the dashboard's per-platform results and methodology rather than infer a universal speedup.
+Headline cross-language geometric means are computed over the 148 Core Single-Threaded Isomorphic workloads (out of 161 measured workload variants across 142 display groups and 6 platforms, measured with Xu 0.21.3 on 2026-12-29). In fairness v2, AES benchmarks run symmetric pure-software byte algebra inside the Core cohort, while stdlib crypto (`sha256_chain`/`md5_chain`, with ARM64 hardware SHA-256), microbenchmarks (`startup`/`fib`/`loop_sum`/`method_sum` with anti-folding runtime bounds), and mixed-model concurrency (`thread_ring`, `chan_ping`, etc. comparing M:N coroutines vs Go goroutines, Rust OS `std::thread`, and C pthreads/Win32 threads) are kept separate from the core geometric mean. Each algorithm and input size retains its own source and results; display groups do not combine measurements. The measurement identity is independent of the selected SDK. See https://xulang.org/benchmarks/ and the source CI run: https://github.com/xulang-org/bench/actions/runs/52511366445. Consult the dashboard's per-platform results and methodology rather than infer a universal speedup.
 
 ## Ecosystem sites
 
@@ -152,6 +153,8 @@ Headline cross-language geometric means are computed over the 148 Core Single-Th
 - xum (GPU-first multi-core media, live gateway, and AI engine): https://xum.xulang.org/ (LLM overview: https://xum.xulang.org/llms.txt)
 - Nexus Engine (2D/3D game engine in Xu): https://nexus.xulang.org/ (LLM overview: https://nexus.xulang.org/llms.txt)
 - Horizon (pure-Xu web browser and embeddable multi-end WebView engine): https://horizon.xulang.org/ (LLM overview: https://horizon.xulang.org/llms.txt)
+- Forge (standalone pure-Xu cross-platform code & text editor, Piece Table, 30 languages, Skin Studio, MIT): https://forge.xulang.org/ (LLM overview: https://forge.xulang.org/llms.txt)
+- Prompt (standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500, POSIX/ConPTY/XUOS, xush shell, MIT): https://prompt.xulang.org/ (LLM overview: https://prompt.xulang.org/llms.txt)
 - XUN (X Unquoted Notation config format and 7-language SDKs): https://xun.xulang.org/ (LLM overview: https://xun.xulang.org/llms.txt)
 - XUUI Design System (semantic tokens, SVG icons, component contracts): https://ui.xulang.org/ (LLM overview: https://ui.xulang.org/llms.txt)
 - Fatext (independent post-quantum federated E2EE protocol built with Xu): https://fatext.com/ (LLM overview: https://fatext.com/llms.txt)
@@ -177,6 +180,7 @@ Headline cross-language geometric means are computed over the 148 Core Single-Th
 - Standard library and package API: https://xulang.org/api/
 - FAQ: https://xulang.org/docs/faq/
 - Release notes: https://xulang.org/blog/
+- Coding agent quickstart: https://xulang.org/agent-quickstart.md
 - Expanded LLM reference: https://xulang.org/llms-full.txt
 
 ## Additional syntax examples
@@ -280,14 +284,14 @@ fn main() int {
 
 ## Project manifest and dependency workflow
 
-Place the project beside the extracted SDK directory named `xu-v0.21.2`, or adjust the local path below to the installed SDK's packages directory:
+Place the project beside the extracted SDK directory named `xu-v0.21.3`, or adjust the local path below to the installed SDK's packages directory:
 
 ```xun
 module: myapp
 version: !ver 0.1.0
-xu: !ver 0.21.2
+xu: !ver 0.21.3
 require:
-  "github.com/xulang-org/packages": file:../xu-v0.21.2/packages
+  "github.com/xulang-org/packages": file:../xu-v0.21.3/packages
 ```
 
 From the project root, run:
