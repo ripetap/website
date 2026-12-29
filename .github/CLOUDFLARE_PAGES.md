@@ -1,6 +1,6 @@
 # Cloudflare Pages & DNS Cutover Runbook (`xulang.org` Ecosystem)
 
-All 9 active sites deploy pure static artifacts built by GitHub Actions directly to **Cloudflare Pages** (`$0/month`, unlimited static bandwidth, production on `main`, branch preview on `dev`).
+All 11 active sites deploy pure static artifacts built by GitHub Actions directly to **Cloudflare Pages** (`$0/month`, unlimited static bandwidth, production on `main`, branch preview on `dev`).
 
 ## 1. Cloudflare Pages Projects (Direct Upload)
 
@@ -13,6 +13,8 @@ All 9 active sites deploy pure static artifacts built by GitHub Actions directly
 | `xum.xulang.org` | `xulang-xum` | `xulang-org/xum` | `main` | `dev` |
 | `nexus.xulang.org` | `xulang-nexus` | `xulang-org/nexus` | `main` | `dev` |
 | `horizon.xulang.org` | `xulang-horizon` | `xulang-org/horizon` | `main` | `dev` |
+| `forge.xulang.org` | `xulang-forge` | `xulang-org/forge` | `main` | `dev` |
+| `prompt.xulang.org` | `xulang-prompt` | `xulang-org/prompt` | `main` | `dev` |
 | `xun.xulang.org` | `xulang-xun` | `xulang-org/xun` | `main` | `dev` |
 | `ui.xulang.org` | `xulang-ui` | `xulang-org/xu-ui-design` | `main` | `dev` |
 
@@ -25,7 +27,7 @@ All 9 active sites deploy pure static artifacts built by GitHub Actions directly
 
 1. Attach each custom domain to its Cloudflare Pages project (`*.pages.dev` target is provisioned automatically by Cloudflare when adding the custom domain inside Pages).
 2. Remove the 4 legacy GitHub Pages `A` records (`185.199.108-111.153`) on `xulang.org` once the `CNAME xulang.org -> xulang-org.pages.dev` (proxied) is provisioned by Cloudflare Pages.
-3. Point `os`, `xum`, `nexus`, `horizon`, `xun`, `ui` `CNAME` records to their `<project>.pages.dev` targets (`proxied: true`).
+3. Point `os`, `xubox`, `xullm`, `xum`, `nexus`, `horizon`, `forge`, `prompt`, `xun`, `ui` `CNAME` records to their `<project>.pages.dev` targets (`proxied: true`).
 4. Disable GitHub Pages on `xulang-org`, `xuos`, `xum`, `nexus`, `xun`, `xu-ui-design`, and `xu` after confirming HTTP 200 on Cloudflare Pages.
 
 ## 3. Edge 301 Redirect Rules (Cloudflare Zone Rules -> Redirect Rules)

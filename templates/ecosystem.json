@@ -19,8 +19,8 @@
       "cf_project": "xulang-org",
       "repo": "https://github.com/xulang-org/xu",
       "site_repo": "https://github.com/xulang-org/xulang-org",
-      "version": "0.21.1",
-      "xu_sdk": "0.21.1",
+      "version": "0.21.3",
+      "xu_sdk": "0.21.3",
       "category": "core",
       "status": "active",
       "accent_light": "#E11D48",
@@ -380,7 +380,7 @@
       "cf_project": "xulang-horizon",
       "repo": "https://github.com/xulang-org/horizon",
       "version": "0.20.0",
-      "xu_sdk": "0.21.1",
+      "xu_sdk": "0.21.3",
       "category": "engine",
       "status": "preview",
       "accent_light": "#0284C7",
@@ -429,6 +429,128 @@
       ],
       "sitemap": "https://horizon.xulang.org/sitemap.xml",
       "llms_txt": "https://horizon.xulang.org/llms.txt"
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "label": {
+        "en": "Forge Editor",
+        "zh": "Forge 天工编辑器"
+      },
+      "domain": "https://forge.xulang.org",
+      "cf_project": "xulang-forge",
+      "repo": "https://github.com/xulang-org/forge",
+      "version": "0.1.1",
+      "xu_sdk": "0.21.3",
+      "category": "app",
+      "status": "active",
+      "accent_light": "#EA580C",
+      "accent_dark": "#FB923C",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Zero-coupling pure-Xu code & text editor with Piece Table, 30-language syntax highlighting, Skin Studio, and native GPU / XUOS Ring-3 rendering.",
+        "zh": "零外部耦合的纯 Xu 代码与文本编辑器，内置 Piece Table、30 语言语法高亮、可视化皮肤工坊与原生 GPU / XUOS Ring-3 渲染。"
+      },
+      "short_tagline": {
+        "en": "Pure-Xu code & text editor (MIT)",
+        "zh": "纯 Xu 代码与文本编辑器（MIT）"
+      },
+      "metrics": [
+        {
+          "value": "10",
+          "label": {
+            "en": "Acyclic Packages",
+            "zh": "无环模块"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "Highlighted Languages",
+            "zh": "语法高亮语言"
+          }
+        },
+        {
+          "value": "10+3",
+          "label": {
+            "en": "Built-in & Custom Skins",
+            "zh": "内置与自定义皮肤"
+          }
+        },
+        {
+          "value": "10 Targets",
+          "label": {
+            "en": "macOS · Linux · Win · XUOS",
+            "zh": "全端目标"
+          }
+        }
+      ],
+      "sitemap": "https://forge.xulang.org/sitemap.xml",
+      "llms_txt": "https://forge.xulang.org/llms.txt"
+    },
+    {
+      "id": "prompt",
+      "name": "Prompt",
+      "label": {
+        "en": "Prompt Terminal",
+        "zh": "Prompt 令台终端"
+      },
+      "domain": "https://prompt.xulang.org",
+      "cf_project": "xulang-prompt",
+      "repo": "https://github.com/xulang-org/prompt",
+      "version": "0.1.1",
+      "xu_sdk": "0.21.3",
+      "category": "system",
+      "status": "active",
+      "accent_light": "#E11D48",
+      "accent_dark": "#FF385C",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500 engine, native PTY multiplexer, and POSIX-compatible xush shell.",
+        "zh": "零外部依赖的纯 Xu 跨平台 GPU/帧缓冲终端模拟器、DEC VT500 状态机、多后端原生 PTY 复用器与 POSIX 兼容 xush Shell。"
+      },
+      "short_tagline": {
+        "en": "Pure-Xu GPU terminal & xush shell (MIT)",
+        "zh": "纯 Xu GPU 终端与 xush Shell（MIT）"
+      },
+      "metrics": [
+        {
+          "value": "11",
+          "label": {
+            "en": "Acyclic Packages",
+            "zh": "无环分层包"
+          }
+        },
+        {
+          "value": "VT500",
+          "label": {
+            "en": "u8x16 SIMD Parser",
+            "zh": "SIMD 状态机"
+          }
+        },
+        {
+          "value": "4 Backends",
+          "label": {
+            "en": "POSIX · ConPTY · XUOS · xush",
+            "zh": "多端 PTY 后端"
+          }
+        },
+        {
+          "value": "10 Targets",
+          "label": {
+            "en": "Desktop · XUOS · Headless",
+            "zh": "全端运行目标"
+          }
+        }
+      ],
+      "sitemap": "https://prompt.xulang.org/sitemap.xml",
+      "llms_txt": "https://prompt.xulang.org/llms.txt"
     },
     {
       "id": "xun",
@@ -596,8 +718,8 @@
       "version": "",
       "category": "tooling",
       "tagline": {
-        "en": "Official macOS/Linux Homebrew formulas for xulang-org tools (xu, xum, fatext)",
-        "zh": "xulang-org 工具链官方 Homebrew 软件源 (xu, xum, fatext)"
+        "en": "Official macOS/Linux Homebrew formulas for xulang-org tools (xu, xum, prompt, fatext)",
+        "zh": "xulang-org 工具链官方 Homebrew 软件源 (xu, xum, prompt, fatext)"
       }
     },
     {

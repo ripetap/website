@@ -17,6 +17,8 @@ LOCAL_DIST_DIRS = {
     'xum': 'xum/site/dist',
     'nexus': 'nexus/site/dist',
     'horizon': 'horizon/site/dist',
+    'forge': 'forge/site/dist',
+    'prompt': 'prompt/site/dist',
     'xun': 'xun/site/dist',
     'ui': 'xu-ui-design/dist',
 }

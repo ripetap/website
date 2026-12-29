@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.2-->
+<!--xu-api-version: 0.21.3-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#runtime/core</code></p>
-<p class="meta">公开 API: 1479 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
+<p class="meta">公开 API: 1487 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
 <p class="lead">标准库包 <code>#runtime/core</code>。</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -4114,6 +4114,19 @@
 <h3>返回值</h3>
 <p>f64 — 该类型的值</p>
 </article>
+<article class="api-item" id="fmt_f64_buf">
+<h2><code>fmt_f64_buf</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> fmt_f64_buf(f <span class="syn-type">f64</span>, buf <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 fmt f64 buf 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">f64</span></dt><dd>浮点值</dd>
+<dt><code>buf</code> <span class="type">int</span></dt><dd>缓冲（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
 <article class="api-item" id="print_f64">
 <h2><code>print_f64</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> print_f64(fd <span class="syn-type">int</span>, f <span class="syn-type">f64</span>, newline <span class="syn-type">bool</span>)</code></pre></div>
@@ -5079,6 +5092,48 @@
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_argc() <span class="syn-type">int</span></code></pre></div>
 <h3>用途</h3>
 <p>执行 host argc 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="heap_track_set">
+<h2><code>heap_track_set</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_track_set(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 heap track set 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="heap_reset_stats">
+<h2><code>heap_reset_stats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_reset_stats()</code></pre></div>
+<h3>用途</h3>
+<p>执行 heap reset stats 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="heap_allocs">
+<h2><code>heap_allocs</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_allocs() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 heap allocs 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="heap_bytes">
+<h2><code>heap_bytes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_bytes() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 heap bytes 操作。</p>
 <h3>参数</h3>
 <p class="api-none">无需传入参数。</p>
 <h3>返回值</h3>
@@ -17925,6 +17980,45 @@
 </dl>
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="intrin_str_int">
+<h2><code>intrin_str_int</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_int(out <span class="syn-type">int</span>, v <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 intrin str int 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out（int）</dd>
+<dt><code>v</code> <span class="type">int</span></dt><dd>值（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="intrin_str_u64">
+<h2><code>intrin_str_u64</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_u64(out <span class="syn-type">int</span>, v <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 intrin str u64 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out（int）</dd>
+<dt><code>v</code> <span class="type">int</span></dt><dd>值（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="intrin_str_f64">
+<h2><code>intrin_str_f64</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_f64(out <span class="syn-type">int</span>, f <span class="syn-type">f64</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 intrin str f64 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out（int）</dd>
+<dt><code>f</code> <span class="type">f64</span></dt><dd>浮点值</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
 </article>
 <article class="api-item" id="map_ctrl_match16">
 <h2><code>map_ctrl_match16</code></h2>

@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.2-->
+<!--xu-api-version: 0.21.3-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#runtime/core</code></p>
-<p class="meta">counts: 1479 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
+<p class="meta">counts: 1487 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
 <p class="lead">Standard library package <code>#runtime/core</code>.</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -4114,11 +4114,24 @@
 <h3>Returns</h3>
 <p>f64 — a value of this type</p>
 </article>
+<article class="api-item" id="fmt_f64_buf">
+<h2><code>fmt_f64_buf</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> fmt_f64_buf(f <span class="syn-type">f64</span>, buf <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Format of the product compiler: sign, truncated integer part, then up to six fraction digits with trailing zeros trimmed. Handles NaN, +-Inf, and f| &gt;= 2^63 cleanly without heap allocation or saturating into garbage ASCII.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">f64</span></dt><dd>floating-point value</dd>
+<dt><code>buf</code> <span class="type">int</span></dt><dd>buffer (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
 <article class="api-item" id="print_f64">
 <h2><code>print_f64</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> print_f64(fd <span class="syn-type">int</span>, f <span class="syn-type">f64</span>, newline <span class="syn-type">bool</span>)</code></pre></div>
 <h3>Purpose</h3>
-<p>Format of the product compiler: sign, truncated integer part, then up to six fraction digits with trailing zeros trimmed. Handles NaN, +-Inf, and f| &gt;= 2^63 cleanly without heap allocation or saturating into garbage ASCII.</p>
+<p>Print f64.</p>
 <h3>Parameters</h3>
 <dl class="api-params">
 <dt><code>fd</code> <span class="type">int</span></dt><dd>file descriptor (int)</dd>
@@ -5079,6 +5092,48 @@
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_argc() <span class="syn-type">int</span></code></pre></div>
 <h3>Purpose</h3>
 <p>Host argc.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="heap_track_set">
+<h2><code>heap_track_set</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_track_set(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Heap track set.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="heap_reset_stats">
+<h2><code>heap_reset_stats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_reset_stats()</code></pre></div>
+<h3>Purpose</h3>
+<p>Heap reset stats.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="heap_allocs">
+<h2><code>heap_allocs</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_allocs() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Heap allocs.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="heap_bytes">
+<h2><code>heap_bytes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_bytes() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Heap bytes.</p>
 <h3>Parameters</h3>
 <p class="api-none">No arguments are required.</p>
 <h3>Returns</h3>
@@ -17925,6 +17980,45 @@
 </dl>
 <h3>Returns</h3>
 <p>string — result string</p>
+</article>
+<article class="api-item" id="intrin_str_int">
+<h2><code>intrin_str_int</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_int(out <span class="syn-type">int</span>, v <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Intrin str int.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out (int)</dd>
+<dt><code>v</code> <span class="type">int</span></dt><dd>value (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="intrin_str_u64">
+<h2><code>intrin_str_u64</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_u64(out <span class="syn-type">int</span>, v <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Intrin str u64.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out (int)</dd>
+<dt><code>v</code> <span class="type">int</span></dt><dd>value (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="intrin_str_f64">
+<h2><code>intrin_str_f64</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> intrin_str_f64(out <span class="syn-type">int</span>, f <span class="syn-type">f64</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Intrin str f64.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>out</code> <span class="type">int</span></dt><dd>out (int)</dd>
+<dt><code>f</code> <span class="type">f64</span></dt><dd>floating-point value</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
 </article>
 <article class="api-item" id="map_ctrl_match16">
 <h2><code>map_ctrl_match16</code></h2>

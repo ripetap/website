@@ -1,10 +1,10 @@
 <!--title: #testing-->
 <p class="crumb">API</p>
 <h1><code>#testing</code></h1>
-<!--xu-api-version: 0.21.2-->
+<!--xu-api-version: 0.21.3-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#testing</code></p>
-<p class="meta">公开 API: 8 函数, 38 方法, 4 类型, 0 常量, 0 方法集</p>
+<p class="meta">公开 API: 19 函数, 55 方法, 7 类型, 0 常量, 0 方法集</p>
 <p class="lead">单元测试 T、自适应校准基准测试 B（run_bench / run_bench_min）与语料变异模糊测试 F（支持反例自动二分最小化收缩）。</p>
 <article class="api-item" id="struct-T">
 <h2><code>struct T</code></h2>
@@ -658,6 +658,412 @@
 <dl class="api-params">
 <dt><code>fz</code> <span class="type">$&amp;F</span></dt><dd>本次调用使用的 <code>F</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
 <dt><code>target</code> <span class="type">fn($&amp;T, string)</span></dt><dd>target（函数值；类型 fn($&amp;T, string)）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="struct-AllocStats">
+<h2><code>struct AllocStats</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> AllocStats {
+    <span class="syn-kw">pub</span> allocs <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> bytes <span class="syn-type">int</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 allocs、bytes 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>allocs</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>bytes</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+</dl>
+</article>
+<article class="api-item" id="measure_allocs_total">
+<h2><code>measure_allocs_total</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> measure_allocs_total(runs <span class="syn-type">int</span>, body <span class="syn-kw">fn</span>()) AllocStats</code></pre></div>
+<h3>用途</h3>
+<p>执行 measure allocs total 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>runs</code> <span class="type">int</span></dt><dd>runs（int）</dd>
+<dt><code>body</code> <span class="type">fn()</span></dt><dd>正文（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>AllocStats — 该类型的值</p>
+</article>
+<article class="api-item" id="measure_allocs">
+<h2><code>measure_allocs</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> measure_allocs(runs <span class="syn-type">int</span>, body <span class="syn-kw">fn</span>()) AllocStats</code></pre></div>
+<h3>用途</h3>
+<p>执行 measure allocs 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>runs</code> <span class="type">int</span></dt><dd>runs（int）</dd>
+<dt><code>body</code> <span class="type">fn()</span></dt><dd>正文（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>AllocStats — 该类型的值</p>
+</article>
+<article class="api-item" id="allocs_per_run">
+<h2><code>allocs_per_run</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> allocs_per_run(runs <span class="syn-type">int</span>, body <span class="syn-kw">fn</span>()) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 allocs per run 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>runs</code> <span class="type">int</span></dt><dd>runs（int）</dd>
+<dt><code>body</code> <span class="type">fn()</span></dt><dd>正文（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--T-assert_noalloc">
+<h2><code>($&amp;T) assert_noalloc</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>T) assert_noalloc(label <span class="syn-type">string</span>, body <span class="syn-kw">fn</span>())</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;T</code> 上的操作：执行 assert noalloc 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;T</span></dt><dd>本次调用使用的 <code>T</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>label</code> <span class="type">string</span></dt><dd>label（string）</dd>
+<dt><code>body</code> <span class="type">fn()</span></dt><dd>正文（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--T-assert_allocs">
+<h2><code>($&amp;T) assert_allocs</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (t <span class="syn-borrow">$&amp;</span>T) assert_allocs(label <span class="syn-type">string</span>, max_allocs <span class="syn-type">int</span>, max_bytes <span class="syn-type">int</span>, body <span class="syn-kw">fn</span>())</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;T</code> 上的操作：执行 assert allocs 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;T</span></dt><dd>本次调用使用的 <code>T</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>label</code> <span class="type">string</span></dt><dd>label（string）</dd>
+<dt><code>max_allocs</code> <span class="type">int</span></dt><dd>max_allocs（int）</dd>
+<dt><code>max_bytes</code> <span class="type">int</span></dt><dd>max_bytes（int）</dd>
+<dt><code>body</code> <span class="type">fn()</span></dt><dd>正文（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="struct-SimClock">
+<h2><code>struct SimClock</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> SimClock {
+
+}</code></pre></div>
+<h3>用途</h3>
+<p><code>SimClock</code> 上下文或状态结构体。</p>
+<h3>公开字段</h3>
+<p class="api-none">此类型没有公开字段。</p>
+</article>
+<article class="api-item" id="sim_clock">
+<h2><code>sim_clock</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sim_clock() SimClock</code></pre></div>
+<h3>用途</h3>
+<p>执行 sim clock 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>SimClock — 该类型的值</p>
+</article>
+<article class="api-item" id="-SimClock-now_ns">
+<h2><code>(&amp;SimClock) now_ns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c &amp;SimClock) now_ns() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;SimClock</code> 上的操作：当前时间纳秒。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-SimClock-now_ms">
+<h2><code>(&amp;SimClock) now_ms</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c &amp;SimClock) now_ms() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;SimClock</code> 上的操作：当前时间毫秒。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-schedule_after_ns">
+<h2><code>($&amp;SimClock) schedule_after_ns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) schedule_after_ns(delay_ns <span class="syn-type">int</span>, cb <span class="syn-kw">fn</span>()) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：执行 schedule after ns 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>delay_ns</code> <span class="type">int</span></dt><dd>delay_ns（int）</dd>
+<dt><code>cb</code> <span class="type">fn()</span></dt><dd>cb（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-schedule_after_ms">
+<h2><code>($&amp;SimClock) schedule_after_ms</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) schedule_after_ms(delay_ms <span class="syn-type">int</span>, cb <span class="syn-kw">fn</span>()) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：执行 schedule after ms 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>delay_ms</code> <span class="type">int</span></dt><dd>delay_ms（int）</dd>
+<dt><code>cb</code> <span class="type">fn()</span></dt><dd>cb（函数值；类型 fn()）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-cancel">
+<h2><code>($&amp;SimClock) cancel</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) cancel(id <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：取消。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-SimClock-pending">
+<h2><code>(&amp;SimClock) pending</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c &amp;SimClock) pending() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>在 <code>&amp;SimClock</code> 上执行 <code>pending</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-advance_ns">
+<h2><code>($&amp;SimClock) advance_ns</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) advance_ns(delta_ns <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：执行 advance ns 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>delta_ns</code> <span class="type">int</span></dt><dd>delta_ns（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-advance_ms">
+<h2><code>($&amp;SimClock) advance_ms</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) advance_ms(delta_ms <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：执行 advance ms 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>delta_ms</code> <span class="type">int</span></dt><dd>delta_ms（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--SimClock-run_until_idle">
+<h2><code>($&amp;SimClock) run_until_idle</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>SimClock) run_until_idle(max_steps <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;SimClock</code> 上的操作：执行 run until idle 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;SimClock</span></dt><dd>本次调用使用的 <code>SimClock</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>max_steps</code> <span class="type">int</span></dt><dd>max_steps（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="struct-Tape">
+<h2><code>struct Tape</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> Tape {
+    <span class="syn-kw">pub</span> raw []<span class="syn-type">u8</span>
+    <span class="syn-kw">pub</span> cursor <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> exhausted <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 raw、cursor、exhausted 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>raw</code> <span class="type">[]u8</span></dt><dd>字段（[]u8）</dd>
+<dt><code>cursor</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>exhausted</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+</dl>
+</article>
+<article class="api-item" id="tape_from_bytes">
+<h2><code>tape_from_bytes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> tape_from_bytes(data &amp;[]<span class="syn-type">u8</span>) Tape</code></pre></div>
+<h3>用途</h3>
+<p>执行 tape from bytes 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;[]u8</span></dt><dd>数据（只读借用，调用方仍持有原值；类型 &amp;[]u8）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Tape — 该类型的值</p>
+</article>
+<article class="api-item" id="tape_from_seed">
+<h2><code>tape_from_seed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> tape_from_seed(seed <span class="syn-type">int</span>, len <span class="syn-type">int</span>) Tape</code></pre></div>
+<h3>用途</h3>
+<p>执行 tape from seed 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>seed</code> <span class="type">int</span></dt><dd>随机种子（int）</dd>
+<dt><code>len</code> <span class="type">int</span></dt><dd>len（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Tape — 该类型的值</p>
+</article>
+<article class="api-item" id="--Tape-next_byte">
+<h2><code>($&amp;Tape) next_byte</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) next_byte() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Tape</code> 上的操作：执行 next byte 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Tape-next_bool">
+<h2><code>($&amp;Tape) next_bool</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) next_bool() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Tape</code> 上的操作：执行 next bool 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--Tape-int_range">
+<h2><code>($&amp;Tape) int_range</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) int_range(lo <span class="syn-type">int</span>, hi <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Tape</code> 上的操作：执行 int range 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>lo</code> <span class="type">int</span></dt><dd>lo（int）</dd>
+<dt><code>hi</code> <span class="type">int</span></dt><dd>hi（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Tape-bytes">
+<h2><code>($&amp;Tape) bytes</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) bytes(max_len <span class="syn-type">int</span>) []<span class="syn-type">u8</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Tape</code> 上的操作：返回已缓冲的字节串。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>max_len</code> <span class="type">int</span></dt><dd>max_len（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]u8 — 切片结果</p>
+</article>
+<article class="api-item" id="--Tape-ascii">
+<h2><code>($&amp;Tape) ascii</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) ascii(max_len <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>在 <code>$&amp;Tape</code> 上执行 <code>ascii</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>max_len</code> <span class="type">int</span></dt><dd>max_len（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="--Tape-ints">
+<h2><code>($&amp;Tape) ints</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (tp <span class="syn-borrow">$&amp;</span>Tape) ints(max_len <span class="syn-type">int</span>, lo <span class="syn-type">int</span>, hi <span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Tape</code> 上的操作：int 切片。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>tp</code> <span class="type">$&amp;Tape</span></dt><dd>本次调用使用的 <code>Tape</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>max_len</code> <span class="type">int</span></dt><dd>max_len（int）</dd>
+<dt><code>lo</code> <span class="type">int</span></dt><dd>lo（int）</dd>
+<dt><code>hi</code> <span class="type">int</span></dt><dd>hi（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]int — 切片结果</p>
+</article>
+<article class="api-item" id="encode_tape_token">
+<h2><code>encode_tape_token</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> encode_tape_token(raw &amp;[]<span class="syn-type">u8</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>编码 tape token 数据。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>raw</code> <span class="type">&amp;[]u8</span></dt><dd>raw（只读借用，调用方仍持有原值；类型 &amp;[]u8）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="is_valid_tape_token">
+<h2><code>is_valid_tape_token</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> is_valid_tape_token(token &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否 valid tape token。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>token</code> <span class="type">&amp;string</span></dt><dd>token（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="decode_tape_token">
+<h2><code>decode_tape_token</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> decode_tape_token(token &amp;<span class="syn-type">string</span>) []<span class="syn-type">u8</span></code></pre></div>
+<h3>用途</h3>
+<p>解码 tape token 数据。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>token</code> <span class="type">&amp;string</span></dt><dd>token（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]u8 — 切片结果</p>
+</article>
+<article class="api-item" id="check_property_seeded">
+<h2><code>check_property_seeded</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> check_property_seeded(t <span class="syn-borrow">$&amp;</span>T, name <span class="syn-type">string</span>, seed <span class="syn-type">int</span>, trials <span class="syn-type">int</span>, prop <span class="syn-kw">fn</span>(<span class="syn-borrow">$&amp;</span>Tape) <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 check property seeded 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;T</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;T）</dd>
+<dt><code>name</code> <span class="type">string</span></dt><dd>名字（string）</dd>
+<dt><code>seed</code> <span class="type">int</span></dt><dd>随机种子（int）</dd>
+<dt><code>trials</code> <span class="type">int</span></dt><dd>trials（int）</dd>
+<dt><code>prop</code> <span class="type">fn($&amp;Tape) bool</span></dt><dd>prop（函数值；类型 fn($&amp;Tape) bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="check_property">
+<h2><code>check_property</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> check_property(t <span class="syn-borrow">$&amp;</span>T, name <span class="syn-type">string</span>, trials <span class="syn-type">int</span>, prop <span class="syn-kw">fn</span>(<span class="syn-borrow">$&amp;</span>Tape) <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 check property 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;T</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;T）</dd>
+<dt><code>name</code> <span class="type">string</span></dt><dd>名字（string）</dd>
+<dt><code>trials</code> <span class="type">int</span></dt><dd>trials（int）</dd>
+<dt><code>prop</code> <span class="type">fn($&amp;Tape) bool</span></dt><dd>prop（函数值；类型 fn($&amp;Tape) bool）</dd>
 </dl>
 <h3>返回值</h3>
 <p>bool — 是否成立</p>

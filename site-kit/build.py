@@ -61,10 +61,10 @@ def _render_eco_menu(ecosystem: dict, current_id: str, lang: str) -> str:
         [
             ('Core & Language' if lang == 'en' else '核心与语言', ['xu']),
             ('Standards & UI' if lang == 'en' else '规范与设计', ['xun', 'ui']),
-            ('Systems & Cloud' if lang == 'en' else '系统与容器', ['os', 'xubox']),
+            ('Systems & Cloud' if lang == 'en' else '系统与容器', ['os', 'xubox', 'prompt']),
         ],
         [
-            ('AI & Engines' if lang == 'en' else 'AI 与引擎', ['xullm', 'xum', 'nexus', 'horizon']),
+            ('AI, Engines & Apps' if lang == 'en' else 'AI、引擎与应用', ['xullm', 'xum', 'nexus', 'horizon', 'forge']),
         ],
     ]
     by_id = {s['id']: s for s in sites}

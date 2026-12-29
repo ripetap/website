@@ -11696,6 +11696,10 @@ main.home.mascot-page {
 [data-theme="dark"] .ecosystem-card-horizon { --eco-accent: #38bdf8; }
 .ecosystem-card-xubox { --eco-accent: #0d9488; }
 [data-theme="dark"] .ecosystem-card-xubox { --eco-accent: #2dd4bf; }
+.ecosystem-card-forge { --eco-accent: #ea580c; }
+[data-theme="dark"] .ecosystem-card-forge { --eco-accent: #fb923c; }
+.ecosystem-card-prompt { --eco-accent: #e11d48; }
+[data-theme="dark"] .ecosystem-card-prompt { --eco-accent: #ff385c; }
 
 .hub-wrap {
   max-width: 1120px;

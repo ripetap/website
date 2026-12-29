@@ -97,6 +97,8 @@ Der API-Index bietet Schnellzugriffe für häufige Aufgaben, Themenbeschreibunge
 | **Bibliotheken & Integrationen** | [packages](https://github.com/xulang-org/packages) — Datenbanktreiber, Messaging, Speicher und Dienstintegrationen. |
 | **Container-Engine** | [XuBox](https://xubox.xulang.org) — Zero-GC-Einzel-Binary-Container-Engine, integrierte HVF/WHPX-Micro-VMM, PQ-Signierung, `cluster.xun`-Orchestrierung und native Desktop-GUI. |
 | **Lokale LLM-Engine** | [xullm](https://xullm.xulang.org) — eigenständige reine Xu-Engine für lokale LLM-Inferenz, Metal-GPU-Offload, GGUF v3, VLM, GBNF und LoRA. |
+| **Code- & Texteditor** | [Forge](https://forge.xulang.org) — eigenständiger reiner Xu-Code- und Texteditor (MIT) mit Piece Table, 30 Sprachen, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU und XUOS Ring-3. |
+| **Terminal & Shell** | [Prompt](https://prompt.xulang.org) — eigenständiger reiner Xu-GPU/Framebuffer-Terminalemulator (MIT) mit DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY und `xush`-Shell. |
 | **Editor-Unterstützung** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — Syntaxhervorhebung und XU-Sprachdienste für VS Code und Cursor. |
 | **Leistung** | [bench](https://github.com/xulang-org/bench) — sprachübergreifende Workloads und reproduzierbare Benchmark-Quellen. |
 | **Website & Dokumentation** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org, Dokumentation und WebAssembly-Playground. |

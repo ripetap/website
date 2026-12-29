@@ -1563,6 +1563,8 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
             {'id': 'xum', 'name': 'xum', 'domain': 'https://xum.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'xum', 'zh': 'xum 媒体引擎'}, 'tagline': {'en': 'GPU media & AI engine', 'zh': 'GPU 音视频与 AI 引擎'}},
             {'id': 'nexus', 'name': 'Nexus Engine', 'domain': 'https://nexus.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Nexus Engine', 'zh': 'Nexus 游戏引擎'}, 'tagline': {'en': '2D/3D game engine in Xu', 'zh': '纯 Xu 2D/3D 游戏引擎'}},
             {'id': 'horizon', 'name': 'Horizon', 'domain': 'https://horizon.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Horizon Browser', 'zh': 'Horizon 浏览器'}, 'tagline': {'en': 'Pure-Xu browser & WebView', 'zh': '纯 Xu 浏览器与 WebView'}},
+            {'id': 'forge', 'name': 'Forge', 'domain': 'https://forge.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Forge Editor', 'zh': 'Forge 天工编辑器'}, 'tagline': {'en': 'Pure-Xu code & text editor (MIT)', 'zh': '纯 Xu 代码与文本编辑器（MIT）'}},
+            {'id': 'prompt', 'name': 'Prompt', 'domain': 'https://prompt.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Prompt Terminal', 'zh': 'Prompt 令台终端'}, 'tagline': {'en': 'Pure-Xu GPU terminal & xush shell (MIT)', 'zh': '纯 Xu GPU 终端与 xush Shell（MIT）'}},
             {'id': 'xun', 'name': 'XUN', 'domain': 'https://xun.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XUN Notation', 'zh': 'XUN 配置记法'}, 'tagline': {'en': 'Unquoted config notation', 'zh': '无引号现代配置记法'}},
             {'id': 'ui', 'name': 'XUUI', 'domain': 'https://ui.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XUUI Design', 'zh': 'XUUI 设计系统'}, 'tagline': {'en': 'Design tokens & components', 'zh': '设计规范与组件展厅'}},
         ]
@@ -1572,10 +1574,10 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
         [
             ('核心与语言' if is_zh else 'Core & Language', ['xu']),
             ('规范与设计' if is_zh else 'Standards & UI', ['xun', 'ui']),
-            ('系统与容器' if is_zh else 'Systems & Cloud', ['os', 'xubox']),
+            ('系统与容器' if is_zh else 'Systems & Cloud', ['os', 'xubox', 'prompt']),
         ],
         [
-            ('AI 与引擎' if is_zh else 'AI & Engines', ['xullm', 'xum', 'nexus', 'horizon']),
+            ('AI、引擎与应用' if is_zh else 'AI, Engines & Apps', ['xullm', 'xum', 'nexus', 'horizon', 'forge']),
         ],
     ]
     cols: list[str] = []
@@ -1825,6 +1827,8 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
         ('xullm', 'https://xullm.xulang.org'),
         ('Nexus', 'https://nexus.xulang.org'),
         ('Horizon', 'https://horizon.xulang.org'),
+        ('Forge', 'https://forge.xulang.org'),
+        ('Prompt', 'https://prompt.xulang.org'),
         ('xum', 'https://xum.xulang.org'),
         ('XUN', 'https://xun.xulang.org'),
         ('Fatext', 'https://fatext.com'),

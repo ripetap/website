@@ -94,6 +94,8 @@ Headline cross-language geometric means are computed over the {{benchmark_core_c
 - xum (GPU-first multi-core media, live gateway, and AI engine): https://xum.xulang.org/ (LLM overview: https://xum.xulang.org/llms.txt)
 - Nexus Engine (2D/3D game engine in Xu): https://nexus.xulang.org/ (LLM overview: https://nexus.xulang.org/llms.txt)
 - Horizon (pure-Xu web browser and embeddable multi-end WebView engine): https://horizon.xulang.org/ (LLM overview: https://horizon.xulang.org/llms.txt)
+- Forge (standalone pure-Xu cross-platform code & text editor, Piece Table, 30 languages, Skin Studio, MIT): https://forge.xulang.org/ (LLM overview: https://forge.xulang.org/llms.txt)
+- Prompt (standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500, POSIX/ConPTY/XUOS, xush shell, MIT): https://prompt.xulang.org/ (LLM overview: https://prompt.xulang.org/llms.txt)
 - XUN (X Unquoted Notation config format and 7-language SDKs): https://xun.xulang.org/ (LLM overview: https://xun.xulang.org/llms.txt)
 - XUUI Design System (semantic tokens, SVG icons, component contracts): https://ui.xulang.org/ (LLM overview: https://ui.xulang.org/llms.txt)
 - Fatext (independent post-quantum federated E2EE protocol built with Xu): https://fatext.com/ (LLM overview: https://fatext.com/llms.txt)

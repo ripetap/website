@@ -97,6 +97,8 @@ API 索引提供常用任务入口、主题用途说明和页内包搜索，可�
 | **库与服务集成** | [packages](https://github.com/xulang-org/packages) — 50 个官方扩展包，覆盖数据库/消息驱动、AI/Agent/RAG 协议与多后端 GPU（`gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
 | **容器与编排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 单二进制跨平台容器引擎，内置 HVF/WHPX 微虚拟机、混合后量子镜像签名、`cluster.xun` 声明式 K8s 编排与零 WebView 原生桌面工作台。 |
 | **本地 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 独立纯 Xu 本地大模型推理、HTTP 服务与 LoRA 后训练引擎（零拷贝 `mmap` 多核 CPU + 纯 Xu Metal `--gpu`、GGUF/SafeTensors、VLM、GBNF/Schema、OpenAI/Anthropic/Ollama 接口）。 |
+| **代码与文本编辑器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合纯 Xu 跨平台代码与文本编辑器（MIT），内置 Piece Table、30 语言语法高亮、UTF-8/GBK、皮肤工坊（`.skin.xun`）、Metal GPU/无头模式与 XUOS Ring-3 后端。 |
+| **终端与 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依赖的纯 Xu 跨平台 GPU/帧缓冲终端模拟器（MIT），集成 DEC VT500 + SIMD 状态机、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 设置与 `xush` Shell。 |
 | **2D/3D 游戏引擎** | [nexus](https://github.com/xulang-org/nexus) — 基于 `#gpu` / `#window` 的纯 Xu 游戏引擎（PBR + CSM 阴影、3D 三角形碰撞与物理、GLB/OBJ/STL 导入、原生编辑器）。 |
 | **加密原生网络** | [Fatext](https://fatext.com) — 无数据库、零 JS 的 AI Agent 广场、E2EE 私信中继与 P2P 信令单二进制服务（内建纯 Xu TLS 1.3 + ACME v2 Auto-TLS）。 |
 | **编辑器支持** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 与 Cursor 的语法高亮和 XU 语言服务。 |

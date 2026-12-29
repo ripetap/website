@@ -74,8 +74,8 @@ class StaticSiteTests(unittest.TestCase):
         for eco_url in ('https://ui.xulang.org/', 'https://os.xulang.org/',
                         'https://xubox.xulang.org/', 'https://xullm.xulang.org/',
                         'https://nexus.xulang.org/', 'https://horizon.xulang.org/',
-                        'https://xum.xulang.org/', 'https://xun.xulang.org/',
-                        'https://fatext.com/'):
+                        'https://forge.xulang.org/', 'https://prompt.xulang.org/', 'https://xum.xulang.org/',
+                        'https://xun.xulang.org/', 'https://fatext.com/'):
             self.assertIn(eco_url, llms)
         chinese = (output / 'zh/index.html').read_text()
         for page_html in (home, chinese):
@@ -84,8 +84,8 @@ class StaticSiteTests(unittest.TestCase):
             for eco_url in ('https://ui.xulang.org', 'https://os.xulang.org',
                             'https://xubox.xulang.org', 'https://xullm.xulang.org',
                             'https://nexus.xulang.org', 'https://horizon.xulang.org',
-                            'https://xum.xulang.org', 'https://xun.xulang.org',
-                            'https://fatext.com'):
+                            'https://forge.xulang.org', 'https://prompt.xulang.org', 'https://xum.xulang.org',
+                            'https://xun.xulang.org', 'https://fatext.com'):
                 self.assertIn(f'href="{eco_url}"', page_html)
         for hub_file in ('ecosystem/index.html', 'zh/ecosystem/index.html',
                          'brand/index.html', 'zh/brand/index.html',

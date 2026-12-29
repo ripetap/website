@@ -97,6 +97,8 @@ XU активно развивается в линейке **версий 0.x**.
 | **Библиотеки и интеграции** | [packages](https://github.com/xulang-org/packages) — драйверы баз данных, брокеры сообщений, хранилища и внешние сервисы. |
 | **Контейнерный движок** | [XuBox](https://xubox.xulang.org) — однобинарный контейнерный движок без GC, встроенные micro-VMM HVF/WHPX, PQ-подпись, оркестрация `cluster.xun` и нативный GUI. |
 | **Локальный LLM-движок** | [xullm](https://xullm.xulang.org) — самостоятельный движок на чистом Xu для локального инференса LLM, Metal GPU, GGUF v3, VLM, GBNF и LoRA. |
+| **Редактор кода и текста** | [Forge](https://forge.xulang.org) — автономный кроссплатформенный редактор на чистом Xu (MIT): Piece Table, 30 языков, UTF-8/GBK, Skin Studio (`.skin.xun`), Metal GPU и XUOS Ring-3. |
+| **Терминал и Shell** | [Prompt](https://prompt.xulang.org) — автономный кроссплатформенный GPU/framebuffer-эмулятор терминала на чистом Xu (MIT): DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY и shell `xush`. |
 | **Поддержка в редакторах** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — подсветка синтаксиса и языковой сервер XU для VS Code и Cursor. |
 | **Производительность** | [bench](https://github.com/xulang-org/bench) — кросс-языковые тесты производительности и воспроизводимые исходники бенчмарков. |
 | **Сайт и документация** | [xulang-org](https://github.com/xulang-org/xulang-org) — официальный портал xulang.org, документация и песочница на WebAssembly. |

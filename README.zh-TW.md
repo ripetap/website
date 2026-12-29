@@ -97,6 +97,8 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 | **庫與服務整合** | [packages](https://github.com/xulang-org/packages) — 資料庫驅動、訊息佇列、儲存與服務整合。 |
 | **容器與編排引擎** | [XuBox](https://xubox.xulang.org/zh/) — 零 GC 單一二進位跨平台容器引擎，內建 HVF/WHPX 微虛擬機、混合後量子簽章、`cluster.xun` 宣告式 K8s 編排與零 WebView 桌面工作台。 |
 | **本機 LLM 引擎** | [xullm](https://xullm.xulang.org/zh/) — 獨立純 Xu 本機大型模型推論、Metal GPU、GGUF v3、VLM、GBNF 與 LoRA 引擎。 |
+| **程式碼與文字編輯器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合純 Xu 跨平台程式碼與文字編輯器（MIT），內建 Piece Table、30 語言語法醒目提示、UTF-8/GBK、皮膚工坊（`.skin.xun`）、Metal GPU 與 XUOS Ring-3 後端。 |
+| **終端與 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依賴的純 Xu 跨平台 GPU/幀緩衝終端模擬器（MIT），整合 DEC VT500 + SIMD 狀態機、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定與 `xush` Shell。 |
 | **編輯器支援** | [vscode-xu](https://github.com/xulang-org/vscode-xu) — VS Code 與 Cursor 的語法高亮和 XU 語言服務。 |
 | **效能與橫測** | [bench](https://github.com/xulang-org/bench) — 跨語言負載與可復現的基準原始碼。 |
 | **官網與文件** | [xulang-org](https://github.com/xulang-org/xulang-org) — xulang.org、文件中心與 WebAssembly 演練場。 |

@@ -199,6 +199,21 @@
   --xu-product-on: #ffffff;
 }
 
+[data-product="forge"] {
+  --xu-product-accent: #fb923c;
+  --xu-product-accent-solid: #ea580c;
+  --xu-product-soft: rgba(251, 146, 60, 0.15);
+  --xu-product-ring: rgba(251, 146, 60, 0.45);
+  --xu-product-on: #09090b;
+}
+[data-theme="light"][data-product="forge"] {
+  --xu-product-accent: #c2410c;
+  --xu-product-accent-solid: #ea580c;
+  --xu-product-soft: rgba(234, 88, 12, 0.09);
+  --xu-product-ring: rgba(194, 65, 12, 0.35);
+  --xu-product-on: #ffffff;
+}
+
 [data-product="xun"] {
   --xu-product-accent: #34d399;
   --xu-product-accent-solid: #059669;

@@ -1,0 +1,50 @@
+<!--title: Xu 0.21.3: Zero-Monolith Compiler Architecture, @noalloc, Deterministic Testing, Zero-Clang C FFI & Cross-Language Optimizations-->
+<!--desc: Xu 0.21.3 eliminates all >2,000-line compiler monoliths in src/xu/ (3 -> 0), adds @noalloc transitive zero-heap verification, universal str(x)/"${x}" interpolation, drop-safe []T.clear()/pop(), testing.SimClock & testing.Tape shrinking, incremental Test Impact Analysis, zero-Clang C99/C11 xu cbind --from-c, Levenshtein CLI suggestions, and new loop/SLP/ARM64 optimizations. {{BENCH_DESC_SUMMARY}}-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.3: Zero-Monolith Compiler Architecture, <code>@noalloc</code>, Deterministic Testing, Zero-Clang C FFI &amp; Cross-Language Optimizations</h1>
+<p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
+
+<p>Xu 0.21.3 pairs a sweeping compiler modularization and developer-experience overhaul with new language-level safety/testing primitives and cross-language MIR/ARM64 optimizations across the <a href="/en/ecosystem">Xu ecosystem</a> (aligned with <strong>XUOS v0.81.2</strong>, <strong>XuBox v0.3.2</strong>, <strong>xullm v0.2.0</strong>, <strong>Nexus v0.2.6</strong>, and <strong>vscode-xu v0.6.3</strong>). {{BENCH_INTRO_SUMMARY}}</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-2">Xu 0.21.2 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.3</h2>
+<ul>
+  <li><strong>Language, Ergonomics, Testing &amp; Zero-Clang C FFI</strong>:
+    <ul>
+      <li>Added transitive zero-heap effect verification via <code>@noalloc</code> (<code>src/xu/checker/noalloc_check.xu</code>, highlighted in <code>vscode-xu v0.6.3</code>).</li>
+      <li>Generalized <code>str(x)</code> and <code>"${x}"</code> interpolation across all scalar integers, <code>u64</code>, <code>f32</code>/<code>f64</code>, <code>bool</code>, <code>string</code>, and single-level <code>&amp;T</code>/<code>$&amp;T</code> references (<code>src/runtime/core/float.xu</code>, <code>intrin_str.xu</code>).</li>
+      <li>Added built-in drop-safe <code>[]T.clear()</code> and bounds-checked ownership-transferring <code>[]T.pop()</code>, plus actionable <code>help:</code> fix-it hints for temporary auto-borrow (<code>prefix with '&amp;'</code>) and cross-language method aliases.</li>
+      <li>Added deterministic <code>testing.SimClock</code> and <code>testing.Tape</code> byte-stream shrinking/replay (Claessen &amp; Hughes 2000; MacIver &amp; Donaldson 2020), alongside incremental Test Impact Analysis (<code>xu test --cached/--failed/--slowest</code>, <code>src/xu/driver/test_cache.xu</code>).</li>
+      <li>Added zero-Clang C99/C11 header import (<code>xu cbind --from-c</code>, <code>src/xu/cbind/cimport.xu</code>), <code>xu std --sig</code>, <code>xu guide --skill</code>, supply-chain capability auditing (<code>xu check --report-caps</code>, <code>dep_deny_caps</code>), and <code>runtime.heap_stats()</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Compiler Architecture, Logic Simplification &amp; CLI UX</strong>:
+    <ul>
+      <li>Eliminated all <code>&gt;2,000</code>-line monoliths in <code>src/xu/</code> (<strong><code>3 → 0</code></strong>, ratcheted in <code>scripts/check_compiler_layers.py</code>) by splitting <code>opt_byte_gather.xu</code> (7 focused modules), <code>opt_local_narrow.xu</code>, and <code>arm64_base_stubs.xu</code>.</li>
+      <li>Consolidated shared MIR helpers in <code>src/xu/opt/opt_mir_util.xu</code>, removed dead <code>PassConfig</code> and 30-arg driver wrappers (<code>XUFC_FORMAT_VERSION = 20</code>), and unified <code>--no-cache</code> across <code>build</code>, <code>run</code>, <code>test</code>, <code>check</code>, <code>lint</code>, and shell completions.</li>
+      <li>Added fuzzy Levenshtein CLI flag/subcommand suggestions (<code>src/xu/driver/driver_suggest.xu</code>) and <code>xu doctor --sdk</code> <code>XU_STDLIB_ROOT</code> override detection (<code>xu-doctor 1.0.15</code>).</li>
+    </ul>
+  </li>
+  <li><strong>MIR Optimization, Codegen &amp; Runtime Efficiency</strong>:
+    <ul>
+      <li>Added 1-element mutable slice scalarization (<code>opt_local_slice_fold.xu</code>), outer-loop unroll-and-jam (Carr &amp; Kennedy, ACM TOPLAS 1994; <code>opt_loop_jam.xu</code>), balanced narrow-load reduction-tree SLP (<code>opt_slp.xu</code>, <code>opt_slp_v32.xu</code>), and <code>i8</code>/<code>i16 → f64</code> dot-product FMA loop SLP (<code>opt_loop_vec_fp.xu</code>).</li>
+      <li>Added interprocedural read-only slice buffer constant folding and dead write-only scratch-slice store elimination (<code>opt_dom_ro_const.xu</code>, <code>opt_local_ro_buf.xu</code>, <code>opt_ipa_ro.xu</code>), plus pure <code>math/bits</code> intrinsic BCE and loop-unroll recognition.</li>
+      <li>Added ARM64 32-bit <code>ROTR32</code> shifted-register <code>EXTR</code>/<code>EOR</code> fusion (<code>arm64_base_p6.xu</code>, <code>arm64_base_tail.xu</code>), 2-register scaled-address rematerialization (<code>regalloc_remat.xu</code>), and <code>--dfe</code> medium allocator binary-size trimming (<code>alloc</code>/<code>core.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Ecosystem Updates Aligned on Xu 0.21.3</strong>:
+    <ul>
+      <li><strong>XuBox v0.3.2</strong>: Strict acyclic DAG enforcement, modularized engine/UI, refined desktop UX, 4-layer CVE-2026-31431 hardening, Alpine 3.23 micro-VM, and HTTP Range downloads.</li>
+      <li><strong>xullm v0.2.0</strong>: 12-package strict-DAG modularization, interactive <code>xullm chat</code> REPL with KV prefix cache reuse, built-in zero-CDN Web Chat UI, and Apple Silicon smart defaults.</li>
+      <li><strong>Nexus v0.2.6</strong>: Unified <code>Scene3D</code>/<code>NX3D v1</code> WebGL pipeline with inline textures, culling, and updated Android/iOS mobile templates.</li>
+      <li><strong>XUOS v0.81.2</strong> &amp; <strong>Horizon v0.20.0</strong>: Modularized kernel/desktop/browser architectures aligned cleanly on Xu 0.21.3.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmark Summary (v0.21.3)</h2>
+{{BENCH_SECTION_EN}}
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/xulang-org/xu/releases/tag/v0.21.3">GitHub Releases (<code>v0.21.3</code>)</a> with <a href="https://github.com/xulang-org/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade xulang-org/tap/xu</code>.</p>

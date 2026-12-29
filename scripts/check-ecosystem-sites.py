@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end audit across all 9 built static sites in the xulang.org ecosystem."""
+"""End-to-end audit across all 11 built static sites in the xulang.org ecosystem."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,8 @@ SITES = {
     'xum': 'xum/site/dist',
     'nexus': 'nexus/site/dist',
     'horizon': 'horizon/site/dist',
+    'forge': 'forge/site/dist',
+    'prompt': 'prompt/site/dist',
     'xun': 'xun/site/dist',
     'ui': 'xu-ui-design/dist',
 }
@@ -51,7 +53,7 @@ def audit(workspace: Path) -> None:
     # Check federated search on xulang.org covers all 8 subdomains
     en_search = json.dumps(json.loads((workspace / 'xulang-org/dist/search-index-en.json').read_text(encoding='utf-8')))
     zh_search = json.dumps(json.loads((workspace / 'xulang-org/dist/search-index-zh.json').read_text(encoding='utf-8')))
-    for domain in ('os.xulang.org', 'xubox.xulang.org', 'xullm.xulang.org', 'xum.xulang.org', 'nexus.xulang.org', 'horizon.xulang.org', 'xun.xulang.org', 'ui.xulang.org'):
+    for domain in ('os.xulang.org', 'xubox.xulang.org', 'xullm.xulang.org', 'xum.xulang.org', 'nexus.xulang.org', 'horizon.xulang.org', 'forge.xulang.org', 'prompt.xulang.org', 'xun.xulang.org', 'ui.xulang.org'):
         assert domain in en_search, f'xulang.org EN search missing {domain}'
         assert domain in zh_search, f'xulang.org ZH search missing {domain}'
 
