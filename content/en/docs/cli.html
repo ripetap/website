@@ -25,7 +25,7 @@
 <tr><td><code>doctor</code></td><td><code>xu doctor [options]</code></td><td>Verify host toolchain health, native linkers, C headers, and desktop packaging prerequisites</td></tr>
 <tr><td><code>native</code></td><td><code>xu native &lt;cmd&gt; [options]</code></td><td>Native C module compilation, <code>xu.o</code> metadata injection, <code>.xulib</code> multi-target packaging &amp; inspection</td></tr>
 <tr><td><code>xacp</code></td><td><code>xu xacp &lt;inspect|run|debug|record|control|attach|connect&gt; ...</code></td><td>Launcher for an XACP-enabled hosted native program. Runs the sibling <code>xu-xacp</code> tool. See <a href="#xacp">XACP control</a>.</td></tr>
-<tr><td><code>setup</code></td><td><code>xu setup [options]</code></td><td>Launch the native GUI installer wizard or run silent global environment configuration</td></tr>
+<tr><td><code>setup</code></td><td><code>xu setup [options]</code></td><td>Install the Xu SDK, or pack and inspect compressed cross-platform native app installers</td></tr>
 <tr><td><code>lsp</code></td><td><code>xu lsp [options]</code></td><td>Start Language Server Protocol (JSON-RPC 2.0) daemon for VS Code, Cursor, Neovim, etc.</td></tr>
 <tr><td><code>up / update</code></td><td><code>xu update [options]</code> (or <code>xu up</code>)</td><td>Check and download official GitHub releases to atomically update the local compiler and standard library</td></tr>
 <tr><td><code>env</code></td><td><code>xu env [options] [var...]</code></td><td>Print active toolchain runtime environment variables and effective build configurations</td></tr>
@@ -227,11 +227,20 @@ xu map src/ --graph</code></pre>
 <pre><code>xu doctor                       # Check host linkers and toolchain health
 xu doctor --desktop             # Verify desktop packaging dependencies (WebKitGTK, GTK4, WebView2, MinGW)</code></pre>
 
-<h3><code>xu setup</code>: Native Installer</h3>
-<p>The companion <code>xu-setup</code> utility includes a self-rendering GUI installer and silent console modes:</p>
-<pre><code>xu setup -y                     # Silent automated install to global PATH and XU_ROOT
-xu setup --prefix /opt/xu -y   # Install into a custom target directory
-xu setup --cli                  # Force CLI interactive mode on headless servers</code></pre>
+<h3><code>xu setup</code>: Native Installer &amp; Universal App Packager</h3>
+<p>The companion <code>xu-setup</code> utility installs or updates the Xu SDK and also packages arbitrary user applications into compressed (<code>zstd</code> / <code>gzip</code> / <code>zip</code> / <code>none</code>), SHA-256-verified cross-platform installers (<code>XUPACK02</code>):</p>
+<pre><code># Install Xu SDK
+xu setup -y                                               # Silent automated install to global PATH and XU_ROOT
+xu setup --prefix /opt/xu -y                              # Install into a custom target directory
+xu setup --cli                                            # Force CLI interactive mode on headless servers
+
+# Pack and verify user application installers
+xu setup init                                             # Create starter setup.xun (auto-reads xu.xun)
+xu setup pack setup.xun --format app --compression zstd   # macOS .app (also --format pkg / dmg)
+xu setup pack setup.xun --target linux-x64                # Cross-pack Linux single-file ELF installer
+xu setup pack setup.xun --target windows-x64              # Cross-pack Windows single-file GUI .exe installer
+xu setup inspect &lt;installer&gt; --verify --json              # Inspect metadata, compression ratio, and SHA-256</code></pre>
+<p>Packaged installers support the native GUI wizard, <code>--yes</code> silent install, <code>--dry-run</code>, <code>--no-shortcuts</code>, <code>--uninstall</code>, and OS integration (macOS <code>.app</code> &amp; shell RC, Linux <code>.desktop</code> &amp; hicolor icon, Windows registry <code>Path</code> / ARP / <code>.lnk</code> / <code>uninstall.cmd</code>).</p>
 
 <h3><code>xu up / xu update</code>: Official Release Updates</h3>
 <p>Upgrade the <code>xu</code> toolchain and standard library atomically from official GitHub Releases:</p>
@@ -322,7 +331,7 @@ Development and diagnostic tools:
   native         compile, archive, pack, and inspect native C modules
   xacp           inspect, run, and debug XACP-enabled programs
   lsp            Language Server Protocol daemon via sibling xu-lsp
-  setup          launch native installer via sibling xu-setup
+  setup          install Xu SDK or pack/inspect app installers via xu-setup
 
 Toolchain management:
   up, update     download latest release and update toolchain

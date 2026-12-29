@@ -17,6 +17,7 @@
 <tr><td><code>get</code></td><td><code>xu get [пакет@версия]</code></td><td>Загрузка внешнего пакета и фиксация в <code>xu.lock</code>.</td></tr>
 <tr><td><code>debug</code></td><td><code>xu debug [бинарник]</code></td><td>Запуск встроенного интерактивного отладчика с точками останова.</td></tr>
 <tr><td><code>doctor</code></td><td><code>xu doctor</code></td><td>Диагностика окружения, путей SDK и системных библиотек.</td></tr>
+<tr><td><code>setup</code></td><td><code>xu setup [init|pack|inspect]</code></td><td>Установка Xu SDK или упаковка и проверка сжатых кроссплатформенных установщиков (<code>XUPACK02</code>).</td></tr>
 </table></div>
 
 <h2>Флаги компиляции</h2>
@@ -36,3 +37,11 @@
   <li><strong>Символизированные стектрейсы при панике</strong>: при панике во время выполнения обходчик стека проходит по цепочке указателей фреймов и разрешает адреса возврата через встроенную таблицу символов (<code>__xu_symtab</code>), выводя имена функций и смещения в байтах, а при её отсутствии использует сырые смещения от <code>__xu_start</code>.</li>
   <li><strong>Генерация составных типов DWARF</strong>: сборка с флагами <code>-g</code> / <code>--debug</code> / <code>--debug-build</code> (и <code>xu debug</code>) генерирует отладочную информацию DWARF для составных типов — включая структуры (с именами полей и смещениями в байтах), перечисления, массивы фиксированного размера, срезы и типизированные указатели/ссылки (<code>&amp;T</code>, <code>$&amp;T</code>, <code>*raw T</code>) — наряду со скалярными типами и таблицами строк.</li>
 </ul>
+
+<h2>Установщик и упаковщик (xu setup)</h2>
+<p>Утилита <code>xu-setup</code> устанавливает Xu SDK и упаковывает произвольные приложения в сжатые (<code>zstd</code> / <code>gzip</code> / <code>zip</code> / <code>none</code>) кроссплатформенные установщики с проверкой SHA-256 (<code>XUPACK02</code>): <code>.app</code> / <code>.pkg</code> / <code>.dmg</code> для macOS, ELF для Linux и GUI <code>.exe</code> для Windows.</p>
+<pre><code>xu setup init                                             # Создать манифест setup.xun
+xu setup pack setup.xun --format app --compression zstd   # macOS .app (--format pkg / dmg)
+xu setup pack setup.xun --target linux-x64                # Linux ELF
+xu setup pack setup.xun --target windows-x64              # Windows GUI .exe
+xu setup inspect &lt;installer&gt; --verify --json              # Проверить метаданные и SHA-256</code></pre>

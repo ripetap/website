@@ -25,7 +25,7 @@
 <tr><td><code>doctor</code></td><td><code>xu doctor [options]</code></td><td>检查本机宿主工具链、C 链接器及桌面打包所需依赖库的完整性</td></tr>
 <tr><td><code>native</code></td><td><code>xu native &lt;cmd&gt; [options]</code></td><td>原生 C 模块编译、<code>xu.o</code> 元数据注入、<code>.xulib</code> 便携切片多目标聚合打包与检视提取</td></tr>
 <tr><td><code>xacp</code></td><td><code>xu xacp &lt;inspect|run|debug|record|control|attach|connect&gt; ...</code></td><td>XACP 宿主原生程序的启动器，转而执行伴生工具 <code>xu-xacp</code>。见 <a href="#xacp">XACP 控制通道</a>。</td></tr>
-<tr><td><code>setup</code></td><td><code>xu setup [options]</code></td><td>启动原生自绘图形向导或执行静默全局环境变量自动配置</td></tr>
+<tr><td><code>setup</code></td><td><code>xu setup [options]</code></td><td>安装 Xu SDK，或将应用打包/校验为压缩跨平台原生安装包</td></tr>
 <tr><td><code>lsp</code></td><td><code>xu lsp [options]</code></td><td>启动标准 Language Server Protocol (JSON-RPC 2.0) 守护进程，为 VS Code/Cursor 提供代码服务</td></tr>
 <tr><td><code>up / update</code></td><td><code>xu update [options]</code> (或 <code>xu up</code>)</td><td>直接从 GitHub Releases 检测并下载官方最新构建，原子热更新本地工具链</td></tr>
 <tr><td><code>env</code></td><td><code>xu env [options] [var...]</code></td><td>打印当前 Xu 编译器工具链的核心环境变量与有效运行配置</td></tr>
@@ -227,11 +227,20 @@ xu map src/ --graph</code></pre>
 <pre><code>xu doctor                       # 诊断当前系统 C 链接器与基础编译工具
 xu doctor --desktop             # 诊断桌面打包工具链 (WebKitGTK, GTK4, WebView2, MinGW)</code></pre>
 
-<h3><code>xu setup</code>：原生安装向导</h3>
-<p>配套的 <code>xu-setup</code> 拥有自绘纯原生图形向导与控制台静默模式，可随时重新配置全局环境：</p>
-<pre><code>xu setup -y                     # 静默一键配置全局 PATH 与 XU_ROOT
-xu setup --prefix /opt/xu -y   # 指定目标安装目录进行安装
-xu setup --cli                  # 强制控制台交互模式 (无图形界面的服务器)</code></pre>
+<h3><code>xu setup</code>：原生安装向导与通用安装包打包器</h3>
+<p>配套的 <code>xu-setup</code> 既可安装/升级 Xu SDK，也可将任意应用打包为内置压缩（<code>zstd</code> / <code>gzip</code> / <code>zip</code> / <code>none</code>）与 SHA-256 校验的跨平台安装包（<code>XUPACK02</code>）：</p>
+<pre><code># 安装 Xu SDK
+xu setup -y                                               # 静默一键配置全局 PATH 与 XU_ROOT
+xu setup --prefix /opt/xu -y                              # 指定目标安装目录进行安装
+xu setup --cli                                            # 强制控制台交互模式 (无图形界面的服务器)
+
+# 打包与校验用户应用安装包
+xu setup init                                             # 生成 starter setup.xun 清单 (自动读取 xu.xun)
+xu setup pack setup.xun --format app --compression zstd   # macOS .app (也支持 --format pkg / dmg)
+xu setup pack setup.xun --target linux-x64                # 跨平台打包 Linux 单文件 ELF 安装包
+xu setup pack setup.xun --target windows-x64              # 跨平台打包 Windows 单文件 GUI .exe 安装包
+xu setup inspect &lt;installer&gt; --verify --json              # 查看压缩比与元数据并校验 SHA-256</code></pre>
+<p>安装包支持图形向导、<code>--yes</code> 静默安装、<code>--dry-run</code> 预演、<code>--no-shortcuts</code>、<code>--uninstall</code> 清理卸载，以及平台集成（macOS <code>.app</code> 与 Shell RC、Linux <code>.desktop</code> 与图标、Windows 注册表 <code>Path</code> / ARP / <code>.lnk</code> / <code>uninstall.cmd</code>）。</p>
 
 <h3><code>xu up / xu update</code>：官方 Release 热升级</h3>
 <p>直接自举更新 <code>xu</code> 自身及伴生工具链，支持自动校验 SHA-256 签名并执行原子替换：</p>
@@ -322,7 +331,7 @@ Development and diagnostic tools:
   native         compile, archive, pack, and inspect native C modules
   xacp           inspect, run, and debug XACP-enabled programs
   lsp            Language Server Protocol daemon via sibling xu-lsp
-  setup          launch native installer via sibling xu-setup
+  setup          install Xu SDK or pack/inspect app installers via xu-setup
 
 Toolchain management:
   up, update     download latest release and update toolchain
