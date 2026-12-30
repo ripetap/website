@@ -1,243 +1,297 @@
 {
-  "xu_version": "0.21.3",
-  "source_ref": "5fa6828f22ac82c75d0e3cd8757c28004d0f2f93",
+  "xu_version": "0.21.4",
+  "source_ref": "f1aacfe2999d3ce780d485d4c76b0d35004d39a1",
   "files": [
     {
       "path": "05_errors/main.xu",
-      "sha256": "6710634b1d7f3ec3d2f1c6cbe068f07d52286b1667111d48cadee73e2923a74d"
+      "sha256": "6710634b1d7f3ec3d2f1c6cbe068f07d52286b1667111d48cadee73e2923a74d",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "11_http_server/main.xu",
-      "sha256": "98e96bc7751f927f10ccb06c4326435a68e7cc21b7b348a68dc39ce8a2ff1feb"
+      "sha256": "98e96bc7751f927f10ccb06c4326435a68e7cc21b7b348a68dc39ce8a2ff1feb",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "12_file_server/main.xu",
-      "sha256": "eec089a0f5c95aec70522bfed079e78ad7f668056da7681d6e69dd894b634173"
+      "sha256": "eec089a0f5c95aec70522bfed079e78ad7f668056da7681d6e69dd894b634173",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "13_http_context/main.xu",
-      "sha256": "58785c9acf8c28ebd73cd6636a545c39661b56c2418f9f7eab475034f9afc024"
+      "sha256": "58785c9acf8c28ebd73cd6636a545c39661b56c2418f9f7eab475034f9afc024",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "14_tcp_echo/main.xu",
-      "sha256": "b389e2c4a7e4bf8e97158ae9233b66a9448b71262bd7dac36f7b1d4b487d27ad"
+      "sha256": "b389e2c4a7e4bf8e97158ae9233b66a9448b71262bd7dac36f7b1d4b487d27ad",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "15_udp_echo/main.xu",
-      "sha256": "b2b040013f8b5a72f2cd74b497904033d4cfb31fcdd0f447f45815cbe70675d9"
+      "sha256": "b2b040013f8b5a72f2cd74b497904033d4cfb31fcdd0f447f45815cbe70675d9",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/draw/main.xu",
-      "sha256": "0e08a2b995e8e088242c0a5dbda2a7e43c706471d3c7d4f971d633e7c6822694"
+      "sha256": "74dd40cb33e617bb32e6aa94d90c278cf9e102ccfb8917dadba3279312a7b793",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/draw_gallery/main.xu",
-      "sha256": "da88e46e7ccef30ea710bee1e4baf34b9bc7fa1a42bc613c5bb08a6fd17308ef"
+      "sha256": "e104ca2ff68a1da4a967621d1f971033827dcd8cd2666beb33bb0f9e92e4ebb6",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/widgets/main.xu",
-      "sha256": "c10f59c9b070c95a375658ac7f087441f235b6558329a745b81707ad900562a7",
+      "sha256": "00407cd5f8565698f78dfeafb0d0eef9569804f6d2e37bab049a8d181c17f8cd",
       "companions": [
         "16_ui_webview/widgets/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/text_input/main.xu",
-      "sha256": "e572348fb59e54525f95a5f7c48828f491c00d5c0a21acf076fc4cf29f31281a"
+      "sha256": "01598e7f55ecf61beb70c2281145a68baec1fa710d5ece4ff32d37189eb42cea",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/desktop_services/main.xu",
-      "sha256": "5335efe2d9856478a47c677977cc1948a9eb419529605bcbd7ba683dfaf51057"
+      "sha256": "2217e60c8ffbcc4d19e836e7cefb550e7b00f282f6a195cc4d225b35f52b1533",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/multiwindow/main.xu",
-      "sha256": "0b3cb16f16cea6d95058eb9c7b9c0b637b0aaa27dfc54c7ce63b419fc624c62f"
+      "sha256": "44921aad1a6d8aac80384c05b2429ad2c5c38d9ea065e11bed7137ef4dacfefd",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/workbench/main.xu",
-      "sha256": "6a155897858225d089157640d2afb9d34b0a07ce3cea1d4a3e6dfa4c4690a303",
+      "sha256": "a6252a79dfc9f480f94c0b7b31841af0052a549f2a31806b23f22f9b54b7c5bd",
       "companions": [
         "16_ui_webview/workbench/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/editor_workbench/main.xu",
-      "sha256": "a89fa17d17af93f366cb18ff6ad35c57b65b06523336a27cb1865ff922accf5b",
+      "sha256": "dc33f7710d1b28267b12fc4cfe5ba64b2a23a59a129e00d2e6b82f3696afd37f",
       "companions": [
         "16_ui_webview/editor_workbench/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/style_gallery/main.xu",
-      "sha256": "81fa912b45c78ae042cad718c8c91d85a04f4acc5183a0bc6c3c67e7f9402ce4",
+      "sha256": "58e112a649822b39490a6b4118c1f77734716db449278b07413539ee0afe6817",
       "companions": [
         "16_ui_webview/style_gallery/events.xu",
         "16_ui_webview/style_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/webview_requests/main.xu",
-      "sha256": "ae26670da9fa0ed028557c6b988822a2eab134462bf12b60cb5a0c6201d07094"
+      "sha256": "ae26670da9fa0ed028557c6b988822a2eab134462bf12b60cb5a0c6201d07094",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/controls_gallery/main.xu",
-      "sha256": "4e65c6e16e3e81798509448fc607ddaec9319703b943190e8be13e632cf27bcf",
+      "sha256": "1a9cd60c54f1392a13c36da4f33bb9fe0390e1cadba046eab86cb51a6b4d5dcb",
       "companions": [
         "16_ui_webview/controls_gallery/events.xu",
         "16_ui_webview/controls_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/open/main.xu",
-      "sha256": "c4af976d3bbb81e3c5026077b53b6e9d282a3f9925962f186e05134125dd9976"
+      "sha256": "c4af976d3bbb81e3c5026077b53b6e9d282a3f9925962f186e05134125dd9976",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/remote/main.xu",
-      "sha256": "68253fbe814860abd6d994d0b6fd27902d73e9d26c73a1781ff16818a5e3ce4a"
+      "sha256": "68253fbe814860abd6d994d0b6fd27902d73e9d26c73a1781ff16818a5e3ce4a",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/shaped/main.xu",
-      "sha256": "137fe8dbf97310e36251155418b678ce59664f2009ac623454bffc6bfabf1e1c"
+      "sha256": "137fe8dbf97310e36251155418b678ce59664f2009ac623454bffc6bfabf1e1c",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/shaped_webview/main.xu",
-      "sha256": "ea66bc03d6a67714e3b9cd7f86df24378410c3a1eca7aed534ec326b256979b5"
+      "sha256": "ea66bc03d6a67714e3b9cd7f86df24378410c3a1eca7aed534ec326b256979b5",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/xu_design_system/server.xu",
-      "sha256": "0081f71497c873d875ac9b9025f17fcba28c69e6d287591e52f6b0bac4092839"
+      "sha256": "0081f71497c873d875ac9b9025f17fcba28c69e6d287591e52f6b0bac4092839",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "17_database_postgres/main.xu",
-      "sha256": "4f8bde3e13be3a60761bb558fc71655df76482b08e950c3f8964abd25e328e27"
+      "sha256": "f9b3b6607bbeeb6ea42dbb732663734ab019d74816105731babc9566796f65bc",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "18_database_mysql/main.xu",
-      "sha256": "022314f0b6e6250dfb6e9c0ebb0570060a211b93ac428f7cd896c164642ccbd9"
+      "sha256": "137463600ac6cde068c327998dcf58eb78a80a445aa002cd4c9bc068f489e238",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "21_standalone_redis/main.xu",
-      "sha256": "9cfbefbe77b6e41c47cf7cae18ebfe00e93f3ffbd26d2df66ea814df49f1722c"
+      "sha256": "3390c6c8b18beef19656f6fb2fd9d7c0361ad27a4ef7354c88b4111c07f08360",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "22_standalone_sqlite/main.xu",
-      "sha256": "0849c254b1be93754d501fff973e842a65b1c3c222808582cf4d2db44edda88d"
+      "sha256": "fa0c2f924e455d5ab1ce3cda9a080486380ed28bd9948ebf8bd417f3efd9492f",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "23_standalone_memcached/main.xu",
-      "sha256": "dcdb9837b2aacef777dcea45106de9d233df62fb0d54dafb192aa43b5b461e66"
+      "sha256": "83b95690d5b2af3b71fefabea5300711b2b62b4d1bfb49d38f2c3cfddfb6a13e",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "24_standalone_nats/main.xu",
-      "sha256": "b4d1ea11d50e00fbd2c2737405a073ba52953abe136f2c71455eb10e13947dab"
+      "sha256": "9f5c1afc65cc686d0bc4d8975e242b77239fb96bf2cbfb3c1d88d6c6643d83c2",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "25_standalone_mqtt/main.xu",
-      "sha256": "64d6ea636bf3e3c0db13d4bb06a492d40b328f96d76ceff84b229c2631ee324d"
+      "sha256": "32a2db5ac49d346bc83ee906358ab6bcae3b06738a65bc25452de884fda11cd7",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "26_standalone_elasticsearch/main.xu",
-      "sha256": "2b654f199013389ddff8a76e65df6a97f54a51f06163742dde41bfb6014f6a92"
+      "sha256": "c23c1f7c37ff460b1a8fe751a79b83da5226bb7c90abb6f6aac10b862cf13b83",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "27_standalone_s3/main.xu",
-      "sha256": "ca2baa47e4c394cb358b8e39fd1704b9224df3d561b1d48249f0fecdc2760136"
+      "sha256": "8354034f3456f57684f0ff1b954a1905ce167c248f008532bebe899a380bdd68",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "29_standalone_clickhouse/main.xu",
-      "sha256": "013e943466508e9c0bdf0c62bbd3678bb53e93ecac7345bf9f9e8943206e1f01"
+      "sha256": "9e529de7d4e3f992e09284e0e6240d5a17f5f0b005dbc72ebb37f45d184aba82",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "30_standalone_etcd/main.xu",
-      "sha256": "cda44b8c1f5494f34eb6c52f351cf167a6b9b93f862dc4af8e8c9fa34f88cdfe"
+      "sha256": "a7ca7d003e8af1a7b2d360f7f8c494ddde728dc9d3bb1719a06da6978fefae36",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "31_standalone_mongodb/main.xu",
-      "sha256": "8956c63811a87c5dfb9b16c8ba3f3f89db40ff7394d6b15afdfda567e426c973"
+      "sha256": "e6f89b88089f6406c9f687946d2a5e9e250a9a92b8a38938f4dd8879b4e334d1",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "32_standalone_influxdb/main.xu",
-      "sha256": "17902bc27c5fd129a650770191a22dc483dd8d45f502b4dd97f31895e3ac5e82"
+      "sha256": "81b896a29fab338a5cc04bb98f16998be3e73071fd55cae112bf08ae106216fa",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "33_standalone_kafka/main.xu",
-      "sha256": "8cf1408895544f8980ac0693b4bbfd93cf9c861bd8aea4ac34681f2489aa4931"
+      "sha256": "1f7e194cc8d8485fc181378b738635653087746e2d5a8fee0ad2e4bdd5867aba",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "34_standalone_postgres/main.xu",
-      "sha256": "609182c1df459ca6b8d826087a3cecefa05cd3369c0b5a77f15ede1f4a9fa545"
+      "sha256": "6a3d86b73e7c7bd8cda7df44cab538f4e2b9f86a8bd29c54b48c45544c71b3be",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "35_standalone_mysql/main.xu",
-      "sha256": "affb77d9ee88bcdde066024270ac5ee44a365d558bc1556f332e4d7ec3cdf81e"
+      "sha256": "b59e2f9d35d9e1db657cfbfe6cbc5e1caa206a9dc298ba5098bf9830155be8fc",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "36_test_sqlite_pool/main.xu",
-      "sha256": "03ca938bc0dfcc81beeae9b6ea06b7594dc29cd128d55cd014f5634acbebbf22"
+      "sha256": "300d81a6beba1133adb139e9bf1aec925419cb0d06b42ed7eef73578e40d7944",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "37_standalone_rabbitmq/main.xu",
-      "sha256": "ce7138897fb61104a7ea757c8ae1b18cccc7428ac4d698a4d475473f48885a8b"
+      "sha256": "657254bf854230d9ba4ef8bd70d7016779df554574e502f12308bc4c793afed9",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "38_standalone_qdrant/main.xu",
-      "sha256": "e761483d8e621a16082083c55a0814d4289d1bab3e0ee504b5a45f1ee25b4460"
+      "sha256": "b6d3dbc662fbc393ce375d0b25deeca25f762e6bc09f2fcdcb1358141027c966",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "39_standalone_consul/main.xu",
-      "sha256": "3ce355d994c854f084c23e60b20947dcfcc8371a0783e05570d4ed185a3a8553"
+      "sha256": "a047bce908af56eab565d0a27d2a3d429af68a275b8786b38985e20d68b76cf5",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "40_standalone_prometheus/main.xu",
-      "sha256": "8a25569eeafe6a03803c2ef5159f0b87e80111636104a3b6e6d9865d61d2b771"
+      "sha256": "2c7298a78c758bceae6a9018af60c1b7b54289bce88da37fba8d0bc483fefc2b",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "41_standalone_neo4j/main.xu",
-      "sha256": "9febf8e49466e7338e1d24f7ff9cbb66ee592bac2afb326350d9d6da0f573671"
+      "sha256": "5ec1d76fec7fc356c890aa3f95c8cb26cfd558cd70d2033add486a89c6ccca8b",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "42_standalone_cassandra/main.xu",
-      "sha256": "314bd3dff3723cab77cb309e4e1bea2b0f28360563931cea371fff15031a9b6a"
+      "sha256": "b8977d2ec16af4efcc32a662f5c8d7a6e35a1af9e8a2a93afe987e1c64feb68e",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "43_standalone_nacos/main.xu",
-      "sha256": "8cda91ca8b70ff791b83fcb8a8233005bd46f3ec4906be909808e66cb60c2528"
+      "sha256": "01f8ee741d0dfb5f3dbeac805b92fcb952a6d1b7cdbbb6805d721f25451995a3",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "44_standalone_chroma/main.xu",
-      "sha256": "307c6fb39335c9f748b5cd896d46f4630d83e4913cf234317de1c7c77453bf7c"
+      "sha256": "709c6f89056a0ab003913321874843757012ca8ebf9298aeda9168532c00d806",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "45_standalone_zookeeper/main.xu",
-      "sha256": "6182fc4c1962e037873cc59110d32e7251d910755958fd847ea23919480cc1e9"
+      "sha256": "a9779066a21f08c0f9279634b7ed2eeaeb4a4596c8b9824d2c53bd5b40fd10b6",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "46_standalone_grpc/main.xu",
-      "sha256": "03026601ed8416ae2d744a493748ece2c488ea121f39da2352d590d41ea1775c"
+      "sha256": "856c29da12f05452553256dafba79840975f25b445484dc41ea422d8eeb758b7",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "47_standalone_websocket/main.xu",
-      "sha256": "d1dc0cdd12cbaecc78a25b9b017a14bc9ef49bd983349461748aec9cca5ef12d"
+      "sha256": "d03921675302c27a68216bba8b92d174cfc5751f19f517a043f214d8d4aeab3a",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "48_standalone_smtp/main.xu",
-      "sha256": "16abbada3e65223b2d3c194e5c5150ab46888872b19930fcf87c12d2a7b09eb9"
+      "sha256": "b8b5ffbb9005c9386c6e7dd9525469e06176905806954ecb5d60e270a23fa182",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "49_standalone_dns/main.xu",
-      "sha256": "d2f264b03726d6a01b0b9863074c41335c158e7676df5c3e8bacf307a20ddda2"
+      "sha256": "43c68b46a63b03920906be7404f33ed50b2295de630e1604a559d4473a7edc18",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "50_standalone_milvus/main.xu",
-      "sha256": "a476b10feae30b539e07c27a72dddd9cf25cf84ad0e1a3f0f73d52da11a212c8"
+      "sha256": "b57cd75bd9b97112fef6ae67fd2ec140d96a5d8f9b66fb189090848b432743fc",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "51_standalone_meilisearch/main.xu",
-      "sha256": "76d651c0ec0809da0e4394d434eb3bd2bc97f0da8c9d70d5c882f7aa7ceec5db"
+      "sha256": "3f11cfd82306180ae2b31a86dfd96a807a5914a4516b40bad025c42582ee553e",
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/main.xu",
-      "sha256": "e904671f280f1046de38ffcc17228bbcd44c6a9a17c42587cdbc7da4e4fcae99",
+      "sha256": "c4aebcf72cee9b6e980fc4de01cce1e4ca3ee09b2911607af8c760d8bbe280c0",
       "companions": [
         "16_ui_webview/component_workshop/events.xu",
         "16_ui_webview/component_workshop/events_tools.xu",
@@ -245,37 +299,42 @@
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/style.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_catalog/main.xu",
-      "sha256": "0fcd3d2cdee7e53e0371fda1a085f311bcb0459d818259596bb67e42abd411e2",
+      "sha256": "e0ea48cbaf569d2b8ac9e46c72d66773eeff15d14b73f28d08e29dda0d0ee014",
       "companions": [
         "16_ui_webview/component_catalog/events.xu",
         "16_ui_webview/component_catalog/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/interaction_gallery/main.xu",
-      "sha256": "80e7a8d88c915e4a009a3dfae0400f7c2d59b6109213d1ee2ed08a8fe935f3a2",
+      "sha256": "f1d7524a6609a26483c8d434dc451ee9ab0b05b18f3d557df8ed8cf69554ea6b",
       "companions": [
         "16_ui_webview/interaction_gallery/events.xu",
         "16_ui_webview/interaction_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/webview_component/main.xu",
-      "sha256": "a9d70f7e61bc52c82d5652ff3db60ff0a7e4320fdef59878fedc1cfacb51db4f",
+      "sha256": "30bebce7a88c340a42b0518b13b6150529e49a4ab243fef8e67f15dcfc40aeca",
       "companions": [
         "16_ui_webview/webview_component/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/xacp_screen/main.xu",
-      "sha256": "95f29e0d27bbdd58ab5ea5beda00839010700c2a6d5a92e27f50adf5e21214b0",
+      "sha256": "953e68e45aaa0b031e8eefa4f10e534237f372c0dc513e96293091f28df60277",
       "companions": [
         "16_ui_webview/xacp_screen/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/events.xu",
@@ -287,7 +346,8 @@
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/style.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/events_tools.xu",
@@ -299,7 +359,8 @@
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/style.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/layout.xu",
@@ -311,7 +372,8 @@
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/style.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/model.xu",
@@ -323,7 +385,8 @@
         "16_ui_webview/component_workshop/layout.xu",
         "16_ui_webview/component_workshop/style.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/style.xu",
@@ -335,7 +398,8 @@
         "16_ui_webview/component_workshop/layout.xu",
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/view.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_workshop/view.xu",
@@ -347,7 +411,8 @@
         "16_ui_webview/component_workshop/layout.xu",
         "16_ui_webview/component_workshop/model.xu",
         "16_ui_webview/component_workshop/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/style_gallery/events.xu",
@@ -355,7 +420,8 @@
       "companions": [
         "16_ui_webview/style_gallery/main.xu",
         "16_ui_webview/style_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/style_gallery/style.xu",
@@ -363,7 +429,8 @@
       "companions": [
         "16_ui_webview/style_gallery/main.xu",
         "16_ui_webview/style_gallery/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/controls_gallery/events.xu",
@@ -371,7 +438,8 @@
       "companions": [
         "16_ui_webview/controls_gallery/main.xu",
         "16_ui_webview/controls_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/controls_gallery/style.xu",
@@ -379,7 +447,8 @@
       "companions": [
         "16_ui_webview/controls_gallery/main.xu",
         "16_ui_webview/controls_gallery/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_catalog/events.xu",
@@ -387,7 +456,8 @@
       "companions": [
         "16_ui_webview/component_catalog/main.xu",
         "16_ui_webview/component_catalog/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/component_catalog/style.xu",
@@ -395,21 +465,24 @@
       "companions": [
         "16_ui_webview/component_catalog/main.xu",
         "16_ui_webview/component_catalog/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/widgets/events.xu",
       "sha256": "bf158e0fdbcc0938fc06f7d73288b3d3e136cd81334f826a98510a8e6733ab80",
       "companions": [
         "16_ui_webview/widgets/main.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/xacp_screen/events.xu",
       "sha256": "f101ed32a97f534fe8c4f307222be43491af4f72e55d3b866580faca5077ccfe",
       "companions": [
         "16_ui_webview/xacp_screen/main.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/interaction_gallery/events.xu",
@@ -417,7 +490,8 @@
       "companions": [
         "16_ui_webview/interaction_gallery/main.xu",
         "16_ui_webview/interaction_gallery/style.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/interaction_gallery/style.xu",
@@ -425,32 +499,37 @@
       "companions": [
         "16_ui_webview/interaction_gallery/main.xu",
         "16_ui_webview/interaction_gallery/events.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/webview_component/events.xu",
       "sha256": "da2422deaa5cd87edfb174cfd90cec9a05d954573b7958c0904efbcd639d54d6",
       "companions": [
         "16_ui_webview/webview_component/main.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/workbench/events.xu",
       "sha256": "93ed0856578d857e94e43077daf4cd1247120cc063d0383e3733efaa776b5bd3",
       "companions": [
         "16_ui_webview/workbench/main.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/editor_workbench/events.xu",
       "sha256": "35c9728a0c51cf522f4ca3e784099f4f586e007498323f4da70388aa2363a80a",
       "companions": [
         "16_ui_webview/editor_workbench/main.xu"
-      ]
+      ],
+      "required_sdk": "0.21.3"
     },
     {
       "path": "16_ui_webview/editor_workbench/xuui_tokens/mod.xu",
-      "sha256": "3852ca5ae24e44284fcf3c037d9c1d719b392b004c032f5a3c068d14f930f70a"
+      "sha256": "3852ca5ae24e44284fcf3c037d9c1d719b392b004c032f5a3c068d14f930f70a",
+      "required_sdk": "0.21.3"
     }
   ]
 }

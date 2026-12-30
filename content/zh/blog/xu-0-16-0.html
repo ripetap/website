@@ -11,7 +11,7 @@
 <h2>1. 破坏性语言变更：文件顶层 <code>const</code> 声明置顶约束</h2>
 <ul>
   <li><strong>统一声明次序</strong>：解析器现在强制要求文件级 <code>const</code> 声明位于包声明与导入语句之后，并严格置于 <code>fn</code>、<code>struct</code>、<code>enum</code>、<code>interface</code>、<code>impl</code> 与文件级 <code>let</code> 声明之前（PR #319）。</li>
-  <li><strong>诊断与工具链联动</strong>：同步提供清晰解析期报错、更新版 <code>xu-lsp</code> 支持与 <code>scripts/check_const_placement.py</code> 门禁检查，并完成自举编译器、标准库及配套仓库（<code>xu-language/packages</code>）的迁移对齐。</li>
+  <li><strong>诊断与工具链联动</strong>：同步提供清晰解析期报错、更新版 <code>xu-lsp</code> 支持与 <code>scripts/check_const_placement.py</code> 门禁检查，并完成自举编译器、标准库及配套仓库（<code>ripetap/packages</code>）的迁移对齐。</li>
 </ul>
 
 <h2>2. 编译器、MIR 与运行时优化（批次 Q–T）</h2>

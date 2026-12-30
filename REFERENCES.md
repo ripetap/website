@@ -1,6 +1,6 @@
 # Xu Ecosystem — References & Acknowledgments Index
 
-> **Mandatory Pre-Release Rule**: Before every release across `ripetap` (formal release, minor/major/patch release, or any delivery introducing new algorithms, papers, protocols, or technical standards), maintainers must audit and update the affected repository's root `REFERENCES.md` (ensuring `README*.md` links prominently to it) and update this ecosystem index when adding a repository or major research domain. See [`.github/RELEASE_PROCESS.md`](.github/RELEASE_PROCESS.md) and [`.github/REPOSITORY_RULES.md`](.github/REPOSITORY_RULES.md).
+> **Mandatory Pre-Release Rule**: Before every release across `ripetap` and `nouoxu` (formal release, minor/major/patch release, or any delivery introducing new algorithms, papers, protocols, or technical standards), maintainers must audit and update the affected repository's root `REFERENCES.md` (ensuring `README*.md` links prominently to it) and update this ecosystem index when adding a repository or major research domain. See [`.github/RELEASE_PROCESS.md`](.github/RELEASE_PROCESS.md) and [`.github/REPOSITORY_RULES.md`](.github/REPOSITORY_RULES.md).
 
 The Xu ecosystem stands on decades of foundational research across programming languages, compilers, operating systems, computer graphics, multimedia DSP, cryptography, networking, distributed systems, web standards, and machine learning. Each repository maintains its own code-mapped `REFERENCES.md` with verified author names, venues/years, DOI / arXiv / RFC / specification links, and source-module mappings.
 
@@ -8,7 +8,7 @@ The Xu ecosystem stands on decades of foundational research across programming l
 
 | Repository | Primary Domains | Bibliography |
 | --- | --- | --- |
-| [`xu`](https://github.com/ripetap/xu) | Compiler frontend, ownership/PCG borrow analysis, MIR optimization, SLP, Perceus, linear-scan/TPDE regalloc, M:N runtime, post-quantum crypto, compression, numerics, sorting, imaging, tensor/tile kernels | [`REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) |
+| [`xu`](https://github.com/ripetap/xu) | Compiler frontend, ownership/PCG borrow analysis, MIR optimization (`.sret` const-prop/VRP), SLP, Perceus, linear-scan/TPDE regalloc, M:N runtime, post-quantum crypto, compression (`XUPACK02`), verified self-update (`#app/updater`), numerics, sorting, imaging, tensor/tile kernels | [`REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) |
 | [`xuos`](https://github.com/nouoxu/xuos) | Capability microkernel, CSP IPC, async I/O rings, buddy/slab/WKdm VM, VFS, VirtIO/storage, TCP/IP, ML-KEM tunneling, Mach/kqueue/MAC bridges | [`REFERENCES.md`](https://github.com/nouoxu/xuos/blob/main/REFERENCES.md) |
 | [`xubox`](https://github.com/nouoxu/xubox) | OCI Image/Distribution/Runtime v1.1–v1.2, Kubernetes reconciliation, VirtIO v1.2, FDT v17, ARM PSCI/GICv3, 9P2000.L, POSIX PAX tar, GZIP/ZSTD, Ed25519 + ML-DSA-65 | [`REFERENCES.md`](https://github.com/nouoxu/xubox/blob/main/REFERENCES.md) |
 | [`nexus`](https://github.com/nouoxu/nexus) | Real-time PBR, IBL, DDGI, visibility buffer, volumetric fog, CSM/PCSS/GTAO/TAA/SSR, QEM/CSG/MikkTSpace, FABRIK/DQS, XPBD, BVH, RVO, spatial audio | [`REFERENCES.md`](https://github.com/nouoxu/nexus/blob/main/REFERENCES.md) |
@@ -24,6 +24,14 @@ The Xu ecosystem stands on decades of foundational research across programming l
 | [`bench`](https://github.com/ripetap/bench) | Fleming & Wallace geometric-mean benchmark methodology, Benchmarks Game, NIST/IETF crypto workload standards | [`REFERENCES.md`](https://github.com/ripetap/bench/blob/main/REFERENCES.md) |
 | [`xudl`](https://github.com/ripetap/xudl) | Vulkan/OpenGL/Metal/D3D12, Wayland/X11/AppKit/Win32, CoreAudio/WASAPI/ALSA/PulseAudio, USB-IF HID, SDL3 parity | [`REFERENCES.md`](https://github.com/ripetap/xudl/blob/main/REFERENCES.md) |
 | [`xun`](https://github.com/ripetap/xun) | RFC 8259 (JSON), RFC 4648 (Base64), RFC 3339 (timestamps), RFC 3629 (UTF-8), SemVer 2.0.0 | [`REFERENCES.md`](https://github.com/ripetap/xun/blob/main/REFERENCES.md) |
+
+## Xu 0.21.4 Module Audit Notes
+
+Verified against [`ripetap/xu/REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) for the `v0.21.4` release:
+
+- **Interprocedural `.sret` Constant/VRP Summary Propagation**: `src/xu/opt/opt_sret_const_prop.xu` (split from `src/xu/opt/opt_local_const.xu`), paired with modular value-range/bounds-coalescing passes and MIR translation validation (`src/xu/opt/opt_pass_tv.xu`).
+- **Universal `XUPACK02` Compressed Installer Packaging**: `src/cmd/setup/pkg_archive.xu` — lossless compression per Duda (2013) ANS / IETF RFC 8878 (Zstandard), RFC 7932 (Brotli), and RFC 1951 (DEFLATE).
+- **Verified Self-Update (`#app/updater`, `cmd/update`)**: `src/app/updater/{host,install,stub,types}.xu` and `src/cmd/update/` — NIST [FIPS 180-4 (SHA-256)](https://csrc.nist.gov/pubs/fips/180-4/final), IETF [RFC 8032 (Ed25519)](https://www.rfc-editor.org/rfc/rfc8032) domain-separated `SHA256SUMS.sig` verification, and [Semantic Versioning 2.0.0](https://semver.org/).
 
 ## Archival Note
 

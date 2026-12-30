@@ -641,7 +641,7 @@ fn main() int {
     <summary><h3>Xu 的實際效能如何？</h3></summary>
     <div class="faq-answer">
       <p><a href="/benchmarks">橫測看板</a>收錄 {{benchmark_group_count}} 個專案組、{{benchmark_count}} 個負載變體、六個 ARM64 / x86-64 平臺的實測結果，對照 Xu、C、C++、Rust 與 Go，並提供執行耗時、記憶體、二進位制體積和來源記錄。</p>
-      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> 於 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.3">0.21.3</a> 清零 <code>src/xu/</code> 全部超 2,000 行單檔（<code>3 → 0</code>），新增 <code>@noalloc</code>、統一 <code>str(x)</code>/<code>"${x}"</code> 插值、<code>[]T.clear()</code>/<code>pop()</code>、<code>testing.SimClock</code>/<code>Tape</code>、零 Clang <code>xu cbind --from-c</code> 與多項最佳化，並對齊 XuBox v0.3.2、xullm v0.2.0 與 Nexus v0.2.6，並通過六大平台全部 161 項基準橫測（966/966 全量通過）。</p>
+      <p><a href="/blog/xu-0-21-4">Xu 0.21.4</a> 於 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">0.21.4</a> 新增通用 <code>XUPACK02</code> 安裝打包器與 <code>xu setup</code> 補全、對齊 <code>xu-update</code> Contract v1 的共用 <code>#app/updater</code>、拆分 <code>opt_sret_const_prop.xu</code> 與翻譯驗證修復、ARM64 NEON/RSS 改進、視窗與 Vulkan/D3D12 銷毀加固，並完成 <code>ripetap/*</code> / <code>nouoxu/*</code> 倉庫命名空間拆分，並通過六大平台全部 161 項基準橫測（966/966 全量通過）。</p>
     </div>
   </details>
 </section>

@@ -641,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-3">Xu 0.21.3</a> incorpora en <a href="https://github.com/ripetap/xu/releases/tag/v0.21.3">0.21.3</a> arquitectura modular sin monolitos en <code>src/xu/</code> (<code>3 → 0</code>), <code>@noalloc</code>, <code>str(x)</code>/<code>"${x}"</code>, <code>[]T.clear()</code>/<code>pop()</code>, <code>testing.SimClock</code>/<code>Tape</code>, <code>xu cbind --from-c</code> sin Clang y optimizaciones de bucles/SLP/ARM64 y supera los 161 benchmarks en seis plataformas (966/966, todos aprobados).</p>
+      <p><a href="/blog/xu-0-21-4">Xu 0.21.4</a> incorpora en <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">0.21.4</a> el empaquetador universal <code>XUPACK02</code> con completados para <code>xu setup</code>, <code>#app/updater</code> compartido, división de <code>opt_sret_const_prop.xu</code>, mejoras ARM64 NEON/RSS, cierre endurecido de ventanas/Vulkan/D3D12 y la separación <code>ripetap/*</code> / <code>nouoxu/*</code> y supera los 161 benchmarks en seis plataformas (966/966, todos aprobados).</p>
     </div>
   </details>
 </section>

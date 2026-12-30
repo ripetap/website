@@ -1,0 +1,821 @@
+<!--title: #app/updater-->
+<p class="crumb">API</p>
+<h1><code>#app/updater</code></h1>
+<!--xu-api-version: 0.21.4-->
+<p class="banner">Xu {{xu_version}} API</p>
+<p class="meta">导入方式: <code>#app/updater</code></p>
+<p class="meta">公开 API: 43 函数, 0 方法, 6 类型, 14 常量, 0 方法集</p>
+<p class="lead">标准库包 <code>#app/updater</code>。</p>
+<article class="api-item" id="struct-TaskHost">
+<h2><code>struct TaskHost</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> TaskHost {
+    <span class="syn-kw">pub</span> busy <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> current_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> ev_ch <span class="syn-kw">chan</span> UpdateAsyncEvent
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 busy、op、current_version、ev_ch 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>busy</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>op</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>current_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>ev_ch</code> <span class="type">chan UpdateAsyncEvent</span></dt><dd>字段（通道；类型 chan UpdateAsyncEvent）</dd>
+</dl>
+</article>
+<article class="api-item" id="task_new">
+<h2><code>task_new</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> task_new(current_version &amp;<span class="syn-type">string</span>) TaskHost</code></pre></div>
+<h3>用途</h3>
+<p>执行 task new 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>current_version</code> <span class="type">&amp;string</span></dt><dd>current_version（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>TaskHost — 该类型的值</p>
+</article>
+<article class="api-item" id="verify_sums_ed25519">
+<h2><code>verify_sums_ed25519</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> verify_sums_ed25519(sums_raw &amp;<span class="syn-type">string</span>, sig_b64_raw &amp;<span class="syn-type">string</span>, pub_b64_raw &amp;<span class="syn-type">string</span>, domain &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 verify sums ed25519 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>sums_raw</code> <span class="type">&amp;string</span></dt><dd>sums_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>sig_b64_raw</code> <span class="type">&amp;string</span></dt><dd>sig_b64_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>pub_b64_raw</code> <span class="type">&amp;string</span></dt><dd>pub_b64_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>domain</code> <span class="type">&amp;string</span></dt><dd>domain（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="check_sync">
+<h2><code>check_sync</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> check_sync( spec &amp;UpdaterSpec, requested_tag &amp;<span class="syn-type">string</span>, url_override &amp;<span class="syn-type">string</span>, cfg_mirror &amp;<span class="syn-type">string</span>, want_app_bundle <span class="syn-type">bool</span>, allow_insecure_http <span class="syn-type">bool</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span> ) UpdateInfo</code></pre></div>
+<h3>用途</h3>
+<p>执行 check sync 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>requested_tag</code> <span class="type">&amp;string</span></dt><dd>requested_tag（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>url_override</code> <span class="type">&amp;string</span></dt><dd>url_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>cfg_mirror</code> <span class="type">&amp;string</span></dt><dd>cfg_mirror（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>want_app_bundle</code> <span class="type">bool</span></dt><dd>want_app_bundle（bool）</dd>
+<dt><code>allow_insecure_http</code> <span class="type">bool</span></dt><dd>allow_insecure_http（bool）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateInfo — 该类型的值</p>
+</article>
+<article class="api-item" id="task_start_check">
+<h2><code>task_start_check</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> task_start_check(t <span class="syn-borrow">$&amp;</span>TaskHost, spec &amp;UpdaterSpec, cfg_mirror &amp;<span class="syn-type">string</span>, allow_insecure <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 task start check 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TaskHost</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;TaskHost）</dd>
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>cfg_mirror</code> <span class="type">&amp;string</span></dt><dd>cfg_mirror（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>allow_insecure</code> <span class="type">bool</span></dt><dd>allow_insecure（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="task_start_apply">
+<h2><code>task_start_apply</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> task_start_apply(t <span class="syn-borrow">$&amp;</span>TaskHost, spec &amp;UpdaterSpec, cfg_mirror &amp;<span class="syn-type">string</span>, force <span class="syn-type">bool</span>, allow_insecure <span class="syn-type">bool</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 task start apply 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TaskHost</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;TaskHost）</dd>
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>cfg_mirror</code> <span class="type">&amp;string</span></dt><dd>cfg_mirror（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>force</code> <span class="type">bool</span></dt><dd>force（bool）</dd>
+<dt><code>allow_insecure</code> <span class="type">bool</span></dt><dd>allow_insecure（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="task_start_rollback">
+<h2><code>task_start_rollback</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> task_start_rollback(t <span class="syn-borrow">$&amp;</span>TaskHost, spec &amp;UpdaterSpec) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 task start rollback 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TaskHost</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;TaskHost）</dd>
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="task_poll">
+<h2><code>task_poll</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> task_poll(t <span class="syn-borrow">$&amp;</span>TaskHost) UpdateAsyncEvent</code></pre></div>
+<h3>用途</h3>
+<p>执行 task poll 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>t</code> <span class="type">$&amp;TaskHost</span></dt><dd>t（独占借用，可修改原值；类型 $&amp;TaskHost）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateAsyncEvent — 该类型的值</p>
+</article>
+<article class="api-item" id="run_cli">
+<h2><code>run_cli</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> run_cli(spec &amp;UpdaterSpec, args &amp;[]<span class="syn-type">string</span>, cfg_mirror &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 run cli 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>可变实参（只读借用，调用方仍持有原值；类型 &amp;[]string）</dd>
+<dt><code>cfg_mirror</code> <span class="type">&amp;string</span></dt><dd>cfg_mirror（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="resolve_executable_path">
+<h2><code>resolve_executable_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> resolve_executable_path(spec &amp;UpdaterSpec, install_dir_override &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 resolve executable path 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>install_dir_override</code> <span class="type">&amp;string</span></dt><dd>install_dir_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="is_macos_app_bundle">
+<h2><code>is_macos_app_bundle</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> is_macos_app_bundle(spec &amp;UpdaterSpec) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否 macos app bundle。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="has_rollback_backup">
+<h2><code>has_rollback_backup</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> has_rollback_backup(spec &amp;UpdaterSpec, install_dir_override &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否具有 rollback backup。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>install_dir_override</code> <span class="type">&amp;string</span></dt><dd>install_dir_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="apply_sync">
+<h2><code>apply_sync</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> apply_sync( spec &amp;UpdaterSpec, requested_tag &amp;<span class="syn-type">string</span>, url_override &amp;<span class="syn-type">string</span>, cfg_mirror &amp;<span class="syn-type">string</span>, install_dir_override &amp;<span class="syn-type">string</span>, want_app_bundle <span class="syn-type">bool</span>, force <span class="syn-type">bool</span>, allow_insecure_http <span class="syn-type">bool</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span> ) UpdateApplyResult</code></pre></div>
+<h3>用途</h3>
+<p>执行 apply sync 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>requested_tag</code> <span class="type">&amp;string</span></dt><dd>requested_tag（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>url_override</code> <span class="type">&amp;string</span></dt><dd>url_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>cfg_mirror</code> <span class="type">&amp;string</span></dt><dd>cfg_mirror（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>install_dir_override</code> <span class="type">&amp;string</span></dt><dd>install_dir_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>want_app_bundle</code> <span class="type">bool</span></dt><dd>want_app_bundle（bool）</dd>
+<dt><code>force</code> <span class="type">bool</span></dt><dd>force（bool）</dd>
+<dt><code>allow_insecure_http</code> <span class="type">bool</span></dt><dd>allow_insecure_http（bool）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateApplyResult — 该类型的值</p>
+</article>
+<article class="api-item" id="rollback_sync">
+<h2><code>rollback_sync</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rollback_sync(spec &amp;UpdaterSpec, install_dir_override &amp;<span class="syn-type">string</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 rollback sync 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>install_dir_override</code> <span class="type">&amp;string</span></dt><dd>install_dir_override（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="struct-TaskHost-1">
+<h2><code>struct TaskHost</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> TaskHost {
+    <span class="syn-kw">pub</span> busy <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> op <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> current_version <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 busy、op、current_version 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>busy</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>op</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>current_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+</dl>
+</article>
+<article class="api-item" id="const-DEFAULT_SIG_DOMAIN">
+<h2><code>const DEFAULT_SIG_DOMAIN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> DEFAULT_SIG_DOMAIN = <span class="syn-str">"xu-release-sums-v1"</span></code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>DEFAULT_SIG_DOMAIN</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_NONE">
+<h2><code>const EV_NONE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_NONE = 0</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_NONE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_CHECK_OK">
+<h2><code>const EV_CHECK_OK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_CHECK_OK = 1</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_CHECK_OK</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_CHECK_ERR">
+<h2><code>const EV_CHECK_ERR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_CHECK_ERR = 2</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_CHECK_ERR</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_APPLY_OK">
+<h2><code>const EV_APPLY_OK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_APPLY_OK = 3</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_APPLY_OK</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_APPLY_ERR">
+<h2><code>const EV_APPLY_ERR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_APPLY_ERR = 4</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_APPLY_ERR</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_ROLLBACK_OK">
+<h2><code>const EV_ROLLBACK_OK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_ROLLBACK_OK = 5</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_ROLLBACK_OK</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-EV_ROLLBACK_ERR">
+<h2><code>const EV_ROLLBACK_ERR</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> EV_ROLLBACK_ERR = 6</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>EV_ROLLBACK_ERR</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-OP_NONE">
+<h2><code>const OP_NONE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_NONE = 0</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>OP_NONE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-OP_CHECK">
+<h2><code>const OP_CHECK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_CHECK = 1</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>OP_CHECK</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-OP_APPLY">
+<h2><code>const OP_APPLY</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_APPLY = 2</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>OP_APPLY</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-OP_ROLLBACK">
+<h2><code>const OP_ROLLBACK</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> OP_ROLLBACK = 3</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>OP_ROLLBACK</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-MAX_ARCHIVE_BYTES">
+<h2><code>const MAX_ARCHIVE_BYTES</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_ARCHIVE_BYTES = 134217728</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>MAX_ARCHIVE_BYTES</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-MAX_EXTRACT_ENTRIES">
+<h2><code>const MAX_EXTRACT_ENTRIES</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> MAX_EXTRACT_ENTRIES = 512</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>MAX_EXTRACT_ENTRIES</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="struct-UpdaterSpec">
+<h2><code>struct UpdaterSpec</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> UpdaterSpec {
+    <span class="syn-kw">pub</span> app_name <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> display_name <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> bin_name <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> current_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> github_repo <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> mirror_env <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> app_bundle_name <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> archive_prefix <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> version_prefix_in_archive <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> sums_filename <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> companion_bins []<span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> companion_dirs []<span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> ed25519_pub_b64 <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> require_signature <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> sig_domain <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 app_name、display_name、bin_name、current_version、github_repo 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>app_name</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>display_name</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>bin_name</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>current_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>github_repo</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>mirror_env</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>app_bundle_name</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>archive_prefix</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>version_prefix_in_archive</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>sums_filename</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>companion_bins</code> <span class="type">[]string</span></dt><dd>字段（[]string）</dd>
+<dt><code>companion_dirs</code> <span class="type">[]string</span></dt><dd>字段（[]string）</dd>
+<dt><code>ed25519_pub_b64</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>require_signature</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>sig_domain</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-UpdateInfo">
+<h2><code>struct UpdateInfo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> UpdateInfo {
+    <span class="syn-kw">pub</span> current_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> latest_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> tag <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> target <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> update_available <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> is_app_bundle <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> archive_name <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> archive_url <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> expected_sha256 <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> checksums_url <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> release_url <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> signature_verified <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> source <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 current_version、latest_version、tag、target、update_available 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>current_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>latest_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>tag</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>target</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>update_available</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>is_app_bundle</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>archive_name</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>archive_url</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>expected_sha256</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>checksums_url</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>release_url</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>signature_verified</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>source</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-UpdateApplyResult">
+<h2><code>struct UpdateApplyResult</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> UpdateApplyResult {
+    <span class="syn-kw">pub</span> from_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> to_version <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> target <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> install_path <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> backup_path <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> app_bundle_updated <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> companion_updated <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> signature_verified <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> sha256 <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 from_version、to_version、target、install_path、backup_path 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>from_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>to_version</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>target</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>install_path</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>backup_path</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>app_bundle_updated</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>companion_updated</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>signature_verified</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>sha256</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-UpdateAsyncEvent">
+<h2><code>struct UpdateAsyncEvent</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> UpdateAsyncEvent {
+    <span class="syn-kw">pub</span> kind <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> info UpdateInfo
+    <span class="syn-kw">pub</span> result UpdateApplyResult
+    <span class="syn-kw">pub</span> restored_path <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> error_msg <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 kind、info、result、restored_path、error_msg 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>kind</code> <span class="type">int</span></dt><dd>类型标签</dd>
+<dt><code>info</code> <span class="type">UpdateInfo</span></dt><dd>字段（UpdateInfo）</dd>
+<dt><code>result</code> <span class="type">UpdateApplyResult</span></dt><dd>字段（UpdateApplyResult）</dd>
+<dt><code>restored_path</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>error_msg</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+</dl>
+</article>
+<article class="api-item" id="default_spec">
+<h2><code>default_spec</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> default_spec(app_name <span class="syn-type">string</span>, version <span class="syn-type">string</span>, github_repo <span class="syn-type">string</span>, mirror_env <span class="syn-type">string</span>) UpdaterSpec</code></pre></div>
+<h3>用途</h3>
+<p>执行 default spec 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>app_name</code> <span class="type">string</span></dt><dd>app_name（string）</dd>
+<dt><code>version</code> <span class="type">string</span></dt><dd>version（string）</dd>
+<dt><code>github_repo</code> <span class="type">string</span></dt><dd>github_repo（string）</dd>
+<dt><code>mirror_env</code> <span class="type">string</span></dt><dd>mirror_env（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdaterSpec — 该类型的值</p>
+</article>
+<article class="api-item" id="empty_update_info">
+<h2><code>empty_update_info</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_update_info(current_version &amp;<span class="syn-type">string</span>) UpdateInfo</code></pre></div>
+<h3>用途</h3>
+<p>执行 empty update info 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>current_version</code> <span class="type">&amp;string</span></dt><dd>current_version（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateInfo — 该类型的值</p>
+</article>
+<article class="api-item" id="empty_update_apply_result">
+<h2><code>empty_update_apply_result</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_update_apply_result(current_version &amp;<span class="syn-type">string</span>) UpdateApplyResult</code></pre></div>
+<h3>用途</h3>
+<p>执行 empty update apply result 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>current_version</code> <span class="type">&amp;string</span></dt><dd>current_version（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateApplyResult — 该类型的值</p>
+</article>
+<article class="api-item" id="clone_update_info">
+<h2><code>clone_update_info</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> clone_update_info(src &amp;UpdateInfo) UpdateInfo</code></pre></div>
+<h3>用途</h3>
+<p>执行 clone update info 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>src</code> <span class="type">&amp;UpdateInfo</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;UpdateInfo）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateInfo — 该类型的值</p>
+</article>
+<article class="api-item" id="clone_update_apply_result">
+<h2><code>clone_update_apply_result</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> clone_update_apply_result(src &amp;UpdateApplyResult) UpdateApplyResult</code></pre></div>
+<h3>用途</h3>
+<p>执行 clone update apply result 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>src</code> <span class="type">&amp;UpdateApplyResult</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;UpdateApplyResult）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateApplyResult — 该类型的值</p>
+</article>
+<article class="api-item" id="empty_update_event">
+<h2><code>empty_update_event</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> empty_update_event(current_version &amp;<span class="syn-type">string</span>) UpdateAsyncEvent</code></pre></div>
+<h3>用途</h3>
+<p>执行 empty update event 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>current_version</code> <span class="type">&amp;string</span></dt><dd>current_version（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>UpdateAsyncEvent — 该类型的值</p>
+</article>
+<article class="api-item" id="str_starts_with">
+<h2><code>str_starts_with</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> str_starts_with(s &amp;<span class="syn-type">string</span>, pfx <span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 str starts with 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>pfx</code> <span class="type">string</span></dt><dd>pfx（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="str_ends_with">
+<h2><code>str_ends_with</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> str_ends_with(s &amp;<span class="syn-type">string</span>, suf <span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 str ends with 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>suf</code> <span class="type">string</span></dt><dd>后缀（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="str_to_lower_ascii">
+<h2><code>str_to_lower_ascii</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> str_to_lower_ascii(s &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 str to lower ascii 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="str_index_of_byte">
+<h2><code>str_index_of_byte</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> str_index_of_byte(s &amp;<span class="syn-type">string</span>, needle <span class="syn-type">int</span>, start <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 str index of byte 操作。未找到返回 -1。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>needle</code> <span class="type">int</span></dt><dd>needle（int）</dd>
+<dt><code>start</code> <span class="type">int</span></dt><dd>start（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 索引值；有效范围和特殊值见用途说明</p>
+</article>
+<article class="api-item" id="str_index_of">
+<h2><code>str_index_of</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> str_index_of(s &amp;<span class="syn-type">string</span>, needle <span class="syn-type">string</span>, start <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 str index of 操作。未找到返回 -1。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>needle</code> <span class="type">string</span></dt><dd>needle（string）</dd>
+<dt><code>start</code> <span class="type">int</span></dt><dd>start（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 索引值；有效范围和特殊值见用途说明</p>
+</article>
+<article class="api-item" id="hex_nibble">
+<h2><code>hex_nibble</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> hex_nibble(b <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 hex nibble 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">int</span></dt><dd>b（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="sel_str">
+<h2><code>sel_str</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sel_str(cond <span class="syn-type">bool</span>, a <span class="syn-type">string</span>, b <span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 sel str 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>cond</code> <span class="type">bool</span></dt><dd>cond（bool）</dd>
+<dt><code>a</code> <span class="type">string</span></dt><dd>值（string）</dd>
+<dt><code>b</code> <span class="type">string</span></dt><dd>b（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="json_escape_str">
+<h2><code>json_escape_str</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> json_escape_str(s &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 json escape str 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>源字符串（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="join_path_clean">
+<h2><code>join_path_clean</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> join_path_clean(dir &amp;<span class="syn-type">string</span>, name &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 join path clean 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dir</code> <span class="type">&amp;string</span></dt><dd>目录（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>name</code> <span class="type">&amp;string</span></dt><dd>名字（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="current_target_triple">
+<h2><code>current_target_triple</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> current_target_triple() <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 current target triple 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="portable_archive_for">
+<h2><code>portable_archive_for</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> portable_archive_for(spec &amp;UpdaterSpec, ver &amp;<span class="syn-type">string</span>, target &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 portable archive for 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>ver</code> <span class="type">&amp;string</span></dt><dd>ver（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>target</code> <span class="type">&amp;string</span></dt><dd>target（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="macos_app_archive_for">
+<h2><code>macos_app_archive_for</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> macos_app_archive_for(spec &amp;UpdaterSpec, ver &amp;<span class="syn-type">string</span>, target &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 macos app archive for 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>ver</code> <span class="type">&amp;string</span></dt><dd>ver（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>target</code> <span class="type">&amp;string</span></dt><dd>target（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="strip_v_prefix">
+<h2><code>strip_v_prefix</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> strip_v_prefix(raw &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 strip v prefix 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>raw</code> <span class="type">&amp;string</span></dt><dd>raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="compare_semver">
+<h2><code>compare_semver</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> compare_semver(a_raw &amp;<span class="syn-type">string</span>, b_raw &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 compare semver 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>a_raw</code> <span class="type">&amp;string</span></dt><dd>a_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>b_raw</code> <span class="type">&amp;string</span></dt><dd>b_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="is_loopback_http_url">
+<h2><code>is_loopback_http_url</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> is_loopback_http_url(u &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否 loopback http url。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>u</code> <span class="type">&amp;string</span></dt><dd>u（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="validate_url">
+<h2><code>validate_url</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> validate_url(raw &amp;<span class="syn-type">string</span>, allow_insecure_http <span class="syn-type">bool</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 validate url 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>raw</code> <span class="type">&amp;string</span></dt><dd>raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>allow_insecure_http</code> <span class="type">bool</span></dt><dd>allow_insecure_http（bool）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="is_valid_hex_digest">
+<h2><code>is_valid_hex_digest</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> is_valid_hex_digest(hx &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>判断是否 valid hex digest。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>hx</code> <span class="type">&amp;string</span></dt><dd>hx（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="parse_sha256_sums">
+<h2><code>parse_sha256_sums</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_sha256_sums(sums_raw &amp;<span class="syn-type">string</span>, asset_name &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>解析为 sha256 sums。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>sums_raw</code> <span class="type">&amp;string</span></dt><dd>sums_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>asset_name</code> <span class="type">&amp;string</span></dt><dd>asset_name（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="discover_version_from_sums">
+<h2><code>discover_version_from_sums</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> discover_version_from_sums(spec &amp;UpdaterSpec, sums_raw &amp;<span class="syn-type">string</span>, target &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 discover version from sums 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>spec</code> <span class="type">&amp;UpdaterSpec</span></dt><dd>spec（只读借用，调用方仍持有原值；类型 &amp;UpdaterSpec）</dd>
+<dt><code>sums_raw</code> <span class="type">&amp;string</span></dt><dd>sums_raw（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>target</code> <span class="type">&amp;string</span></dt><dd>target（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="sanitize_archive_rel_path">
+<h2><code>sanitize_archive_rel_path</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sanitize_archive_rel_path(raw_name &amp;<span class="syn-type">string</span>, reject_colon <span class="syn-type">bool</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 sanitize archive rel path 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>raw_name</code> <span class="type">&amp;string</span></dt><dd>raw_name（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>reject_colon</code> <span class="type">bool</span></dt><dd>reject_colon（bool）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="verify_binary_magic">
+<h2><code>verify_binary_magic</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> verify_binary_magic(data &amp;<span class="syn-type">string</span>, target &amp;<span class="syn-type">string</span>, out_err <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 verify binary magic 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>data</code> <span class="type">&amp;string</span></dt><dd>数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>target</code> <span class="type">&amp;string</span></dt><dd>target（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>out_err</code> <span class="type">$&amp;string</span></dt><dd>out_err（独占借用，可修改原值；类型 $&amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="info_to_json">
+<h2><code>info_to_json</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> info_to_json(info &amp;UpdateInfo) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 info to json 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>info</code> <span class="type">&amp;UpdateInfo</span></dt><dd>info（只读借用，调用方仍持有原值；类型 &amp;UpdateInfo）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="apply_result_to_json">
+<h2><code>apply_result_to_json</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> apply_result_to_json(r &amp;UpdateApplyResult) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 apply result to json 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>r</code> <span class="type">&amp;UpdateApplyResult</span></dt><dd>rune（Unicode 码点）（只读借用，调用方仍持有原值；类型 &amp;UpdateApplyResult）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="rollback_to_json">
+<h2><code>rollback_to_json</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rollback_to_json(restored_path &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 rollback to json 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>restored_path</code> <span class="type">&amp;string</span></dt><dd>restored_path（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>

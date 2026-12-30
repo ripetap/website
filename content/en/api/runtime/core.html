@@ -1,7 +1,7 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.3-->
+<!--xu-api-version: 0.21.4-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#runtime/core</code></p>
 <p class="meta">counts: 1487 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
@@ -107,17 +107,30 @@
 <h3>Returns</h3>
 <p>string — result string</p>
 </article>
-<article class="api-item" id="lzw_grow_buf">
-<h2><code>lzw_grow_buf</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> lzw_grow_buf(buf &amp;<span class="syn-type">string</span>, used <span class="syn-type">int</span>, need <span class="syn-type">int</span>, limit <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<article class="api-item" id="xuos_base64_encode">
+<h2><code>xuos_base64_encode</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xuos_base64_encode(src &amp;<span class="syn-type">string</span>, is_url <span class="syn-type">bool</span>, pad <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
 <h3>Purpose</h3>
-<p>Lzw grow buf.</p>
+<p>Xuos base64 encode.</p>
 <h3>Parameters</h3>
 <dl class="api-params">
-<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>buffer (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>used</code> <span class="type">int</span></dt><dd>used (int)</dd>
-<dt><code>need</code> <span class="type">int</span></dt><dd>need (int)</dd>
-<dt><code>limit</code> <span class="type">int</span></dt><dd>limit (int)</dd>
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>is_url</code> <span class="type">bool</span></dt><dd>is_url (bool)</dd>
+<dt><code>pad</code> <span class="type">bool</span></dt><dd>pad (bool)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="xuos_base64_decode">
+<h2><code>xuos_base64_decode</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xuos_base64_decode(src &amp;<span class="syn-type">string</span>, is_url <span class="syn-type">bool</span>, out_ok <span class="syn-borrow">$&amp;</span><span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Xuos base64 decode.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>is_url</code> <span class="type">bool</span></dt><dd>is_url (bool)</dd>
+<dt><code>out_ok</code> <span class="type">$&amp;bool</span></dt><dd>out_ok (exclusive borrow; may modify the original; type $&amp;bool)</dd>
 </dl>
 <h3>Returns</h3>
 <p>string — result string</p>
@@ -261,18 +274,6 @@
 </dl>
 <h3>Returns</h3>
 <p>bool — true or false</p>
-</article>
-<article class="api-item" id="flate_dist_to_sym_raw">
-<h2><code>flate_dist_to_sym_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> flate_dist_to_sym_raw(distance <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Flate dist to sym raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>distance</code> <span class="type">int</span></dt><dd>distance (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>int — a value of this type</p>
 </article>
 <article class="api-item" id="flate_lz77_4k">
 <h2><code>flate_lz77_4k</code></h2>
@@ -2457,43 +2458,6 @@
 <h3>Returns</h3>
 <p>string — result string</p>
 </article>
-<article class="api-item" id="sha1_can_reuse_owned40">
-<h2><code>sha1_can_reuse_owned40</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_can_reuse_owned40(s &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Sha1 can reuse owned40.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>source string (read-only borrow; caller keeps the original; type &amp;string)</dd>
-</dl>
-<h3>Returns</h3>
-<p>bool — true or false</p>
-</article>
-<article class="api-item" id="sha1_write_hex_owned40">
-<h2><code>sha1_write_hex_owned40</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_write_hex_owned40(s <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, st5 &amp;[5]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>Sha1 write hex owned40.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>s</code> <span class="type">$&amp;string</span></dt><dd>source string (exclusive borrow; may modify the original; type $&amp;string)</dd>
-<dt><code>st5</code> <span class="type">&amp;[5]int</span></dt><dd>st5 (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="sha1_encode_hex40">
-<h2><code>sha1_encode_hex40</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_encode_hex40(st5 &amp;[5]<span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Sha1 encode hex40.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>st5</code> <span class="type">&amp;[5]int</span></dt><dd>st5 (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
 <article class="api-item" id="sha1_encode_raw20">
 <h2><code>sha1_encode_raw20</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_encode_raw20(st5 &amp;[5]<span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
@@ -4408,18 +4372,6 @@
 <h3>Returns</h3>
 <p>string — result string</p>
 </article>
-<article class="api-item" id="aes_static_table256">
-<h2><code>aes_static_table256</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> aes_static_table256(tbl &amp;[256]<span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Aes static table256.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>tbl</code> <span class="type">&amp;[256]int</span></dt><dd>tbl (read-only borrow; caller keeps the original; type &amp;[256]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>[]int — slice result</p>
-</article>
 <article class="api-item" id="aes_expand_key_v2">
 <h2><code>aes_expand_key_v2</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> aes_expand_key_v2(key &amp;<span class="syn-type">string</span>, sbox &amp;[256]<span class="syn-type">u8</span>, rcon &amp;[11]<span class="syn-type">u8</span>, hw <span class="syn-type">bool</span>, out_rk <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, out_rb <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, out_db <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
@@ -5572,6 +5524,21 @@
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="lzw_grow_buf">
+<h2><code>lzw_grow_buf</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> lzw_grow_buf(buf &amp;<span class="syn-type">string</span>, used <span class="syn-type">int</span>, need <span class="syn-type">int</span>, limit <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Lzw grow buf.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>buffer (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>used</code> <span class="type">int</span></dt><dd>used (int)</dd>
+<dt><code>need</code> <span class="type">int</span></dt><dd>need (int)</dd>
+<dt><code>limit</code> <span class="type">int</span></dt><dd>limit (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
 <article class="api-item" id="p26_bignum_div_shift_raw">
 <h2><code>p26_bignum_div_shift_raw</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p26_bignum_div_shift_raw(a &amp;[]<span class="syn-type">int</span>, d &amp;[]<span class="syn-type">int</span>, shift <span class="syn-type">int</span>, q_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, r_out <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
@@ -5964,6 +5931,97 @@
 </dl>
 <h3>Returns</h3>
 <p>bool — true or false</p>
+</article>
+<article class="api-item" id="aes_static_table256">
+<h2><code>aes_static_table256</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> aes_static_table256(tbl &amp;[256]<span class="syn-type">int</span>) []<span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Aes static table256.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>tbl</code> <span class="type">&amp;[256]int</span></dt><dd>tbl (read-only borrow; caller keeps the original; type &amp;[256]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>[]int — slice result</p>
+</article>
+<article class="api-item" id="aes_enc_arr2_sw_fast">
+<h2><code>aes_enc_arr2_sw_fast</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> aes_enc_arr2_sw_fast(te &amp;[]<span class="syn-type">int</span>, erk &amp;[]<span class="syn-type">int</span>, rk &amp;[]<span class="syn-type">int</span>, sbox &amp;[256]<span class="syn-type">u8</span>, nr <span class="syn-type">int</span>, dst2 <span class="syn-borrow">$&amp;</span>[2]<span class="syn-type">int</span>, src2 &amp;[2]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Aes enc arr2 sw fast.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>te</code> <span class="type">&amp;[]int</span></dt><dd>te (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>erk</code> <span class="type">&amp;[]int</span></dt><dd>erk (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>rk</code> <span class="type">&amp;[]int</span></dt><dd>rk (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>sbox</code> <span class="type">&amp;[256]u8</span></dt><dd>sbox (read-only borrow; caller keeps the original; type &amp;[256]u8)</dd>
+<dt><code>nr</code> <span class="type">int</span></dt><dd>nr (int)</dd>
+<dt><code>dst2</code> <span class="type">$&amp;[2]int</span></dt><dd>dst2 (exclusive borrow; may modify the original; type $&amp;[2]int)</dd>
+<dt><code>src2</code> <span class="type">&amp;[2]int</span></dt><dd>src2 (read-only borrow; caller keeps the original; type &amp;[2]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="sha1_can_reuse_owned40">
+<h2><code>sha1_can_reuse_owned40</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_can_reuse_owned40(s &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Sha1 can reuse owned40.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">&amp;string</span></dt><dd>source string (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
+<article class="api-item" id="sha1_write_hex_owned40">
+<h2><code>sha1_write_hex_owned40</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_write_hex_owned40(s <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, st5 &amp;[5]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Sha1 write hex owned40.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;string</span></dt><dd>source string (exclusive borrow; may modify the original; type $&amp;string)</dd>
+<dt><code>st5</code> <span class="type">&amp;[5]int</span></dt><dd>st5 (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="sha1_encode_hex40">
+<h2><code>sha1_encode_hex40</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> sha1_encode_hex40(st5 &amp;[5]<span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Sha1 encode hex40.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>st5</code> <span class="type">&amp;[5]int</span></dt><dd>st5 (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="cipher_make_unzeroed">
+<h2><code>cipher_make_unzeroed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> cipher_make_unzeroed(n <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Cipher make unzeroed.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>n</code> <span class="type">int</span></dt><dd>count, length, or limit (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="cipher_clone_block16">
+<h2><code>cipher_clone_block16</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> cipher_clone_block16(iv &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Cipher clone block16.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>iv</code> <span class="type">&amp;string</span></dt><dd>int payload or initialization vector (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
 </article>
 <article class="api-item" id="host_read_file">
 <h2><code>host_read_file</code></h2>
@@ -8857,30 +8915,6 @@
 <dl class="api-params">
 <dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
 <dt><code>block_size</code> <span class="type">int</span></dt><dd>block_size (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="cipher_make_unzeroed">
-<h2><code>cipher_make_unzeroed</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> cipher_make_unzeroed(n <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Cipher make unzeroed.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>n</code> <span class="type">int</span></dt><dd>count, length, or limit (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="cipher_clone_block16">
-<h2><code>cipher_clone_block16</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> cipher_clone_block16(iv &amp;<span class="syn-type">string</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Cipher clone block16.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>iv</code> <span class="type">&amp;string</span></dt><dd>int payload or initialization vector (read-only borrow; caller keeps the original; type &amp;string)</dd>
 </dl>
 <h3>Returns</h3>
 <p>string — result string</p>
@@ -15412,34 +15446,6 @@
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
-<article class="api-item" id="xuos_base64_encode">
-<h2><code>xuos_base64_encode</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xuos_base64_encode(src &amp;<span class="syn-type">string</span>, is_url <span class="syn-type">bool</span>, pad <span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Xuos base64 encode.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>is_url</code> <span class="type">bool</span></dt><dd>is_url (bool)</dd>
-<dt><code>pad</code> <span class="type">bool</span></dt><dd>pad (bool)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="xuos_base64_decode">
-<h2><code>xuos_base64_decode</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xuos_base64_decode(src &amp;<span class="syn-type">string</span>, is_url <span class="syn-type">bool</span>, out_ok <span class="syn-borrow">$&amp;</span><span class="syn-type">bool</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>Xuos base64 decode.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>is_url</code> <span class="type">bool</span></dt><dd>is_url (bool)</dd>
-<dt><code>out_ok</code> <span class="type">$&amp;bool</span></dt><dd>out_ok (exclusive borrow; may modify the original; type $&amp;bool)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
 <article class="api-item" id="xuos_adler32_update">
 <h2><code>xuos_adler32_update</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> xuos_adler32_update(d <span class="syn-type">int</span>, data &amp;<span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
@@ -15880,23 +15886,17 @@
 <h3>Returns</h3>
 <p>This call does not return a value.</p>
 </article>
-<article class="api-item" id="aes_enc_arr2_sw_fast">
-<h2><code>aes_enc_arr2_sw_fast</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> aes_enc_arr2_sw_fast(te &amp;[]<span class="syn-type">int</span>, erk &amp;[]<span class="syn-type">int</span>, rk &amp;[]<span class="syn-type">int</span>, sbox &amp;[256]<span class="syn-type">u8</span>, nr <span class="syn-type">int</span>, dst2 <span class="syn-borrow">$&amp;</span>[2]<span class="syn-type">int</span>, src2 &amp;[2]<span class="syn-type">int</span>)</code></pre></div>
+<article class="api-item" id="flate_dist_to_sym_raw">
+<h2><code>flate_dist_to_sym_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> flate_dist_to_sym_raw(distance <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
 <h3>Purpose</h3>
-<p>Aes enc arr2 sw fast.</p>
+<p>Flate dist to sym raw.</p>
 <h3>Parameters</h3>
 <dl class="api-params">
-<dt><code>te</code> <span class="type">&amp;[]int</span></dt><dd>te (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>erk</code> <span class="type">&amp;[]int</span></dt><dd>erk (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>rk</code> <span class="type">&amp;[]int</span></dt><dd>rk (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>sbox</code> <span class="type">&amp;[256]u8</span></dt><dd>sbox (read-only borrow; caller keeps the original; type &amp;[256]u8)</dd>
-<dt><code>nr</code> <span class="type">int</span></dt><dd>nr (int)</dd>
-<dt><code>dst2</code> <span class="type">$&amp;[2]int</span></dt><dd>dst2 (exclusive borrow; may modify the original; type $&amp;[2]int)</dd>
-<dt><code>src2</code> <span class="type">&amp;[2]int</span></dt><dd>src2 (read-only borrow; caller keeps the original; type &amp;[2]int)</dd>
+<dt><code>distance</code> <span class="type">int</span></dt><dd>distance (int)</dd>
 </dl>
 <h3>Returns</h3>
-<p>This call does not return a value.</p>
+<p>int — a value of this type</p>
 </article>
 <article class="api-item" id="xuos_ghash_pclmul_into_arr2">
 <h2><code>xuos_ghash_pclmul_into_arr2</code></h2>

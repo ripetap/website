@@ -1,0 +1,137 @@
+<!--title: Xu 0.21.4：通用 XUPACK02 打包器、共享 #app/updater、.sret 常量传播拆分与仓库命名空间拆分-->
+<!--desc: Xu 0.21.4 新增通用 XUPACK02 压缩跨平台安装打包器及 xu setup shell 补全、对齐 xu-update Contract v1 的共享 #app/updater 标准库模块、保留 .sret VRP/常量传播摘要并拆分 opt_sret_const_prop.xu（修复翻译验证器）、精简优化管线并带来 ARM64 NEON 与 RSS 改进、加固窗口与 Vulkan/D3D12 销毁流程，并完成 ripetap/nouoxu 仓库命名空间拆分。-->
+<p class="crumb"><a href="/zh/blog">博客</a></p>
+<h1>Xu 0.21.4：通用 <code>XUPACK02</code> 打包器、共享 <code>#app/updater</code>、<code>.sret</code> 常量传播拆分与仓库命名空间拆分</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">Xu v0.21.4</a></p>
+
+<p>Xu 0.21.4 带来通用压缩跨平台安装打包器（<code>XUPACK02</code>）、对齐 <code>xu-update</code> Contract v1 的共享 <code>#app/updater</code> 标准库模块、跨 placement lowering 保留的 <code>.sret</code> VRP 与常量传播摘要及翻译验证器修复、更精简的优化与运行时管线（含 ARM64 NEON 代码生成与 RSS 裁剪）、跨平台窗口与 Vulkan/D3D12 销毁流程加固，并完成将核心工具链仓库划归 <code>ripetap/*</code>、独立应用仓库划归 <code>nouoxu/*</code> 的命名空间拆分。</p>
+
+<p>浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>（含 <a href="/zh/api/app/updater"><code>#app/updater</code></a>）、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六平台基准看板</a>，或回顾 <a href="/zh/blog/xu-0-21-3">Xu 0.21.3 发布公告</a>。</p>
+
+<h2>1. 0.21.4 核心变更</h2>
+<ul>
+  <li><strong>通用 <code>XUPACK02</code> 安装打包器与补全</strong>：
+    <ul>
+      <li>新增通用 <code>XUPACK02</code> 压缩跨平台安装打包器（<code>src/cmd/setup/pkg_archive.xu</code>），统一桌面端安装包的归档打包、检查与安装逻辑（<code>test_setup_packager.py</code> <code>10/10</code> 通过）。</li>
+      <li>为 <code>xu setup</code> 新增 bash、zsh 与 fish shell 补全脚本。</li>
+    </ul>
+  </li>
+  <li><strong>共享 <code>#app/updater</code> 与 <code>xu-update</code> Contract v1</strong>：
+    <ul>
+      <li>新增共享 <code>#app/updater</code> 标准库模块（<code>src/app/updater/{host,install,stub,types}.xu</code>），支持 SHA-256 与 Ed25519 签名校验（FIPS 180-4 / RFC 8032 / SemVer 2.0.0），<code>test_app_updater.xu</code> <code>24/24</code> 通过。</li>
+      <li>将 <code>xu-update</code> 对齐至 <code>xu-update</code> Contract v1，统一 Xu 工具链与应用的自更新契约。</li>
+    </ul>
+  </li>
+  <li><strong><code>.sret</code> 常量传播/VRP 摘要保留与翻译验证修复</strong>：
+    <ul>
+      <li>在 placement lowering 阶段保留 <code>.sret</code> 的 VRP 与常量传播摘要信息。</li>
+      <li>将 <code>src/xu/opt/opt_sret_const_prop.xu</code> 从 <code>src/xu/opt/opt_local_const.xu</code> 拆分独立，继续保持 <code>src/xu/</code> 超 2,000 行文件数为 <code>0/0</code>。</li>
+      <li>修复 MIR 翻译验证器（<code>src/xu/opt/opt_pass_tv.xu</code>）对 <code>.sret</code> 偏移算术与尾部转发的跟踪逻辑（<code>test_v018_features.py</code> <code>171/171</code> 通过）。</li>
+    </ul>
+  </li>
+  <li><strong>优化管线精简、ARM64 NEON 与运行时 RSS 裁剪</strong>：
+    <ul>
+      <li>精简 <code>src/xu/opt/</code> 优化管线，移除废弃死文件 <code>opt_layout.xu</code> 与 <code>opt_sroa.xu</code>。</li>
+      <li>引入 ARM64 NEON 代码生成改进与运行时 RSS 内存裁剪。</li>
+      <li>收紧 <code>0.21.4</code> 版 <code>scripts/anti_overfit_baseline.json</code>（移除 <code>const_stack_arr</code>），<code>make audit-anti-overfit</code> 全部 <code>98</code> 个 Pass 均在基线内且扰动悬崖与等价性失配均为 <code>0</code>。</li>
+    </ul>
+  </li>
+  <li><strong>跨平台窗口与 GPU 销毁流程加固</strong>：
+    <ul>
+      <li>加固跨平台窗口缩放与光标状态管理。</li>
+      <li>加固 Vulkan 与 D3D12 GPU 销毁顺序，消除退出阶段资源释放竞态与顺序隐患。</li>
+    </ul>
+  </li>
+  <li><strong>仓库命名空间拆分（<code>ripetap/*</code> 与 <code>nouoxu/*</code>）</strong>：
+    <ul>
+      <li>完成仓库命名空间拆分：<code>github.com/ripetap/*</code> 收纳 10 个核心语言/工具链/基础设施仓库（<code>xu</code>、<code>examples</code>、<code>packages</code>、<code>vscode-xu</code>、<code>bench</code>、<code>website</code>、<code>homebrew-tap</code>、<code>xun</code>、<code>xudl</code>、<code>xu-ui-design</code>），<code>github.com/nouoxu/*</code> 收纳 10 个独立应用/产品仓库（<code>prompt</code>、<code>forge</code>、<code>horizon</code>、<code>xubox</code>、<code>xullm</code>、<code>nexus</code>、<code>xum</code>、<code>xuos</code>、<code>fatext</code>、<code>fatext-cli</code>）。</li>
+      <li>保留 VS Code 扩展包名 <code>xu-language</code>，确保插件市场平滑延续。</li>
+    </ul>
+  </li>
+  <li><strong>发布验证结果（<code>v0.21.4</code>）</strong>：
+    <ul>
+      <li>自举不动点：<code>Gen2 == Gen3</code>。</li>
+      <li>分层与发布身份门禁：<code>check_compiler_layers.py</code>（<code>modules=38, edges=98, baseline_edges=0, src/xu=0/0</code>）、<code>check_release_identity.py --require-cli</code>（<code>0.21.4</code>、<code>Gen3</code>）与 <code>module_versions.py --check-release</code> 全部通过。</li>
+      <li>反过拟合审计：<code>make audit-anti-overfit</code>（<code>354</code> 个目标、<code>98</code> 个 Pass 均在基线内、<code>24</code> 组扰动对照、<code>0</code> 悬崖、<code>0</code> 等价性失配）。</li>
+      <li>测试矩阵：<code>test_app_updater.xu</code>（<code>24/24</code>）、<code>test_setup_packager.py</code>（<code>10/10</code>）、<code>test_opt_guards.py</code>（<code>23/23</code>）、<code>test_v018_features.py</code>（<code>171/171</code>）以及 <code>fixtures-gen3</code>（<code>1209/1209</code>，<code>1</code> 项跳过：<code>lib_add</code>）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. 六大平台跨语言基准横测汇总（v0.21.4）</h2>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/52694284832">ripetap/bench Actions Run #52694284832</a>，Xu commit <code>3f279a3a</code>，2026-12-30），<strong>Xu 全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>；对手端有 1 项瞬时网络编译失败：<code>macos-x64</code> 上 <code>rustc -O1</code> 编译 <code>regexp_log_ops</code> 时无法访问 <code>index.crates.io</code>，<code>rustc -O2</code>/<code>-O3</code> 均通过）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<h3>核心单线程同构队列（主口径）</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>覆盖</th>
+      <th>vs Clang 几何均值 / 中位数（胜出）</th>
+      <th>vs Clang++ 几何均值 / 中位数（胜出）</th>
+      <th>vs rustc 几何均值 / 中位数（胜出）</th>
+      <th>vs Go 几何均值 / 中位数（胜出）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>148 / 161</td><td>0.911× / 0.982× (80/148)</td><td>0.883× / 0.978× (81/148)</td><td>0.840× / 0.902× (104/148)</td><td>0.534× / 0.622× (144/148)</td></tr>
+    <tr><td>Linux ARM64</td><td>148 / 161</td><td>0.852× / 0.939× (103/148)</td><td>0.793× / 0.871× (118/148)</td><td>0.787× / 0.863× (124/148)</td><td>0.507× / 0.586× (146/148)</td></tr>
+    <tr><td>Windows ARM64</td><td>148 / 161</td><td>0.903× / 0.961× (107/148)</td><td>0.840× / 0.939× (114/148)</td><td>0.835× / 0.893× (137/148)</td><td>0.647× / 0.733× (145/148)</td></tr>
+    <tr><td>macOS x86_64</td><td>148 / 161</td><td>0.877× / 0.953× (92/148)</td><td>0.861× / 0.947× (90/148)</td><td>0.798× / 0.834× (112/148)</td><td>0.560× / 0.658× (137/148)</td></tr>
+    <tr><td>Linux x86_64</td><td>148 / 161</td><td>0.870× / 0.940× (98/148)</td><td>0.813× / 0.891× (110/148)</td><td>0.813× / 0.895× (112/148)</td><td>0.519× / 0.654× (139/148)</td></tr>
+    <tr><td>Windows x86_64</td><td>148 / 161</td><td>0.878× / 0.937× (104/148)</td><td>0.811× / 0.927× (105/148)</td><td>0.806× / 0.893× (123/148)</td><td>0.586× / 0.679× (142/148)</td></tr>
+  </tbody>
+</table></div>
+<h3>全量基准参考（含非同构对照与微基准）</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>覆盖</th>
+      <th>vs Clang 几何均值 / 中位数（胜出）</th>
+      <th>vs Clang++ 几何均值 / 中位数（胜出）</th>
+      <th>vs rustc 几何均值 / 中位数（胜出）</th>
+      <th>vs Go 几何均值 / 中位数（胜出）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>161 / 161</td><td>0.899× / 0.983× (85/157)</td><td>0.864× / 0.982× (87/161)</td><td>0.818× / 0.903× (112/161)</td><td>0.541× / 0.634× (155/161)</td></tr>
+    <tr><td>Linux ARM64</td><td>161 / 161</td><td>0.835× / 0.934× (110/157)</td><td>0.771× / 0.871× (128/161)</td><td>0.770× / 0.862× (135/161)</td><td>0.515× / 0.597× (157/161)</td></tr>
+    <tr><td>Windows ARM64</td><td>161 / 161</td><td>0.890× / 0.961× (116/157)</td><td>0.823× / 0.940× (127/161)</td><td>0.825× / 0.894× (150/161)</td><td>0.651× / 0.733× (158/161)</td></tr>
+    <tr><td>macOS x86_64</td><td>161 / 161</td><td>0.858× / 0.952× (97/157)</td><td>0.831× / 0.942× (97/161)</td><td>0.771× / 0.838× (121/161)</td><td>0.567× / 0.657× (149/161)</td></tr>
+    <tr><td>Linux x86_64</td><td>161 / 161</td><td>0.844× / 0.938× (104/157)</td><td>0.780× / 0.885× (119/161)</td><td>0.791× / 0.893× (119/161)</td><td>0.523× / 0.658× (150/161)</td></tr>
+    <tr><td>Windows x86_64</td><td>161 / 161</td><td>0.857× / 0.931× (111/157)</td><td>0.782× / 0.921× (116/161)</td><td>0.789× / 0.888× (134/161)</td><td>0.589× / 0.676× (154/161)</td></tr>
+  </tbody>
+</table></div>
+<p>队列分层说明（fairness v2）：9 项 AES 测试已整改回对称纯软件字节代数并纳入核心单线程同构队列；标准库密码学（<code>sha256_chain</code>/<code>md5_chain</code>，ARM64 上调用硬件 SHA-256 指令）、微基准（<code>startup</code>、<code>fib</code>、<code>loop_sum</code>、<code>method_sum</code>，已加入防折叠运行时上界）以及并发测试（Xu M:N 协作式微协程对比 Go goroutine、Rust OS <code>std::thread</code>/线程池与 C pthreads/Win32 线程）均与核心队列单列统计，使主汇总表纯正反映单线程同构代码性能。</p>
+
+<p>各领域代表性工作负载中位数（括号内为同平台最佳 Clang <code>O1</code>/<code>O2</code>/<code>O3</code> 的倍率；完整矩阵见<a href="/benchmarks">多架构基准看板</a>）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>工作负载</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.27 ms (1.06×)</td><td>0.34 ms (0.55×)</td><td>15.18 ms (0.94×)</td><td>6.48 ms (0.80×)</td><td>0.22 ms (0.38×)</td><td>6.89 ms (0.90×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>10.76 ms (1.03×)</td><td>12.01 ms (0.99×)</td><td>27.08 ms (0.94×)</td><td>18.80 ms (0.90×)</td><td>7.27 ms (0.80×)</td><td>8.76 ms (0.59×)</td></tr>
+    <tr><td><code>fib</code></td><td>20.98 ms (0.98×)</td><td>11.21 ms (1.15×)</td><td>26.12 ms (0.96×)</td><td>38.79 ms (1.25×)</td><td>18.68 ms (1.53×)</td><td>14.75 ms (0.87×)</td></tr>
+    <tr><td><code>matmul</code></td><td>6.88 ms (0.73×)</td><td>4.67 ms (0.54×)</td><td>19.64 ms (0.91×)</td><td>13.63 ms (0.61×)</td><td>3.56 ms (0.61×)</td><td>14.43 ms (0.90×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.76 ms (0.54×)</td><td>3.06 ms (0.33×)</td><td>18.89 ms (0.73×)</td><td>15.06 ms (0.33×)</td><td>4.14 ms (0.26×)</td><td>7.29 ms (0.61×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>4.13 ms (0.94×)</td><td>0.62 ms (0.35×)</td><td>10.37 ms (0.88×)</td><td>8.70 ms (1.05×)</td><td>0.71 ms (0.33×)</td><td>5.11 ms (0.83×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>16.47 ms (0.67×)</td><td>14.42 ms (0.56×)</td><td>30.00 ms (0.63×)</td><td>36.73 ms (0.50×)</td><td>13.36 ms (0.68×)</td><td>15.85 ms (0.57×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>6.99 ms (1.11×)</td><td>4.73 ms (1.03×)</td><td>19.66 ms (0.97×)</td><td>17.23 ms (1.14×)</td><td>3.20 ms (0.98×)</td><td>9.83 ms (0.96×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>21.76 ms (1.10×)</td><td>16.92 ms (1.05×)</td><td>36.00 ms (1.04×)</td><td>47.86 ms (1.07×)</td><td>18.10 ms (0.76×)</td><td>31.55 ms (0.94×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>34.17 ms (0.84×)</td><td>24.22 ms (1.02×)</td><td>35.28 ms (1.05×)</td><td>65.69 ms (0.99×)</td><td>38.79 ms (1.00×)</td><td>35.74 ms (0.99×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>10.89 ms (0.89×)</td><td>6.54 ms (0.86×)</td><td>26.37 ms (1.01×)</td><td>53.93 ms (0.82×)</td><td>6.62 ms (1.01×)</td><td>17.37 ms (1.05×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>17.34 ms</td><td>42.07 ms</td><td>43.21 ms</td><td>27.37 ms</td><td>19.45 ms</td><td>19.29 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. 下载与校验</h2>
+<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">GitHub Releases（<code>v0.21.4</code>）</a>，附带 <a href="https://github.com/ripetap/xu/releases/download/v0.21.4/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade ripetap/tap/xu</code> 升级。</p>

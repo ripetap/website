@@ -1,0 +1,137 @@
+<!--title: Xu 0.21.4: Universal XUPACK02 Packager, Shared #app/updater, .sret Const-Prop Split & Repository Split-->
+<!--desc: Xu 0.21.4 adds the universal XUPACK02 compressed cross-platform installer packager with xu setup shell completions, shared #app/updater aligned to xu-update Contract v1, split opt_sret_const_prop.xu with .sret VRP/translation-validator fixes, simplified opt pipelines and ARM64 NEON/RSS improvements, hardened window/Vulkan/D3D12 teardown, and the ripetap/nouoxu repository namespace split.-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.4: Universal <code>XUPACK02</code> Packager, Shared <code>#app/updater</code>, <code>.sret</code> Const-Prop Split &amp; Repository Split</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">Xu v0.21.4</a></p>
+
+<p>Xu 0.21.4 delivers a universal compressed cross-platform installer packager (<code>XUPACK02</code>), a shared <code>#app/updater</code> standard library module aligned to <code>xu-update</code> Contract v1, preserved <code>.sret</code> value-range and constant-propagation summaries with translation-validator verification, leaner optimizer/runtime pipelines with ARM64 NEON and RSS improvements, hardened cross-platform window/GPU teardown, and the repository namespace split separating core toolchain repositories under <code>ripetap/*</code> from standalone applications under <code>nouoxu/*</code>.</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a> (including <a href="/en/api/app/updater"><code>#app/updater</code></a>), <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-3">Xu 0.21.3 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.4</h2>
+<ul>
+  <li><strong>Universal <code>XUPACK02</code> Installer Packager &amp; Completions</strong>:
+    <ul>
+      <li>Added the universal <code>XUPACK02</code> compressed cross-platform installer packager (<code>src/cmd/setup/pkg_archive.xu</code>), unifying archive creation, inspection, and installation across supported desktop targets (verified by <code>test_setup_packager.py</code> <code>10/10</code>).</li>
+      <li>Added bash, zsh, and fish shell completions for <code>xu setup</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Shared <code>#app/updater</code> &amp; <code>xu-update</code> Contract v1</strong>:
+    <ul>
+      <li>Added the shared <code>#app/updater</code> standard library module (<code>src/app/updater/{host,install,stub,types}.xu</code>) with SHA-256 and Ed25519 signature verification (FIPS 180-4 / RFC 8032 / SemVer 2.0.0), verified by <code>test_app_updater.xu</code> (<code>24/24</code>).</li>
+      <li>Aligned <code>xu-update</code> to <code>xu-update</code> Contract v1 for consistent self-update behavior across Xu tools and applications.</li>
+    </ul>
+  </li>
+  <li><strong><code>.sret</code> Const-Prop/VRP Preservation &amp; Translation Validation</strong>:
+    <ul>
+      <li>Preserved <code>.sret</code> VRP and constant-propagation summaries across placement lowering.</li>
+      <li>Split <code>src/xu/opt/opt_sret_const_prop.xu</code> out of <code>src/xu/opt/opt_local_const.xu</code>, keeping <code>src/xu/</code> at <code>0/0</code> files over 2,000 lines.</li>
+      <li>Fixed <code>.sret</code> offset arithmetic and tail-forwarding tracking in the MIR translation validator (<code>src/xu/opt/opt_pass_tv.xu</code>, verified by <code>test_v018_features.py</code> <code>171/171</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Optimizer Simplification, ARM64 NEON &amp; Runtime Trimming</strong>:
+    <ul>
+      <li>Simplified <code>src/xu/opt/</code> pipelines and retired dead <code>opt_layout.xu</code> and <code>opt_sroa.xu</code>.</li>
+      <li>Delivered ARM64 NEON codegen improvements and runtime RSS trimming across compiled workloads.</li>
+      <li>Tightened <code>scripts/anti_overfit_baseline.json</code> for <code>0.21.4</code> (removing <code>const_stack_arr</code>), keeping <code>make audit-anti-overfit</code> at <code>98</code> passes within baseline with <code>0</code> perturbation cliffs and <code>0</code> equivalence mismatches.</li>
+    </ul>
+  </li>
+  <li><strong>Cross-Platform Window &amp; GPU Teardown Hardening</strong>:
+    <ul>
+      <li>Hardened cross-platform window scaling and cursor state management.</li>
+      <li>Hardened Vulkan and D3D12 GPU teardown sequencing to prevent resource-release ordering issues on exit.</li>
+    </ul>
+  </li>
+  <li><strong>Repository Namespace Split (<code>ripetap/*</code> &amp; <code>nouoxu/*</code>)</strong>:
+    <ul>
+      <li>Completed the namespace split into <code>github.com/ripetap/*</code> (10 core language, toolchain, and infrastructure repositories: <code>xu</code>, <code>examples</code>, <code>packages</code>, <code>vscode-xu</code>, <code>bench</code>, <code>website</code>, <code>homebrew-tap</code>, <code>xun</code>, <code>xudl</code>, <code>xu-ui-design</code>) and <code>github.com/nouoxu/*</code> (10 standalone application and product repositories: <code>prompt</code>, <code>forge</code>, <code>horizon</code>, <code>xubox</code>, <code>xullm</code>, <code>nexus</code>, <code>xum</code>, <code>xuos</code>, <code>fatext</code>, <code>fatext-cli</code>).</li>
+      <li>Preserved the VS Code extension package name <code>xu-language</code> for seamless marketplace continuity.</li>
+    </ul>
+  </li>
+  <li><strong>Release Verification Matrix (<code>v0.21.4</code>)</strong>:
+    <ul>
+      <li>Self-hosting fixed point: <code>Gen2 == Gen3</code>.</li>
+      <li>Architecture &amp; identity gates: <code>check_compiler_layers.py</code> (<code>modules=38, edges=98, baseline_edges=0, src/xu=0/0</code>), <code>check_release_identity.py --require-cli</code> (<code>0.21.4</code>, <code>Gen3</code>), and <code>module_versions.py --check-release</code>.</li>
+      <li>Anti-overfit audit: <code>make audit-anti-overfit</code> (<code>354</code> targets, <code>98</code> passes within baseline, <code>24</code> perturbation pairs, <code>0</code> cliffs, <code>0</code> equiv mismatches).</li>
+      <li>Test suites: <code>test_app_updater.xu</code> (<code>24/24</code>), <code>test_setup_packager.py</code> (<code>10/10</code>), <code>test_opt_guards.py</code> (<code>23/23</code>), <code>test_v018_features.py</code> (<code>171/171</code>), and <code>fixtures-gen3</code> (<code>1209/1209</code>, <code>1</code> skip: <code>lib_add</code>).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmarks (v0.21.4)</h2>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/ripetap/bench/actions/runs/52694284832">ripetap/bench Actions Run #52694284832</a> (Xu commit <code>3f279a3a</code>, 2026-12-30), with <strong>0 Xu failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>; note 1 competitor compile failure: <code>rustc -O1</code> failed to fetch <code>regex</code> from <code>index.crates.io</code> for <code>regexp_log_ops</code> on <code>macos-x64</code> due to a transient network error, while <code>rustc -O2</code>/<code>-O3</code> succeeded). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>148 / 161</td><td>0.911× / 0.982× (80/148)</td><td>0.883× / 0.978× (81/148)</td><td>0.840× / 0.902× (104/148)</td><td>0.534× / 0.622× (144/148)</td></tr>
+    <tr><td>Linux ARM64</td><td>148 / 161</td><td>0.852× / 0.939× (103/148)</td><td>0.793× / 0.871× (118/148)</td><td>0.787× / 0.863× (124/148)</td><td>0.507× / 0.586× (146/148)</td></tr>
+    <tr><td>Windows ARM64</td><td>148 / 161</td><td>0.903× / 0.961× (107/148)</td><td>0.840× / 0.939× (114/148)</td><td>0.835× / 0.893× (137/148)</td><td>0.647× / 0.733× (145/148)</td></tr>
+    <tr><td>macOS x86_64</td><td>148 / 161</td><td>0.877× / 0.953× (92/148)</td><td>0.861× / 0.947× (90/148)</td><td>0.798× / 0.834× (112/148)</td><td>0.560× / 0.658× (137/148)</td></tr>
+    <tr><td>Linux x86_64</td><td>148 / 161</td><td>0.870× / 0.940× (98/148)</td><td>0.813× / 0.891× (110/148)</td><td>0.813× / 0.895× (112/148)</td><td>0.519× / 0.654× (139/148)</td></tr>
+    <tr><td>Windows x86_64</td><td>148 / 161</td><td>0.878× / 0.937× (104/148)</td><td>0.811× / 0.927× (105/148)</td><td>0.806× / 0.893× (123/148)</td><td>0.586× / 0.679× (142/148)</td></tr>
+  </tbody>
+</table></div>
+<h3>Full Suite Reference (All Measured Workloads)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>161 / 161</td><td>0.899× / 0.983× (85/157)</td><td>0.864× / 0.982× (87/161)</td><td>0.818× / 0.903× (112/161)</td><td>0.541× / 0.634× (155/161)</td></tr>
+    <tr><td>Linux ARM64</td><td>161 / 161</td><td>0.835× / 0.934× (110/157)</td><td>0.771× / 0.871× (128/161)</td><td>0.770× / 0.862× (135/161)</td><td>0.515× / 0.597× (157/161)</td></tr>
+    <tr><td>Windows ARM64</td><td>161 / 161</td><td>0.890× / 0.961× (116/157)</td><td>0.823× / 0.940× (127/161)</td><td>0.825× / 0.894× (150/161)</td><td>0.651× / 0.733× (158/161)</td></tr>
+    <tr><td>macOS x86_64</td><td>161 / 161</td><td>0.858× / 0.952× (97/157)</td><td>0.831× / 0.942× (97/161)</td><td>0.771× / 0.838× (121/161)</td><td>0.567× / 0.657× (149/161)</td></tr>
+    <tr><td>Linux x86_64</td><td>161 / 161</td><td>0.844× / 0.938× (104/157)</td><td>0.780× / 0.885× (119/161)</td><td>0.791× / 0.893× (119/161)</td><td>0.523× / 0.658× (150/161)</td></tr>
+    <tr><td>Windows x86_64</td><td>161 / 161</td><td>0.857× / 0.931× (111/157)</td><td>0.782× / 0.921× (116/161)</td><td>0.789× / 0.888× (134/161)</td><td>0.589× / 0.676× (154/161)</td></tr>
+  </tbody>
+</table></div>
+<p>Note on cohorts separated from Core Single-Threaded (fairness v2): the 9 AES benchmarks now run symmetric pure-software byte algebra inside the Core cohort; stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>, using ARM64 hardware SHA-256), microbenchmarks (<code>startup</code>, <code>fib</code>, <code>loop_sum</code>, <code>method_sum</code> with anti-folding runtime bounds), and concurrency benchmarks (Xu M:N cooperative coroutines vs Go goroutines, Rust OS <code>std::thread</code>/thread pools, and C pthreads/Win32 threads) are reported separately so Core geometric means reflect pure single-threaded isomorphic code.</p>
+
+<p>Representative cross-domain workload medians (the parenthesis is the ratio against the best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform; the full matrix is on the <a href="/benchmarks">multi-architecture benchmark dashboard</a>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>3.27 ms (1.06×)</td><td>0.34 ms (0.55×)</td><td>15.18 ms (0.94×)</td><td>6.48 ms (0.80×)</td><td>0.22 ms (0.38×)</td><td>6.89 ms (0.90×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>10.76 ms (1.03×)</td><td>12.01 ms (0.99×)</td><td>27.08 ms (0.94×)</td><td>18.80 ms (0.90×)</td><td>7.27 ms (0.80×)</td><td>8.76 ms (0.59×)</td></tr>
+    <tr><td><code>fib</code></td><td>20.98 ms (0.98×)</td><td>11.21 ms (1.15×)</td><td>26.12 ms (0.96×)</td><td>38.79 ms (1.25×)</td><td>18.68 ms (1.53×)</td><td>14.75 ms (0.87×)</td></tr>
+    <tr><td><code>matmul</code></td><td>6.88 ms (0.73×)</td><td>4.67 ms (0.54×)</td><td>19.64 ms (0.91×)</td><td>13.63 ms (0.61×)</td><td>3.56 ms (0.61×)</td><td>14.43 ms (0.90×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.76 ms (0.54×)</td><td>3.06 ms (0.33×)</td><td>18.89 ms (0.73×)</td><td>15.06 ms (0.33×)</td><td>4.14 ms (0.26×)</td><td>7.29 ms (0.61×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>4.13 ms (0.94×)</td><td>0.62 ms (0.35×)</td><td>10.37 ms (0.88×)</td><td>8.70 ms (1.05×)</td><td>0.71 ms (0.33×)</td><td>5.11 ms (0.83×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>16.47 ms (0.67×)</td><td>14.42 ms (0.56×)</td><td>30.00 ms (0.63×)</td><td>36.73 ms (0.50×)</td><td>13.36 ms (0.68×)</td><td>15.85 ms (0.57×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>6.99 ms (1.11×)</td><td>4.73 ms (1.03×)</td><td>19.66 ms (0.97×)</td><td>17.23 ms (1.14×)</td><td>3.20 ms (0.98×)</td><td>9.83 ms (0.96×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>21.76 ms (1.10×)</td><td>16.92 ms (1.05×)</td><td>36.00 ms (1.04×)</td><td>47.86 ms (1.07×)</td><td>18.10 ms (0.76×)</td><td>31.55 ms (0.94×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>34.17 ms (0.84×)</td><td>24.22 ms (1.02×)</td><td>35.28 ms (1.05×)</td><td>65.69 ms (0.99×)</td><td>38.79 ms (1.00×)</td><td>35.74 ms (0.99×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>10.89 ms (0.89×)</td><td>6.54 ms (0.86×)</td><td>26.37 ms (1.01×)</td><td>53.93 ms (0.82×)</td><td>6.62 ms (1.01×)</td><td>17.37 ms (1.05×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>17.34 ms</td><td>42.07 ms</td><td>43.21 ms</td><td>27.37 ms</td><td>19.45 ms</td><td>19.29 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">GitHub Releases (<code>v0.21.4</code>)</a> with <a href="https://github.com/ripetap/xu/releases/download/v0.21.4/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade ripetap/tap/xu</code>.</p>

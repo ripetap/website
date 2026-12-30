@@ -11,7 +11,7 @@
 <h2>1. Breaking Language Change: Top-of-File <code>const</code> Placement</h2>
 <ul>
   <li><strong>Unified Module Header Ordering</strong>: The parser now enforces that module-level <code>const</code> declarations appear after package tags and imports, and strictly above <code>fn</code>, <code>struct</code>, <code>enum</code>, <code>interface</code>, <code>impl</code>, and module-level <code>let</code> declarations (PR #319).</li>
-  <li><strong>Diagnostics &amp; Tooling</strong>: Clear parser diagnostics, updated <code>xu-lsp</code> support, and <code>scripts/check_const_placement.py</code> enforcement keep compiler sources, standard library, and companion packages (<code>xu-language/packages</code>) consistent.</li>
+  <li><strong>Diagnostics &amp; Tooling</strong>: Clear parser diagnostics, updated <code>xu-lsp</code> support, and <code>scripts/check_const_placement.py</code> enforcement keep compiler sources, standard library, and companion packages (<code>ripetap/packages</code>) consistent.</li>
 </ul>
 
 <h2>2. Compiler, MIR &amp; Runtime Performance (Batches Q–T)</h2>

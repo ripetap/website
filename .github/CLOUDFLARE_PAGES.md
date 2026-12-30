@@ -28,7 +28,7 @@ All 11 active sites deploy pure static artifacts built by GitHub Actions directl
 1. Attach each custom domain to its Cloudflare Pages project (`*.pages.dev` target is provisioned automatically by Cloudflare when adding the custom domain inside Pages).
 2. Remove the 4 legacy GitHub Pages `A` records (`185.199.108-111.153`) on `xulang.org` once the `CNAME xulang.org -> xulang-org.pages.dev` (proxied) is provisioned by Cloudflare Pages.
 3. Point `os`, `xubox`, `xullm`, `xum`, `nexus`, `horizon`, `forge`, `prompt`, `xun`, `ui` `CNAME` records to their `<project>.pages.dev` targets (`proxied: true`).
-4. Disable GitHub Pages on `ripetap`, `xuos`, `xum`, `nexus`, `xun`, `xu-ui-design`, and `xu` after confirming HTTP 200 on Cloudflare Pages.
+4. Disable GitHub Pages on `website`, `xuos`, `xum`, `nexus`, `xun`, `xu-ui-design`, and `xu` after confirming HTTP 200 on Cloudflare Pages.
 
 ## 3. Edge 301 Redirect Rules (Cloudflare Zone Rules -> Redirect Rules)
 
