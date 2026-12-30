@@ -718,8 +718,8 @@
       "version": "",
       "category": "tooling",
       "tagline": {
-        "en": "Official macOS/Linux Homebrew formulas for ripetap/nouoxu tools (xu, xum, prompt, fatext)",
-        "zh": "ripetap/nouoxu 工具链官方 Homebrew 软件源 (xu, xum, prompt, fatext)"
+        "en": "Official macOS/Linux Homebrew formulas for ripetap/nouoxu/minrang tools (xu, xum, prompt, fatext)",
+        "zh": "ripetap/nouoxu/minrang 工具链官方 Homebrew 软件源 (xu, xum, prompt, fatext)"
       }
     },
     {
@@ -740,8 +740,8 @@
       "id": "fatext",
       "name": "Fatext",
       "domain": "https://fatext.com",
-      "repo": "https://github.com/nouoxu/fatext",
-      "cli_repo": "https://github.com/nouoxu/fatext-cli",
+      "repo": "https://github.com/minrang/fatext",
+      "cli_repo": "https://github.com/minrang/fatext-cli",
       "version": "2.4.0",
       "category": "protocol",
       "tagline": {
