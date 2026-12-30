@@ -92,9 +92,14 @@ test('large execution snapshots fall back to replay within the 8 MiB host budget
 test('engine growth failure reports a limit and permits recovery', async t => {
   const baseline = (await createRuntime(bytes)).run(hello, {profile: true});
   assert.equal(baseline.exit, 0, baseline.stderr);
-  // Both constrained instances must fit the recovery program on this SDK.
+  const unconstrained = (await createRuntime(bytes)).run(color, {profile: true});
+  assert.equal(unconstrained.exit, 0, unconstrained.stderr);
+  // Both constrained instances must fit the recovery program on this SDK,
+  // while remaining strictly below the unconstrained component's peak memory.
   const minimum = Math.ceil(baseline.timings.memoryBytes / MiB);
-  for (const maximum of [minimum, minimum + 8]) {
+  const upper = Math.min(minimum + 8, Math.ceil(unconstrained.timings.memoryBytes / MiB) - 1);
+  const limits = upper > minimum ? [minimum, upper] : [minimum];
+  for (const maximum of limits) {
     await t.test(`${maximum} MiB engine limit`, async () => {
       const runtime = await createRuntime(withMaximum(maximum));
       const result = runtime.run(color, {profile: true});

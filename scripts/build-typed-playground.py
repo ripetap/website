@@ -179,7 +179,6 @@ pub fn xuos_simd_find_any3(s &string, b0 int, b1 int, b2 int, from int) int {
     }
     << -1
 }
-pub fn lzw_grow_buf(buf &string, used int, need int, limit int) string { << "" }
 fn p28_xun_utf8_step_ptr(p int, n int, i int, b int) int { << i + 1 }
 pub fn p26_json_scan_number_raw(src &string, start int, err_kind $&int) int { << start }
 fn wasi_resolve(p int) int { << -1 }
