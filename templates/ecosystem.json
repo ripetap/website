@@ -718,8 +718,8 @@
       "version": "",
       "category": "tooling",
       "tagline": {
-        "en": "Official macOS/Linux Homebrew formulas for ripetap/nouoxu/minrang tools (xu, xum, prompt, fatext)",
-        "zh": "ripetap/nouoxu/minrang 工具链官方 Homebrew 软件源 (xu, xum, prompt, fatext)"
+        "en": "Official macOS/Linux Homebrew formula for the Xu compiler toolchain (xu)",
+        "zh": "Xu 编译器工具链官方 Homebrew 软件源 (xu)"
       }
     },
     {
