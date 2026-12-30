@@ -1,6 +1,6 @@
 @main
 
-sqlite #github.com/xu-language/packages/sqlite
+sqlite #github.com/ripetap/packages/sqlite
 #database/sql
 #os
 #errors

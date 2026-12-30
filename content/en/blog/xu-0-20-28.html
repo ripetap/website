@@ -2,7 +2,7 @@
 <!--desc: Xu 0.20.28 delivers three rounds of general compile-speed, memory, size, and codegen improvements (-17.15% compile wall, -15.52% peak footprint, -1.01% to -3.13% binary size geomean across all six platforms), native PE32+ DWARF v4 (-g), unreachable-MI_ADDR tail-call safety, 15 compiler monolith splits, and passes all 161×6=966 cross-language benchmarks.-->
 <p class="crumb"><a href="/en/blog">Blog</a></p>
 <h1>Xu 0.20.28: Faster Compilation, Smaller Binaries Across All Six Platforms &amp; PE32+ DWARF v4</h1>
-<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.28">Xu v0.20.28</a></p>
+<p class="meta"><time datetime="2026-12-25">2026-12-25</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.28">Xu v0.20.28</a></p>
 
 <p>Xu 0.20.28 combines three rounds of general compiler engineering improvements—targeting compile speed, compiler memory footprint, generated binary size, and backend code quality—with native PE32+ DWARF v4 (<code>-g</code>) debug info, runtime hardening, 15 compiler monolith splits, and a release-gate fix for unreachable-<code>MI_ADDR</code> frameless tail calls on ARM64/x86_64. Across all six platforms, binary size geomean dropped by <code>-1.01%</code> to <code>-3.13%</code> vs 0.20.27, and all <code>161 × 6 = 966</code> cross-language benchmarks pass cleanly.</p>
 
@@ -88,4 +88,4 @@
 </table></div>
 
 <h2>3. Downloads &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.28/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.28">Xu v0.20.28 GitHub Release</a>. All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, <code>audit-anti-overfit</code>, <code>diff-fuzz</code>, and <code>safety-cross</code>).</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/ripetap/xu/releases/download/v0.20.28/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/ripetap/xu/releases/tag/v0.20.28">Xu v0.20.28 GitHub Release</a>. All 30 release assets passed end-to-end CI verification (<code>Gen2 == Gen3</code> fixed point, <code>check-anti-overfit</code>, <code>audit-anti-overfit</code>, <code>diff-fuzz</code>, and <code>safety-cross</code>).</p>

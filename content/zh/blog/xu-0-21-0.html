@@ -2,7 +2,7 @@
 <!--desc: Xu 0.21.0 引入 per-M 无锁 mcache（4 核分配 12.1×）、空闲尾空间复用（append RSS -46.1%）、向量化有限字节替换（7.6×）、Map/借用/展开/ELF/Mach-O/Win64/无头标准流修复、GPU 深度模板通道及 Android/iOS 宿主后端，六平台 161×6=966 次横测全量通过（macOS ARM64 峰值 RSS 几何均值 -11.39%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.21.0 发布：无锁 mcache、空闲尾空间复用、全栈正确性加固与 GPU 深度模板</h1>
-<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
+<p class="meta"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.0">Xu v0.21.0</a></p>
 
 <p>Xu 0.21.0 汇总了四维底层审计优化与跨平台宿主后端能力：引入 per-M 无锁 <code>mcache</code> 分配器、空闲尾空间复用、向量化有限字节替换、二次幂 Map 探测与 64 字节内联字符串哈希，压缩 MIR 与函数摘要结构，完成编译器、链接器与 Windows/macOS 运行时的多项正确性修复，并落地 GPU 深度模板通道及 Android/iOS 音频、窗口表面与 WebView 后端。六平台全部 161 项横测中，<code>macOS ARM64</code> 峰值 RSS 几何均值下降 <strong><code>-11.39%</code></strong>（<code>1.849 → 1.639 MiB</code>），<code>linux-x64</code> <code>map_ops</code> 体积缩减 <strong><code>-21.9%</code></strong>（<code>16,760 → 13,088 B</code>），全部 <code>161 × 6 = 966</code> 次横测零失败通过。</p>
 
@@ -93,4 +93,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>平台 SDK、图形安装器与 <a href="https://github.com/xu-language/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a> 获取。全部 30 个发布资产均已通过端到端 CI 验证（<code>Gen2 == Gen3</code> 不动点、<code>check-anti-overfit</code>、六平台 <code>Installed SDK</code>、<code>ci</code>、<code>windows</code> 与 <code>product-nightly</code>）。</p>
+<p>平台 SDK、图形安装器与 <a href="https://github.com/ripetap/xu/releases/download/v0.21.0/SHA256SUMS">SHA-256 校验摘要</a>请前往 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.0">Xu v0.21.0 GitHub Release</a> 获取。全部 30 个发布资产均已通过端到端 CI 验证（<code>Gen2 == Gen3</code> 不动点、<code>check-anti-overfit</code>、六平台 <code>Installed SDK</code>、<code>ci</code>、<code>windows</code> 与 <code>product-nightly</code>）。</p>

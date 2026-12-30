@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.7 extends typed read-only const lookup-table lowering and hoists tables across compiler, stdlib, and CLI tools, adds the Regexp DFA engine with Unicode parity and SIMD/MIR optimizations, and introduces stdlib AST and function codegen caches.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.16.7 Released: Typed Read-Only <code>const</code> Lookup Tables, Regexp DFA &amp; Compiler AST/Codegen Caches</h1>
-<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.7">Xu v0.16.7</a></p>
+<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.7">Xu v0.16.7</a></p>
 
 <p>Xu 0.16.7 is now available! Building directly on <a href="/blog/xu-0-16-6">Xu 0.16.6</a>, this release completes typed read-only <code>const</code> lookup-table lowering across the compiler, standard library, and CLI tools, introduces a native Regexp DFA engine alongside SIMD and MIR optimizations, and adds persistent standard-library AST and function codegen caches to accelerate cold and incremental builds.</p>
 
@@ -27,7 +27,7 @@
 </ul>
 
 <h2>4. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/46976216304">xu-language/bench Actions Run #46976216304</a> (Xu commit <code>d240078f</code>, 2026-12-02), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/46976216304">ripetap/bench Actions Run #46976216304</a> (Xu commit <code>d240078f</code>, 2026-12-02), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -79,4 +79,4 @@
 </table></div>
 
 <h2>5. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.16.7">GitHub Releases v0.16.7</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.16.7/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.16.7">GitHub Releases v0.16.7</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.16.7/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>

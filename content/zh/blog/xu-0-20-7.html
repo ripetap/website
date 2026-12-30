@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.7 合入第 1–10 波四维优化：编译速度（O(1) 零深拷贝并行 MIR 与代码生成交接，冷自举 26.48s → 20.1–23.0s，最佳 20.05s）、文件体积（x86_64 死溢出消除与 cmpq 折叠、带快速路径 push 循环 BCE，cdcl_sat_solver 边界检查 142 → 97，__text arm64 -9.78% / x64 -9.11%）、运行效率（HTTP/1.1 单包响应合并、Wegener 自底向上堆下滤、ARM64 tst 提升、opt_fold_dom_mod 与循环递减 GVN，aes256_encrypt x64 -28.2%）、内存占用（4 KiB 微栈 slab、host_read_file 前置释放与检查器/Pass 管理器提前回收，thread_ring arm64 RSS -56.2%、冷自举内存 -106.2 MiB）以及 UI 设计令牌同步。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.20.7 发布：零深拷贝并行 MIR、4 KiB 微栈、x86_64/ARM64 代码生成与 push 循环 VRP</h1>
-<p class="meta"><time datetime="2026-12-23">2026-12-23</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.7">Xu v0.20.7</a></p>
+<p class="meta"><time datetime="2026-12-23">2026-12-23</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.7">Xu v0.20.7</a></p>
 
 <p>Xu 0.20.7 合入四维优化专项第 1–10 波，全面提升<strong>编译速度</strong>、<strong>文件体积</strong>、<strong>运行效率</strong>与<strong>内存占用</strong>，并同步 <strong>UI 设计令牌</strong>。不动点自举（<code>Gen2 == Gen3</code>）、契约门禁、一致性套件与六大平台 SDK 打包均已通过验收。</p>
 
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/51257837494">xu-language/bench Actions Run #51257837494</a>，Xu commit <code>93359f2f</code>，2026-12-23），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/51257837494">ripetap/bench Actions Run #51257837494</a>，Xu commit <code>93359f2f</code>，2026-12-23），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -113,4 +113,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.7">Xu v0.20.7 GitHub Release</a> 下载各平台 SDK、图形安装器与 <a href="https://github.com/xu-language/xu/releases/download/v0.20.7/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过 CI 端到端校验。</p>
+<p>前往 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.7">Xu v0.20.7 GitHub Release</a> 下载各平台 SDK、图形安装器与 <a href="https://github.com/ripetap/xu/releases/download/v0.20.7/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过 CI 端到端校验。</p>

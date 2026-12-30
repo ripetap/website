@@ -1,6 +1,6 @@
 @main
 
-postgres #github.com/xu-language/packages/postgres
+postgres #github.com/ripetap/packages/postgres
 #database/sql/driver
 #context
 

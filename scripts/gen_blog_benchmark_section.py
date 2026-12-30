@@ -137,7 +137,7 @@ def build_section(data, en: bool):
     if en:
         intro = (
             f'Measured across {metadata["total_benches"]} canonical workloads on {len(metadata["platforms"])} platforms '
-            f'in <a href="{metadata["run_url"]}">xu-language/bench Actions Run #{metadata["run_url"].rsplit("/", 1)[-1]}</a> '
+            f'in <a href="{metadata["run_url"]}">ripetap/bench Actions Run #{metadata["run_url"].rsplit("/", 1)[-1]}</a> '
             f'(Xu commit <code>{metadata["xu_commit"][:8]}</code>, {metadata["date"]}), with '
             f'<strong>0 Xu failures and 0 peer failures across '
             f'<code>{metadata["total_benches"]} × {len(metadata["platforms"])} = '
@@ -178,7 +178,7 @@ def build_section(data, en: bool):
         run_id = metadata['run_url'].rsplit('/', 1)[-1]
         intro = (
             f'在 {len(metadata["platforms"])} 大平台对全部 {metadata["total_benches"]} 项标准工作负载完成实测'
-            f'（<a href="{metadata["run_url"]}">xu-language/bench Actions Run #{run_id}</a>，'
+            f'（<a href="{metadata["run_url"]}">ripetap/bench Actions Run #{run_id}</a>，'
             f'Xu commit <code>{metadata["xu_commit"][:8]}</code>，{metadata["date"]}），'
             f'<strong>Xu 与对手全量通过，合计 <code>{metadata["total_benches"]} × '
             f'{len(metadata["platforms"])} = '

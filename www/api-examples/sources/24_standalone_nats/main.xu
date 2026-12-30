@@ -1,6 +1,6 @@
 @main
 
-nats #github.com/xu-language/packages/nats
+nats #github.com/ripetap/packages/nats
 #os
 
 fn main() int {

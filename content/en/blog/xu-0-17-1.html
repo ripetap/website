@@ -2,7 +2,7 @@
 <!--summary: Xu 0.17.1 delivers dense []u8/72B MInstr IR, adaptive parallel codegen, priority-driven greedy regalloc, NEON FMA/VF=4/8 auto-vectorization, MIR Phases 1–8, container/arena, container/soa, ESP32-P4 support, and 153-workload × 6-platform benchmarks.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.17.1 Released: Compiler Throughput, NEON Auto-Vectorization, Priority Regalloc &amp; 153-Workload Benchmarks</h1>
-<p class="meta"><time datetime="2026-12-06">2026-12-06</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.17.1">Xu v0.17.1</a></p>
+<p class="meta"><time datetime="2026-12-06">2026-12-06</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.17.1">Xu v0.17.1</a></p>
 
 <p>Xu 0.17.1 is now available! Building directly on the layered 0.17 architecture, this release dramatically accelerates both compile-time throughput and native execution speed: migrating compiler IR and code buffers to dense representations, introducing priority-driven greedy register allocation and ARM64 NEON <code>fmla.2d</code> / <code>VF=4</code>/<code>VF=8</code> auto-vectorization, landing MIR Phases 1–8 loop, BCE, division, narrowing, and inlining passes, shipping hosted <code>container/arena</code>, <code>container/soa</code>, zero-alloc <code>strings</code> views, and ESP32-P4 target support, and expanding the cross-language benchmark suite to <strong>153 workloads across 6 platforms (918 verified runs)</strong>.</p>
 
@@ -34,7 +34,7 @@
 </ul>
 
 <h2>5. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/47604747539">xu-language/bench Actions Run #47604747539</a> (Xu commit <code>f0a1da5e</code>, 2026-12-06), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/47604747539">ripetap/bench Actions Run #47604747539</a> (Xu commit <code>f0a1da5e</code>, 2026-12-06), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>6. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.17.1">GitHub Releases v0.17.1</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.17.1/SHA256SUMS">SHA256SUMS</a>. Public API changes remain additive — no documented API is removed.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.17.1">GitHub Releases v0.17.1</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.17.1/SHA256SUMS">SHA256SUMS</a>. Public API changes remain additive — no documented API is removed.</p>

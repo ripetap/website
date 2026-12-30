@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p build/xu-sdk
-          gh release download "v$XU_RELEASE_VERSION" --repo xu-language/xu \
+          gh release download "v$XU_RELEASE_VERSION" --repo ripetap/xu \
             --pattern "$XU_SDK_ARCHIVE" --dir build/xu-sdk
           cd build/xu-sdk
           printf '%s  %s\n' "$XU_SDK_SHA256" "$XU_SDK_ARCHIVE" | sha256sum --check
@@ -62,7 +62,7 @@ jobs:
       - name: Checkout Nexus Engine for procedural 3D mascot
         uses: actions/checkout@v4
         with:
-          repository: xu-language/nexus
+          repository: nouoxu/nexus
           ref: main
           path: build/nexus
       - name: Compile playground runtime with Xu

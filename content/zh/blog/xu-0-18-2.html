@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.2 将 G_MEDIUM_BYTES 从运行时全局槽位 13 迁移至 166 以与 G_FFI_CACHE = 13 彻底隔离，新增跨平台回归门禁 R15_medium_freelist_ffi_slot_isolation，并完成六大平台全部 153 项基准横测。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.18.2 发布 · 运行时全局槽位隔离修复与六平台全量验证</h1>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.2">Xu v0.18.2</a></p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.2">Xu v0.18.2</a></p>
 
 <p>Xu 0.18.2 是基于 <a href="/blog/xu-0-18-1">Xu 0.18.1</a> 的定向运行时健全性热修版本，彻底消除中等块空闲链表字节计数与 FFI 符号查找缓存之间的运行时全局槽位冲突，并完整保留 0.18 系列的全部语言特性、借用精度、<code>--fast</code> 快编译档、结构化并发、编译期字段反射与优化器修复。</p>
 
@@ -16,7 +16,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/48113444991">xu-language/bench Actions Run #48113444991</a>，Xu commit <code>003eec48</code>，2026-12-08），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/48113444991">ripetap/bench Actions Run #48113444991</a>，Xu commit <code>003eec48</code>，2026-12-08），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -68,4 +68,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.18.2</code> 是面向 <code>Xu 0.18.1</code> 的无痛运行时热修版本，语法与标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.18.2">GitHub Releases v0.18.2</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.18.2/SHA256SUMS">SHA256SUMS</a>。</p>
+<p><code>Xu 0.18.2</code> 是面向 <code>Xu 0.18.1</code> 的无痛运行时热修版本，语法与标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.18.2">GitHub Releases v0.18.2</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.18.2/SHA256SUMS">SHA256SUMS</a>。</p>

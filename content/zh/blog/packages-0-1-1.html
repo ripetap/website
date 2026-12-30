@@ -2,18 +2,18 @@
 <p class="crumb"><a href="/blog">博客</a> / 生态进展</p>
 <p class="meta">2026-10-13 · 扩展包</p>
 <h1>packages 0.1.1：29 个扩展包，一个根模块</h1>
-<p class="banner"><code>github.com/xu-language/packages</code> · 模块 0.1.1 · 所用 Xu 0.8.3。模块版本与编译器版本分别管理。</p>
-<p>数据库、消息系统、检索服务和对象存储的具体驱动已迁入独立的 <a href="https://github.com/xu-language/packages">packages 仓库</a>。标准库保留通用契约，例如 database/sql 的连接池、事务和驱动接口；使用哪个服务，由应用自己的依赖声明决定。</p>
+<p class="banner"><code>github.com/ripetap/packages</code> · 模块 0.1.1 · 所用 Xu 0.8.3。模块版本与编译器版本分别管理。</p>
+<p>数据库、消息系统、检索服务和对象存储的具体驱动已迁入独立的 <a href="https://github.com/ripetap/packages">packages 仓库</a>。标准库保留通用契约，例如 database/sql 的连接池、事务和驱动接口；使用哪个服务，由应用自己的依赖声明决定。</p>
 <h2>根模块负责版本，子包负责导入</h2>
-<p>仓库根的 xu.xun 管理整个 <code>github.com/xu-language/packages</code> 模块。mysql、postgres 等目录是内部包，不再各自维护模块清单。项目的 require 写根模块，源码导入完整子包路径并指定别名。</p>
+<p>仓库根的 xu.xun 管理整个 <code>github.com/ripetap/packages</code> 模块。mysql、postgres 等目录是内部包，不再各自维护模块清单。项目的 require 写根模块，源码导入完整子包路径并指定别名。</p>
 <pre><code>module: app
 version: !ver 0.1.0
 xu: !ver 0.8.4
 require:
-  "github.com/xu-language/packages": file:../packages</code></pre>
+  "github.com/ripetap/packages": file:../packages</code></pre>
 <pre><code>@main
-mysql #github.com/xu-language/packages/mysql
-postgres #github.com/xu-language/packages/postgres
+mysql #github.com/ripetap/packages/mysql
+postgres #github.com/ripetap/packages/postgres
 
 fn main() {
     _ := mysql.driver()

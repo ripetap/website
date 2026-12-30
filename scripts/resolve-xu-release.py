@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-REPO = 'xu-language/xu'
+REPO = 'ripetap/xu'
 
 
 def api(path):

@@ -1,6 +1,6 @@
 @main
 
-grpc #github.com/xu-language/packages/grpc
+grpc #github.com/ripetap/packages/grpc
 #errors
 #strings
 

@@ -243,7 +243,7 @@ version: !ver 0.1.0
 xu: !ver {{xu_version}}
 
 require:
-  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
+  "github.com/ripetap/packages": git:https://github.com/ripetap/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
 <p>安装已声明的源码，也可改用<a href="/docs/packages">SDK 内置包</a>作为本地依赖：</p>
 <pre><code class="language-shell">xu install</code></pre>
 
@@ -251,7 +251,7 @@ require:
 
 <pre><code class="language-xu">@main
 #fmt
-mysql #github.com/xu-language/packages/mysql
+mysql #github.com/ripetap/packages/mysql
 
 fn main() int {
     _ := mysql.driver()

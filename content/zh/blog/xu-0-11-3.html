@@ -1,7 +1,7 @@
 <!--title: Xu 0.11.3：原生数组借用、ESP32 协议原语与正确性修复-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.11.3：原生数组借用、ESP32 协议原语与正确性修复</h1>
-<p class="meta">2026-11-04 · <a href="https://github.com/xu-language/xu/releases/tag/v0.11.3">Xu v0.11.3</a></p>
+<p class="meta">2026-11-04 · <a href="https://github.com/ripetap/xu/releases/tag/v0.11.3">Xu v0.11.3</a></p>
 <p>Xu 0.11.3 新增同步原生数组借用、纯 Xu ESP32 后端及无线协议基础组件，并修复数值边界与拥有型字符串切片。请一起升级编译器、标准库和产品工具。</p>
 <h2>在原生调用中借用 i64 数组</h2>
 <p>显式启用的 <code>xu-c-2</code> ABI 将 <code>i64_span</code>、<code>i64_span_mut</code> 映射为 <code>&amp;[]int</code>、<code>$&amp;[]int</code>。每次调用提供只包含长度与连续数据指针的临时 C 描述符。原生代码只能在同步调用期间使用，不能保留指针、调整数组大小或接管所有权；可写借用允许修改元素。参数遵循目标平台 C 寄存器与栈约定，包括 Win64 shadow space。</p>
@@ -12,6 +12,6 @@
 <h2>数值与所有权正确性</h2>
 <p>binary64 舍入保留大整数值、带符号零与非有限输入；<code>log(±0)</code> 现在返回负无穷，<code>log(+Inf)</code> 和 <code>frexp</code> 特殊输入可以终止。全宽无符号算术使用两个输入分量并报告除法错误。字符串数组切片按 24 字节描述符推进源索引，保持独立所有权。SSA 周期归约证明沿实际循环回边追踪，窄整数归一化也依据目标物理寄存器位宽。</p>
 <h2>安装与测量</h2>
-<p>Windows SDK 安装器内嵌 <code>asInvoker</code> 清单，以当前用户权限启动；为所有用户安装仍须管理员权限。通过<a href="/download">下载页</a>升级完整 SDK，并核对 <a href="https://github.com/xu-language/xu/releases/download/v0.11.3/SHA256SUMS">SHA256SUMS</a>；详细变化见<a href="https://github.com/xu-language/xu/blob/v0.11.3/RELEASES.zh-CN.md">完整发布说明</a>。</p>
+<p>Windows SDK 安装器内嵌 <code>asInvoker</code> 清单，以当前用户权限启动；为所有用户安装仍须管理员权限。通过<a href="/download">下载页</a>升级完整 SDK，并核对 <a href="https://github.com/ripetap/xu/releases/download/v0.11.3/SHA256SUMS">SHA256SUMS</a>；详细变化见<a href="https://github.com/ripetap/xu/blob/v0.11.3/RELEASES.zh-CN.md">完整发布说明</a>。</p>
 <p><a href="/benchmarks">横测页</a>会标明每批数据的编译器、源码提交与负载集合。新版本测量须在六个平台完成正确性与来源核验后才能作为完整数据发布。</p>
-<p><a href="https://github.com/xu-language/bench/actions/runs/41818348954">首轮完整测量</a>覆盖六个原生平台、72 项负载，源码固定为 <a href="https://github.com/xu-language/xu/commit/2d1739fe795b007e2d370072a13bcf1c8e3f40d9"><code>2d1739f</code></a>。Xu 的 432 组平台负载输出检查全部通过。Windows x64 下 Go 的 <code>http_concurrent</code> 比较程序报系统套接字资源不足；该项不填写性能指标、不计算倍率、不参与排名，数据和官网均保留其诊断。</p>
+<p><a href="https://github.com/ripetap/bench/actions/runs/41818348954">首轮完整测量</a>覆盖六个原生平台、72 项负载，源码固定为 <a href="https://github.com/ripetap/xu/commit/2d1739fe795b007e2d370072a13bcf1c8e3f40d9"><code>2d1739f</code></a>。Xu 的 432 组平台负载输出检查全部通过。Windows x64 下 Go 的 <code>http_concurrent</code> 比较程序报系统套接字资源不足；该项不填写性能指标、不计算倍率、不参与排名，数据和官网均保留其诊断。</p>

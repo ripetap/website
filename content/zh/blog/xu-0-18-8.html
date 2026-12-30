@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.8 厘清 check/lint/test/debug 边界，推出 xu lint（XL001–XL008）、xu debug --test 与常驻 xu-lsp 增量诊断，引入 ?? 空合并与 @no_send/@no_sync，落地 R32–R42 编译优化与 --size/--opt-size 体积模式、全新 xu-setup GUI 安装器，并首次在 161×6 基准中加入完整 C++20（clang++）对比。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.18.8 发布 · DX 与 LSP 演进、R32–R42 优化及 161×6 C++20 全量横测</h1>
-<p class="meta"><time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.8">Xu v0.18.8</a></p>
+<p class="meta"><time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.8">Xu v0.18.8</a></p>
 
 <p>Xu 0.18.8 带来全面升级的开发体验与语言工具链演进——明确硬正确性检查（<code>xu check</code>）与代码质量规则（<code>xu lint</code>，<code>XL001</code>–<code>XL008</code>）分工、打通 <code>xu debug --test</code> 调试单测并通过常驻 <code>xu introspect --jsonl</code> 统一驱动 <code>xu-lsp</code> 增量诊断——同时落地 R32–R42 通用优化、<code>--size</code>/<code>--opt-size</code> 原生与 WASM 体积优化、全新设计的 <code>xu-setup</code> GUI 安装向导，并在 161 项六大平台跨语言横测中首次加入完整 <strong>C++20（<code>clang++</code>）</strong> 对照。</p>
 
@@ -17,7 +17,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/49962153411">xu-language/bench Actions Run #49962153411</a>，Xu commit <code>69d424a9</code>，2026-12-17），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/49962153411">ripetap/bench Actions Run #49962153411</a>，Xu commit <code>69d424a9</code>，2026-12-17），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -92,4 +92,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.18.8</code> 与 <code>Xu 0.18.x</code> 语法及标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.18.8">GitHub Releases v0.18.8</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.18.8/SHA256SUMS">SHA256SUMS</a>。</p>
+<p><code>Xu 0.18.8</code> 与 <code>Xu 0.18.x</code> 语法及标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.18.8">GitHub Releases v0.18.8</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.18.8/SHA256SUMS">SHA256SUMS</a>。</p>

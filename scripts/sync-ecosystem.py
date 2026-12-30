@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate sub-site manifests and federated search indexes into xu-language/website."""
+"""Aggregate sub-site manifests and federated search indexes into ripetap/website."""
 from __future__ import annotations
 
 import argparse
@@ -40,7 +40,7 @@ def validate_manifest(data: object, expected_id: str | None = None) -> dict:
 
 
 def _fetch_json(url: str, timeout: float = 5.0) -> object | None:
-    req = urllib.request.Request(url, headers={'User-Agent': 'xu-language-website-sync/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'ripetap-website-sync/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if resp.status != 200:
@@ -123,6 +123,15 @@ def sync(root: Path, local_root: Path | None, fetch_live: bool, write_snapshot: 
             rel_dist = LOCAL_DIST_DIRS.get(sid)
             if rel_dist:
                 dist_dir = local_root / rel_dist
+                if not dist_dir.is_dir():
+                    for candidate in (
+                        local_root / 'ripetap' / rel_dist,
+                        local_root / 'nouoxu' / rel_dist,
+                        local_root.parent / 'nouoxu' / rel_dist,
+                    ):
+                        if candidate.is_dir():
+                            dist_dir = candidate
+                            break
                 raw_manifest = _read_json(dist_dir / 'manifest.json')
                 if raw_manifest is not None:
                     manifest = validate_manifest(raw_manifest, sid)

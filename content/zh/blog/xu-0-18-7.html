@@ -2,9 +2,9 @@
 <!--summary: Xu 0.18.7 汇聚 Xu 0.18.6 的借用检查/优化器健全性与 ARM64 代码生成升级，并落地 .xuast v3 + .xub 惰性函数体加载、预建只读缓存、跨平台编译标签隔离以及取代 SDL3 的纯 Xu 原生 gpu/window/audio 后端，同步六大平台 161×6 跨语言全量横测。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.18.7 发布 · 编译器编译提速、纯 Xu 原生后端与六平台全量横测</h1>
-<p class="meta"><time datetime="2026-12-15">2026-12-15</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.7">Xu v0.18.7</a></p>
+<p class="meta"><time datetime="2026-12-15">2026-12-15</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.7">Xu v0.18.7</a></p>
 
-<p>Xu 0.18.7 在完整承接 <a href="https://github.com/xu-language/xu/releases/tag/v0.18.6">Xu 0.18.6</a> 内存安全、借用分析与 ARM64 代码生成加固的基础上，落地编译器前端惰性化与预建缓存全面提速，并推出在桌面端与 XuOS 上取代 SDL3 的纯 Xu 原生 <code>gpu</code>、<code>window</code> 与 <code>audio</code> 后端，同时同步六大平台全部 161 项跨语言基准测试结果。</p>
+<p>Xu 0.18.7 在完整承接 <a href="https://github.com/ripetap/xu/releases/tag/v0.18.6">Xu 0.18.6</a> 内存安全、借用分析与 ARM64 代码生成加固的基础上，落地编译器前端惰性化与预建缓存全面提速，并推出在桌面端与 XuOS 上取代 SDL3 的纯 Xu 原生 <code>gpu</code>、<code>window</code> 与 <code>audio</code> 后端，同时同步六大平台全部 161 项跨语言基准测试结果。</p>
 
 <p>欢迎查阅更新后的<a href="/docs/start">文档中心</a>、<a href="/api">API 文档</a>与<a href="/benchmarks">六平台基准对比页</a>，或回顾上一版本的 <a href="/blog/xu-0-18-5">Xu 0.18.5 发布说明</a>。</p>
 
@@ -17,7 +17,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/49555861746">xu-language/bench Actions Run #49555861746</a>，Xu commit <code>cb41592d</code>，2026-12-15），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/49555861746">ripetap/bench Actions Run #49555861746</a>，Xu commit <code>cb41592d</code>，2026-12-15），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -90,4 +90,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.18.7</code> 与 <code>Xu 0.18.x</code> 语法及标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.18.7">GitHub Releases v0.18.7</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.18.7/SHA256SUMS">SHA256SUMS</a>。</p>
+<p><code>Xu 0.18.7</code> 与 <code>Xu 0.18.x</code> 语法及标准库 API 完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.18.7">GitHub Releases v0.18.7</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.18.7/SHA256SUMS">SHA256SUMS</a>。</p>

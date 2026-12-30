@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — Order at the metal. Freedom in every line." width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-light.svg" alt="XU — Order at the metal. Freedom in every line." width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/playground"><strong>Try in your browser</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/docs/start">Read the guide</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/download">Download XU</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xu-language/xu">Compiler source</a>
+  <a href="https://github.com/ripetap/xu">Compiler source</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-Continue with the [getting started guide](https://xulang.org/docs/start), [language reference](https://xulang.org/docs/lang/syntax), or [runnable examples](https://github.com/xu-language/examples).
+Continue with the [getting started guide](https://xulang.org/docs/start), [language reference](https://xulang.org/docs/lang/syntax), or [runnable examples](https://github.com/ripetap/examples).
 
-XU is actively evolving in the **0.x series** (latest: **0.21.3**, eliminating all `>2,000`-line compiler monoliths in `src/xu/` (`3 → 0`), adding `@noalloc`, universal `str(x)`/`"${x}"` interpolation, drop-safe `[]T.clear()`/`pop()`, `testing.SimClock`/`Tape`, `xu test --cached`, zero-Clang `xu cbind --from-c`, Levenshtein CLI hints, and new loop/SLP/ARM64 optimizations). See [Releases](https://github.com/xu-language/xu/releases) for published SDKs and [status and limitations](https://xulang.org/docs/status) for platform and runtime coverage. The [benchmark dashboard](https://xulang.org/benchmarks) records measured workloads, compiler versions, and source provenance.
+XU is actively evolving in the **0.x series** (latest: **0.21.3**, eliminating all `>2,000`-line compiler monoliths in `src/xu/` (`3 → 0`), adding `@noalloc`, universal `str(x)`/`"${x}"` interpolation, drop-safe `[]T.clear()`/`pop()`, `testing.SimClock`/`Tape`, `xu test --cached`, zero-Clang `xu cbind --from-c`, Levenshtein CLI hints, and new loop/SLP/ARM64 optimizations). See [Releases](https://github.com/ripetap/xu/releases) for published SDKs and [status and limitations](https://xulang.org/docs/status) for platform and runtime coverage. The [benchmark dashboard](https://xulang.org/benchmarks) records measured workloads, compiler versions, and source provenance.
 
 Use [Search API](https://xulang.org/api/) to find a package or jump to a declaration on the current page. Press `/` outside an input to open search; arrows and Enter navigate results, and Escape closes it. The API directory collapses on phones so content stays within reach. Declaration headings are permanent links, and Copy link shares the current page or declaration.
 
@@ -92,9 +92,9 @@ The API index offers common-task shortcuts, topic descriptions, and inline packa
 
 | Project | Where to go |
 | :--- | :--- |
-| **Language & compiler** | [xu](https://github.com/xu-language/xu) — self-hosted AOT compiler, standard library, and CLI tools. |
-| **Learn by running** | [examples](https://github.com/xu-language/examples) — language basics, concurrency, networking, databases, and UI examples. |
-| **Libraries & integrations** | [packages](https://github.com/xu-language/packages) — 55 official packages covering databases, messaging/RPC, AI/Agent/MCP/RAG protocols, and multi-backend GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Language & compiler** | [xu](https://github.com/ripetap/xu) — self-hosted AOT compiler, standard library, and CLI tools. |
+| **Learn by running** | [examples](https://github.com/ripetap/examples) — language basics, concurrency, networking, databases, and UI examples. |
+| **Libraries & integrations** | [packages](https://github.com/ripetap/packages) — 55 official packages covering databases, messaging/RPC, AI/Agent/MCP/RAG protocols, and multi-backend GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
 | **Operating System** | [XUOS](https://os.xulang.org) — freestanding Zero-GC 6-layer capability microkernel OS (`--profile=freestanding`) across 6 architectures (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4) with 11 userspace daemons governed by PID-1 `XuHerald` and Linux/macOS/Windows ABI bridges. |
 | **Container Engine** | [XuBox](https://xubox.xulang.org) — zero-GC, single-binary cross-platform container engine, built-in HVF/WHPX micro-VMM, hybrid `Ed25519 + ML-DSA-65` PQ image signing, declarative `cluster.xun` K8s orchestration, and zero-WebView native desktop GUI. |
 | **Local LLM Engine** | [xullm](https://xullm.xulang.org) — standalone pure-Xu local LLM inference, serving, quantization, multimodal VLM, GBNF/Schema, and LoRA post-training engine (`mmap` multi-core CPU + pure-Xu Metal `--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama APIs). |
@@ -106,10 +106,10 @@ The API index offers common-task shortcuts, topic descriptions, and inline packa
 | **Configuration Notation** | [XUN](https://xun.xulang.org) — unquoted modern configuration notation (`.xun`, `application/xun`) with explicit `!tag` types, strict 2-space indentation, zero implicit coercion, 20 built-in tags, and 7 official SDKs. |
 | **Design System** | [XUUI](https://ui.xulang.org) — official UI design standards with semantic light/dark tokens, 60 SVG icons, 18 interactive WCAG AA component contracts, and `#ui/widgets` bindings. |
 | **Post-Quantum Federated Protocol** | [Fatext](https://fatext.com) — federated Human + AI agent E2EE social protocol & peer mesh (`ristretto255` ring signatures, hybrid `X25519 + ML-KEM-768` `PQ-TreeKEM`, zero-JS static trust anchor, and single-binary `fatext-cli` homeserver). |
-| **Platform & GPU layer** | [xudl](https://github.com/xu-language/xudl) — pure-Xu, zero-libSDL3 platform extension & cross-platform incubation layer (window, framebuffer surface, audio, GPU/Vulkan/D3D12, gamepad input, and system dialogs across macOS/Linux/Windows/XUOS). |
-| **Editor support & Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — syntax highlighting and `xu-lsp` language services for VS Code / Cursor, plus official Homebrew formulas. |
-| **Performance** | [bench](https://github.com/xu-language/bench) — cross-language workloads across 6 OS × Arch platforms and reproducible benchmark sources. |
-| **Website & documentation** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org), [ecosystem directory](https://xulang.org/ecosystem/), documentation, and the WebAssembly playground. |
+| **Platform & GPU layer** | [xudl](https://github.com/ripetap/xudl) — pure-Xu, zero-libSDL3 platform extension & cross-platform incubation layer (window, framebuffer surface, audio, GPU/Vulkan/D3D12, gamepad input, and system dialogs across macOS/Linux/Windows/XUOS). |
+| **Editor support & Homebrew** | [vscode-xu](https://github.com/ripetap/vscode-xu) · [homebrew-tap](https://github.com/ripetap/homebrew-tap) — syntax highlighting and `xu-lsp` language services for VS Code / Cursor, plus official Homebrew formulas. |
+| **Performance** | [bench](https://github.com/ripetap/bench) — cross-language workloads across 6 OS × Arch platforms and reproducible benchmark sources. |
+| **Website & documentation** | [website](https://github.com/ripetap/website) — [xulang.org](https://xulang.org), [ecosystem directory](https://xulang.org/ecosystem/), documentation, and the WebAssembly playground. |
 
 ## References & Acknowledgments
 
@@ -117,11 +117,11 @@ See [REFERENCES.md](REFERENCES.md) for the ecosystem-wide bibliography of academ
 
 ## Build XU with us
 
-Try an example, report a compiler issue, improve the docs, or contribute a library. Start with [compiler issues](https://github.com/xu-language/xu/issues) or [website issues](https://github.com/xu-language/website/issues).
+Try an example, report a compiler issue, improve the docs, or contribute a library. Start with [compiler issues](https://github.com/ripetap/xu/issues) or [website issues](https://github.com/ripetap/website/issues).
 
 Read the [contribution guide](CONTRIBUTING.md) and [shared repository rules](.github/REPOSITORY_RULES.md) before contributing. Maintainers can follow the [GitHub settings checklist](.github/GITHUB_SETTINGS.md).
 
-[Website](https://xulang.org) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[Website](https://xulang.org) · [GitHub](https://github.com/ripetap) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 
@@ -229,7 +229,7 @@ python3 scripts/gen-benchmarks.py
 python3 scripts/gen_llms.py
 ```
 
-Pin the bench checkout to the artifact identity's `bench_commit`. The upstream `xu-language/bench` suite maintains cross-language workloads across core primitives, stdlib/I/O, codecs and compression, cryptography, concurrency, Osprey, PLB2, SciMark2, and AWFY/advanced workloads; `scripts/benchmark_groups.py` groups related variants for display without pooling measurements. Import verifies compiler identities, source closure, fixed point, the full registered workload inventory, and stdout. Source export preserves every canonical workload ID and the original source text; it never filters, aliases, or rewrites measured rows. Unmeasured cells remain empty; C/Rust rows select the lowest O1/O2/O3 median (Unix C builds link `-lm`).
+Pin the bench checkout to the artifact identity's `bench_commit`. The upstream `ripetap/bench` suite maintains cross-language workloads across core primitives, stdlib/I/O, codecs and compression, cryptography, concurrency, Osprey, PLB2, SciMark2, and AWFY/advanced workloads; `scripts/benchmark_groups.py` groups related variants for display without pooling measurements. Import verifies compiler identities, source closure, fixed point, the full registered workload inventory, and stdout. Source export preserves every canonical workload ID and the original source text; it never filters, aliases, or rewrites measured rows. Unmeasured cells remain empty; C/Rust rows select the lowest O1/O2/O3 median (Unix C builds link `-lm`).
 
 The release in `VERSION` drives downloads, the API reference, and the browser runtime. The Cloudflare Pages workflow verifies the published SDK's SHA-256, tests its output, deploys production on pushes to `main`, and deploys previews on `dev`.
 

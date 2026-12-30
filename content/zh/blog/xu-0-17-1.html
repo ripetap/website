@@ -2,7 +2,7 @@
 <!--summary: Xu 0.17.1 落地 []u8/72B 紧凑 IR、自适应并行代码生成、优先级贪心寄存器分配、ARM64 NEON 自动向量化与 FMA 调度、MIR Phases 1–8、container/arena 与 container/soa、ESP32-P4 目标以及 153 项 × 6 平台完整基准测试。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.17.1 发布 · 编译器吞吐、优先级寄存器分配、NEON 自动向量化与 153 项跨语言横测</h1>
-<p class="meta"><time datetime="2026-12-06">2026-12-06</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.17.1">Xu v0.17.1</a></p>
+<p class="meta"><time datetime="2026-12-06">2026-12-06</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.17.1">Xu v0.17.1</a></p>
 
 <p>Xu 0.17.1 正式发布！在 0.17 分层编译器架构的基础上，本版本全面提升编译吞吐与原生运行性能：将编译器 IR 与代码缓冲迁移至紧凑表示，落地优先级贪心寄存器分配与 ARM64 NEON <code>fmla.2d</code> / <code>VF=4</code>/<code>VF=8</code> 自动向量化，完成 MIR Phases 1–8 循环、边界检查消除、常量除法、窄化与内联优化，新增托管容器 <code>container/arena</code>、<code>container/soa</code>、零分配 <code>strings</code> 视图及 ESP32-P4 硬件目标，并将六大平台跨语言基准套件扩展至 <strong>153 项工作负载 × 6 平台（918 次实测全量通过）</strong>。</p>
 
@@ -34,7 +34,7 @@
 </ul>
 
 <h2>5. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/47604747539">xu-language/bench Actions Run #47604747539</a>，Xu commit <code>f0a1da5e</code>，2026-12-06），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/47604747539">ripetap/bench Actions Run #47604747539</a>，Xu commit <code>f0a1da5e</code>，2026-12-06），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>6. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.17.1">GitHub Releases v0.17.1</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.17.1/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.17.1">GitHub Releases v0.17.1</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.17.1/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>

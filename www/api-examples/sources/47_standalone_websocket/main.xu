@@ -1,6 +1,6 @@
 @main
 
-websocket #github.com/xu-language/packages/websocket
+websocket #github.com/ripetap/packages/websocket
 #errors
 #strings
 

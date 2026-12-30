@@ -2,9 +2,9 @@
 <!--desc: Xu 0.21.2 落地双工作表稀疏条件常量传播（Wegman & Zadeck 1991）、M 本地空闲协程栈回收（XU_PROCS=4 稳定回收 >83%）、MIR 死局部槽压缩、--size 单调用点 pub 内联、局部 arena 析构合并、wasm32-wasi 禁用 SIMD 检查，并同步发布 XUOS v0.81.2 / Nexus v0.2.4 / XuBox v0.3.0。六大平台 161×6=966 项横测全量通过（0 失败），六平台峰值 RSS 全面下降（linux-x64 -3.76%）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.21.2：双工作表 SCCP、M 本地协程栈回收、Wasm 安全校验加固与生态同步发布</h1>
-<p class="meta"><time datetime="2026-12-28">2026-12-28</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.2">Xu v0.21.2</a></p>
+<p class="meta"><time datetime="2026-12-28">2026-12-28</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.2">Xu v0.21.2</a></p>
 
-<p>Xu 0.21.2 聚焦编译器优化、运行时内存回收、健全性修复与 WebAssembly 禁用能力校验加固，并同步推进 <a href="/zh/ecosystem">Xu 生态</a>核心项目发布：<a href="https://github.com/xu-language/xuos/releases/tag/v0.81.2"><strong>XUOS v0.81.2</strong></a>（Phase 1 批量 SQ/CQ <code>xuring</code> 异步 I/O 环）、<strong>Nexus v0.2.4</strong>（加载期 Wasm 禁用能力校验与 Surface Nets 蒙皮）及 <strong>XuBox v0.3.0</strong>（SHA-256 校验自更新与容器在线资源调整）。在六大平台全部 <code>161 × 6 = 966</code> 项跨语言基准横测中（Actions run <code>52366112971</code>，<code>0</code> 失败），六大平台峰值 RSS 全部下降（<code>linux-x64</code> 下降 <strong><code>-3.76%</code></strong>），三大 x86_64 平台对最优 Clang 几何均值全面提升：<code>macos-x64</code> <code>0.885× → 0.859×</code>（胜场 <code>89 → 93/157</code>）、<code>windows-x64</code> <code>0.888× → 0.869×</code>（<code>102 → 107/157</code>）、<code>linux-x64</code> <code>0.860× → 0.849×</code>（<code>103 → 104/157</code>）。</p>
+<p>Xu 0.21.2 聚焦编译器优化、运行时内存回收、健全性修复与 WebAssembly 禁用能力校验加固，并同步推进 <a href="/zh/ecosystem">Xu 生态</a>核心项目发布：<a href="https://github.com/nouoxu/xuos/releases/tag/v0.81.2"><strong>XUOS v0.81.2</strong></a>（Phase 1 批量 SQ/CQ <code>xuring</code> 异步 I/O 环）、<strong>Nexus v0.2.4</strong>（加载期 Wasm 禁用能力校验与 Surface Nets 蒙皮）及 <strong>XuBox v0.3.0</strong>（SHA-256 校验自更新与容器在线资源调整）。在六大平台全部 <code>161 × 6 = 966</code> 项跨语言基准横测中（Actions run <code>52366112971</code>，<code>0</code> 失败），六大平台峰值 RSS 全部下降（<code>linux-x64</code> 下降 <strong><code>-3.76%</code></strong>），三大 x86_64 平台对最优 Clang 几何均值全面提升：<code>macos-x64</code> <code>0.885× → 0.859×</code>（胜场 <code>89 → 93/157</code>）、<code>windows-x64</code> <code>0.888× → 0.869×</code>（<code>102 → 107/157</code>）、<code>linux-x64</code> <code>0.860× → 0.849×</code>（<code>103 → 104/157</code>）。</p>
 
 <p>浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六平台基准看板</a>，或回顾 <a href="/zh/blog/xu-0-21-1">Xu 0.21.1 发布公告</a>。</p>
 
@@ -92,4 +92,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/xu-language/xu/releases/tag/v0.21.2">GitHub Releases（<code>v0.21.2</code>）</a>，附带 <a href="https://github.com/xu-language/xu/releases/download/v0.21.2/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade xu-language/tap/xu</code> 升级。</p>
+<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.2">GitHub Releases（<code>v0.21.2</code>）</a>，附带 <a href="https://github.com/ripetap/xu/releases/download/v0.21.2/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade ripetap/tap/xu</code> 升级。</p>

@@ -2,7 +2,7 @@
 <!--summary: Across 48 files (+1,573 / -414 lines), Xu 0.20.25 delivers a 4 KiB zero-byte-header slab allocator (expr_tree Peak RSS -7.8% to -23.1% across all 6 platforms), pre-indexed SLP/BCE/GVN scans (llama_quant_infer slp 27ms to 4ms, loop_sum cold -24.2%), Winsock decoupling from write_fd (windows-arm64 -7.77%, windows-x64 -7.14%, small binaries up to -35.1%), loop-weighted regalloc coalescing + fstat read_file + x64 test-select fusion (file_roundtrip up to -88.1% vs Clang), and safe-by-default database/sqlite hardening with LRU stmt caching. All 161×6=966 benchmarks pass.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.20.25 Released: 4 KiB Headerless Slab Allocator, Linearized Compiler Scans &amp; Windows Binary Slimming</h1>
-<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.25">Xu v0.20.25</a></p>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.25">Xu v0.20.25</a></p>
 
 <p>Xu 0.20.25 builds on 0.20.24 with four-axis engineering improvements and standard-library hardening: across <strong>48 files changed (+1,573 / -414 lines)</strong> while holding the 100-pass anti-overfitting ratchet (<code>known_cliffs: []</code>, <code>overfit_skew_allowlist: []</code>), this release adds a 4 KiB zero-byte-header small-object slab allocator, eliminates quadratic scans across SLP/BCE/GVN, decouples Winsock from <code>write_fd</code> on Windows, adds x86_64 <code>test-select</code> fusion, and hardens <code>database/sqlite</code> with safe defaults. Fixed-point self-hosting (<code>Gen2 == Gen3</code>), byte-identical <code>v0.20.24</code> hosted seed bootstrapping, all release gates, and all 30 release assets pass end-to-end CI verification.</p>
 
@@ -31,7 +31,7 @@
   </li>
   <li><strong>Memory Footprint &amp; Runtime (4 KiB Headerless Slab Allocator)</strong>:
     <ul>
-      <li>Added a 4 KiB aligned zero-byte-header slab allocator for small objects (<code>alloc(1..64)</code>) in <code>src/runtime/core/core.xu</code> and <code>heap_release.xu</code> (citing Jeff Bonwick, USENIX Summer 1994, in <a href="https://github.com/xu-language/xu/blob/v0.20.25/REFERENCES.md">REFERENCES.md</a>), and tightened Windows stack commit.</li>
+      <li>Added a 4 KiB aligned zero-byte-header slab allocator for small objects (<code>alloc(1..64)</code>) in <code>src/runtime/core/core.xu</code> and <code>heap_release.xu</code> (citing Jeff Bonwick, USENIX Summer 1994, in <a href="https://github.com/ripetap/xu/blob/v0.20.25/REFERENCES.md">REFERENCES.md</a>), and tightened Windows stack commit.</li>
       <li>Small-object Peak RSS dropped across all six platforms: <code>expr_tree</code> <strong><code>-7.8%</code> to <code>-23.1%</code></strong> (<code>linux-arm64 -23.1%</code>, <code>linux-x64 -22.7%</code>, <code>macos-x64 -18.5%</code>), and <code>osprey_binarytrees</code> <code>-13.0%</code> to <code>-19.0%</code> across 4 platforms.</li>
     </ul>
   </li>
@@ -43,7 +43,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/xu-language/bench/actions/runs/51665496789">xu-language/bench Actions Run #51665496789</a> (Xu commit <code>8d43a904</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/ripetap/bench/actions/runs/51665496789">ripetap/bench Actions Run #51665496789</a> (Xu commit <code>8d43a904</code>, 2026-12-24), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
 <h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -118,4 +118,4 @@
 </table></div>
 
 <h2>3. Downloads &amp; Verification</h2>
-<p>Download platform SDKs, graphical installers, and <a href="https://github.com/xu-language/xu/releases/download/v0.20.25/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/xu-language/xu/releases/tag/v0.20.25">Xu v0.20.25 GitHub Release</a>. All 30 release assets passed end-to-end CI verification.</p>
+<p>Download platform SDKs, graphical installers, and <a href="https://github.com/ripetap/xu/releases/download/v0.20.25/SHA256SUMS">SHA-256 checksums</a> from the <a href="https://github.com/ripetap/xu/releases/tag/v0.20.25">Xu v0.20.25 GitHub Release</a>. All 30 release assets passed end-to-end CI verification.</p>

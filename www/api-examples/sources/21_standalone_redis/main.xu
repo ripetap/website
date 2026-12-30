@@ -1,6 +1,6 @@
 @main
 
-redis #github.com/xu-language/packages/redis
+redis #github.com/ripetap/packages/redis
 #os
 
 fn demo_resp_encoding() {

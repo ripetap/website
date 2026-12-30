@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.2 落地阶段 1–6 编译器、MIR、代码生成与运行时优化批次（循环内切片容量复用、512 字节 copy/zero 阈值、Windows AFD/IOCP netpoller、x86-64-v3 VEX/AVX2/FMA3/BMI2、ARM64 fcsel 与 Wu-Larus 循环布局、广义 if-conversion、条件感知 BCE 与 IV 常量全展开），并修复一处破坏 #crypto/ecdh X25519 握手的 x86-64 GVN 误编译。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.16.2 发布 · 阶段 1–6 优化批次、x86-64-v3 代码生成与 GVN 逃逸分析修正</h1>
-<p class="meta"><time datetime="2026-11-30">2026-11-30</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.2">Xu v0.16.2</a></p>
+<p class="meta"><time datetime="2026-11-30">2026-11-30</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.2">Xu v0.16.2</a></p>
 
 <p>Xu 0.16.2 正式发布！本版本落地阶段 1–6 编译器、MIR、代码生成与运行时优化批次（PR #323），修复该批次在全局值编号（GVN）Pass 中引入的一处 <code>x86-64</code> 误编译（PR #325），并按新的任务栈默认行为校准 Windows 发布门禁（PR #327）。</p>
 
@@ -34,7 +34,7 @@
 <p>Xu 0.16.2 会计算地址发生逃逸的局部变量集合，并且只对从不逃逸的栈槽应用栈槽不重叠与切片头规则；对位置已知的值不再记录 buffer owner，并在 backing store 被覆盖时清除基于栈的切片事实（PR #325）。</p>
 
 <h2>5. 跨语言基准横测（六大平台 <code>v0.16.2</code> 实测验收）</h2>
-<p>下表基于 <a href="https://github.com/xu-language/bench/actions/runs/46330146722">xu-language/bench Actions Run #46330146722</a>（Xu 提交 <code>eba3440c</code>，2026-11-30）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项 Xu 用例 <strong>0 失败</strong>，对比语言实现同样 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>）。比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
+<p>下表基于 <a href="https://github.com/ripetap/bench/actions/runs/46330146722">ripetap/bench Actions Run #46330146722</a>（Xu 提交 <code>eba3440c</code>，2026-11-30）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项 Xu 用例 <strong>0 失败</strong>，对比语言实现同样 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>）。比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>6. 升级与下载</h2>
-<p>请从<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.16.2">GitHub Releases v0.16.2</a> 升级编译器、标准库与 SDK 工具链，并用 <a href="https://github.com/xu-language/xu/releases/download/v0.16.2/SHA256SUMS">SHA256SUMS</a> 校验。本版本不涉及语言语法与模块清单契约变更，既有程序无需修改即可继续编译；请整体重建工具链，保持编译器、标准库与 SDK 工具版本一致。</p>
+<p>请从<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.16.2">GitHub Releases v0.16.2</a> 升级编译器、标准库与 SDK 工具链，并用 <a href="https://github.com/ripetap/xu/releases/download/v0.16.2/SHA256SUMS">SHA256SUMS</a> 校验。本版本不涉及语言语法与模块清单契约变更，既有程序无需修改即可继续编译；请整体重建工具链，保持编译器、标准库与 SDK 工具版本一致。</p>

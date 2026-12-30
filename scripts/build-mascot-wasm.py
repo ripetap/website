@@ -66,7 +66,7 @@ def resolve_nexus(explicit: Path | None = None) -> Path:
     env_nexus = os.environ.get("NEXUS_ROOT", "").strip()
     if env_nexus:
         candidates.append(Path(env_nexus))
-    candidates.extend([ROOT / "build/nexus", ROOT.parent / "nexus"])
+    candidates.extend([ROOT / "build/nexus", ROOT.parent / "nexus", ROOT.parent.parent / "nouoxu" / "nexus"])
     for cand in candidates:
         resolved = cand.resolve()
         if (resolved / "xu.xun").is_file():
@@ -171,7 +171,7 @@ def build(sdk: Path, output: Path, compiler: Path | None = None, nexus: Path | N
             f'version: !ver 0.2.0\n'
             f'xu: !ver {xu_version}\n'
             f'require:\n'
-            f'  "github.com/xu-language/nexus": file:{nexus_root}\n',
+            f'  "github.com/nouoxu/nexus": file:{nexus_root}\n',
             encoding="utf-8",
         )
         compiled = tmp_path / "xu-mascot-3d.wasm"

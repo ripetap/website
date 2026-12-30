@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.1 落地 ${name} 字符串插值与纯 $ 字面量、路径敏感不相交结构体借用与 Opt#&T 引用枚举、--fast 快编译档、切片原地复用、split_mut（[$]T）、xu.scope、sync.Shared#T、编译期字段反射、@acquire/@release FFI 契约、Z3 MIR 验证及优化器支配边界健全性修复。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.18.1 发布 · <code>${name}</code> 插值、路径敏感借用、<code>--fast</code> 快编译与结构化并发</h1>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.1">Xu v0.18.1</a></p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.1">Xu v0.18.1</a></p>
 
 <p>Xu 0.18.1 正式发布！<code>0.18.1</code> 替代未发布的 <code>0.18.0</code> 构建，完整纳入 0.18 系列的语言语法、借用精度、<code>--fast</code> 快编译、结构化并发、编译期反射、FFI 资源契约与离线 SMT 验证能力，汇合自 0.17.1 以来在 0.17.2 新增的跳转表/4x32 与 <code>f64x2</code> SIMD/<code>audio/stream</code> 能力，并包含关键的优化器入口块支配边界检查健全性修复。</p>
 
@@ -42,7 +42,7 @@
 </ul>
 
 <h2>6. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/47991132624">xu-language/bench Actions Run #47991132624</a>，Xu commit <code>aba164bf</code>，2026-12-08），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 153 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/47991132624">ripetap/bench Actions Run #47991132624</a>，Xu commit <code>aba164bf</code>，2026-12-08），<strong>Xu 与对手全量通过，合计 <code>153 × 6 = 918</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -94,4 +94,4 @@
 </table></div>
 
 <h2>7. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.18.1">GitHub Releases v0.18.1</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.18.1/SHA256SUMS">SHA256SUMS</a>。迁移提示：将未加花括号的 <code>"$name"</code> 插值改写为 <code>"${name}"</code>（裸 <code>$1</code> 等写法可去掉多余 <code>$$</code> 直接保留）；公开 API 保持纯增量演进。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.18.1">GitHub Releases v0.18.1</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.18.1/SHA256SUMS">SHA256SUMS</a>。迁移提示：将未加花括号的 <code>"$name"</code> 插值改写为 <code>"${name}"</code>（裸 <code>$1</code> 等写法可去掉多余 <code>$$</code> 直接保留）；公开 API 保持纯增量演进。</p>

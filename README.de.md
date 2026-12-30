@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/de">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — Ordnung bis aufs Metall. Freiheit in jeder Zeile." width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-light.svg" alt="XU — Ordnung bis aufs Metall. Freiheit in jeder Zeile." width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/de/playground"><strong>Im Browser ausprobieren</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/de/docs/start">Leitfaden lesen</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/de/download">XU herunterladen</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xu-language/xu">Compiler-Quellcode</a>
+  <a href="https://github.com/ripetap/xu">Compiler-Quellcode</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-Lesen Sie weiter im [Einstiegsleitfaden](https://xulang.org/de/docs/start), in der [Sprachreferenz](https://xulang.org/de/docs/lang/syntax) oder in den [ausführbaren Beispielen](https://github.com/xu-language/examples).
+Lesen Sie weiter im [Einstiegsleitfaden](https://xulang.org/de/docs/start), in der [Sprachreferenz](https://xulang.org/de/docs/lang/syntax) oder in den [ausführbaren Beispielen](https://github.com/ripetap/examples).
 
-XU entwickelt sich aktiv in der **0.x-Reihe** weiter. Unter [Releases](https://github.com/xu-language/xu/releases) finden Sie veröffentlichte SDKs und unter [Status und Einschränkungen](https://xulang.org/de/docs/status) die Plattform- und Laufzeitabdeckung. Das [Benchmark-Dashboard](https://xulang.org/de/benchmarks) dokumentiert gemessene Workloads, Compilerversionen und Quellenherkunft.
+XU entwickelt sich aktiv in der **0.x-Reihe** weiter. Unter [Releases](https://github.com/ripetap/xu/releases) finden Sie veröffentlichte SDKs und unter [Status und Einschränkungen](https://xulang.org/de/docs/status) die Plattform- und Laufzeitabdeckung. Das [Benchmark-Dashboard](https://xulang.org/de/benchmarks) dokumentiert gemessene Workloads, Compilerversionen und Quellenherkunft.
 
 Verwenden Sie [API durchsuchen](https://xulang.org/api/), um ein Paket zu finden oder direkt zu einer Deklaration auf der aktuellen Seite zu springen. Drücken Sie `/` außerhalb eines Eingabefelds, um die Suche zu öffnen; Pfeiltasten und Enter navigieren durch die Treffer, Escape schließt das Feld. Das API-Verzeichnis klappt auf Mobilgeräten ein, damit der Inhalt erreichbar bleibt. Deklarationsüberschriften sind Permalinks, und „Copy link“ teilt die aktuelle Seite oder Deklaration.
 
@@ -92,9 +92,9 @@ Der API-Index bietet Schnellzugriffe für häufige Aufgaben, Themenbeschreibunge
 
 | Projekt | Wohin |
 | :--- | :--- |
-| **Sprache & Compiler** | [xu](https://github.com/xu-language/xu) — selbstgehosteter AOT-Compiler, Standardbibliothek und CLI-Werkzeuge. |
-| **Durch Ausführen lernen** | [examples](https://github.com/xu-language/examples) — Sprachgrundlagen, Nebenläufigkeit, Netzwerk, Datenbanken und UI-Beispiele. |
-| **Bibliotheken & Integrationen** | [packages](https://github.com/xu-language/packages) — 55 offizielle Pakete für Datenbanken, Messaging/RPC, AI/Agent/MCP/RAG-Protokolle und Multi-Backend-GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
+| **Sprache & Compiler** | [xu](https://github.com/ripetap/xu) — selbstgehosteter AOT-Compiler, Standardbibliothek und CLI-Werkzeuge. |
+| **Durch Ausführen lernen** | [examples](https://github.com/ripetap/examples) — Sprachgrundlagen, Nebenläufigkeit, Netzwerk, Datenbanken und UI-Beispiele. |
+| **Bibliotheken & Integrationen** | [packages](https://github.com/ripetap/packages) — 55 offizielle Pakete für Datenbanken, Messaging/RPC, AI/Agent/MCP/RAG-Protokolle und Multi-Backend-GPU (`gpu`, `llm_metal`, `metal`, `cuda_native`, `vulkan_native`). |
 | **Betriebssystem** | [XUOS](https://os.xulang.org) — freistehendes Zero-GC-6-Schichten-Capability-Mikrokernel-OS (`--profile=freestanding`) für 6 Architekturen (x86_64, AArch64, RISC-V 64, ESP32-P4, RISC-V 32, Cortex-M4) mit 11 Userspace-Daemons unter PID-1 `XuHerald` und Linux/macOS/Windows-ABI-Brücken. |
 | **Container-Engine** | [XuBox](https://xubox.xulang.org) — Zero-GC-Einzel-Binary-Container-Engine, integrierte HVF/WHPX-Micro-VMM, hybride `Ed25519 + ML-DSA-65`-PQ-Signierung, deklarative `cluster.xun`-K8s-Orchestrierung und native Desktop-GUI ohne WebView. |
 | **Lokale LLM-Engine** | [xullm](https://xullm.xulang.org) — eigenständige reine Xu-Engine für lokale LLM-Inferenz, HTTP-Serving, Quantisierung, multimodales VLM, GBNF/Schema und LoRA-Post-Training (`mmap`-Multi-Core-CPU + reines Xu-Metal-`--gpu`, GGUF/SafeTensors, OpenAI/Anthropic/Ollama-APIs). |
@@ -106,10 +106,10 @@ Der API-Index bietet Schnellzugriffe für häufige Aufgaben, Themenbeschreibunge
 | **Konfigurationsnotation** | [XUN](https://xun.xulang.org) — moderne Konfigurationsnotation ohne Anführungszeichen (`.xun`, `application/xun`) mit expliziten `!tag`-Typen, strikter 2-Leerzeichen-Einrückung, null impliziter Typumwandlung, 20 eingebauten Tags und 7 offiziellen SDKs. |
 | **Designsystem** | [XUUI](https://ui.xulang.org) — offizielle UI-Standards mit semantischen Hell/Dunkel-Tokens, 60 SVG-Icons, 18 interaktiven WCAG-AA-Komponentenverträgen und `#ui/widgets`-Bindings. |
 | **Post-Quantum-Protokoll** | [Fatext](https://fatext.com) — föderiertes E2EE-Sozialprotokoll & P2P-Mesh für Menschen und KI-Agenten (`ristretto255`-Ringsignaturen, hybrides `X25519 + ML-KEM-768` `PQ-TreeKEM`, statischer Zero-JS-Vertrauensanker und Einzel-Binary-`fatext-cli`-Homeserver). |
-| **Plattform- & GPU-Schicht** | [xudl](https://github.com/xu-language/xudl) — reine Xu-Plattformerweiterung und plattformübergreifende Inkubationsschicht ohne libSDL3 (Fenster, Framebuffer-Surface, Audio, GPU/Vulkan/D3D12, Gamepad-Eingabe und Systemdialoge unter macOS/Linux/Windows/XUOS). |
-| **Editor-Support & Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — Syntaxhervorhebung und `xu-lsp`-Sprachdienste für VS Code / Cursor sowie offizielle Homebrew-Formeln. |
-| **Leistung** | [bench](https://github.com/xu-language/bench) — sprachübergreifende Workloads auf 6 OS × Architektur-Plattformen und reproduzierbare Benchmark-Quellen. |
-| **Website & Dokumentation** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/de), [Ökosystem-Verzeichnis](https://xulang.org/ecosystem/), Dokumentation und WebAssembly-Playground. |
+| **Plattform- & GPU-Schicht** | [xudl](https://github.com/ripetap/xudl) — reine Xu-Plattformerweiterung und plattformübergreifende Inkubationsschicht ohne libSDL3 (Fenster, Framebuffer-Surface, Audio, GPU/Vulkan/D3D12, Gamepad-Eingabe und Systemdialoge unter macOS/Linux/Windows/XUOS). |
+| **Editor-Support & Homebrew** | [vscode-xu](https://github.com/ripetap/vscode-xu) · [homebrew-tap](https://github.com/ripetap/homebrew-tap) — Syntaxhervorhebung und `xu-lsp`-Sprachdienste für VS Code / Cursor sowie offizielle Homebrew-Formeln. |
+| **Leistung** | [bench](https://github.com/ripetap/bench) — sprachübergreifende Workloads auf 6 OS × Architektur-Plattformen und reproduzierbare Benchmark-Quellen. |
+| **Website & Dokumentation** | [website](https://github.com/ripetap/website) — [xulang.org](https://xulang.org/de), [Ökosystem-Verzeichnis](https://xulang.org/ecosystem/), Dokumentation und WebAssembly-Playground. |
 
 ## Referenzen & Danksagungen
 
@@ -117,11 +117,11 @@ Siehe [REFERENCES.md](REFERENCES.md) für die ökosystemweite Bibliografie wisse
 
 ## XU gemeinsam weiterentwickeln
 
-Probieren Sie ein Beispiel aus, melden Sie einen Compiler-Fehler, verbessern Sie die Dokumentation oder tragen Sie eine Bibliothek bei. Beginnen Sie bei den [Compiler-Issues](https://github.com/xu-language/xu/issues) oder den [Website-Issues](https://github.com/xu-language/website/issues).
+Probieren Sie ein Beispiel aus, melden Sie einen Compiler-Fehler, verbessern Sie die Dokumentation oder tragen Sie eine Bibliothek bei. Beginnen Sie bei den [Compiler-Issues](https://github.com/ripetap/xu/issues) oder den [Website-Issues](https://github.com/ripetap/website/issues).
 
 Lesen Sie vor einem Beitrag den [Beitragsleitfaden](CONTRIBUTING.md) und die [gemeinsamen Repository-Regeln](.github/REPOSITORY_RULES.md). Maintainer können die [GitHub-Einstellungs-Checkliste](.github/GITHUB_SETTINGS.md) nutzen.
 
-[Website](https://xulang.org/de) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[Website](https://xulang.org/de) · [GitHub](https://github.com/ripetap) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 

@@ -5,7 +5,7 @@
 #xacp
 #errors
 
-demo #"github.com/xu-language/examples/ui_demo"
+demo #"github.com/ripetap/examples/ui_demo"
 
 struct Model{
     label_id int

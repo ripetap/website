@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.1 introduces ${name} string interpolation with literal $, path-sensitive disjoint struct borrows, Opt#&T ref enums, --fast dev builds, slice drop reuse, split_mut ([$]T), xu.scope, sync.Shared#T, comptime field reflection, @acquire/@release FFI contracts, Z3 MIR verification, 0.17.2 SIMD/audio highlights, and dominator bounds-check soundness fixes.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.18.1 Released: <code>${name}</code> Interpolation, Precision Borrows, <code>--fast</code> Builds &amp; Structured Concurrency</h1>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.1">Xu v0.18.1</a></p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.1">Xu v0.18.1</a></p>
 
 <p>Xu 0.18.1 is now available! Superseding the unpublished 0.18.0 cut, this release ships all 0.18 language, borrow-checker, fast-dev, structured concurrency, compile-time reflection, FFI obligation, and SMT verification capabilities—alongside cumulative 0.17.2 SIMD/jump-table/audio improvements since the 0.17.1 site update and an optimizer dominator soundness fix preserving outer loop bounds checks.</p>
 
@@ -42,7 +42,7 @@
 </ul>
 
 <h2>6. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/47991132624">xu-language/bench Actions Run #47991132624</a> (Xu commit <code>aba164bf</code>, 2026-12-08), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/47991132624">ripetap/bench Actions Run #47991132624</a> (Xu commit <code>aba164bf</code>, 2026-12-08), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -94,4 +94,4 @@
 </table></div>
 
 <h2>7. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.18.1">GitHub Releases v0.18.1</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.18.1/SHA256SUMS">SHA256SUMS</a>. Migrate unbraced <code>"$name"</code> string interpolations to <code>"${name}"</code> (or bare <code>$1</code> / <code>$var</code> literals as-is); public APIs remain additive.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.18.1">GitHub Releases v0.18.1</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.18.1/SHA256SUMS">SHA256SUMS</a>. Migrate unbraced <code>"$name"</code> string interpolations to <code>"${name}"</code> (or bare <code>$1</code> / <code>$var</code> literals as-is); public APIs remain additive.</p>

@@ -1,6 +1,6 @@
 @main
 
-mysql #github.com/xu-language/packages/mysql
+mysql #github.com/ripetap/packages/mysql
 #database/sql/driver
 #context
 

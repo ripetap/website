@@ -6,7 +6,7 @@
     "bench_commit": "cced04ab159b351fd5562414bcff0973f597d140",
     "source_closure_sha256": "132fdc7548094b109ca1b60e5b7b109a15bed751a02414c95015c2e2419b4a18",
     "fixed_point_pair": "gen2_gen3",
-    "run_url": "https://github.com/xu-language/bench/actions/runs/52511366445",
+    "run_url": "https://github.com/ripetap/bench/actions/runs/52511366445",
     "platforms": [
       "macos-arm64",
       "linux-arm64",

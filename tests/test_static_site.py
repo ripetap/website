@@ -141,7 +141,7 @@ class StaticSiteTests(unittest.TestCase):
             self.assertEqual(html.count('src="/xu-play.js?'), 1, page)
             self.assertIn('data-wasm-available="false"', html, page)
         self.assertNotIn('href="http://127.0.0.1', home)
-        self.assertIn('https://github.com/xu-language/xu/releases', (output / 'download/index.html').read_text())
+        self.assertIn('https://github.com/ripetap/xu/releases', (output / 'download/index.html').read_text())
         history = output / 'releases/index.html'
         self.assertTrue(history.is_file())
         self.assertEqual({p.relative_to(output / 'releases').as_posix()

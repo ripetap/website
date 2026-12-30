@@ -141,7 +141,7 @@ def _render_footer(ecosystem: dict, cfg: dict, lang: str) -> str:
         '<div class="xu-footer-col">'
         f'<h4>{"仓库与资源" if is_zh else "Resources"}</h4>'
         f'<a href="{escape(cfg["repo"])}" target="_blank" rel="noopener noreferrer">{escape(cfg["name"])} GitHub ↗</a>'
-        '<a href="https://github.com/xu-language" target="_blank" rel="noopener noreferrer">xu-language ↗</a>'
+        '<a href="https://github.com/ripetap" target="_blank" rel="noopener noreferrer">ripetap ↗</a>'
         '<a href="https://fatext.com/" target="_blank" rel="noopener noreferrer">Fatext ↗</a>'
         f'<a href="{prefix}/brand/">{"品牌与 VI" if is_zh else "Brand & VI"}</a>'
         '<a href="/llms.txt">llms.txt</a>'

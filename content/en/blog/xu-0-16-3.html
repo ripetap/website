@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.3 turns Xu into a kernel-development language with the OS substrate (OS attributes, custom sections, interrupt handlers, cfg tags and inline assembly), completes the standard library Phase 5 batch (RFC 8878 zstd, native bzip2, multi-hash PBKDF2, the RFC 4514/5280 pkix codec, Unicode regexp classes and a zero-cycle image codec dispatcher), adds ristretto255, ring signatures and ML-KEM, and lands the MIR and codegen optimization waves 2–3.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.16.3 Released: OS Substrate Phases 0–3, Standard Library Phase 5, Post-Quantum Crypto and MIR Optimization Waves 2–3</h1>
-<p class="meta"><time datetime="2026-12-01">2026-12-01</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.3">Xu v0.16.3</a></p>
+<p class="meta"><time datetime="2026-12-01">2026-12-01</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.3">Xu v0.16.3</a></p>
 
 <p>Xu 0.16.3 is officially released! This release completes the OS substrate work — Xu is now a language you can write bare-metal kernels in — finishes the standard library Phase 5 batch, adds the first post-quantum and privacy-friendly cryptography primitives, and lands the MIR and codegen optimization waves 2–3 on top of the 0.16.2 foundation.</p>
 
@@ -50,7 +50,7 @@
 </ul>
 
 <h2>6. Benchmarks (Verified 6-Platform <code>v0.16.3</code> Run)</h2>
-<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/46572490732">xu-language/bench Actions Run #46572490732</a> (Xu commit <code>17b00304</code>, 2026-12-01), with <strong>0 Xu failures and 0 peer failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/46572490732">ripetap/bench Actions Run #46572490732</a> (Xu commit <code>17b00304</code>, 2026-12-01), with <strong>0 Xu failures and 0 peer failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -102,4 +102,4 @@
 </table></div>
 
 <h2>7. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.16.3">GitHub Releases v0.16.3</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.16.3/SHA256SUMS">SHA256SUMS</a>. This release changes no language syntax and removes no documented public API, so existing programs continue to compile unchanged; rebuild the toolchain as a whole so the compiler, standard library and SDK tools stay in sync.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.16.3">GitHub Releases v0.16.3</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.16.3/SHA256SUMS">SHA256SUMS</a>. This release changes no language syntax and removes no documented public API, so existing programs continue to compile unchanged; rebuild the toolchain as a whole so the compiler, standard library and SDK tools stay in sync.</p>

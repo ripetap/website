@@ -2067,14 +2067,14 @@ def render_transparency_charter_section(meta: dict, en: bool) -> str:
         "软硬件密码路径差异、编译器折叠特化与并发调度模型差异均在各卡片显式披露，并从「单线程同构核心」均值中单列拆分。"
     )
 
-    run_url = html.escape(meta.get("run_url", "https://github.com/xu-language/bench"), quote=True)
+    run_url = html.escape(meta.get("run_url", "https://github.com/ripetap/bench"), quote=True)
     commit = html.escape(meta.get("xu_commit", "unrecorded"))
 
     pills = [
         f'<span class="bench-charter-pill"><i class="xi xi-server"></i> <span>{"Automated CI: GitHub Actions" if en else "全自动 CI: GitHub Actions 云端流水线"}</span></span>',
         f'<span class="bench-charter-pill"><i class="xi xi-check-circle"></i> <span>{"Compiler Bootstrap Verified: Gen2 = Gen3" if en else "编译器闭包核验: Gen2 = Gen3 自举一致"}</span></span>',
         f'<a class="bench-charter-pill pill-link" href="{run_url}" target="_blank" rel="noopener noreferrer"><i class="xi xi-external-link"></i> <span>{"Source Actions Run" if en else "来源 Actions 运行"} (<code>{commit}</code>)</span></a>',
-        f'<a class="bench-charter-pill pill-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer"><i class="xi xi-github"></i> <span>{"github.com/xu-language/bench" if en else "评测套件开源仓库"}</span></a>',
+        f'<a class="bench-charter-pill pill-link" href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer"><i class="xi xi-github"></i> <span>{"github.com/ripetap/bench" if en else "评测套件开源仓库"}</span></a>',
         f'<a class="bench-charter-pill pill-link" href="/benchmarks.json" target="_blank"><i class="xi xi-download"></i> <span>{"Raw Dataset: benchmarks.json" if en else "原始全量数据集: benchmarks.json"}</span></a>',
     ]
 
@@ -2183,12 +2183,12 @@ def render_methodology_audit_section(platforms: dict, meta: dict, en: bool) -> s
         f"Seven whole-program executions per implementation; reported wall time is the median including process launch. "
         f"The rankings use default Xu optimization. C, C++, and Rust select the lowest measured median among O1/O2/O3.{ct_note} {rss_note} "
         f"Only successful, output-verified runs carry metrics. Failures retain their status and diagnostics. Compiler identities and source closures were verified.{fixed_point_note}"
-        f" The upstream xu-language/bench repository also evolves with additional engineering-domain workloads (Web protocols & serialization, storage/databases, systems/tooling, graphics/AI, GAPBS, Transformer/HNSW, RISC-V/DEFLATE, Raft, ML-KEM, PLB2, SciMark2, AWFY, and concurrency); new domains and suites appear here automatically once measured across all six CI platforms."
+        f" The upstream ripetap/bench repository also evolves with additional engineering-domain workloads (Web protocols & serialization, storage/databases, systems/tooling, graphics/AI, GAPBS, Transformer/HNSW, RISC-V/DEFLATE, Raft, ML-KEM, PLB2, SciMark2, AWFY, and concurrency); new domains and suites appear here automatically once measured across all six CI platforms."
         if en else
         f"每项实现独立运行七次整进程，展示包含进程冷启动的 Wall 耗时中位数。"
         f"排行使用 Xu 默认优化，C、C++ 与 Rust 取同平台 O1/O2/O3 中位数的最小值。{ct_note}{rss_note}"
         f"仅成功且通过输出校验的运行记录实测指标，失败项保留状态和诊断。已核验编译器身份与源码闭包。{fixed_point_note}"
-        f" 上游 xu-language/bench 仓库持续按软件工程全领域扩充跨语言负载（涵盖 Web 与协议序列化、数据库存储与 Raft、系统工具链/RISC-V/DEFLATE、图形与 Transformer/HNSW、GAPBS、ML-KEM、PLB2、SciMark2、AWFY 与并发套件等）；新增分类与套件在完成六平台统一 CI 实测并导入后即自动呈现在本看板。"
+        f" 上游 ripetap/bench 仓库持续按软件工程全领域扩充跨语言负载（涵盖 Web 与协议序列化、数据库存储与 Raft、系统工具链/RISC-V/DEFLATE、图形与 Transformer/HNSW、GAPBS、ML-KEM、PLB2、SciMark2、AWFY 与并发套件等）；新增分类与套件在完成六平台统一 CI 实测并导入后即自动呈现在本看板。"
     )
 
     t1_title = "Audited Platform & Telemetry Matrix" if en else "6 大目标测试机环境与遥测机制"
@@ -2250,7 +2250,7 @@ def render_methodology_audit_section(platforms: dict, meta: dict, en: bool) -> s
 
     bench_commit = meta.get('bench_commit', '')
     checkout = f'git checkout {bench_commit} && ' if re.fullmatch(r'[0-9a-f]{40}', bench_commit) else ''
-    repro_cmd = html.escape('git clone https://github.com/xu-language/bench.git && cd bench && '
+    repro_cmd = html.escape('git clone https://github.com/ripetap/bench.git && cd bench && '
                            + checkout + f'XU_ROOT=/path/to/xu-source-{meta["xu_version"]} '
                            + 'python3 scripts/bench_crosslang.py '
                            + f'--xu /path/to/xu-sdk-{meta["xu_version"]}/bin/xu '
@@ -2460,16 +2460,16 @@ def render_page(data: dict, lang: str) -> str:
     banner_text = (
         'Continuous benchmarks run automatically in GitHub Actions CI across macOS, Linux, and Windows (ARM64 + x86_64). '
         'Suite source code and test harness are fully open-source in the '
-        '<a href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">bench repository</a>. '
+        '<a href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">bench repository</a>. '
         'Raw dataset: <a href="/benchmarks.json">benchmarks.json</a>.'
         if en
         else '横向基准测试由 GitHub Actions CI 自动化流水线在 macOS、Linux、Windows 双架构（ARM64 + x86_64）环境下并行运行。'
         '全量评测源码与测量方法完全开源于 '
-        '<a href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">bench 仓库</a>。'
+        '<a href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">bench 仓库</a>。'
         '原始结构化数据集：<a href="/benchmarks.json">benchmarks.json</a>。'
     )
 
-    run_url = html.escape(meta.get("run_url", "https://github.com/xu-language/bench"), quote=True)
+    run_url = html.escape(meta.get("run_url", "https://github.com/ripetap/bench"), quote=True)
     commit = html.escape(meta.get("xu_commit", "unrecorded"))
     fairness_en = (
         'In fairness v2, AES workloads use symmetric pure-software byte algebra in the Core cohort, while stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>; ARM64 hardware SHA-256), '
@@ -2502,16 +2502,16 @@ def render_page(data: dict, lang: str) -> str:
     bench_commit_esc = html.escape(bench_commit_raw, quote=True)
     bench_commit_short = html.escape(bench_commit_raw[:10]) if bench_commit_ok else ""
     bench_commit_pill = (
-        f'<a class="bench-repo-pill" href="https://github.com/xu-language/bench/tree/{bench_commit_esc}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="bench-repo-pill" href="https://github.com/ripetap/bench/tree/{bench_commit_esc}" target="_blank" rel="noopener noreferrer">'
         f'<i class="xi xi-code"></i> <span>{"Suite Commit" if en else "评测套件提交"} <code>{bench_commit_short}</code></span>'
         f'</a>'
         if bench_commit_ok else ""
     )
     hero_repo_bar_html = f"""    <div class="bench-repo-bar">
       <div class="bench-repo-links">
-        <a class="bench-repo-cta" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
+        <a class="bench-repo-cta" href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">
           <i class="xi xi-github"></i>
-          <span>{'Benchmark Suite Repository:' if en else '横测开源仓库：'} <strong>github.com/xu-language/bench</strong></span>
+          <span>{'Benchmark Suite Repository:' if en else '横测开源仓库：'} <strong>github.com/ripetap/bench</strong></span>
           <i class="xi xi-external-link"></i>
         </a>
         {bench_commit_pill}
@@ -2612,7 +2612,7 @@ def render_page(data: dict, lang: str) -> str:
         <i class="xi xi-info"></i>
         <span id="bench-modal-footer-desc">{modal_footer_desc}</span>
       </div>
-      <a id="bench-modal-github-link" class="bench-modal-repo-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
+      <a id="bench-modal-github-link" class="bench-modal-repo-link" href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">
         <span>{modal_repo_link_text}</span> <i class="xi xi-external-link"></i>
       </a>
     </div>
@@ -2696,7 +2696,7 @@ function updateBenchModalRepoLink() {
   var ghLink = document.getElementById('bench-modal-github-link');
   if (!ghLink) return;
   if (!currentBenchWorkload) {
-    ghLink.href = 'https://github.com/xu-language/bench';
+    ghLink.href = 'https://github.com/ripetap/bench';
     return;
   }
   var matched = null;
@@ -2709,7 +2709,7 @@ function updateBenchModalRepoLink() {
   var relPath = matched
     ? matched.pathTpl.replace('{w}', currentBenchWorkload)
     : ('tests/bench/' + currentBenchWorkload + '.xu');
-  ghLink.href = 'https://github.com/xu-language/bench/blob/main/' + relPath;
+  ghLink.href = 'https://github.com/ripetap/bench/blob/main/' + relPath;
 }
 
 function updateBenchModalCodeDisplay() {
@@ -2900,8 +2900,8 @@ function jumpToBenchSection(secKey) {
     <span class="meta bench-dock-stats">{f'{len(populated_cats)} Domains · {group_count} Groups · {workload_count} Workloads' if en else f'{len(populated_cats)} 个领域 · {group_count} 组 · {workload_count} 项'}</span>
   </div>
   <div class="bench-explorer-actions">
-    <a class="bench-repo-inline-link" href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">
-      <i class="xi xi-github"></i> <span>github.com/xu-language/bench</span> <i class="xi xi-external-link"></i>
+    <a class="bench-repo-inline-link" href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">
+      <i class="xi xi-github"></i> <span>github.com/ripetap/bench</span> <i class="xi xi-external-link"></i>
     </a>
   <button type="button" class="bench-jump-link" onclick="jumpToBenchSection('radar')">
     {SVG_RADAR} <span>{'Coverage & Footprint' if en else '覆盖与内存'}</span>
@@ -2976,7 +2976,7 @@ function jumpToBenchSection(secKey) {
 <p class="meta">
   <a href="/docs/status">{'View Limitations & Status' if en else '查看语言规范与现状限制'}</a> ·
   <a href="/download">{'Download Compiler' if en else '下载 Xu 编译器'}</a> ·
-  <a href="https://github.com/xu-language/bench" target="_blank" rel="noopener noreferrer">{'Benchmark Suite on GitHub' if en else 'GitHub 基准测试套件源码'}</a>
+  <a href="https://github.com/ripetap/bench" target="_blank" rel="noopener noreferrer">{'Benchmark Suite on GitHub' if en else 'GitHub 基准测试套件源码'}</a>
 </p>
 {modal_html}
 {bench_script}

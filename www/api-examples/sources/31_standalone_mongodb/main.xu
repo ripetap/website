@@ -1,6 +1,6 @@
 @main
 
-mongodb #github.com/xu-language/packages/mongodb
+mongodb #github.com/ripetap/packages/mongodb
 #errors
 
 fn verify_mongodb_hello() {

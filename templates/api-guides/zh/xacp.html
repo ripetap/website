@@ -1,5 +1,5 @@
 <p class="lead"><code>#xacp</code> 是随 Xu {{xu_version}} SDK 发布的、与传输无关的安全核心：帧上限、严格 XUN v0.2.0-dev 校验、权限、SHA-256 防重放与会话生命周期。导入它不会打开控制通道。stdio 与本机回环 TCP 是运行时钩子，只有 <code>xu build --xacp</code> 或 <code>--xacp-port</code> 才会插入。</p>
-<p><a href="/docs/cli#xacp">命令行：<code>xu xacp</code></a> · <a href="/docs/faq">常见问题</a> · <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">对应发布源码</a> · <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md">权威协议规格</a></p>
+<p><a href="/docs/cli#xacp">命令行：<code>xu xacp</code></a> · <a href="/docs/faq">常见问题</a> · <a href="https://github.com/ripetap/xu/tree/v{{xu_version}}/src/xacp">对应发布源码</a> · <a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md">权威协议规格</a></p>
 
 <p class="note">API 声明已对照选定发布源码审阅。POSIX（macOS/Linux）原生 stdio/TCP 会话、<code>proc.output</code>、<code>Screen</code> 附着、RGBA8 PNG 截图、XAR1 <code>ui.record</code> 与 <code>xu xacp call</code> 已通过原生冒烟验证；Windows <code>record</code> 支持最多 1 MiB 的有界 stdout 采集，但 Windows 限时 stdio 读取尚待实机验证。</p>
 
@@ -97,7 +97,7 @@ data:
 <tr><td><code>duration_ms: !i</code></td><td><code>0</code></td><td><code>0..limits.request_timeout_ms - 1</code>；<code>0</code> 立即采样一次，正值限定采样窗口。</td></tr>
 </tbody></table></div>
 <p>未知字段、类型错误或越界值返回 <code>schema_error</code>。采样之间最多间隔 10 ms，到达时长或记录数/字节预算即停止；请求排队时间计入请求超时。每次成功响应包含 <code>mode</code>、<code>records: !i</code>、<code>bytes: !i</code>、<code>truncated: !b</code> 和 <code>payload</code>（以严格 XUN <code>!b64</code> 编码完整 XAR1 字节，可用 <code>xacp.decode_scalar</code> 解码）。<code>truncated=true</code> 表示字节或记录数预算耗尽；仅到达请求的采样时长属于正常完成。</p>
-<p><code>events</code> 优先排出 <code>Screen</code> 内置 128 条有界脱敏事件环中的真实输入与 <code>ui.act</code> 动作记录（安全/密码输入聚焦时自动清零 <code>key</code> 且不记录 <code>set_text</code> 原文）；事件环为空时回退输出标记为 <code>state=true</code> 的当前 <code>window/canvas/generation/open</code> 状态观测。<code>frames</code> 依次调用 <code>screen_screenshot</code> 与 <code>surface_record</code>，仅导出尺寸并标记 <code>redacted=true</code>，不含像素；每个原生 Surface 都在继续采样前 dispose。完整录制契约见 <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md#7-screenshots-mutations-and-recording">PROTOCOL.md §7</a>。</p>
+<p><code>events</code> 优先排出 <code>Screen</code> 内置 128 条有界脱敏事件环中的真实输入与 <code>ui.act</code> 动作记录（安全/密码输入聚焦时自动清零 <code>key</code> 且不记录 <code>set_text</code> 原文）；事件环为空时回退输出标记为 <code>state=true</code> 的当前 <code>window/canvas/generation/open</code> 状态观测。<code>frames</code> 依次调用 <code>screen_screenshot</code> 与 <code>surface_record</code>，仅导出尺寸并标记 <code>redacted=true</code>，不含像素；每个原生 Surface 都在继续采样前 dispose。完整录制契约见 <a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md#7-screenshots-mutations-and-recording">PROTOCOL.md §7</a>。</p>
 
 <h2>传输钩子与 CLI</h2>
 <p><code>src/xacp/startup.xu</code> 与 <code>src/xacp/stdio.xu</code> 位于同一个包。<code>--xacp</code> 构建会在 <code>main</code> 开头插入 <code>program_preflight(port)</code>。普通 <code>#xacp</code> 导入不会发出这段启动代码。</p>
@@ -115,4 +115,4 @@ data:
   <li>生成器只接受 hosted native 可执行程序，拒绝库、共享对象、测试脚手架、嵌入式目标以及 <code>--desktop</code>。</li>
   <li>Windows 不支持启动器 <code>record</code> 模式、输出捕获钩子与 POSIX 私有文件截图，且 Windows 限时 stdio 读取尚待实机验证。</li>
 </ul>
-<p class="note">正式 API 以<a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">对应发布源码</a>和冒烟脚本为准，完整协议与契约以<a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md">权威 PROTOCOL.md</a>为准。</p>
+<p class="note">正式 API 以<a href="https://github.com/ripetap/xu/tree/v{{xu_version}}/src/xacp">对应发布源码</a>和冒烟脚本为准，完整协议与契约以<a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md">权威 PROTOCOL.md</a>为准。</p>

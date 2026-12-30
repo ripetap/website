@@ -1,6 +1,6 @@
 @main
 
-qdrant #github.com/xu-language/packages/qdrant
+qdrant #github.com/ripetap/packages/qdrant
 #errors
 
 fn verify_qdrant_basic() {

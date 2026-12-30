@@ -2,7 +2,7 @@
 <!--desc: Xu 0.21.3 eliminates all >2,000-line compiler monoliths in src/xu/ (3 -> 0), adds @noalloc transitive zero-heap verification, universal str(x)/"${x}" interpolation, drop-safe []T.clear()/pop(), testing.SimClock & testing.Tape shrinking, incremental Test Impact Analysis, zero-Clang C99/C11 xu cbind --from-c, Levenshtein CLI suggestions, and new loop/SLP/ARM64 optimizations. All 161×6=966 cross-language benchmarks pass (0 failures), beating C, C++, Rust, and Go on geomean across all six platforms (up to -65.6% on polybench_fdtd_2d).-->
 <p class="crumb"><a href="/en/blog">Blog</a></p>
 <h1>Xu 0.21.3: Zero-Monolith Compiler Architecture, <code>@noalloc</code>, Deterministic Testing, Zero-Clang C FFI &amp; Cross-Language Optimizations</h1>
-<p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
+<p class="meta"><time datetime="2026-12-29">2026-12-29</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.3">Xu v0.21.3</a></p>
 
 <p>Xu 0.21.3 pairs a sweeping compiler modularization and developer-experience overhaul with new language-level safety/testing primitives and cross-language MIR/ARM64 optimizations across the <a href="/en/ecosystem">Xu ecosystem</a> (aligned with <strong>XUOS v0.81.2</strong>, <strong>XuBox v0.3.2</strong>, <strong>xullm v0.2.0</strong>, <strong>Nexus v0.2.6</strong>, and <strong>vscode-xu v0.6.3</strong>). All <code>161 × 6 = 966</code> cross-language benchmarks passed (Actions run <code>52511366445</code>, <code>0</code> failures), beating C (<code>0.855×–0.938×</code>), C++ (<code>0.784×–0.901×</code>), Rust (<code>0.788×–0.866×</code>), and Go (<code>0.526×–0.666×</code>) on geometric mean across all six platforms — with C++ wins rising on every platform (e.g. <code>macos-x64</code> <code>84 → 103/161</code>, <code>windows-arm64</code> <code>117 → 126/161</code>) and <code>polybench_fdtd_2d</code> improving <strong><code>-65.6%</code></strong> on <code>macos-arm64</code>.</p>
 
@@ -99,4 +99,4 @@
 </table></div>
 
 <h2>3. Downloads &amp; Verification</h2>
-<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/xu-language/xu/releases/tag/v0.21.3">GitHub Releases (<code>v0.21.3</code>)</a> with <a href="https://github.com/xu-language/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade xu-language/tap/xu</code>.</p>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/ripetap/xu/releases/tag/v0.21.3">GitHub Releases (<code>v0.21.3</code>)</a> with <a href="https://github.com/ripetap/xu/releases/download/v0.21.3/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade ripetap/tap/xu</code>.</p>

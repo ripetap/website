@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.0 enforces top-of-file module const placement, lands compiler/MIR/runtime optimization Batches Q–T (lock-free MPMC channels, ARM64 30-FP allocation, modular M:N scheduler, SLP multi-use DAG vectorization, bottom-tested BCE), adds #simd, #bytes/span, #gpu/video, #ffi/dl, #os/mmap, ESP32-C3 ELF32 --emit-obj, and #core/{nvme,ahci,rtc,xhci}, and hardens core standard library packages.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.16.0 Released: Top-of-File <code>const</code> Rule, Batches Q–T, SIMD/Span/Media, ESP32-C3 &amp; Kernel Primitives</h1>
-<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.0">Xu v0.16.0</a></p>
+<p class="meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.0">Xu v0.16.0</a></p>
 
 <p>Xu 0.16.0 is officially released! This release enforces a clean top-of-file placement rule for module-level <code>const</code> declarations, lands compiler, MIR, and runtime optimization Batches Q–T across ARM64, x86-64, LoongArch64, and RISC-V, introduces <a href="/api/simd"><code>#simd</code></a>, zero-copy <a href="/api/bytes/span"><code>#bytes/span</code></a>, <a href="/api/bytes/aligned"><code>#bytes/aligned</code></a>, <a href="/api/gpu/video"><code>#gpu/video</code></a>, <a href="/api/ffi/dl"><code>#ffi/dl</code></a>, and <a href="/api/os/mmap"><code>#os/mmap</code></a>, expands ESP32 &amp; ESP32-C3 (RV32) ELF32 object emission, and deepens freestanding <code>#core</code> drivers and kernel traps.</p>
 
@@ -39,7 +39,7 @@
 </ul>
 
 <h2>6. Benchmarks (Verified 6-Platform <code>v0.16.0</code> Run)</h2>
-<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/46208668702">xu-language/bench Actions Run #46208668702</a> (Xu commit <code>9b7d2689</code>, 2026-11-29), with <strong>0 Xu failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>; on Windows ARM64, peer <code>rustc -O3</code> hit one transient socket buffer failure <code>WSAENOBUFS</code> on <code>http_concurrent</code> while <code>rustc -O1</code>/<code>-O2</code> passed). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/46208668702">ripetap/bench Actions Run #46208668702</a> (Xu commit <code>9b7d2689</code>, 2026-11-29), with <strong>0 Xu failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>; on Windows ARM64, peer <code>rustc -O3</code> hit one transient socket buffer failure <code>WSAENOBUFS</code> on <code>http_concurrent</code> while <code>rustc -O1</code>/<code>-O2</code> passed). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -91,4 +91,4 @@
 </table></div>
 
 <h2>7. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.16.0">GitHub Releases v0.16.0</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.16.0/SHA256SUMS">SHA256SUMS</a>. If your modules declare top-level <code>const</code> items below <code>fn</code>/<code>struct</code>/<code>enum</code>/<code>let</code> declarations, move those <code>const</code> declarations to the top of each file after imports.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.16.0">GitHub Releases v0.16.0</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.16.0/SHA256SUMS">SHA256SUMS</a>. If your modules declare top-level <code>const</code> items below <code>fn</code>/<code>struct</code>/<code>enum</code>/<code>let</code> declarations, move those <code>const</code> declarations to the top of each file after imports.</p>

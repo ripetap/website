@@ -19,6 +19,10 @@ if [ "$HAS_CUSTOM_OUT" -eq 0 ]; then
   if [ -z "$NEXUS_PATH" ]; then
     if [ -f "$SITE_ROOT/build/nexus/xu.xun" ]; then
       NEXUS_PATH="$SITE_ROOT/build/nexus"
+    elif [ -f "$SITE_ROOT/../nexus/xu.xun" ]; then
+      NEXUS_PATH="$SITE_ROOT/../nexus"
+    elif [ -f "$SITE_ROOT/../../nouoxu/nexus/xu.xun" ]; then
+      NEXUS_PATH="$SITE_ROOT/../../nouoxu/nexus"
     else
       NEXUS_PATH="$SITE_ROOT/../nexus"
     fi

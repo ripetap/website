@@ -1,6 +1,6 @@
 @main
 
-consul #github.com/xu-language/packages/consul
+consul #github.com/ripetap/packages/consul
 #errors
 
 fn verify_consul_basic() {

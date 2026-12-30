@@ -1,7 +1,7 @@
 <!--title: 安装-->
 <p class="crumb"><a href="/docs/start">文档</a></p>
 <h1>安装</h1>
-<p class="banner">本文对应 Xu {{xu_version}}。安装包是否可下载，以 <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a> 的实际附件为准。</p>
+<p class="banner">本文对应 Xu {{xu_version}}。安装包是否可下载，以 <a href="https://github.com/ripetap/xu/releases">GitHub Releases</a> 的实际附件为准。</p>
 <p>使用包含 <code>bin/</code>、<code>src/</code> 和工具的完整 SDK。标准库源码是编译导入的必要输入；单独把编译器改名放进 PATH 不构成完整开发环境。</p>
 <h2>方案一：免安装浏览器沙箱 (Zero Install)</h2>
 <p>无需安装，即可进入 <a href="/zh/playground/">在线 Playground</a>。它在浏览器中运行 WebAssembly 子集，经过扫描、解析、借用检查和 MIR 解释执行。完整的原生 AOT 工具链需使用下方的本地 SDK。</p>
@@ -12,14 +12,14 @@
 <h3>macOS / Linux（终端一行执行）</h3>
 <pre><code># 自动检测芯片架构（ARM64 / x86_64）、下载并持久化配置 Shell 环境变量
 curl -fsSL https://xulang.org/install.sh | bash -s -- --online --version {{xu_version}} --yes</code></pre>
-<p>亦可直接从 <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a> 下载各系统独立的免提权安装程序（二进制单文件，无需任何第三方依赖）：</p>
+<p>亦可直接从 <a href="https://github.com/ripetap/xu/releases">GitHub Releases</a> 下载各系统独立的免提权安装程序（二进制单文件，无需任何第三方依赖）：</p>
 <pre><code>chmod +x xu-setup-linux-x64 &amp;&amp; ./xu-setup-linux-x64 -y</code></pre>
 
 <h3>Windows（PowerShell 或 GUI 图形向导）</h3>
 <p><strong>PowerShell 单行命令：</strong></p>
 <pre><code class="language-shell">&amp; ([scriptblock]::Create((irm https://xulang.org/install.ps1))) -Online -Version "{{xu_version}}"</code></pre>
 <p><strong>原生自绘 GUI 图形向导：</strong><br>
-从 <a href="https://github.com/xu-language/xu/releases">GitHub Releases</a> 下载 <code>xu-setup-windows-x64.exe</code> 或 <code>xu-setup-windows-arm64.exe</code>，双击即可运行零依赖的原生图形向导，自动配置系统注册表用户 <code>Path</code> 与 <code>XU_ROOT</code>。</p>
+从 <a href="https://github.com/ripetap/xu/releases">GitHub Releases</a> 下载 <code>xu-setup-windows-x64.exe</code> 或 <code>xu-setup-windows-arm64.exe</code>，双击即可运行零依赖的原生图形向导，自动配置系统注册表用户 <code>Path</code> 与 <code>XU_ROOT</code>。</p>
 
 <p class="banner"><i class="xi xi-check"></i> 安装完成后，打开<strong>新的终端窗口</strong>输入 <code>xu --version</code>，即可在系统任意位置全局运行。</p>
 
@@ -83,4 +83,4 @@ xu build hello.xu --output hello</code></pre>
 <p>macOS / Linux 的可执行产物已有执行权限。PowerShell 中建议使用 <code>--output</code> 指定路径。</p>
 <h2>环境与源码构建</h2>
 <p><code>XU_ROOT</code> 指向 SDK 或编译器仓库；<code>XU_STDLIB_ROOT</code> 可显式指定标准库 <code>src/</code>。<code>XUPATH</code> 追加搜索目录，不能替代外部模块的 <code>require:</code> 声明。工具 <code>xu-fmt</code>、<code>xu-doc</code>、<code>xu-map</code>、<code>xu-doctor</code>、<code>xu-desktop</code>、<code>xu-lsp</code> 应与 <code>xu</code> 放在同一个 bin 目录。</p>
-<p>源码位于 <a href="https://github.com/xu-language/xu">xu 仓库</a>。<code>make xu</code> 使用已有 hosted 产品种子自举，并重建工具；清洁检出需要先准备产品种子及 bootstrap 伴随仓库，不能只凭源码直接执行编译器。packages、examples、vscode-xu 分别维护在独立仓库。</p>
+<p>源码位于 <a href="https://github.com/ripetap/xu">xu 仓库</a>。<code>make xu</code> 使用已有 hosted 产品种子自举，并重建工具；清洁检出需要先准备产品种子及 bootstrap 伴随仓库，不能只凭源码直接执行编译器。packages、examples、vscode-xu 分别维护在独立仓库。</p>

@@ -1,6 +1,6 @@
 @main
 
-dns #github.com/xu-language/packages/dns
+dns #github.com/ripetap/packages/dns
 #errors
 #strings
 

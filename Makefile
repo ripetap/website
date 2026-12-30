@@ -1,5 +1,5 @@
 XU_ROOT ?= $(abspath ../xu)
-NEXUS_ROOT ?= $(abspath ../nexus)
+NEXUS_ROOT ?= $(if $(wildcard ../nexus/xu.xun),$(abspath ../nexus),$(abspath ../../nouoxu/nexus))
 XU_PACKAGES_ROOT ?= $(abspath ../packages)
 XU_EXAMPLES_ROOT ?=
 XU_EXAMPLES_REF ?=

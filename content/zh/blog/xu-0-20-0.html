@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.0 移除 let 与 ?: 三元运算符并新增穷尽 bool match，合入 R65–R70 跨架构优化与编译耗时削减、P0–P2 检查器/运行时/优化器/标准库质量加固，并切换为Xu Commercial License 1.0 商业授权协议。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.20.0 发布 · 移除 <code>let</code> 与 <code>?:</code>、<code>bool</code> <code>match</code>、<code>R65</code>–<code>R70</code>、质量加固与 <code>Xu Commercial License 1.0</code></h1>
-<p class="meta"><time datetime="2026-12-20">2026-12-20</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.0">Xu v0.20.0</a></p>
+<p class="meta"><time datetime="2026-12-20">2026-12-20</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.0">Xu v0.20.0</a></p>
 
 <p>Xu 0.20.0 在聚焦语言简化（移除 <code>let</code> 与 <code>?:</code>、引入 <code>bool</code> <code>match</code>）的同时，完整合入 <strong>0.19.3–0.19.5</strong> 的跨架构优化与编译耗时削减、覆盖检查器/运行时/优化器/标准库的 <strong>P0–P2 质量加固</strong>，并在全生态 16 个活跃仓库切换为<strong>Xu Commercial License 1.0 商业授权协议</strong>。</p>
 
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/50682384562">xu-language/bench Actions Run #50682384562</a>，Xu commit <code>abb85ae7</code>，2026-12-20），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/50682384562">ripetap/bench Actions Run #50682384562</a>，Xu commit <code>abb85ae7</code>，2026-12-20），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -113,4 +113,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.20.0</code> 为当前正式发布版，包含破坏性语法移除（<code>let</code> 与 <code>?:</code>）。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.0">GitHub Releases v0.20.0</a> 更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.20.0/SHA256SUMS">SHA256SUMS</a>。迁移旧代码请将绑定改为 <code>:=</code> / <code>$name :=</code>，将三元表达式改为 <code>match cond { true { a } false { b } }</code>。</p>
+<p><code>Xu 0.20.0</code> 为当前正式发布版，包含破坏性语法移除（<code>let</code> 与 <code>?:</code>）。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.0">GitHub Releases v0.20.0</a> 更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.20.0/SHA256SUMS">SHA256SUMS</a>。迁移旧代码请将绑定改为 <code>:=</code> / <code>$name :=</code>，将三元表达式改为 <code>match cond { true { a } false { b } }</code>。</p>

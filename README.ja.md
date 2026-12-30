@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://xulang.org/ja">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-dark.svg">
-      <img src="https://raw.githubusercontent.com/xu-language/website/main/brand/xu-profile-light.svg" alt="XU — 低レイヤに宿る秩序、制約なき表現力。" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-dark.svg">
+      <img src="https://raw.githubusercontent.com/ripetap/website/main/brand/xu-profile-light.svg" alt="XU — 低レイヤに宿る秩序、制約なき表現力。" width="100%">
     </picture>
   </a>
 </p>
@@ -18,7 +18,7 @@
   <a href="https://xulang.org/ja/playground"><strong>オンラインプレイグラウンド（インストール不要）</strong></a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ja/docs/start">30秒クイックスタート</a> &nbsp; · &nbsp;
   <a href="https://xulang.org/ja/download">インストーラーのダウンロード</a> &nbsp; · &nbsp;
-  <a href="https://github.com/xu-language/xu">コンパイラソース</a>
+  <a href="https://github.com/ripetap/xu">コンパイラソース</a>
 </p>
 
 <p align="center">
@@ -80,9 +80,9 @@ xu run main.xu
 xu build main.xu -o hello
 ```
 
-続いて [入門ガイド](https://xulang.org/ja/docs/start)、[言語リファレンス](https://xulang.org/ja/docs/lang/syntax)、または [公式サンプル集](https://github.com/xu-language/examples) をご覧ください。
+続いて [入門ガイド](https://xulang.org/ja/docs/start)、[言語リファレンス](https://xulang.org/ja/docs/lang/syntax)、または [公式サンプル集](https://github.com/ripetap/examples) をご覧ください。
 
-XU は現在 **0.x シリーズ** として活発に進化を続けています。リリース済み SDK は [Releases](https://github.com/xu-language/xu/releases) を、プラットフォームおよびランタイム対応状況は [ステータスと制限](https://xulang.org/ja/docs/status) を参照してください。[ベンチマークダッシュボード](https://xulang.org/ja/benchmarks) では実測ワークロード、コンパイラバージョン、ソース出所を記録しています。
+XU は現在 **0.x シリーズ** として活発に進化を続けています。リリース済み SDK は [Releases](https://github.com/ripetap/xu/releases) を、プラットフォームおよびランタイム対応状況は [ステータスと制限](https://xulang.org/ja/docs/status) を参照してください。[ベンチマークダッシュボード](https://xulang.org/ja/benchmarks) では実測ワークロード、コンパイラバージョン、ソース出所を記録しています。
 
 [API ドキュメント](https://xulang.org/api/) を開き、「API 検索」でパッケージの検索やページ内宣言へのジャンプが可能です。入力欄の外で `/` キーを押すと検索が開き、矢印キーと Enter で結果を操作、Escape で閉じます。モバイル表示では目次が自動的に折りたたまれ、本文に素早くアクセスできます。宣言の見出しは固定リンクとなっており、「リンクをコピー」で現在のページや宣言を共有できます。
 
@@ -92,9 +92,9 @@ API インデックスには、よく使うタスクへのショートカット�
 
 | プロジェクト | リンク |
 | :--- | :--- |
-| **言語とコンパイラ** | [xu](https://github.com/xu-language/xu) — セルフホスト AOT コンパイラ、標準ライブラリ、CLI ツール。 |
-| **サンプルから学ぶ** | [examples](https://github.com/xu-language/examples) — 構文の基本、並行処理、ネットワーク、データベース、UI サンプル。 |
-| **ライブラリと統合** | [packages](https://github.com/xu-language/packages) — 55 の公式拡張パッケージ（DB、メッセージング/RPC、AI/Agent/MCP/RAG プロトコル、マルチバックエンド GPU: `gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
+| **言語とコンパイラ** | [xu](https://github.com/ripetap/xu) — セルフホスト AOT コンパイラ、標準ライブラリ、CLI ツール。 |
+| **サンプルから学ぶ** | [examples](https://github.com/ripetap/examples) — 構文の基本、並行処理、ネットワーク、データベース、UI サンプル。 |
+| **ライブラリと統合** | [packages](https://github.com/ripetap/packages) — 55 の公式拡張パッケージ（DB、メッセージング/RPC、AI/Agent/MCP/RAG プロトコル、マルチバックエンド GPU: `gpu`、`llm_metal`、`metal`、`cuda_native`、`vulkan_native`）。 |
 | **オペレーティングシステム** | [XUOS](https://os.xulang.org) — 6 アーキテクチャ（x86_64、AArch64、RISC-V 64、ESP32-P4、RISC-V 32、Cortex-M4）対応のゼロ GC 6 層ケーパビリティマイクロカーネル OS（`--profile=freestanding`）。PID-1 `XuHerald` 配下の 11 デーモンと Linux/macOS/Windows ABI ブリッジを搭載。 |
 | **コンテナエンジン** | [XuBox](https://xubox.xulang.org) — ゼロ GC 単一バイナリのクロスプラットフォームコンテナエンジン。内蔵 HVF/WHPX マイクロ VMM、`Ed25519 + ML-DSA-65` 耐量子署名、`cluster.xun` 宣言的 K8s オーケストレーション、ゼロ WebView デスクトップ GUI。 |
 | **ローカル LLM エンジン** | [xullm](https://xullm.xulang.org) — 純 Xu 製ローカル LLM 推論・サービング・量子化・マルチモーダル VLM・GBNF/Schema・LoRA 学習エンジン（`mmap` マルチコア CPU + 純 Xu Metal `--gpu`、GGUF/SafeTensors、OpenAI/Anthropic/Ollama API）。 |
@@ -106,10 +106,10 @@ API インデックスには、よく使うタスクへのショートカット�
 | **設定記法** | [XUN](https://xun.xulang.org) — 引用符不要のモダン設定記法（`.xun`、`application/xun`）。明示的な `!tag` 型、厳密な 2 スペースインデント、暗黙変換ゼロ、20 組み込みタグ、7 公式 SDK。 |
 | **デザインシステム** | [XUUI](https://ui.xulang.org) — セマンティックライト/ダークトークン、60 SVG アイコン、18 の WCAG AA コンポーネント契約、`#ui/widgets` バインディングを提供する公式 UI 規約。 |
 | **耐量子連合プロトコル** | [Fatext](https://fatext.com) — 人間と AI エージェント向けの連合 E2EE ソーシャルプロトコル＆P2P メッシュ（`ristretto255` リング署名、`X25519 + ML-KEM-768` `PQ-TreeKEM`、ゼロ JS 静的トラストアンカー、単一バイナリ `fatext-cli` ホームサーバー）。 |
-| **プラットフォーム & GPU 層** | [xudl](https://github.com/xu-language/xudl) — 純 Xu・libSDL3 不要のプラットフォーム拡張＆クロスプラットフォーム孵化層（macOS/Linux/Windows/XUOS 向けウィンドウ、フレームバッファ、オーディオ、GPU/Vulkan/D3D12、ゲームパッド入力、システムダイアログ）。 |
-| **エディタ対応 & Homebrew** | [vscode-xu](https://github.com/xu-language/vscode-xu) · [homebrew-tap](https://github.com/xu-language/homebrew-tap) — VS Code / Cursor 向け構文ハイライトと `xu-lsp` 言語サーバー、および公式 Homebrew フォーミュラ。 |
-| **パフォーマンスとベンチマーク** | [bench](https://github.com/xu-language/bench) — 6 OS × アーキテクチャ対応の他言語比較ワークロードと再現可能なベンチマークソース。 |
-| **公式サイトとドキュメント** | [website](https://github.com/xu-language/website) — [xulang.org](https://xulang.org/ja)、[エコシステム一覧](https://xulang.org/ecosystem/)、ドキュメントセンター、WebAssembly プレイグラウンド。 |
+| **プラットフォーム & GPU 層** | [xudl](https://github.com/ripetap/xudl) — 純 Xu・libSDL3 不要のプラットフォーム拡張＆クロスプラットフォーム孵化層（macOS/Linux/Windows/XUOS 向けウィンドウ、フレームバッファ、オーディオ、GPU/Vulkan/D3D12、ゲームパッド入力、システムダイアログ）。 |
+| **エディタ対応 & Homebrew** | [vscode-xu](https://github.com/ripetap/vscode-xu) · [homebrew-tap](https://github.com/ripetap/homebrew-tap) — VS Code / Cursor 向け構文ハイライトと `xu-lsp` 言語サーバー、および公式 Homebrew フォーミュラ。 |
+| **パフォーマンスとベンチマーク** | [bench](https://github.com/ripetap/bench) — 6 OS × アーキテクチャ対応の他言語比較ワークロードと再現可能なベンチマークソース。 |
+| **公式サイトとドキュメント** | [website](https://github.com/ripetap/website) — [xulang.org](https://xulang.org/ja)、[エコシステム一覧](https://xulang.org/ecosystem/)、ドキュメントセンター、WebAssembly プレイグラウンド。 |
 
 ## 参考文献と謝辞
 
@@ -117,11 +117,11 @@ API インデックスには、よく使うタスクへのショートカット�
 
 ## 一緒に XU を開発する
 
-サンプルの実行、コンパイラの不具合報告、ドキュメントの改善、ライブラリの寄与など、どなたでも歓迎します。[コンパイラの Issues](https://github.com/xu-language/xu/issues) や [公式サイトの Issues](https://github.com/xu-language/website/issues) からご参加ください。
+サンプルの実行、コンパイラの不具合報告、ドキュメントの改善、ライブラリの寄与など、どなたでも歓迎します。[コンパイラの Issues](https://github.com/ripetap/xu/issues) や [公式サイトの Issues](https://github.com/ripetap/website/issues) からご参加ください。
 
 開発に参加する前に [貢献ガイド](CONTRIBUTING.md) および [共通リポジトリ規約](.github/REPOSITORY_RULES.md) をお読みください。メンテナーの方は [GitHub 設定チェックリスト](.github/GITHUB_SETTINGS.md) を参照してください。
 
-[公式サイト](https://xulang.org/ja) · [GitHub](https://github.com/xu-language) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
+[公式サイト](https://xulang.org/ja) · [GitHub](https://github.com/ripetap) · [X / @xulang_org](https://x.com/xulang_org) · [References](REFERENCES.md) · [Xu Commercial License 1.0](LICENSE)
 
 ---
 

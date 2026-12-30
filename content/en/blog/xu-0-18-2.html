@@ -2,7 +2,7 @@
 <!--summary: Xu 0.18.2 moves G_MEDIUM_BYTES from runtime global slot 13 to 166 to isolate it from G_FFI_CACHE = 13, adds regression gate R15_medium_freelist_ffi_slot_isolation, and completes 6-platform verification across all 153 benchmarks.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.18.2 Released: Runtime Global Slot Isolation &amp; Six-Platform Verification</h1>
-<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.18.2">Xu v0.18.2</a></p>
+<p class="meta"><time datetime="2026-12-08">2026-12-08</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.18.2">Xu v0.18.2</a></p>
 
 <p>Xu 0.18.2 is a targeted runtime soundness hotfix on top of <a href="/blog/xu-0-18-1">Xu 0.18.1</a>, eliminating a runtime global slot collision between the medium-allocation freelist byte counter and the FFI symbol lookup cache, while carrying forward the full 0.18 language, borrow-checker, <code>--fast</code> dev-profile, structured concurrency, compile-time reflection, and optimizer suite.</p>
 
@@ -16,7 +16,7 @@
 </ul>
 
 <h2>2. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/48113444991">xu-language/bench Actions Run #48113444991</a> (Xu commit <code>003eec48</code>, 2026-12-08), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 153 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/48113444991">ripetap/bench Actions Run #48113444991</a> (Xu commit <code>003eec48</code>, 2026-12-08), with <strong>0 Xu failures and 0 peer failures across <code>153 × 6 = 918</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -68,4 +68,4 @@
 </table></div>
 
 <h2>3. Upgrade &amp; Downloads</h2>
-<p><code>Xu 0.18.2</code> is a drop-in runtime fix for <code>Xu 0.18.1</code> with identical syntax and library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.18.2">GitHub Releases v0.18.2</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.18.2/SHA256SUMS">SHA256SUMS</a>.</p>
+<p><code>Xu 0.18.2</code> is a drop-in runtime fix for <code>Xu 0.18.1</code> with identical syntax and library APIs. Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.18.2">GitHub Releases v0.18.2</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.18.2/SHA256SUMS">SHA256SUMS</a>.</p>

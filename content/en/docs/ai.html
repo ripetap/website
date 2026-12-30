@@ -1,7 +1,7 @@
 ---
 ---
 <h1>AI development and local inference</h1>
-<p class="lead">Build pure-Xu AI systems end-to-end without external C/C++ inference bindings: low-precision <code>#tensor</code> storage &amp; numerical primitives, compiler MIR SIMD tensor fusion (ARM64 NEON/SDOT &amp; x86-64 SSE2/SSSE3), the standalone pure-Xu inference and post-training engine <a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a> spun out of <code>examples/llm_engine</code> (zero-copy <code>mmap</code> CPU &amp; pure-Xu Metal <code>--gpu</code>, GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama serving), multi-backend GPU compute (<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>), and 55 official pure-Xu packages for LLM clients, gateways, Agent/MCP/A2A, GraphRAG, guardrails, and evaluation.</p>
+<p class="lead">Build pure-Xu AI systems end-to-end without external C/C++ inference bindings: low-precision <code>#tensor</code> storage &amp; numerical primitives, compiler MIR SIMD tensor fusion (ARM64 NEON/SDOT &amp; x86-64 SSE2/SSSE3), the standalone pure-Xu inference and post-training engine <a href="https://github.com/nouoxu/xullm" target="_blank" rel="noopener noreferrer"><code>xullm</code></a> spun out of <code>examples/llm_engine</code> (zero-copy <code>mmap</code> CPU &amp; pure-Xu Metal <code>--gpu</code>, GGUF / SafeTensors / VLM / GBNF / LoRA / DPO / GRPO / RLVR / Distill + OpenAI/Anthropic/Ollama serving), multi-backend GPU compute (<code>gpu</code> / <code>llm_metal</code> / <code>metal</code> / <code>cuda_native</code> / <code>vulkan_native</code>), and 55 official pure-Xu packages for LLM clients, gateways, Agent/MCP/A2A, GraphRAG, guardrails, and evaluation.</p>
 
 <div class="doc-process-flow">
   <div class="flow-header">
@@ -47,7 +47,7 @@
 </div>
 
 <h2 id="run">Build and run the standalone LLM engine (<code>xullm</code>)</h2>
-<p><a href="https://github.com/xu-language/xullm" target="_blank" rel="noopener noreferrer"><code>github.com/xu-language/xullm</code></a> is the standalone pure-Xu local LLM inference, serving, offline quantization, and LoRA post-training engine spun out of <code>examples/llm_engine</code>. It modularizes parallel CPU kernels, Metal GPU compute, model loaders, vision projectors, GBNF grammars, and quantization into pure-stdlib subpackages (<code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>) with zero non-system dynamic libraries on macOS, while preserving all MIR tensor-fusion kernels in <code>main.xu</code>. Since <code>Xu v0.14.3+</code> embeds Mach-O <code>LC_CODE_SIGNATURE</code> ad-hoc signing directly on Apple Silicon builds, no manual <code>codesign</code> step is required.</p>
+<p><a href="https://github.com/nouoxu/xullm" target="_blank" rel="noopener noreferrer"><code>github.com/nouoxu/xullm</code></a> is the standalone pure-Xu local LLM inference, serving, offline quantization, and LoRA post-training engine spun out of <code>examples/llm_engine</code>. It modularizes parallel CPU kernels, Metal GPU compute, model loaders, vision projectors, GBNF grammars, and quantization into pure-stdlib subpackages (<code>mt</code>, <code>gpu_metal</code>, <code>models</code>, <code>vision</code>, <code>gbnf</code>, <code>quantize</code>) with zero non-system dynamic libraries on macOS, while preserving all MIR tensor-fusion kernels in <code>main.xu</code>. Since <code>Xu v0.14.3+</code> embeds Mach-O <code>LC_CODE_SIGNATURE</code> ad-hoc signing directly on Apple Silicon builds, no manual <code>codesign</code> step is required.</p>
 
 <h3>1. Model Formats, Architectures &amp; Quantization</h3>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="Model formats and quantization support">
@@ -107,7 +107,7 @@
 </table>
 </div>
 
-<pre><code>git clone https://github.com/xu-language/xullm.git &amp;&amp; cd xullm
+<pre><code>git clone https://github.com/nouoxu/xullm.git &amp;&amp; cd xullm
 make build           # Builds build/xullm with --tensor-fusion --tensor-fast-math (or make build-strict for strict IEEE rounding)
 # Xu v0.14.3+ embeds Mach-O ad-hoc signatures automatically on Apple Silicon
 
@@ -142,7 +142,7 @@ make build           # Builds build/xullm with --tensor-fusion --tensor-fast-mat
 </ul>
 
 <h2 id="tensor-ops"><code>#tensor</code> module &amp; numerical primitives</h2>
-<p>The standard library module <a href="/api/tensor"><code>#tensor</code></a> provides safe, pure-Xu low-precision scalar types, strided views, GGML block decoders, and 47 canonical compute &amp; training primitives in <a href="https://github.com/xu-language/xu/blob/main/src/tensor/ops.xu"><code>src/tensor/ops.xu</code></a>:</p>
+<p>The standard library module <a href="/api/tensor"><code>#tensor</code></a> provides safe, pure-Xu low-precision scalar types, strided views, GGML block decoders, and 47 canonical compute &amp; training primitives in <a href="https://github.com/ripetap/xu/blob/main/src/tensor/ops.xu"><code>src/tensor/ops.xu</code></a>:</p>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="#tensor primitive layers">
 <table>
   <thead>
@@ -227,7 +227,7 @@ fn run_block(w &amp;[]f32, x &amp;[]f32) []f32 {
 </ul>
 
 <h2 id="gpu-metal">Multi-Backend GPU Compute &amp; GPU LLM Inference (<code>packages</code>)</h2>
-<p>The official <a href="https://github.com/xu-language/packages"><code>github.com/xu-language/packages</code></a> repository adds multi-backend GPU support across Apple Silicon Metal, NVIDIA CUDA, cross-platform Vulkan (with a pure-Xu SPIR-V 1.0 generator), and CPU fallback, plus end-to-end Apple Silicon GPU Transformer inference in <code>llm_metal</code>:</p>
+<p>The official <a href="https://github.com/ripetap/packages"><code>github.com/ripetap/packages</code></a> repository adds multi-backend GPU support across Apple Silicon Metal, NVIDIA CUDA, cross-platform Vulkan (with a pure-Xu SPIR-V 1.0 generator), and CPU fallback, plus end-to-end Apple Silicon GPU Transformer inference in <code>llm_metal</code>:</p>
 <div class="doc-table-wrap" role="region" tabindex="0" aria-label="Multi-backend GPU comparison">
 <table>
   <thead>
@@ -243,8 +243,8 @@ fn run_block(w &amp;[]f32, x &amp;[]f32) []f32 {
 </table>
 </div>
 <pre><code>@main
-gpu #"github.com/xu-language/packages/gpu"
-llm_metal #"github.com/xu-language/packages/llm_metal"
+gpu #"github.com/ripetap/packages/gpu"
+llm_metal #"github.com/ripetap/packages/llm_metal"
 
 fn run_gpu_inference(model_path string) {
     println(gpu.detect_backends().join(", "))

@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.4 带来自 0.20.0 以来的四维系统优化：确定性 fn_cache 与消除 IPA O(nf^2) 扫描（六平台总编译耗时 -8.6% 至 -22.5%）、Unicode/regexp/信号钩子裁剪（六平台总产物 -5.4% 至 -8.7%）、恢复小型标准库内联（5/6 平台核心队列相对 Clang 几何均值提升），以及 macOS 大堆缓冲区 munmap 释放与 Windows PE 64 KiB 预提交栈（Windows 中位 RSS -45.1% 至 -45.8%，macOS 增长缓冲区 RSS -23.7% 至 -46.7%）。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.20.4 发布 · 编译速度、文件体积、运行效率与内存占用四维优化</h1>
-<p class="meta"><time datetime="2026-12-21">2026-12-21</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.4">Xu v0.20.4</a></p>
+<p class="meta"><time datetime="2026-12-21">2026-12-21</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.4">Xu v0.20.4</a></p>
 
 <p>Xu 0.20.4 基于 0.20.0 的六大平台实测数据，围绕<strong>编译速度与函数缓存确定性</strong>、<strong>文件体积</strong>、<strong>运行效率</strong>与<strong>内存占用</strong>四个维度完成系统性优化。全部 161 项标准工作负载在六大原生平台零失败通过（<code>966/966</code> 次运行，<code>xu_failed_cases = 0</code>），四个维度均取得显著实测收益。</p>
 
@@ -42,7 +42,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/50760771496">xu-language/bench Actions Run #50760771496</a>，Xu commit <code>a96822cc</code>，2026-12-21），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/50760771496">ripetap/bench Actions Run #50760771496</a>，Xu commit <code>a96822cc</code>，2026-12-21），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -117,4 +117,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.20.4</code> 为当前正式发布版，与 <code>Xu 0.20.0</code> 代码完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.4">GitHub Releases v0.20.4</a> 更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.20.4/SHA256SUMS">SHA256SUMS</a>。</p>
+<p><code>Xu 0.20.4</code> 为当前正式发布版，与 <code>Xu 0.20.0</code> 代码完全兼容。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.4">GitHub Releases v0.20.4</a> 更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.20.4/SHA256SUMS">SHA256SUMS</a>。</p>

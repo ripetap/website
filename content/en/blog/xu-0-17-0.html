@@ -2,7 +2,7 @@
 <!--summary: Xu 0.17.0 brings a layered DAG compiler with parallel codegen, @obligation/@tap, xu introspect, --diag-format=json, xuos targets, and f32 FP regalloc.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.17.0 Released: Layered Compiler, P0–P3 Evolution, <code>xu introspect</code> &amp; XuOS Targets</h1>
-<p class="meta"><time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.17.0">Xu v0.17.0</a></p>
+<p class="meta"><time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.17.0">Xu v0.17.0</a></p>
 
 <p>Xu 0.17.0 is now available! This major milestone restructures the compiler into an explicit DAG module hierarchy with parallel per-function codegen, delivers P0–P3 compiler evolution (guarded recurrence folding, <code>@obligation</code> linear resource contracts, on-demand stub pruning, static <code>@tap</code> hooks, and layout-specialized <code>encoding/json</code>), introduces structured JSON diagnostics alongside <code>xu introspect</code> and <code>xu-lsp 0.2.0</code>, adds native <code>xuos-x64</code>/<code>xuos-arm64</code> <code>.xex</code> targets, and speeds up <code>f32</code> FP register allocation and <code>ServeMux</code> HTTP routing.</p>
 
@@ -41,7 +41,7 @@
 </ul>
 
 <h2>6. Six-Platform Cross-Language Benchmarks</h2>
-<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/47438602381">xu-language/bench Actions Run #47438602381</a> (Xu commit <code>fb58ab4a</code>, 2026-12-04), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 123 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/47438602381">ripetap/bench Actions Run #47438602381</a> (Xu commit <code>fb58ab4a</code>, 2026-12-04), with <strong>0 Xu failures and 0 peer failures across <code>123 × 6 = 738</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -93,4 +93,4 @@
 </table></div>
 
 <h2>7. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.17.0">GitHub Releases v0.17.0</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.17.0/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.17.0">GitHub Releases v0.17.0</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.17.0/SHA256SUMS">SHA256SUMS</a>. Public API changes remain strictly additive — no documented API is removed.</p>

@@ -98,7 +98,7 @@ xu build src/calc.xu --target wasm32-wasi -o dist/calc.wasm
 xu build . --frozen -o release/server</code></pre>
 
 <h2 id="xacp">XACP 控制通道（<code>xu xacp</code> / <code>xu-xacp</code>）</h2>
-<p><a href="/api/xacp"><code>#xacp</code> API</a> 已包含在正式 {{xu_version}} SDK 提取結果中。本節依據對應釋出原始碼。<code>xu xacp</code> 執行伴生工具 <code>xu-xacp</code>，原始碼樹用 <code>make xu-xacp</code> 構建。匯入 <code>#xacp</code> 不會嵌入發現資訊或控制迴圈。契約以<a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">釋出原始碼</a>和冒煙指令碼為準；舊樣例 README/設計說明的分幀、許可權和超時描述可能過時。原生會話和平臺/UI 執行驗收仍為<strong>待驗</strong>。</p>
+<p><a href="/api/xacp"><code>#xacp</code> API</a> 已包含在正式 {{xu_version}} SDK 提取結果中。本節依據對應釋出原始碼。<code>xu xacp</code> 執行伴生工具 <code>xu-xacp</code>，原始碼樹用 <code>make xu-xacp</code> 構建。匯入 <code>#xacp</code> 不會嵌入發現資訊或控制迴圈。契約以<a href="https://github.com/ripetap/xu/tree/v{{xu_version}}/src/xacp">釋出原始碼</a>和冒煙指令碼為準；舊樣例 README/設計說明的分幀、許可權和超時描述可能過時。原生會話和平臺/UI 執行驗收仍為<strong>待驗</strong>。</p>
 <p><code>xu --help</code> 把該工具概括為 “inspect, run, and debug”。<code>xu xacp --help</code> 才是完整模式：<code>inspect</code>、<code>run</code>、<code>debug</code>、<code>record</code>、<code>control</code>、<code>attach</code>，以及 <code>connect PORT</code>。</p>
 
 <h3>構建與發現</h3>

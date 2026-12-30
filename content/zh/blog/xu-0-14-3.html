@@ -2,7 +2,7 @@
 <!--summary: Xu 0.14.3（合并 0.14.2–0.14.3 演进）确立 >> 抛错与 >>> / >>> (err) {} 错误处理语法，完成 Windows PE32+、Linux ELF PIE/W^X/RELRO/CET、macOS 内建 Ad-hoc 签名及 WASM 全平台格式加固，合入 128-bit SLP 自动向量化、Ext-TSP 布局、SwissTable SWAR core/map 与 M:N 多核协程调度，并通过六平台 121 项标准工作负载跨语言横测。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.14.3 发布 · 二进制格式全平台加固、128-bit SLP 自动向量化与 121 项工作负载跨语言横测</h1>
-<p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.14.3">Xu v0.14.3</a></p>
+<p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.14.3">Xu v0.14.3</a></p>
 
 <p>Xu 0.14.3 正式发布！本版本汇集 <code>0.14.2</code>–<code>0.14.3</code> 两个里程碑的核心工程成果：在语言前端确立 <code>&gt;&gt;</code> 抛错与 <code>&gt;&gt;&gt;</code> / <code>&gt;&gt;&gt; (err) {}</code> 接错语法及跨函数多错误恢复；在编译优化层落地 128-bit SLP 自动向量化、Ext-TSP 布局、相关跳跃线程化、SwissTable <code>core/map</code> 与 Phase 5–7 通用 MIR/后端优化；在目标格式层完成 Windows PE32+、Linux ELF、macOS Mach-O 与 WASM 全平台安全加固；同时大幅拓展 <code>#core</code> 裸机/UEFI 原语、<code>#sync/pool</code> 多核 M:N 调度、<code>#tensor</code>/<code>llm_engine</code>、<code>#ui/widgets</code> 与 <code>xu doctor</code>/<code>#ui/phone</code>。全版本已通过六大目标平台自举不动点与 <strong>121 项标准工作负载</strong>（覆盖 11 大工程领域）跨语言基准横测。</p>
 
@@ -31,12 +31,12 @@
 <h2>4. 裸机、UEFI、AI/Tensor、UI 与工程体系升级</h2>
 <ul>
   <li><strong>操作系统与 UEFI 原语</strong>：新增 <code>@interrupt</code>、<code>@weak</code>、<code>@naked</code>、<code>@section</code>/<code>@align</code>/<code>@export</code>、<code>extern static</code>、<code>usize</code>/<code>isize</code>、紧缩/联合/位域 C 结构体、<code>sizeof</code>/<code>alignof</code>/<code>offsetof</code>、严格 <code>--no-sse</code>、<code>--stack-size</code>、可重定位 DWARF、<code>x64-uefi</code> 与 <code>arm64-uefi</code>、多架构参数化内联汇编，以及 <code>#core/{acpi,addr,ds,elf,fdt,fmt,mmio,pci,uefi}</code>、VirtIO 1.0 Modern MMIO、HPET 与 UEFI MemMap。</li>
-  <li><strong>AI / Tensor 与配套生态</strong>：扩展 <code>#tensor</code> 与 <code>examples/llm_engine</code>，支持 <code>Q4_K</code>/<code>Q6_K</code>/<code>Q4_1</code>/<code>Q5_1</code>/<code>Q2_K</code>/<code>Q3_K</code>/<code>Q5_0</code> 内核、<code>M=12</code> GEMM、分页 SIMD 注意力、<code>--threads N</code> 多线程推理、训练反向算子、GBNF Trie/Schema 与 <code>mmproj.gguf</code> VLM；配套 <code>github.com/xu-language/packages</code> 同步演进至 <code>v1.17.0</code>（50 个包，含 <code>llm_metal</code>、<code>cuda_native</code>、<code>vulkan_native</code>、统一 <code>gpu</code> 外观与 Redis 分布式网关状态）。</li>
+  <li><strong>AI / Tensor 与配套生态</strong>：扩展 <code>#tensor</code> 与 <code>examples/llm_engine</code>，支持 <code>Q4_K</code>/<code>Q6_K</code>/<code>Q4_1</code>/<code>Q5_1</code>/<code>Q2_K</code>/<code>Q3_K</code>/<code>Q5_0</code> 内核、<code>M=12</code> GEMM、分页 SIMD 注意力、<code>--threads N</code> 多线程推理、训练反向算子、GBNF Trie/Schema 与 <code>mmproj.gguf</code> VLM；配套 <code>github.com/ripetap/packages</code> 同步演进至 <code>v1.17.0</code>（50 个包，含 <code>llm_metal</code>、<code>cuda_native</code>、<code>vulkan_native</code>、统一 <code>gpu</code> 外观与 Redis 分布式网关状态）。</li>
   <li><strong>UI、诊断与发布策略</strong>：升级 <code>#ui/widgets</code> 第 12–14 轮能力（响应式布局、样式类、FLIP 动画、拖拽、虚拟列表、表单、检查器等），加固 <code>xu doctor</code> 与 <code>#ui/phone</code> P0–P3 移动运行时，确立每轮发布强制选用上一正式版作为自举种子的长期策略。</li>
 </ul>
 
 <h2>5. 六平台 121 项工作负载跨语言横测实测</h2>
-<p>下表基于 <a href="https://github.com/xu-language/bench/actions/runs/46085158072">xu-language/bench Actions Run #46085158072</a>（Xu 提交 <code>7813e249</code>，2026-11-27）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项测试 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>），比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
+<p>下表基于 <a href="https://github.com/ripetap/bench/actions/runs/46085158072">ripetap/bench Actions Run #46085158072</a>（Xu 提交 <code>7813e249</code>，2026-11-27）六大平台完整实测数据，全部 <code>121 × 6 = 726</code> 项测试 <strong>0 失败</strong>（<code>xu_failed_cases = 0</code>），比率为 <code>Xu / 对手最佳（Clang/rustc 取 O1/O2/O3 最小值）</code>，数值越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -88,4 +88,4 @@
 </table></div>
 
 <h2>6. 升级与下载</h2>
-<p>请从 <a href="/download">官网下载中心</a> 或 <a href="https://github.com/xu-language/xu/releases/tag/v0.14.3">GitHub Releases v0.14.3</a> 统一更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.14.3/SHA256SUMS">SHA256SUMS</a>。</p>
+<p>请从 <a href="/download">官网下载中心</a> 或 <a href="https://github.com/ripetap/xu/releases/tag/v0.14.3">GitHub Releases v0.14.3</a> 统一更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.14.3/SHA256SUMS">SHA256SUMS</a>。</p>

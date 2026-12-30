@@ -1,6 +1,6 @@
 @main
 
-prometheus #github.com/xu-language/packages/prometheus
+prometheus #github.com/ripetap/packages/prometheus
 #errors
 
 fn verify_prometheus_metrics() {

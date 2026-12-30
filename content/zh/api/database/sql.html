@@ -10,12 +10,12 @@
 <p><code>open</code> 接收驱动对象与该驱动解释的 DSN，首次操作时才打开连接。此例使用 SQLite 内存数据库，处理操作错误，并显式关闭连接池。</p>
 <p>前提：准备官方 packages 源码，并为目标平台构建 <a href="/zh/docs/packages#sqlite-native">SQLite 原生桥</a>。在工程的 <code>xu.xun</code> 中加入以下依赖，将路径替换为该源码目录：</p>
 <pre><code class="language-xun">require:
-  "github.com/xu-language/packages": file:/path/to/packages</code></pre>
+  "github.com/ripetap/packages": file:/path/to/packages</code></pre>
 <p>服务端驱动与 DSN 参见 <a href="/zh/docs/packages">MySQL 快速示例</a>；此处 MySQL 服务集成：待验。</p>
 <p>将完整程序保存为 <code>main.xu</code>，用 <code>xu check main.xu</code> 检查。原生静态库的一步链接支持 macOS arm64/x64，可在这些目标上使用 <code>xu run main.xu</code>；Linux 需要输出对象文件后另行链接。此例已通过 SDK 检查；原生执行：待验。</p>
 <div class="code-block-wrapper xu-local-only"><pre><code class="language-xu">@main
 #database/sql
-sqlite #github.com/xu-language/packages/sqlite
+sqlite #github.com/ripetap/packages/sqlite
 
 fn main() int {
     $db := sql.open(sqlite.driver(), ":memory:")
@@ -41,11 +41,11 @@ fn main() int {
 <p>以下源码来自官方 examples 仓库，可复制或下载。请在完整工程中使用本地 Xu SDK 运行；网络、数据库和桌面示例需要对应的服务或资源。</p>
 <details class="api-example" id="example-4b554c63d478" open>
 <summary><code>18_database_mysql/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/18_database_mysql">完整工程</a> · <a href="/api-examples/sources/18_database_mysql/main.xu" download>下载源码</a></p>
+<p class="meta"><a href="https://github.com/ripetap/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/18_database_mysql">完整工程</a> · <a href="/api-examples/sources/18_database_mysql/main.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="18_database_mysql/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql</span>
-mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/mysql
+mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/ripetap/packages/mysql
 <span class="syn-import"><span class="hash">#</span>os</span>
 
 <span class="syn-cmt">// MySQL/MariaDB：XU_MYSQL_DSN 可覆盖本地开发默认值。</span>
@@ -149,11 +149,11 @@ mysql <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-l
 </details>
 <details class="api-example" id="example-2a3de39f8f2d">
 <summary><code>17_database_postgres/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">完整工程</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>下载源码</a></p>
+<p class="meta"><a href="https://github.com/ripetap/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/17_database_postgres">完整工程</a> · <a href="/api-examples/sources/17_database_postgres/main.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="17_database_postgres/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>database/sql</span>
-postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/xu-language/packages/postgres
+postgres <span class="syn-import"><span class="hash">#</span>github</span>.com/ripetap/packages/postgres
 <span class="syn-import"><span class="hash">#</span>os</span>
 
 <span class="syn-cmt">// PostgreSQL：XU_POSTGRES_DSN 可覆盖本地开发默认值。</span>

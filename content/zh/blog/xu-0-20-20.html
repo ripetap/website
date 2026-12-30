@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.20 系统性清理 29 个真实代码零命中或单横测特化 Pass（src/xu/opt/ 净删约 18.5k 行），全面收敛至通用正交的编译器基础设施：迭代式 Tarjan SCC 环检测、懒加载 DomTree、循环前导块规范化、融合所有权掩码的统一仿射 SCEV+VRA、narrow_slice/jump_thread/seb_late 线性化、零分配预扫描、零硬编码通用覆写提前释放以及 x86_64 RIP 相对浮点常量池。13 项真实 Dogfood 大项目总墙钟缩短 -39.98%（nexus 最高提速 2.66×），四平台编译器体积缩减 -6.14% ~ -6.74%，152 项非裁减基准 CPU 几何均值 0.9983×（0 项 >3% 回退）。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.20.20 发布：统一 SCEV+VRA、抗窄化审计、O(B+I) 优化器与通用覆写提前释放</h1>
-<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.20">Xu v0.20.20</a></p>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.20">Xu v0.20.20</a></p>
 
 <p>Xu 0.20.20 完成了一次面向<strong>编译速度</strong>、<strong>文件体积</strong>、<strong>运行效率</strong>与<strong>内存占用</strong>的全面优化器架构收敛——移除 29 个真实代码零命中或单横测特化 Pass（<code>src/xu/opt/</code> 由 <code>175,573</code> 行精简至 <code>157,040</code> 行），并以在真实代码库（<code>xu</code>、<code>nexus</code> 与 <code>xuos</code>）上可验证的通用正交分析取而代之。不动点自举（<code>Gen2 == Gen3</code>）、<code>v0.20.7</code> 托管种子自举兼容、契约门禁、一致性套件与六大平台 SDK 打包均已通过验收。</p>
 
@@ -35,7 +35,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/51491857707">xu-language/bench Actions Run #51491857707</a>，Xu commit <code>43ca72fa</code>，2026-12-24），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/51491857707">ripetap/bench Actions Run #51491857707</a>，Xu commit <code>43ca72fa</code>，2026-12-24），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -110,4 +110,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>请前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.20">Xu v0.20.20 GitHub Release</a> 下载各平台 SDK、图形安装器及 <a href="https://github.com/xu-language/xu/releases/download/v0.20.20/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过端到端 CI 验证。</p>
+<p>请前往 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.20">Xu v0.20.20 GitHub Release</a> 下载各平台 SDK、图形安装器及 <a href="https://github.com/ripetap/xu/releases/download/v0.20.20/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过端到端 CI 验证。</p>

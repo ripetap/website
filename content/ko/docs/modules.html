@@ -13,11 +13,11 @@
 version: !ver 0.1.0
 xu: !ver {{xu_version}}
 require:
-  "github.com/xu-language/packages": file:../xu-v{{xu_version}}/packages</code></pre>
+  "github.com/ripetap/packages": file:../xu-v{{xu_version}}/packages</code></pre>
 <h3>Method B: Fetch the matching source commit</h3>
 <p>Replace the local locator above with this SDK source snapshot:</p>
 <pre><code class="language-xun">require:
-  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
+  "github.com/ripetap/packages": git:https://github.com/ripetap/packages.git@96693e6cce8d51eba45e4f68dc12ce06f7a2336b</code></pre>
 <p>Then run from your project directory:</p>
 <pre><code class="language-shell">xu install</code></pre>
 <p>For modules with a verified published SemVer tag, <code>xu get &lt;module&gt;@&lt;version&gt;</code> adds or updates the dependency, installs sources, and updates <code>xu.lock</code>. Replace both placeholders with that module's actual identity and release tag. See <a href="/docs/packages">official packages</a> for SDK compatibility and native bridge preparation.</p>
@@ -27,7 +27,7 @@ require:
 
 <pre><code class="language-xu">@main
 #fmt
-mysql #github.com/xu-language/packages/mysql
+mysql #github.com/ripetap/packages/mysql
 
 fn main() int {
     _ := mysql.driver()
@@ -35,18 +35,18 @@ fn main() int {
     &lt;&lt; 0
 }</code></pre>
 
-<p>You declare the root repository <code>github.com/xu-language/packages</code> under <code>require:</code>, then import concrete sub-packages in code (such as <code>mysql</code>, <code>redis</code>, <code>postgres</code>, <code>s3</code>). See the full package catalog in <a href="/docs/packages">Official External Packages</a>.</p>
+<p>You declare the root repository <code>github.com/ripetap/packages</code> under <code>require:</code>, then import concrete sub-packages in code (such as <code>mysql</code>, <code>redis</code>, <code>postgres</code>, <code>s3</code>). See the full package catalog in <a href="/docs/packages">Official External Packages</a>.</p>
 
 <h2>2. Version Selection &amp; Alternate Locators</h2>
 <p>In addition to SemVer releases, you can pin to a reviewed immutable Git commit or use a relative path for local co-development:</p>
 
 <pre><code class="language-xun"># Option A: Pin to a reviewed Git commit
 require:
-  "github.com/xu-language/packages": git:https://github.com/xu-language/packages.git@&lt;commit&gt;
+  "github.com/ripetap/packages": git:https://github.com/ripetap/packages.git@&lt;commit&gt;
 
 # Option B: Local workspace co-development (app placed beside packages)
 require:
-  "github.com/xu-language/packages": file:../packages</code></pre>
+  "github.com/ripetap/packages": file:../packages</code></pre>
 
 <p>Xu uses the <strong>MVS (Minimal Version Selection)</strong> algorithm, reading all reachable version manifests to select the highest minimum requirement for each module. MVS never queries <code>latest</code> or interprets floating version ranges. Modules with major version v2 or higher use a matching <code>/vN</code> path suffix. Explicit file, Git, and tar sources remain natively supported; conflicting sources result in explicit compiler errors.</p>
 

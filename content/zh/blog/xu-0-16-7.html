@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.7 完善类型化只读 const 查找表降级并完成编译器、标准库与 CLI 工具的常量表提升，新增 Regexp DFA 引擎与 Unicode 一致性及 SIMD/MIR 优化，并引入标准库 AST 与函数代码生成缓存。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.16.7 发布 · 类型化只读 <code>const</code> 查找表、Regexp DFA 与编译器 AST/代码生成缓存</h1>
-<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.7">Xu v0.16.7</a></p>
+<p class="meta"><time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.7">Xu v0.16.7</a></p>
 
 <p>Xu 0.16.7 正式发布！本版本在 <a href="/blog/xu-0-16-6">Xu 0.16.6</a> 的基础上，全面落地类型化只读 <code>const</code> 查找表降级与编译器/标准库/CLI 工具的常量表提升，引入原生 Regexp DFA 引擎与多项 SIMD/MIR 优化，并新增标准库 AST 与函数级代码生成缓存以加速冷启动与增量构建。</p>
 
@@ -27,7 +27,7 @@
 </ul>
 
 <h2>4. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/46976216304">xu-language/bench Actions Run #46976216304</a>，Xu commit <code>d240078f</code>，2026-12-02），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/46976216304">ripetap/bench Actions Run #46976216304</a>，Xu commit <code>d240078f</code>，2026-12-02），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -79,4 +79,4 @@
 </table></div>
 
 <h2>5. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.16.7">GitHub Releases v0.16.7</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.16.7/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.16.7">GitHub Releases v0.16.7</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.16.7/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>

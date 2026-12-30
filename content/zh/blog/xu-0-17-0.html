@@ -2,7 +2,7 @@
 <!--summary: Xu 0.17.0 重构分层 DAG 编译器并支持并行代码生成，交付 @obligation/@tap/递推折叠/JSON 特化、xu introspect、JSON 诊断码、xuos-x64/arm64 与 f32 FP 寄存器分配。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.17.0 发布 · 分层编译器架构、P0–P3 演化、<code>xu introspect</code> 与 XuOS 原生目标</h1>
-<p class="meta"><time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.17.0">Xu v0.17.0</a></p>
+<p class="meta"><time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.17.0">Xu v0.17.0</a></p>
 
 <p>Xu 0.17.0 正式发布！本版本将编译器全面重构为显式 DAG 分层架构并支持按函数并行代码生成，完整落地 P0–P3 演化特性（有界递推折叠、<code>@obligation</code> 线性资源契约、按需运行时桩裁剪与 8 后端约束矩阵、静态 <code>@tap</code> 钩子与布局特化 <code>encoding/json</code> 序列化），推出注册诊断码与 <code>xu introspect</code> / <code>xu-lsp 0.2.0</code>、原生 <code>xuos-x64</code>/<code>xuos-arm64</code> <code>.xex</code> 目标，并加速 ARM64/x64 <code>f32</code> FP 寄存器分配与 <code>ServeMux</code> 路由分发。</p>
 
@@ -41,7 +41,7 @@
 </ul>
 
 <h2>6. 六大平台跨语言基准横测</h2>
-<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/47438602381">xu-language/bench Actions Run #47438602381</a>，Xu commit <code>fb58ab4a</code>，2026-12-04），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
+<p>在六大平台对全部 123 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/47438602381">ripetap/bench Actions Run #47438602381</a>，Xu commit <code>fb58ab4a</code>，2026-12-04），<strong>Xu 与对手全量通过，合计 <code>123 × 6 = 738</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快：</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -93,4 +93,4 @@
 </table></div>
 
 <h2>7. 升级与下载</h2>
-<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.17.0">GitHub Releases v0.17.0</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.17.0/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>
+<p>请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.17.0">GitHub Releases v0.17.0</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.17.0/SHA256SUMS">SHA256SUMS</a>。公开 API 保持纯增量演进，未移除任何已文档化接口。</p>

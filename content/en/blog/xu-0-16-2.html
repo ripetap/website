@@ -2,7 +2,7 @@
 <!--summary: Xu 0.16.2 lands the Phase 1–6 compiler, MIR, codegen and runtime optimization batch (loop-local slice capacity reuse, 512-byte copy/zero cutoff, Windows AFD/IOCP netpoller, x86-64-v3 VEX/AVX2/FMA3/BMI2, ARM64 fcsel and Wu-Larus loop layout, generalized if-conversion, condition-aware BCE and IV-constant unrolling) and fixes an x86-64 GVN miscompile that broke the #crypto/ecdh X25519 handshake.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.16.2 Released: Phase 1–6 Optimization Batch, x86-64-v3 Codegen and the GVN Escape-Analysis Fix</h1>
-<p class="meta"><time datetime="2026-11-30">2026-11-30</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.16.2">Xu v0.16.2</a></p>
+<p class="meta"><time datetime="2026-11-30">2026-11-30</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.16.2">Xu v0.16.2</a></p>
 
 <p>Xu 0.16.2 is officially released! This release lands the Phase 1–6 compiler, MIR, codegen and runtime optimization batch (PR #323), fixes an <code>x86-64</code> miscompile that the same batch introduced in the global value numbering pass (PR #325), and calibrates the Windows release gate for the new task-stack defaults (PR #327).</p>
 
@@ -34,7 +34,7 @@
 <p>Xu 0.16.2 computes the set of locals whose address escapes and applies the frame-slot disjointness and slice-header rules only to slots that never escape. Buffer-owner bookkeeping is suppressed for values whose location is known, and frame-backed slice facts are pruned when the backing store is overwritten (PR #325).</p>
 
 <h2>5. Benchmarks (Verified 6-Platform <code>v0.16.2</code> Run)</h2>
-<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/46330146722">xu-language/bench Actions Run #46330146722</a> (Xu commit <code>eba3440c</code>, 2026-11-30), with <strong>0 Xu failures and 0 peer failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
+<p>Measured across all 121 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/46330146722">ripetap/bench Actions Run #46330146722</a> (Xu commit <code>eba3440c</code>, 2026-11-30), with <strong>0 Xu failures and 0 peer failures across <code>121 × 6 = 726</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster:</p>
 <div class="doc-table-wrap"><table>
   <thead>
     <tr>
@@ -86,4 +86,4 @@
 </table></div>
 
 <h2>6. Upgrade &amp; Downloads</h2>
-<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/xu-language/xu/releases/tag/v0.16.2">GitHub Releases v0.16.2</a>, and verify <a href="https://github.com/xu-language/xu/releases/download/v0.16.2/SHA256SUMS">SHA256SUMS</a>. This release changes no language syntax and no module manifest contract, so existing programs continue to compile unchanged; rebuild the toolchain as a whole so the compiler, standard library and SDK tools stay in sync.</p>
+<p>Upgrade compiler, standard library, and SDK tools together from the <a href="/download">Download center</a> or <a href="https://github.com/ripetap/xu/releases/tag/v0.16.2">GitHub Releases v0.16.2</a>, and verify <a href="https://github.com/ripetap/xu/releases/download/v0.16.2/SHA256SUMS">SHA256SUMS</a>. This release changes no language syntax and no module manifest contract, so existing programs continue to compile unchanged; rebuild the toolchain as a whole so the compiler, standard library and SDK tools stay in sync.</p>

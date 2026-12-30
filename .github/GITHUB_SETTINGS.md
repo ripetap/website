@@ -67,7 +67,7 @@ Contributors 由 GitHub 按提交历史生成。上述步骤控制新增署名�
 | 仓库 | 检查来源与前置核对 |
 | --- | --- |
 | `xu` | 从 `ci.yml` 的源码契约、产品编译器验证及适用的平台或 SDK 工作流选择；先补齐 `dev` 的触发覆盖。 |
-| `xu-language` | 从 `pages.yml` 选择 PR 上实际出现的 `build` 检查；`deploy` 只在部署时运行，不设为 PR 必需。 |
+| `ripetap` | 从 `pages.yml` 选择 PR 上实际出现的 `build` 检查；`deploy` 只在部署时运行，不设为 PR 必需。 |
 | `bench` | 核查 `bench.yml` 的触发器与 job；仅手动或发布后产生的测量不设为每个 PR 的必需检查。 |
 | `packages`、`examples`、`vscode-xu` | 先建立与本仓库公开构建入口匹配的 PR 验证并成功运行，再配置必需检查；没有检查时明确记录，不能填一个不存在的名称。 |
 

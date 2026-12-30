@@ -4,7 +4,7 @@
 <h1>VS Code / Cursor Editor Support</h1>
 <p class="banner">Official VS Code &amp; Cursor Extension · Built-in Language Server Protocol (<code>xu lsp</code>) · Syntax Highlighting · Live Diagnostics · Autocompletion · Go-to-Definition &amp; Rename Refactoring</p>
 
-<p>To provide developers with a modern, responsive editing experience, the official Xu ecosystem maintains an editor extension in the standalone <a href="https://github.com/xu-language/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu</a> repository, natively supporting both <strong>Visual Studio Code</strong> and <strong>Cursor IDE</strong>. The extension is driven by high-fidelity TextMate grammar definitions and the compiler's self-hosted <strong>Language Server Protocol (LSP)</strong> engine.</p>
+<p>To provide developers with a modern, responsive editing experience, the official Xu ecosystem maintains an editor extension in the standalone <a href="https://github.com/ripetap/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu</a> repository, natively supporting both <strong>Visual Studio Code</strong> and <strong>Cursor IDE</strong>. The extension is driven by high-fidelity TextMate grammar definitions and the compiler's self-hosted <strong>Language Server Protocol (LSP)</strong> engine.</p>
 
 <h2>1. Core Language Server Capabilities</h2>
 <p>Powered by the compiler's built-in <code>xu lsp</code> (and companion tool <code>xu-lsp</code>), the extension provides the following language services, with the current query and edit scopes described below:</p>
@@ -109,7 +109,7 @@ cursor --install-extension xu-language-*.vsix</code></pre>
 <p>To contribute to the extension or test unreleased features, build directly from the git repository:</p>
 
 <pre><code class="language-shell"># Clone the official repository
-git clone https://github.com/xu-language/vscode-xu.git
+git clone https://github.com/ripetap/vscode-xu.git
 cd vscode-xu
 
 # Install dependencies and package VSIX
@@ -197,4 +197,4 @@ code --install-extension xu-language-*.vsix</code></pre>
 </table>
 </div>
 
-<p class="note"><strong>Source-Available &amp; Independence:</strong> The official extension is released under the <strong>Xu Commercial License 1.0</strong> (free for personal, non-commercial, and evaluation use; commercial use requires a written commercial license). The independent <a href="https://github.com/xu-language/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu repository</a> evolves independently from the compiler core while remaining 100% synchronized with the latest grammar specification.</p>
+<p class="note"><strong>Source-Available &amp; Independence:</strong> The official extension is released under the <strong>Xu Commercial License 1.0</strong> (free for personal, non-commercial, and evaluation use; commercial use requires a written commercial license). The independent <a href="https://github.com/ripetap/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu repository</a> evolves independently from the compiler core while remaining 100% synchronized with the latest grammar specification.</p>

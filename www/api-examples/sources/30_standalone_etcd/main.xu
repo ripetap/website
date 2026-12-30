@@ -1,6 +1,6 @@
 @main
 
-etcd #github.com/xu-language/packages/etcd
+etcd #github.com/ripetap/packages/etcd
 #errors
 
 fn verify_etcd_kv() {

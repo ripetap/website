@@ -1,6 +1,6 @@
 @main
 
-cassandra #github.com/xu-language/packages/cassandra
+cassandra #github.com/ripetap/packages/cassandra
 #errors
 #strings
 

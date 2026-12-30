@@ -1,7 +1,7 @@
 @main
 
 #database/sql/driver
-sqlite #github.com/xu-language/packages/sqlite
+sqlite #github.com/ripetap/packages/sqlite
 #os
 #strings
 

@@ -2,7 +2,7 @@
 <!--summary: Xu 0.14.1 delivers the pure-Xu local LLM inference engine (streaming GGUF Q4_0/Q8_0 P4K4 packing and paged KV cache), opt-in MIR tensor & paged attention fusion kernels, up to 65.3% benchmark speedups from loop/GVN/regalloc optimizations, X25519/TLS 1.3 stdlib gains, and complete macOS ad-hoc signing.-->
 <p class="crumb"><a href="/blog">Blog</a></p>
 <h1>Xu 0.14.1 Released: Pure-Xu Local LLM Inference, P4K4 &amp; Paged Attention Fusion, and Cross-Platform Compiler Speedups</h1>
-<p class="meta"><time datetime="2026-11-25">2026-11-25</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.14.1">Xu v0.14.1</a></p>
+<p class="meta"><time datetime="2026-11-25">2026-11-25</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.14.1">Xu v0.14.1</a></p>
 
 <p>Xu 0.14.1 is officially released! Following 0.14.0's bare-metal OS kernel foundation, Xu 0.14.1 brings major advances in <strong>pure-Xu local AI inference</strong>, <strong>opt-in MIR tensor fusion and core compiler optimizations</strong>, <strong>cryptography/TLS/short-string runtime performance</strong>, and <strong>macOS code-signing reliability</strong>. Every target has passed the six-platform native SDK gate and the complete 72-workload cross-language benchmark suite with zero failures.</p>
 
@@ -29,7 +29,7 @@
 </ul>
 
 <h2>4. Verified Six-Platform Cross-Language Benchmarks (Run #45679539741)</h2>
-<p>Measured across all 72 canonical workloads on six platforms in <a href="https://github.com/xu-language/bench/actions/runs/45679539741">xu-language/bench Actions Run #45679539741</a> (Xu commit <code>f99d40da</code>) against same-platform fastest Clang (O1/O2/O3), fastest rustc (O1/O2/O3), Go build, and Swift -O (ratios &lt; 1.0x mean Xu is faster):</p>
+<p>Measured across all 72 canonical workloads on six platforms in <a href="https://github.com/ripetap/bench/actions/runs/45679539741">ripetap/bench Actions Run #45679539741</a> (Xu commit <code>f99d40da</code>) against same-platform fastest Clang (O1/O2/O3), fastest rustc (O1/O2/O3), Go build, and Swift -O (ratios &lt; 1.0x mean Xu is faster):</p>
 
 <div class="doc-table-wrap">
 <table>
@@ -166,4 +166,4 @@
 <h2>5. Upgrading &amp; Distribution</h2>
 <p>All 30 official distribution assets and <code>SHA256SUMS</code> for Xu v0.14.1 are published on GitHub Releases. Upgrade the compiler, standard library, and SDK tools together. Existing GGUF files keep their on-disk format and are packed in memory when loaded.</p>
 
-<p><a href="/download">Download Center</a> · <a href="/en/benchmarks">Benchmarks Dashboard</a> · <a href="/en/docs/ai">Local AI Inference Guide</a> · <a href="https://github.com/xu-language/xu/releases/tag/v0.14.1">GitHub Release Page</a> · <a href="https://github.com/xu-language/xu/blob/v0.14.1/RELEASES.md#xu-0141">Full Release Notes</a></p>
+<p><a href="/download">Download Center</a> · <a href="/en/benchmarks">Benchmarks Dashboard</a> · <a href="/en/docs/ai">Local AI Inference Guide</a> · <a href="https://github.com/ripetap/xu/releases/tag/v0.14.1">GitHub Release Page</a> · <a href="https://github.com/ripetap/xu/blob/v0.14.1/RELEASES.md#xu-0141">Full Release Notes</a></p>

@@ -2,7 +2,7 @@
 <!--summary: Xu 0.19.2 交付完整 0.19.1 特性周期（受 Nim 启发的编译器三阶段演进、三支柱形式化验证与机器码字节审计、@pcc 极速 LZ4/Zlib/AES-GCM/ChaCha20-Poly1305、R55–R64 与三轴瘦身），并包含 opt_const_stack_arr 健全性热修复，六大平台 966/966 基准横测零失败通过。-->
 <p class="crumb"><a href="/blog">博客</a></p>
 <h1>Xu 0.19.2 发布 · Nim 启发三阶段演进、三支柱形式化验证、<code>@pcc</code> 极速标准库与六平台全量横测</h1>
-<p class="meta"><time datetime="2026-12-19">2026-12-19</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.19.2">Xu v0.19.2</a></p>
+<p class="meta"><time datetime="2026-12-19">2026-12-19</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.19.2">Xu v0.19.2</a></p>
 
 <p>Xu 0.19.2 完整交付 <strong>Xu 0.19.1</strong> 的全部新特性，并合入 <strong>Xu 0.19.2</strong> 优化器健全性热修复。此前在 <code>v0.19.1</code> 发布后的六大平台跨语言基准横测中，自动化流水线捕获到 <code>opt_const_stack_arr.xu</code> 在处理 <code>jpeg_dct_rle</code> 时误删初始化存储的错编译缺陷；<code>v0.19.2</code> 完成彻底修复并补入回归守卫，六大平台全量基准测试达成 <strong>161/161 全部通过（合计 966/966 次运行零失败）</strong>。</p>
 
@@ -24,7 +24,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/50522794237">xu-language/bench Actions Run #50522794237</a>，Xu commit <code>3a175174</code>，2026-12-19），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/50522794237">ripetap/bench Actions Run #50522794237</a>，Xu commit <code>3a175174</code>，2026-12-19），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -99,4 +99,4 @@
 </table></div>
 
 <h2>3. 升级与下载</h2>
-<p><code>Xu 0.19.2</code> 完整替代 <code>v0.19.1</code>，建议所有用户升级。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/xu-language/xu/releases/tag/v0.19.2">GitHub Releases v0.19.2</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/xu-language/xu/releases/download/v0.19.2/SHA256SUMS">SHA256SUMS</a>。</p>
+<p><code>Xu 0.19.2</code> 完整替代 <code>v0.19.1</code>，建议所有用户升级。请前往<a href="/download">下载中心</a>或 <a href="https://github.com/ripetap/xu/releases/tag/v0.19.2">GitHub Releases v0.19.2</a> 同步更新编译器、标准库与 SDK 工具链，并校验 <a href="https://github.com/ripetap/xu/releases/download/v0.19.2/SHA256SUMS">SHA256SUMS</a>。</p>

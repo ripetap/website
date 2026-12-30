@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.5 在 0.20.4 基础上合入 45 个提交，覆盖编译速度（稀疏 CSR 出口矩阵、opt_fold_with 去重分配、O(1) 支配树快路径与 post-mid O(N) 早退）、文件体积（省略 Mach-O __DATA_CONST、netpoll 钩子特化、ARM64 对齐移除与块级窥孔压缩、StrErr/装箱外联）、运行效率（25 级细粒度小分配器、str_push 寄存器提升、仿射移位重物化）、内存占用（macOS 大字符串/map 缓冲区 munmap 释放）以及 --fast 寄存器分配与 analyze_fast_entry 正确性修复。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.20.5 发布：优化器扩展性、体积压缩、运行时分配器与 <code>--fast</code> 正确性修复</h1>
-<p class="meta"><time datetime="2026-12-21">2026-12-21</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.5">Xu v0.20.5</a></p>
+<p class="meta"><time datetime="2026-12-21">2026-12-21</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.5">Xu v0.20.5</a></p>
 
 <p>Xu 0.20.5 在 0.20.4 基础上合入 45 个提交，围绕<strong>编译速度</strong>、<strong>文件体积</strong>、<strong>运行效率</strong>、<strong>内存占用</strong>与 <strong><code>--fast</code> 代码生成正确性</strong>持续演进。六大平台正式 SDK 与原生安装器均已通过不动点自举（<code>Gen2 == Gen3</code>）、契约门禁与完整运行时验收。</p>
 
@@ -48,7 +48,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/50944707279">xu-language/bench Actions Run #50944707279</a>，Xu commit <code>2a51e102</code>，2026-12-22），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/50944707279">ripetap/bench Actions Run #50944707279</a>，Xu commit <code>2a51e102</code>，2026-12-22），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -123,4 +123,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.5">Xu v0.20.5 GitHub Release</a> 下载各平台 SDK、图形安装器与 <a href="https://github.com/xu-language/xu/releases/download/v0.20.5/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过 CI 端到端校验。</p>
+<p>前往 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.5">Xu v0.20.5 GitHub Release</a> 下载各平台 SDK、图形安装器与 <a href="https://github.com/ripetap/xu/releases/download/v0.20.5/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过 CI 端到端校验。</p>

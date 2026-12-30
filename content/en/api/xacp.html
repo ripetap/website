@@ -6,7 +6,7 @@
 <p class="meta">import: <code>#xacp</code></p>
 <p class="meta">counts: 71 functions, 26 methods, 17 types, 52 constants, 0 method sets</p>
 <p class="lead"><code>#xacp</code> is the transport-neutral safety core published with the Xu {{xu_version}} SDK: frame limits, strict XUN v0.2.0-dev checks, permissions, SHA-256 replay protection, and session lifetime. Importing it does not open a control channel. Stdio and loopback TCP are runtime hooks inserted only by <code>xu build --xacp</code> or <code>--xacp-port</code>.</p>
-<p><a href="/docs/cli#xacp">CLI: <code>xu xacp</code></a> · <a href="/docs/faq">FAQ</a> · <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">Matching release source</a> · <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md">Protocol specification</a></p>
+<p><a href="/docs/cli#xacp">CLI: <code>xu xacp</code></a> · <a href="/docs/faq">FAQ</a> · <a href="https://github.com/ripetap/xu/tree/v{{xu_version}}/src/xacp">Matching release source</a> · <a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md">Protocol specification</a></p>
 
 <p class="note">The API declarations are source-reviewed against the selected release. POSIX (macOS/Linux) native stdio/TCP sessions, <code>proc.output</code>, <code>Screen</code> attach, RGBA8 PNG screenshots, XAR1 <code>ui.record</code>, and <code>xu xacp call</code> pass native smoke verification; Windows <code>record</code> captures bounded stdout up to 1 MiB, while Windows timed stdio reads remain unverified on Windows hosts.</p>
 
@@ -104,7 +104,7 @@ data:
 <tr><td><code>duration_ms: !i</code></td><td><code>0</code></td><td><code>0..limits.request_timeout_ms - 1</code>; <code>0</code> takes one immediate sample, positive values bound the sampling window.</td></tr>
 </tbody></table></div>
 <p>Unknown fields, wrong types, or invalid bounds return <code>schema_error</code>. Samples wait at most 10 ms between ticks, stopping at the duration or record/byte budget; queue time counts toward the request deadline. Each success contains <code>mode</code>, <code>records: !i</code>, <code>bytes: !i</code>, <code>truncated: !b</code>, and <code>payload</code> (strict XUN <code>!b64</code> encoding complete XAR1 bytes, decoded via <code>xacp.decode_scalar</code>). <code>truncated=true</code> means the byte or record budget was exhausted; reaching the duration alone is normal completion.</p>
-<p><code>events</code> first drains real input and <code>ui.act</code> records from <code>Screen</code>'s 128-entry redacted ring buffer (zeroing <code>key</code> under secure/password focus and omitting <code>set_text</code> plaintext), falling back to current-state <code>state=true</code> observations (<code>window</code>, <code>canvas</code>, <code>generation</code>, <code>open</code>) when the ring is empty. <code>frames</code> calls <code>screen_screenshot</code> then <code>surface_record</code>, exporting dimensions only with <code>redacted=true</code> and disposing every native Surface immediately. See <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md#7-screenshots-mutations-and-recording">PROTOCOL.md §7</a> for the full recording contract.</p>
+<p><code>events</code> first drains real input and <code>ui.act</code> records from <code>Screen</code>'s 128-entry redacted ring buffer (zeroing <code>key</code> under secure/password focus and omitting <code>set_text</code> plaintext), falling back to current-state <code>state=true</code> observations (<code>window</code>, <code>canvas</code>, <code>generation</code>, <code>open</code>) when the ring is empty. <code>frames</code> calls <code>screen_screenshot</code> then <code>surface_record</code>, exporting dimensions only with <code>redacted=true</code> and disposing every native Surface immediately. See <a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md#7-screenshots-mutations-and-recording">PROTOCOL.md §7</a> for the full recording contract.</p>
 
 <h2>Transport hooks and CLI</h2>
 <p><code>src/xacp/startup.xu</code> and <code>src/xacp/stdio.xu</code> are part of the same package; an <code>--xacp</code> build inserts <code>program_preflight(port)</code> at the start of <code>main</code>. A normal import of <code>#xacp</code> does not emit it.</p>
@@ -122,14 +122,14 @@ data:
   <li>The generator accepts hosted native executables only (rejects libraries, shared objects, test harnesses, embedded targets, and <code>--desktop</code>).</li>
   <li>Windows does not support launcher <code>record</code>, runtime output capture hooks, or POSIX private screenshot files; Windows timed stdio reads remain unverified on Windows hosts.</li>
 </ul>
-<p class="note">Use the <a href="https://github.com/xu-language/xu/tree/v{{xu_version}}/src/xacp">matching release source</a> and smoke scripts for the released API, and <a href="https://github.com/xu-language/examples/blob/dev/xacp/PROTOCOL.md">PROTOCOL.md</a> for the full wire contract.</p>
+<p class="note">Use the <a href="https://github.com/ripetap/xu/tree/v{{xu_version}}/src/xacp">matching release source</a> and smoke scripts for the released API, and <a href="https://github.com/ripetap/examples/blob/dev/xacp/PROTOCOL.md">PROTOCOL.md</a> for the full wire contract.</p>
 <p><a href="#examples">Examples</a> · <a href="#api-declarations">API declarations</a></p>
 <section class="api-examples" id="examples">
 <h2>Examples</h2>
 <p>These sources come from the official examples repository and can be copied or downloaded. Run them with a local Xu SDK in the complete project; network, database, and desktop examples require the corresponding services or assets.</p>
 <details class="api-example" id="example-2bdfcfbc76e2" open>
 <summary><code>16_ui_webview/xacp_screen/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/xu-language/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/xacp_screen">Complete project</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/main.xu" download>Download source</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/events.xu" download>events.xu</a></p>
+<p class="meta"><a href="https://github.com/ripetap/examples/tree/5fa6828f22ac82c75d0e3cd8757c28004d0f2f93/16_ui_webview/xacp_screen">Complete project</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/main.xu" download>Download source</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>Local SDK example</span></div><pre tabindex="0" aria-label="16_ui_webview/xacp_screen/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>ui</span>
@@ -137,7 +137,7 @@ data:
 <span class="syn-import"><span class="hash">#</span>xacp</span>
 <span class="syn-import"><span class="hash">#</span>errors</span>
 
-demo #<span class="syn-str">"github.com/xu-language/examples/ui_demo"</span>
+demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 
 <span class="syn-kw">struct</span> Model{
     label_id <span class="syn-type">int</span>

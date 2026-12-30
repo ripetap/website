@@ -1,6 +1,6 @@
 @main
 
-mqtt #github.com/xu-language/packages/mqtt
+mqtt #github.com/ripetap/packages/mqtt
 #os
 
 fn main() int {

@@ -4,7 +4,7 @@
 <h1>VS Code / Cursor 编辑器支持</h1>
 <p class="banner">官方 VS Code &amp; Cursor 插件 · 基于自举语言服务协议 (<code>xu lsp</code>) · 语法高亮 · 实时诊断 · 智能补全 · 跳转定义与当前文件重命名</p>
 
-<p>为了给开发者提供流畅、现代化的编码体验，Xu 官方在独立仓库 <a href="https://github.com/xu-language/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu</a> 中维护了官方编辑器扩展，原生深度兼容 <strong>Visual Studio Code</strong> 与 <strong>Cursor IDE</strong>。扩展由高精度的 TextMate 语法高亮文法与基于 Xu 编译器原生自举的<strong>语言服务协议（Language Server Protocol / LSP）</strong>双轮驱动。</p>
+<p>为了给开发者提供流畅、现代化的编码体验，Xu 官方在独立仓库 <a href="https://github.com/ripetap/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu</a> 中维护了官方编辑器扩展，原生深度兼容 <strong>Visual Studio Code</strong> 与 <strong>Cursor IDE</strong>。扩展由高精度的 TextMate 语法高亮文法与基于 Xu 编译器原生自举的<strong>语言服务协议（Language Server Protocol / LSP）</strong>双轮驱动。</p>
 
 <h2>1. 核心语言服务能力矩阵</h2>
 <p>基于编译器内置的 <code>xu lsp</code>（伴生工具 <code>xu-lsp</code>），扩展在编辑器中提供以下语言服务；查询与编辑范围见各项说明：</p>
@@ -109,7 +109,7 @@ cursor --install-extension xu-language-*.vsix</code></pre>
 <p>若希望参与插件开发或体验仓库最新提交特性，可自行拉取仓库并打包：</p>
 
 <pre><code class="language-shell"># 克隆官方插件仓库
-git clone https://github.com/xu-language/vscode-xu.git
+git clone https://github.com/ripetap/vscode-xu.git
 cd vscode-xu
 
 # 安装依赖并打包为 VSIX 安装包
@@ -197,4 +197,4 @@ code --install-extension xu-language-*.vsix</code></pre>
 </table>
 </div>
 
-<p class="note"><strong>授权协议与版本管理：</strong>官方 VS Code 扩展采用 <strong>Xu Commercial License 1.0</strong> 商业授权协议（个人、非商业与评估用途免费，商业使用需获取书面授权）。独立的 <a href="https://github.com/xu-language/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu 仓库</a> 与 Xu 语言主干保持解耦并独立迭代，始终确保与最新发布的编译器标准语法保持 100% 对齐。</p>
+<p class="note"><strong>授权协议与版本管理：</strong>官方 VS Code 扩展采用 <strong>Xu Commercial License 1.0</strong> 商业授权协议（个人、非商业与评估用途免费，商业使用需获取书面授权）。独立的 <a href="https://github.com/ripetap/vscode-xu" target="_blank" rel="noopener noreferrer">vscode-xu 仓库</a> 与 Xu 语言主干保持解耦并独立迭代，始终确保与最新发布的编译器标准语法保持 100% 对齐。</p>

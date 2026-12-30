@@ -1,8 +1,8 @@
 @main
 
-fm #"github.com/xu-language/nexus/foundation/math"
-meshes #"github.com/xu-language/nexus/resources/mesh"
-scene #"github.com/xu-language/nexus/scene"
+fm #"github.com/nouoxu/nexus/foundation/math"
+meshes #"github.com/nouoxu/nexus/resources/mesh"
+scene #"github.com/nouoxu/nexus/scene"
 #errors
 #math
 #os

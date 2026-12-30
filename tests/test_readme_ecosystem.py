@@ -38,7 +38,7 @@ NON_PUBLIC_AUDIT_FILES = EXPECTED_READMES + (
     '.github/RELEASE_PROCESS.md',
 )
 NON_PUBLIC_PATTERN = re.compile(
-    r'xuesp|github\.com/xu-language/xuplay|\bxuplay\b|github\.com/xu-language/lz|LZ Live Recorder|phone-pipeline|github\.com/xu-language/bootstrap',
+    r'xuesp|github\.com/(?:xu-language|ripetap|nouoxu)/xuplay|\bxuplay\b|github\.com/(?:xu-language|ripetap|nouoxu)/lz|LZ Live Recorder|phone-pipeline|github\.com/(?:xu-language|ripetap|nouoxu)/bootstrap',
     re.IGNORECASE,
 )
 FORBIDDEN_STALE_REFS = (
@@ -81,7 +81,7 @@ class ReadmeEcosystemTests(unittest.TestCase):
             with self.subTest(readme=name):
                 self.assertIn('https://fatext.com', text)
                 for repo in SUPPORTING_REPOS:
-                    self.assertIn(f'https://github.com/xu-language/{repo}', text)
+                    self.assertIn(f'https://github.com/ripetap/{repo}', text)
 
     def test_references_section_and_footer_links(self) -> None:
         for name, text in self.readmes.items():

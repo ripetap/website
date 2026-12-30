@@ -2,7 +2,7 @@
 <!--summary: Xu 0.20.25 在 48 个文件变更（+1,573 / -414 行）中覆盖四大维度与标准库加固：编译速度（SLP/BCE/GVN 去二次化扫描，llama_quant_infer slp 27ms → 4ms，loop_sum 冷 -24.2%）、文件体积（Windows 解耦 Winsock，windows-arm64 -7.77%、windows-x64 -7.14%，小程序缩减达 -35.1%）、运行效率（循环加权拷贝合并、fstat 预分配与 x64 test-select 融合，file_roundtrip 归一化最高 -88.1%）、内存占用（4 KiB 零字节头 Slab 分配器，expr_tree 峰值 RSS 全六平台下降 -7.8% ~ -23.1%），以及 database/sqlite 默认安全加固与流式安全 LRU 语句缓存。六平台 161×6=966 次横测全量通过。-->
 <p class="crumb"><a href="/zh/blog">博客</a></p>
 <h1>Xu 0.20.25 发布：4 KiB 零头 Slab 分配器、编译扫描去二次化与 Windows 解耦瘦身</h1>
-<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/xu-language/xu/releases/tag/v0.20.25">Xu v0.20.25</a></p>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.20.25">Xu v0.20.25</a></p>
 
 <p>Xu 0.20.25 是继 0.20.24 之后的四维工程优化与标准库加固版本：从 <code>v0.20.24</code> 到 <code>v0.20.25</code> 共 <strong>48 个文件变更（+1,573 / -414 行）</strong>，在保持 100 个优化 Pass 棘轮上限与零扰动性能悬崖（<code>known_cliffs: []</code>、<code>overfit_skew_allowlist: []</code>）的前提下，落地了 4 KiB 零字节头小对象 Slab 分配器、SLP/BCE/GVN 去二次化索引、Windows 非网络程序解耦 Winsock、x86_64 <code>test-select</code> 融合以及 <code>database/sqlite</code> 默认安全加固。自举不动点（<code>Gen2 == Gen3</code>）、<code>v0.20.24</code> 托管种子逐字节兼容、全部发布门禁与 30 个发布资产均已通过端到端 CI 验证。</p>
 
@@ -31,7 +31,7 @@
   </li>
   <li><strong>内存占用与运行时（4 KiB 零字节头 Slab 分配器）</strong>：
     <ul>
-      <li>参照 Jeff Bonwick（USENIX Summer 1994）Slab 分配器设计（已补录至 <a href="https://github.com/xu-language/xu/blob/v0.20.25/REFERENCES.md">REFERENCES.md</a>），为 <code>alloc(1..64)</code> 小对象引入 4 KiB 对齐零字节头 Slab（<code>src/runtime/core/core.xu</code>、<code>heap_release.xu</code>），并收紧 Windows 栈提交尺寸。</li>
+      <li>参照 Jeff Bonwick（USENIX Summer 1994）Slab 分配器设计（已补录至 <a href="https://github.com/ripetap/xu/blob/v0.20.25/REFERENCES.md">REFERENCES.md</a>），为 <code>alloc(1..64)</code> 小对象引入 4 KiB 对齐零字节头 Slab（<code>src/runtime/core/core.xu</code>、<code>heap_release.xu</code>），并收紧 Windows 栈提交尺寸。</li>
       <li>小对象密集负载峰值 RSS 跨全部六大平台显著下降：<code>expr_tree</code> 下降 <strong><code>-7.8% ~ -23.1%</code></strong>（<code>linux-arm64 -23.1%</code>、<code>linux-x64 -22.7%</code>、<code>macos-x64 -18.5%</code>），<code>osprey_binarytrees</code> 在 4 个平台下降 <code>-13.0% ~ -19.0%</code>。</li>
     </ul>
   </li>
@@ -43,7 +43,7 @@
 </ul>
 
 <h2>2. 六大平台跨语言基准横测</h2>
-<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/xu-language/bench/actions/runs/51665496789">xu-language/bench Actions Run #51665496789</a>，Xu commit <code>8d43a904</code>，2026-12-24），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/51665496789">ripetap/bench Actions Run #51665496789</a>，Xu commit <code>8d43a904</code>，2026-12-24），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
 <h3>核心单线程同构队列（主口径）</h3>
 <div class="doc-table-wrap"><table>
   <thead>
@@ -118,4 +118,4 @@
 </table></div>
 
 <h2>3. 下载与校验</h2>
-<p>请前往 <a href="https://github.com/xu-language/xu/releases/tag/v0.20.25">Xu v0.20.25 GitHub Release</a> 下载各平台 SDK、图形安装器及 <a href="https://github.com/xu-language/xu/releases/download/v0.20.25/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过端到端 CI 验证。</p>
+<p>请前往 <a href="https://github.com/ripetap/xu/releases/tag/v0.20.25">Xu v0.20.25 GitHub Release</a> 下载各平台 SDK、图形安装器及 <a href="https://github.com/ripetap/xu/releases/download/v0.20.25/SHA256SUMS">SHA-256 校验摘要</a>。全部 30 个发布资产均已通过端到端 CI 验证。</p>
