@@ -641,7 +641,7 @@ fn main() int {
     <summary><h3>Xu 的实际性能如何？</h3></summary>
     <div class="faq-answer">
       <p><a href="/benchmarks">横测看板</a>收录 {{benchmark_group_count}} 个项目组、{{benchmark_count}} 个负载变体、六个 ARM64 / x86-64 平台的实测结果，对照 Xu、C、C++、Rust 与 Go，并提供运行耗时、内存、二进制体积和来源记录。</p>
-      <p><a href="/blog/xu-0-21-4">Xu 0.21.4</a> 在 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">0.21.4</a> 中新增通用 <code>XUPACK02</code> 安装打包器与 <code>xu setup</code> 补全、对齐 <code>xu-update</code> Contract v1 的共享 <code>#app/updater</code>、拆分 <code>opt_sret_const_prop.xu</code> 并修复 <code>.sret</code> VRP/翻译验证器、精简优化管线并改进 ARM64 NEON 与 RSS、加固窗口与 Vulkan/D3D12 销毁流程，并完成 <code>ripetap/*</code> / <code>nouoxu/*</code> 仓库命名空间拆分，并通过六大平台全部 161 项横测（966/966 全量通过）。</p>
+      <p><a href="/blog/xu-0-21-7">Xu 0.21.7</a> 在 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.7">0.21.7</a>（汇总 <code>0.21.5</code>–<code>0.21.7</code>）中修复三阶段 <code>dss_caller_local_unread</code> DSE 来源追踪、新增 <code>MI_VPACK128</code> 4×32 常量打包 SLP、加速 Linux 与跨平台前端缓存和惰性 AST 加载、拆分按需 <code>host_crypto_sw.xu</code> 并启用单线程 DFE 裁剪、将 <code>G_MT_ACTIVE</code> 升级为原子引用计数，并将 macOS 中等页回收切换至 <code>MADV_FREE_REUSABLE</code>，并通过六大平台全部 161 项横测（966/966 全量通过）。</p>
     </div>
   </details>
 </section>

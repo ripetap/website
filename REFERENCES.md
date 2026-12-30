@@ -25,6 +25,14 @@ The Xu ecosystem stands on decades of foundational research across programming l
 | [`xudl`](https://github.com/ripetap/xudl) | Vulkan/OpenGL/Metal/D3D12, Wayland/X11/AppKit/Win32, CoreAudio/WASAPI/ALSA/PulseAudio, USB-IF HID, SDL3 parity | [`REFERENCES.md`](https://github.com/ripetap/xudl/blob/main/REFERENCES.md) |
 | [`xun`](https://github.com/ripetap/xun) | RFC 8259 (JSON), RFC 4648 (Base64), RFC 3339 (timestamps), RFC 3629 (UTF-8), SemVer 2.0.0 | [`REFERENCES.md`](https://github.com/ripetap/xun/blob/main/REFERENCES.md) |
 
+## Xu 0.21.7 Module Audit Notes
+
+Verified against [`ripetap/xu/REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) for the `v0.21.7` release (159/159 mapped source paths exist):
+
+- **On-Demand Software Crypto Split**: moved software crypto/ML-KEM routines out of `src/runtime/core/host.xu` into `src/runtime/core/host_crypto_sw.xu` (FIPS 180-4 / FIPS 203 ML-KEM mapping updated).
+- **Retired Optimizer File Cleanup**: removed retired `src/xu/opt/opt_layout.xu` mapping from `ripetap/xu/REFERENCES.md`.
+- **Scratch-Slice DSE & 4×32 Constant-Pack SLP**: `src/xu/opt/opt_local_ro_buf.xu` (`dss_caller_local_unread` 3-phase provenance convergence) and `src/xu/opt/opt_slp_v32.xu` (`SlpSide4x32` `kind = 3`).
+
 ## Xu 0.21.4 Module Audit Notes
 
 Verified against [`ripetap/xu/REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) for the `v0.21.4` release:

@@ -1,0 +1,118 @@
+<!--title: Xu 0.21.7: 3-Phase Scratch-Slice DSE Fix, 4×32 Constant-Pack SLP, Faster Front-End Caching & Atomic Runtime Hardening-->
+<!--desc: Xu 0.21.7 rolls up 0.21.5–0.21.7 with 3-phase dss_caller_local_unread provenance tracking in opt_local_ro_buf.xu, 4×32 constant-pack SLP via MI_VPACK128, Linux/cross-platform front-end cache and lazy-AST acceleration, on-demand host_crypto_sw.xu splitting with single-threaded DFE pruning, atomic G_MT_ACTIVE refcount hardening, and macOS MADV_FREE_REUSABLE medium-page release.-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.7: 3-Phase Scratch-Slice DSE Fix, 4×32 Constant-Pack SLP, Faster Front-End Caching &amp; Atomic Runtime Hardening</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.7">Xu v0.21.7</a></p>
+
+<p>Xu 0.21.7 rolls up all improvements accumulated since <code>v0.21.4</code> (<code>0.21.5</code>, <code>0.21.6</code>, and <code>0.21.7</code>): a 3-phase interprocedural scratch-slice DSE provenance fix, 4×32 constant-pack SLP via <code>MI_VPACK128</code>, faster Linux and cross-platform front-end caching and lazy AST loading, on-demand <code>host_crypto_sw.xu</code> splitting with single-threaded DFE pruning, atomic <code>G_MT_ACTIVE</code> refcount hardening across the M:N scheduler, <code>sync/pool</code>, and C FFI closures, and <code>MADV_FREE_REUSABLE</code> medium-page release on macOS.</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-4">Xu 0.21.4 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.7 (Includes 0.21.5–0.21.7)</h2>
+<ul>
+  <li><strong>MIR Optimization, Codegen &amp; 4×32 Constant-Pack SLP</strong>:
+    <ul>
+      <li>Fixed interprocedural scratch-slice DSE provenance tracking (<code>dss_caller_local_unread</code> in <code>src/xu/opt/opt_local_ro_buf.xu</code>) with 3-phase descriptor/backing-buffer convergence, validating <code>[desc+0]</code> stores and rejecting shared stack-arena sub-pointers.</li>
+      <li>Extended 4×32 SLP matching (<code>SlpSide4x32</code> <code>kind = 3</code> in <code>src/xu/opt/opt_slp_v32.xu</code>) to pack distinct 32-bit immediate constants via <code>MI_VPACK128</code> (<code>d = 1</code>) after read-only constant propagation folds constant slice elements.</li>
+      <li>Skipped splitting inner-loop locals in <code>opt_split_hot_loop_locals</code> when all external references stay inside a call-free enclosing loop nest (<code>src/xu/opt/opt_fuse.xu</code>), simplified zero-based count-up loop lower-bound guards from <code>-2^62</code> to <code>0</code> (<code>src/xu/opt/opt_loop.xu</code>), and added 2-source <code>avoid_src2</code> plus <code>vpack_src</code> tracking for fused <code>MI_VBIN128</code> FMA register allocation (<code>src/xu/codegen/regalloc*.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Compile Speed, Front-End Caching &amp; Binary Size</strong>:
+    <ul>
+      <li>Accelerated Linux and cross-platform front-end lazy AST loading, checker hot paths, and <code>fn_cache</code>/<code>ast_cache</code> paths (<code>src/xu/checker/checker.xu</code>, <code>src/xu/driver/{fn_cache,ast_cache}.xu</code>, <code>src/xu/ast/lazy_body.xu</code>, <code>src/internal/toolpath/mod.xu</code>), with a writable user-cache fallback in <code>fn_cache_root_dir()</code>.</li>
+      <li>Decoupled <code>want_ifaces</code> from <code>--timings</code> (<code>src/xu/driver/driver.xu</code>), added <code>O(N)</code> pre-filters in <code>opt_push_coalesce_ex</code> (<code>src/xu/opt/opt_loop_push_coalesce.xu</code>), moved 752 lines of software crypto/ML-KEM routines from <code>src/runtime/core/host.xu</code> into on-demand <code>src/runtime/core/host_crypto_sw.xu</code>, and enabled single-threaded <code>rt_mt_active()</code> / <code>ui_host_linked</code> DFE pruning.</li>
+    </ul>
+  </li>
+  <li><strong>Runtime Memory &amp; Concurrency Hardening</strong>:
+    <ul>
+      <li>Converted <code>G_MT_ACTIVE</code> to an atomic refcount across the M:N scheduler (<code>src/runtime/core/{core,sched,sched_os}.xu</code>), <code>sync/pool</code> (<code>src/sync/pool/mod.xu</code>), and C FFI closures (<code>src/runtime/core/ffi.xu</code>, <code>src/xu/checker/checker.xu</code>, <code>src/xu/mir/helpers.xu</code>), eliminating premature MT-disable races when <code>ThreadPool</code> or C callbacks coexist with <code>stop_scheduler()</code>.</li>
+      <li>Enforced symmetric <code>G_HEAP_LOCK</code> unlocking in <code>src/runtime/core/heap_release.xu</code>, avoided <code>madvise</code> page-fault thrashing on single recycled medium buffers, and switched macOS <code>release_medium_pages</code> to <code>MADV_FREE_REUSABLE</code> with <code>MADV_FREE</code> fallback (<code>heap_release.xu</code>, <code>sched_stack.xu</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Release Verification Matrix (<code>v0.21.7</code>)</strong>:
+    <ul>
+      <li>Self-hosting fixed point &amp; seed compatibility: <code>Gen2 == Gen3</code> and hosted <code>v0.21.4</code> seed bootstrap verified in GitHub Actions across all six native platforms.</li>
+      <li>Architecture &amp; identity gates: <code>check_compiler_layers.py</code> (<code>modules=38, edges=98, baseline_edges=0, src/xu=0/0, src/=3/3</code>), <code>check_release_identity.py --require-cli</code> (<code>0.21.7</code>, <code>Gen3</code>), and <code>module_versions.py --check-release</code>.</li>
+      <li>Formal &amp; safety suites: <code>verify_formal_pillars.py --quick</code> (<code>9/9</code>: Z3 single-pass TV <code>7/7</code> <code>unsat</code>, emitted machine-code diff <code>3/3</code>, <code>@pcc</code> stdlib <code>4/4</code>), <code>safety_test</code> (<code>93</code> negatives + <code>8</code> loud + <code>2</code> chan fail-loud + <code>4</code> chan/xu + <code>1</code> string-index), <code>safety_escape_test</code> (<code>21</code> negatives + <code>7</code> legal), <code>safety_embedded</code> (<code>11/11</code>), <code>memsafe-gate</code> (<code>154/154</code>, incl. <code>F01</code>/<code>F02</code>), and <code>hardening_gate.sh --quick</code>.</li>
+      <li>Anti-overfit &amp; Gen3 cross-check: <code>make audit-anti-overfit</code> (<code>354</code> targets, <code>98</code> passes within baseline, <code>24</code> perturbation pairs, <code>0</code> cliffs, <code>0</code> equiv mismatches) and <code>verify-gen3</code> (<code>programs_cross_check</code> <code>90/90</code>, <code>doc_test</code> PASS).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmarks (v0.21.7)</h2>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/ripetap/bench/actions/runs/52811095224">ripetap/bench Actions Run #52811095224</a> (Xu commit <code>7307dd0d</code>, 2026-12-30), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>148 / 161</td><td>0.899× / 0.983× (81/148)</td><td>0.867× / 0.972× (84/148)</td><td>0.819× / 0.885× (108/148)</td><td>0.531× / 0.626× (143/148)</td></tr>
+    <tr><td>Linux ARM64</td><td>148 / 161</td><td>0.846× / 0.931× (107/148)</td><td>0.782× / 0.873× (124/148)</td><td>0.777× / 0.847× (130/148)</td><td>0.502× / 0.589× (144/148)</td></tr>
+    <tr><td>Windows ARM64</td><td>148 / 161</td><td>0.905× / 0.958× (110/148)</td><td>0.845× / 0.938× (117/148)</td><td>0.835× / 0.897× (140/148)</td><td>0.645× / 0.729× (145/148)</td></tr>
+    <tr><td>macOS x86_64</td><td>148 / 161</td><td>0.873× / 0.950× (92/148)</td><td>0.844× / 0.922× (102/148)</td><td>0.802× / 0.852× (113/148)</td><td>0.563× / 0.641× (137/148)</td></tr>
+    <tr><td>Linux x86_64</td><td>148 / 161</td><td>0.864× / 0.934× (94/148)</td><td>0.802× / 0.889× (111/148)</td><td>0.816× / 0.904× (107/148)</td><td>0.518× / 0.633× (139/148)</td></tr>
+    <tr><td>Windows x86_64</td><td>148 / 161</td><td>0.906× / 0.944× (100/148)</td><td>0.829× / 0.937× (98/148)</td><td>0.834× / 0.894× (115/148)</td><td>0.605× / 0.688× (143/148)</td></tr>
+  </tbody>
+</table></div>
+<h3>Full Suite Reference (All Measured Workloads)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>161 / 161</td><td>0.884× / 0.983× (86/157)</td><td>0.851× / 0.981× (89/161)</td><td>0.805× / 0.900× (118/161)</td><td>0.538× / 0.633× (155/161)</td></tr>
+    <tr><td>Linux ARM64</td><td>161 / 161</td><td>0.826× / 0.928× (116/157)</td><td>0.757× / 0.868× (137/161)</td><td>0.762× / 0.846× (141/161)</td><td>0.509× / 0.593× (155/161)</td></tr>
+    <tr><td>Windows ARM64</td><td>161 / 161</td><td>0.893× / 0.955× (117/157)</td><td>0.829× / 0.939× (126/161)</td><td>0.825× / 0.898× (152/161)</td><td>0.649× / 0.727× (158/161)</td></tr>
+    <tr><td>macOS x86_64</td><td>161 / 161</td><td>0.866× / 0.956× (95/157)</td><td>0.822× / 0.923× (109/161)</td><td>0.783× / 0.854× (121/161)</td><td>0.575× / 0.650× (147/161)</td></tr>
+    <tr><td>Linux x86_64</td><td>161 / 161</td><td>0.836× / 0.924× (100/157)</td><td>0.764× / 0.873× (121/161)</td><td>0.783× / 0.899× (117/161)</td><td>0.518× / 0.627× (151/161)</td></tr>
+    <tr><td>Windows x86_64</td><td>161 / 161</td><td>0.886× / 0.937× (107/157)</td><td>0.802× / 0.934× (109/161)</td><td>0.818× / 0.891× (125/161)</td><td>0.609× / 0.683× (155/161)</td></tr>
+  </tbody>
+</table></div>
+<p>Note on cohorts separated from Core Single-Threaded (fairness v2): the 9 AES benchmarks now run symmetric pure-software byte algebra inside the Core cohort; stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>, using ARM64 hardware SHA-256), microbenchmarks (<code>startup</code>, <code>fib</code>, <code>loop_sum</code>, <code>method_sum</code> with anti-folding runtime bounds), and concurrency benchmarks (Xu M:N cooperative coroutines vs Go goroutines, Rust OS <code>std::thread</code>/thread pools, and C pthreads/Win32 threads) are reported separately so Core geometric means reflect pure single-threaded isomorphic code.</p>
+
+<p>Representative cross-domain workload medians (the parenthesis is the ratio against the best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform; the full matrix is on the <a href="/benchmarks">multi-architecture benchmark dashboard</a>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>1.89 ms (1.06×)</td><td>0.40 ms (0.57×)</td><td>16.21 ms (1.00×)</td><td>9.95 ms (1.54×)</td><td>0.32 ms (0.45×)</td><td>8.13 ms (0.91×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>8.31 ms (1.04×)</td><td>11.61 ms (0.87×)</td><td>25.93 ms (0.89×)</td><td>16.37 ms (0.92×)</td><td>5.52 ms (0.71×)</td><td>11.49 ms (0.74×)</td></tr>
+    <tr><td><code>fib</code></td><td>17.97 ms (0.97×)</td><td>12.54 ms (0.96×)</td><td>28.23 ms (1.08×)</td><td>35.34 ms (1.28×)</td><td>15.88 ms (1.13×)</td><td>20.22 ms (0.93×)</td></tr>
+    <tr><td><code>matmul</code></td><td>4.45 ms (0.61×)</td><td>4.89 ms (0.54×)</td><td>19.82 ms (0.92×)</td><td>12.32 ms (0.66×)</td><td>4.76 ms (0.62×)</td><td>14.17 ms (0.81×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>5.27 ms (0.65×)</td><td>5.05 ms (0.35×)</td><td>20.42 ms (0.74×)</td><td>14.35 ms (0.33×)</td><td>3.85 ms (0.32×)</td><td>9.46 ms (0.66×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>2.36 ms (0.82×)</td><td>0.61 ms (0.35×)</td><td>14.56 ms (0.92×)</td><td>8.83 ms (1.09×)</td><td>0.58 ms (0.33×)</td><td>7.21 ms (0.94×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>13.04 ms (0.60×)</td><td>14.57 ms (0.56×)</td><td>31.06 ms (0.67×)</td><td>31.78 ms (0.43×)</td><td>17.54 ms (0.72×)</td><td>23.57 ms (0.64×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>4.78 ms (1.02×)</td><td>5.10 ms (1.03×)</td><td>20.24 ms (0.98×)</td><td>10.26 ms (0.67×)</td><td>2.40 ms (0.79×)</td><td>11.07 ms (0.90×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>20.68 ms (1.11×)</td><td>20.34 ms (1.06×)</td><td>37.42 ms (1.04×)</td><td>37.11 ms (0.99×)</td><td>17.68 ms (0.79×)</td><td>32.66 ms (0.90×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>29.24 ms (0.88×)</td><td>24.22 ms (0.88×)</td><td>40.25 ms (0.99×)</td><td>70.39 ms (1.28×)</td><td>38.10 ms (1.04×)</td><td>41.72 ms (1.09×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>9.77 ms (0.95×)</td><td>10.41 ms (1.06×)</td><td>26.02 ms (0.99×)</td><td>47.58 ms (0.86×)</td><td>14.03 ms (0.92×)</td><td>18.88 ms (1.02×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>10.20 ms</td><td>47.63 ms</td><td>40.71 ms</td><td>33.98 ms</td><td>9.71 ms</td><td>24.07 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/ripetap/xu/releases/tag/v0.21.7">GitHub Releases (<code>v0.21.7</code>)</a> with <a href="https://github.com/ripetap/xu/releases/download/v0.21.7/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade ripetap/tap/xu</code>.</p>

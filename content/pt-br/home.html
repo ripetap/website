@@ -641,7 +641,7 @@ fn main() int {
     <summary><h3>How does Xu perform?</h3></summary>
     <div class="faq-answer">
       <p>The <a href="/benchmarks">benchmark dashboard</a> compares Xu, C, C++, Rust, and Go across {{benchmark_group_count}} groups with {{benchmark_count}} workload variants on six ARM64 / x86-64 platforms, with measured runtime, memory, binary size, and source records.</p>
-      <p><a href="/blog/xu-0-21-4">Xu 0.21.4</a> traz no <a href="https://github.com/ripetap/xu/releases/tag/v0.21.4">0.21.4</a> o empacotador universal <code>XUPACK02</code> com completamentos <code>xu setup</code>, <code>#app/updater</code> compartilhado, divisão de <code>opt_sret_const_prop.xu</code>, melhorias ARM64 NEON/RSS, encerramento robusto de janelas/Vulkan/D3D12 e a separação <code>ripetap/*</code> / <code>nouoxu/*</code> e passa em todos os 161 benchmarks em seis plataformas (966/966, todos aprovados).</p>
+      <p><a href="/blog/xu-0-21-7">Xu 0.21.7</a> traz no <a href="https://github.com/ripetap/xu/releases/tag/v0.21.7">0.21.7</a> (incluindo <code>0.21.5</code>–<code>0.21.7</code>) correções DSE em 3 fases em <code>dss_caller_local_unread</code>, SLP constante 4×32 via <code>MI_VPACK128</code>, aceleração de cache frontend e AST preguiçoso no Linux, divisão de <code>host_crypto_sw.xu</code> com poda DFE, contagem atômica <code>G_MT_ACTIVE</code> e liberação <code>MADV_FREE_REUSABLE</code> no macOS e passa em todos os 161 benchmarks em seis plataformas (966/966, todos aprovados).</p>
     </div>
   </details>
 </section>

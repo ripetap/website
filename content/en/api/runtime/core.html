@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.4-->
+<!--xu-api-version: 0.21.7-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#runtime/core</code></p>
-<p class="meta">counts: 1487 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
+<p class="meta">counts: 1490 functions, 0 methods, 6 types, 1 constants, 0 method sets</p>
 <p class="lead">Standard library package <code>#runtime/core</code>.</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -831,6 +831,16 @@
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rt_mt_enable()</code></pre></div>
 <h3>Purpose</h3>
 <p>Rt mt enable.</p>
+<h3>Parameters</h3>
+<p class="api-none">No arguments are required.</p>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="rt_mt_disable">
+<h2><code>rt_mt_disable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rt_mt_disable()</code></pre></div>
+<h3>Purpose</h3>
+<p>Rt mt disable.</p>
 <h3>Parameters</h3>
 <p class="api-none">No arguments are required.</p>
 <h3>Returns</h3>
@@ -5049,6 +5059,30 @@
 <h3>Returns</h3>
 <p>int — a value of this type</p>
 </article>
+<article class="api-item" id="host_set_lazy_page_release">
+<h2><code>host_set_lazy_page_release</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_set_lazy_page_release(mode <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Host set lazy page release.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>mode</code> <span class="type">int</span></dt><dd>mode (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="host_linux_dir_writable">
+<h2><code>host_linux_dir_writable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_linux_dir_writable(dir &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Host linux directory writable.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dir</code> <span class="type">&amp;string</span></dt><dd>directory (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>bool — true or false</p>
+</article>
 <article class="api-item" id="heap_track_set">
 <h2><code>heap_track_set</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_track_set(enabled <span class="syn-type">bool</span>)</code></pre></div>
@@ -5090,214 +5124,6 @@
 <p class="api-none">No arguments are required.</p>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sha1_rounds_raw">
-<h2><code>p25_pbkdf2_sha1_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha1_rounds_raw(in_h &amp;[5]<span class="syn-type">int</span>, out_h &amp;[5]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>P25 pbkdf2 sha1 rounds raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>in_h</code> <span class="type">&amp;[5]int</span></dt><dd>in_h (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
-<dt><code>out_h</code> <span class="type">&amp;[5]int</span></dt><dd>out_h (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sm3_rounds_raw">
-<h2><code>p25_pbkdf2_sm3_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sm3_rounds_raw(in_v &amp;[8]<span class="syn-type">int</span>, out_v &amp;[8]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>P25 pbkdf2 sm3 rounds raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>in_v</code> <span class="type">&amp;[8]int</span></dt><dd>in_v (read-only borrow; caller keeps the original; type &amp;[8]int)</dd>
-<dt><code>out_v</code> <span class="type">&amp;[8]int</span></dt><dd>out_v (read-only borrow; caller keeps the original; type &amp;[8]int)</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="p25_keccak_f1600_slice_raw">
-<h2><code>p25_keccak_f1600_slice_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_keccak_f1600_slice_raw(st <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 keccak f1600 slice raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>st</code> <span class="type">$&amp;[]int</span></dt><dd>st (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc (read-only borrow; caller keeps the original; type &amp;[24]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sha3_256_rounds_raw">
-<h2><code>p25_pbkdf2_sha3_256_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha3_256_rounds_raw(in_s &amp;[]<span class="syn-type">int</span>, out_s &amp;[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>Purpose</h3>
-<p>P25 pbkdf2 sha3 256 rounds raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>in_s</code> <span class="type">&amp;[]int</span></dt><dd>in_s (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>out_s</code> <span class="type">&amp;[]int</span></dt><dd>out_s (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc (read-only borrow; caller keeps the original; type &amp;[24]int)</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>string — result string</p>
-</article>
-<article class="api-item" id="p25_mlkem_zero_raw">
-<h2><code>p25_mlkem_zero_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_zero_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem zero raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_add_into_raw">
-<h2><code>p25_mlkem_add_into_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_add_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem add into raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_sub_into_raw">
-<h2><code>p25_mlkem_sub_into_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_sub_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem sub into raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_ntt_raw">
-<h2><code>p25_mlkem_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem ntt raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_inv_ntt_raw">
-<h2><code>p25_mlkem_inv_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_inv_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem inv ntt raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_mac_ntt_raw">
-<h2><code>p25_mlkem_mac_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_mac_ntt_raw(acc <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, a &amp;[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem mac ntt raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>acc</code> <span class="type">$&amp;[]int</span></dt><dd>acc (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_encode12_append_raw">
-<h2><code>p25_mlkem_encode12_append_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode12_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem encode12 append raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;string)</dd>
-<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>callback or format string (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_decode12_raw">
-<h2><code>p25_mlkem_decode12_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode12_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, checked <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem decode12 raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>off</code> <span class="type">int</span></dt><dd>offset (int)</dd>
-<dt><code>checked</code> <span class="type">int</span></dt><dd>checked (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>int — a value of this type</p>
-</article>
-<article class="api-item" id="p25_mlkem_encode_comp_append_raw">
-<h2><code>p25_mlkem_encode_comp_append_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode_comp_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem encode comp append raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;string)</dd>
-<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>callback or format string (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
-<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_decode_decomp_raw">
-<h2><code>p25_mlkem_decode_decomp_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode_decomp_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem decode decomp raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
-<dt><code>off</code> <span class="type">int</span></dt><dd>offset (int)</dd>
-<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits (int)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
-</article>
-<article class="api-item" id="p25_mlkem_cbd2_raw">
-<h2><code>p25_mlkem_cbd2_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_cbd2_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, buf &amp;<span class="syn-type">string</span>)</code></pre></div>
-<h3>Purpose</h3>
-<p>P25 mlkem cbd2 raw.</p>
-<h3>Parameters</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
-<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>buffer (read-only borrow; caller keeps the original; type &amp;string)</dd>
-</dl>
-<h3>Returns</h3>
-<p>This call does not return a value.</p>
 </article>
 <article class="api-item" id="p25_tmpl_find_byte_raw">
 <h2><code>p25_tmpl_find_byte_raw</code></h2>
@@ -6022,6 +5848,214 @@
 </dl>
 <h3>Returns</h3>
 <p>string — result string</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sha1_rounds_raw">
+<h2><code>p25_pbkdf2_sha1_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha1_rounds_raw(in_h &amp;[5]<span class="syn-type">int</span>, out_h &amp;[5]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>P25 pbkdf2 sha1 rounds raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>in_h</code> <span class="type">&amp;[5]int</span></dt><dd>in_h (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
+<dt><code>out_h</code> <span class="type">&amp;[5]int</span></dt><dd>out_h (read-only borrow; caller keeps the original; type &amp;[5]int)</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sm3_rounds_raw">
+<h2><code>p25_pbkdf2_sm3_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sm3_rounds_raw(in_v &amp;[8]<span class="syn-type">int</span>, out_v &amp;[8]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>P25 pbkdf2 sm3 rounds raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>in_v</code> <span class="type">&amp;[8]int</span></dt><dd>in_v (read-only borrow; caller keeps the original; type &amp;[8]int)</dd>
+<dt><code>out_v</code> <span class="type">&amp;[8]int</span></dt><dd>out_v (read-only borrow; caller keeps the original; type &amp;[8]int)</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="p25_keccak_f1600_slice_raw">
+<h2><code>p25_keccak_f1600_slice_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_keccak_f1600_slice_raw(st <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 keccak f1600 slice raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>st</code> <span class="type">$&amp;[]int</span></dt><dd>st (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc (read-only borrow; caller keeps the original; type &amp;[24]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sha3_256_rounds_raw">
+<h2><code>p25_pbkdf2_sha3_256_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha3_256_rounds_raw(in_s &amp;[]<span class="syn-type">int</span>, out_s &amp;[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>Purpose</h3>
+<p>P25 pbkdf2 sha3 256 rounds raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>in_s</code> <span class="type">&amp;[]int</span></dt><dd>in_s (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>out_s</code> <span class="type">&amp;[]int</span></dt><dd>out_s (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc (read-only borrow; caller keeps the original; type &amp;[24]int)</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0 (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>string — result string</p>
+</article>
+<article class="api-item" id="p25_mlkem_zero_raw">
+<h2><code>p25_mlkem_zero_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_zero_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem zero raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_add_into_raw">
+<h2><code>p25_mlkem_add_into_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_add_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem add into raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_sub_into_raw">
+<h2><code>p25_mlkem_sub_into_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_sub_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem sub into raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_ntt_raw">
+<h2><code>p25_mlkem_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem ntt raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_inv_ntt_raw">
+<h2><code>p25_mlkem_inv_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_inv_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem inv ntt raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_mac_ntt_raw">
+<h2><code>p25_mlkem_mac_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_mac_ntt_raw(acc <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, a &amp;[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem mac ntt raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>acc</code> <span class="type">$&amp;[]int</span></dt><dd>acc (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>slice to operate on (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas (read-only borrow; caller keeps the original; type &amp;[128]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_encode12_append_raw">
+<h2><code>p25_mlkem_encode12_append_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode12_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem encode12 append raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;string)</dd>
+<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>callback or format string (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_decode12_raw">
+<h2><code>p25_mlkem_decode12_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode12_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, checked <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem decode12 raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>off</code> <span class="type">int</span></dt><dd>offset (int)</dd>
+<dt><code>checked</code> <span class="type">int</span></dt><dd>checked (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="p25_mlkem_encode_comp_append_raw">
+<h2><code>p25_mlkem_encode_comp_append_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode_comp_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem encode comp append raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>destination (exclusive borrow; may modify the original; type $&amp;string)</dd>
+<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>callback or format string (read-only borrow; caller keeps the original; type &amp;[]int)</dd>
+<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_decode_decomp_raw">
+<h2><code>p25_mlkem_decode_decomp_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode_decomp_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem decode decomp raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>source (read-only borrow; caller keeps the original; type &amp;string)</dd>
+<dt><code>off</code> <span class="type">int</span></dt><dd>offset (int)</dd>
+<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits (int)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="p25_mlkem_cbd2_raw">
+<h2><code>p25_mlkem_cbd2_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_cbd2_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, buf &amp;<span class="syn-type">string</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>P25 mlkem cbd2 raw.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>callback or format string (exclusive borrow; may modify the original; type $&amp;[]int)</dd>
+<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>buffer (read-only borrow; caller keeps the original; type &amp;string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
 </article>
 <article class="api-item" id="host_read_file">
 <h2><code>host_read_file</code></h2>

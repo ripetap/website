@@ -82,7 +82,7 @@ xu build main.xu -o hello
 
 接着阅读 [入门指南](https://xulang.org/zh/docs/start)、[语言参考](https://xulang.org/zh/docs/lang/syntax)，或运行 [官方示例](https://github.com/ripetap/examples)。
 
-XU 正在 **0.x 阶段**持续演进（最新发布：**0.21.4**，新增通用 `XUPACK02` 跨平台安装打包器与 `xu setup` 补全、对齐 `xu-update` Contract v1 的共享 `#app/updater` 模块、拆分 `opt_sret_const_prop.xu` 并修复 `.sret` VRP/翻译验证器、精简优化管线并改进 ARM64 NEON 与 RSS、加固窗口与 Vulkan/D3D12 销毁流程，并完成 `ripetap/*` / `nouoxu/*` 仓库命名空间拆分）。已发布 SDK 见 [Releases](https://github.com/ripetap/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
+XU 正在 **0.x 阶段**持续演进（最新发布：**0.21.7**，汇总 `0.21.5`–`0.21.7` 改进：三阶段 `dss_caller_local_unread` DSE 健全性修复、`MI_VPACK128` 4×32 常量打包 SLP、Linux 与跨平台前端缓存/惰性 AST 加速、按需 `host_crypto_sw.xu` 拆分与单线程 DFE 裁剪、`G_MT_ACTIVE` 原子引用计数并发加固及 macOS `MADV_FREE_REUSABLE` 中等页回收）。已发布 SDK 见 [Releases](https://github.com/ripetap/xu/releases)，平台与运行时覆盖见 [限制与现状](https://xulang.org/zh/docs/status)。[基准看板](https://xulang.org/zh/benchmarks) 保留实测负载、编译器版本与源码来源。
 
 打开 [API 文档](https://xulang.org/zh/api/)，使用「搜索 API」查找包或直达本页声明。在输入框外按 `/` 打开搜索，方向键和 Enter 操作结果，Escape 关闭。手机上目录默认收起，便于直接阅读正文；声明标题可直达对应位置，「复制链接」可分享当前页面或声明。
 

@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.4-->
+<!--xu-api-version: 0.21.7-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#runtime/core</code></p>
-<p class="meta">公开 API: 1487 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
+<p class="meta">公开 API: 1490 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
 <p class="lead">标准库包 <code>#runtime/core</code>。</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -831,6 +831,16 @@
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rt_mt_enable()</code></pre></div>
 <h3>用途</h3>
 <p>执行 rt mt enable 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="rt_mt_disable">
+<h2><code>rt_mt_disable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> rt_mt_disable()</code></pre></div>
+<h3>用途</h3>
+<p>执行 rt mt disable 操作。</p>
 <h3>参数</h3>
 <p class="api-none">无需传入参数。</p>
 <h3>返回值</h3>
@@ -5049,6 +5059,30 @@
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
 </article>
+<article class="api-item" id="host_set_lazy_page_release">
+<h2><code>host_set_lazy_page_release</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_set_lazy_page_release(mode <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 host set lazy page release 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>mode</code> <span class="type">int</span></dt><dd>模式（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="host_linux_dir_writable">
+<h2><code>host_linux_dir_writable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_linux_dir_writable(dir &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 host linux dir writable 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dir</code> <span class="type">&amp;string</span></dt><dd>目录（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
 <article class="api-item" id="heap_track_set">
 <h2><code>heap_track_set</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> heap_track_set(enabled <span class="syn-type">bool</span>)</code></pre></div>
@@ -5090,214 +5124,6 @@
 <p class="api-none">无需传入参数。</p>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sha1_rounds_raw">
-<h2><code>p25_pbkdf2_sha1_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha1_rounds_raw(in_h &amp;[5]<span class="syn-type">int</span>, out_h &amp;[5]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 pbkdf2 sha1 rounds raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>in_h</code> <span class="type">&amp;[5]int</span></dt><dd>in_h（只读借用，调用方仍持有原值；类型 &amp;[5]int）</dd>
-<dt><code>out_h</code> <span class="type">&amp;[5]int</span></dt><dd>out_h（只读借用，调用方仍持有原值；类型 &amp;[5]int）</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>string — 结果字符串</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sm3_rounds_raw">
-<h2><code>p25_pbkdf2_sm3_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sm3_rounds_raw(in_v &amp;[8]<span class="syn-type">int</span>, out_v &amp;[8]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 pbkdf2 sm3 rounds raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>in_v</code> <span class="type">&amp;[8]int</span></dt><dd>in_v（只读借用，调用方仍持有原值；类型 &amp;[8]int）</dd>
-<dt><code>out_v</code> <span class="type">&amp;[8]int</span></dt><dd>out_v（只读借用，调用方仍持有原值；类型 &amp;[8]int）</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>string — 结果字符串</p>
-</article>
-<article class="api-item" id="p25_keccak_f1600_slice_raw">
-<h2><code>p25_keccak_f1600_slice_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_keccak_f1600_slice_raw(st <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 keccak f1600 slice raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>st</code> <span class="type">$&amp;[]int</span></dt><dd>st（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc（只读借用，调用方仍持有原值；类型 &amp;[24]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_pbkdf2_sha3_256_rounds_raw">
-<h2><code>p25_pbkdf2_sha3_256_rounds_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha3_256_rounds_raw(in_s &amp;[]<span class="syn-type">int</span>, out_s &amp;[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 pbkdf2 sha3 256 rounds raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>in_s</code> <span class="type">&amp;[]int</span></dt><dd>in_s（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>out_s</code> <span class="type">&amp;[]int</span></dt><dd>out_s（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc（只读借用，调用方仍持有原值；类型 &amp;[24]int）</dd>
-<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>string — 结果字符串</p>
-</article>
-<article class="api-item" id="p25_mlkem_zero_raw">
-<h2><code>p25_mlkem_zero_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_zero_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem zero raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_add_into_raw">
-<h2><code>p25_mlkem_add_into_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_add_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem add into raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_sub_into_raw">
-<h2><code>p25_mlkem_sub_into_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_sub_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem sub into raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_ntt_raw">
-<h2><code>p25_mlkem_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem ntt raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_inv_ntt_raw">
-<h2><code>p25_mlkem_inv_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_inv_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem inv ntt raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_mac_ntt_raw">
-<h2><code>p25_mlkem_mac_ntt_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_mac_ntt_raw(acc <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, a &amp;[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem mac ntt raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>acc</code> <span class="type">$&amp;[]int</span></dt><dd>acc（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_encode12_append_raw">
-<h2><code>p25_mlkem_encode12_append_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode12_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem encode12 append raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;string）</dd>
-<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>回调或格式串（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_decode12_raw">
-<h2><code>p25_mlkem_decode12_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode12_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, checked <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem decode12 raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>off</code> <span class="type">int</span></dt><dd>偏移（int）</dd>
-<dt><code>checked</code> <span class="type">int</span></dt><dd>checked（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>int — 该类型的值</p>
-</article>
-<article class="api-item" id="p25_mlkem_encode_comp_append_raw">
-<h2><code>p25_mlkem_encode_comp_append_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode_comp_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem encode comp append raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;string）</dd>
-<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>回调或格式串（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
-<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_decode_decomp_raw">
-<h2><code>p25_mlkem_decode_decomp_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode_decomp_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem decode decomp raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-<dt><code>off</code> <span class="type">int</span></dt><dd>偏移（int）</dd>
-<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits（int）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
-</article>
-<article class="api-item" id="p25_mlkem_cbd2_raw">
-<h2><code>p25_mlkem_cbd2_raw</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_cbd2_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, buf &amp;<span class="syn-type">string</span>)</code></pre></div>
-<h3>用途</h3>
-<p>执行 p25 mlkem cbd2 raw 操作。</p>
-<h3>参数</h3>
-<dl class="api-params">
-<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
-<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>缓冲（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
-</dl>
-<h3>返回值</h3>
-<p>不返回值。</p>
 </article>
 <article class="api-item" id="p25_tmpl_find_byte_raw">
 <h2><code>p25_tmpl_find_byte_raw</code></h2>
@@ -6022,6 +5848,214 @@
 </dl>
 <h3>返回值</h3>
 <p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sha1_rounds_raw">
+<h2><code>p25_pbkdf2_sha1_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha1_rounds_raw(in_h &amp;[5]<span class="syn-type">int</span>, out_h &amp;[5]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 pbkdf2 sha1 rounds raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>in_h</code> <span class="type">&amp;[5]int</span></dt><dd>in_h（只读借用，调用方仍持有原值；类型 &amp;[5]int）</dd>
+<dt><code>out_h</code> <span class="type">&amp;[5]int</span></dt><dd>out_h（只读借用，调用方仍持有原值；类型 &amp;[5]int）</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sm3_rounds_raw">
+<h2><code>p25_pbkdf2_sm3_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sm3_rounds_raw(in_v &amp;[8]<span class="syn-type">int</span>, out_v &amp;[8]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 pbkdf2 sm3 rounds raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>in_v</code> <span class="type">&amp;[8]int</span></dt><dd>in_v（只读借用，调用方仍持有原值；类型 &amp;[8]int）</dd>
+<dt><code>out_v</code> <span class="type">&amp;[8]int</span></dt><dd>out_v（只读借用，调用方仍持有原值；类型 &amp;[8]int）</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="p25_keccak_f1600_slice_raw">
+<h2><code>p25_keccak_f1600_slice_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_keccak_f1600_slice_raw(st <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 keccak f1600 slice raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>st</code> <span class="type">$&amp;[]int</span></dt><dd>st（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc（只读借用，调用方仍持有原值；类型 &amp;[24]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_pbkdf2_sha3_256_rounds_raw">
+<h2><code>p25_pbkdf2_sha3_256_rounds_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_pbkdf2_sha3_256_rounds_raw(in_s &amp;[]<span class="syn-type">int</span>, out_s &amp;[]<span class="syn-type">int</span>, rc &amp;[24]<span class="syn-type">int</span>, u0 &amp;<span class="syn-type">string</span>, iter <span class="syn-type">int</span>) <span class="syn-type">string</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 pbkdf2 sha3 256 rounds raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>in_s</code> <span class="type">&amp;[]int</span></dt><dd>in_s（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>out_s</code> <span class="type">&amp;[]int</span></dt><dd>out_s（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>rc</code> <span class="type">&amp;[24]int</span></dt><dd>rc（只读借用，调用方仍持有原值；类型 &amp;[24]int）</dd>
+<dt><code>u0</code> <span class="type">&amp;string</span></dt><dd>u0（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>iter</code> <span class="type">int</span></dt><dd>iter（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>string — 结果字符串</p>
+</article>
+<article class="api-item" id="p25_mlkem_zero_raw">
+<h2><code>p25_mlkem_zero_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_zero_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem zero raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_add_into_raw">
+<h2><code>p25_mlkem_add_into_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_add_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem add into raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_sub_into_raw">
+<h2><code>p25_mlkem_sub_into_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_sub_into_raw(dst <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem sub into raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;[]int</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_ntt_raw">
+<h2><code>p25_mlkem_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem ntt raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_inv_ntt_raw">
+<h2><code>p25_mlkem_inv_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_inv_ntt_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem inv ntt raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_mac_ntt_raw">
+<h2><code>p25_mlkem_mac_ntt_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_mac_ntt_raw(acc <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, a &amp;[]<span class="syn-type">int</span>, b &amp;[]<span class="syn-type">int</span>, zetas &amp;[128]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem mac ntt raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>acc</code> <span class="type">$&amp;[]int</span></dt><dd>acc（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>a</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>b</code> <span class="type">&amp;[]int</span></dt><dd>要处理的切片（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>zetas</code> <span class="type">&amp;[128]int</span></dt><dd>zetas（只读借用，调用方仍持有原值；类型 &amp;[128]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_encode12_append_raw">
+<h2><code>p25_mlkem_encode12_append_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode12_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem encode12 append raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;string）</dd>
+<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>回调或格式串（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_decode12_raw">
+<h2><code>p25_mlkem_decode12_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode12_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, checked <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem decode12 raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>off</code> <span class="type">int</span></dt><dd>偏移（int）</dd>
+<dt><code>checked</code> <span class="type">int</span></dt><dd>checked（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="p25_mlkem_encode_comp_append_raw">
+<h2><code>p25_mlkem_encode_comp_append_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_encode_comp_append_raw(dst <span class="syn-borrow">$&amp;</span><span class="syn-type">string</span>, f &amp;[]<span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem encode comp append raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dst</code> <span class="type">$&amp;string</span></dt><dd>目标（独占借用，可修改原值；类型 $&amp;string）</dd>
+<dt><code>f</code> <span class="type">&amp;[]int</span></dt><dd>回调或格式串（只读借用，调用方仍持有原值；类型 &amp;[]int）</dd>
+<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_decode_decomp_raw">
+<h2><code>p25_mlkem_decode_decomp_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_decode_decomp_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, src &amp;<span class="syn-type">string</span>, off <span class="syn-type">int</span>, d_bits <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem decode decomp raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>src</code> <span class="type">&amp;string</span></dt><dd>源数据（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>off</code> <span class="type">int</span></dt><dd>偏移（int）</dd>
+<dt><code>d_bits</code> <span class="type">int</span></dt><dd>d_bits（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="p25_mlkem_cbd2_raw">
+<h2><code>p25_mlkem_cbd2_raw</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> p25_mlkem_cbd2_raw(f <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">int</span>, buf &amp;<span class="syn-type">string</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 p25 mlkem cbd2 raw 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>f</code> <span class="type">$&amp;[]int</span></dt><dd>回调或格式串（独占借用，可修改原值；类型 $&amp;[]int）</dd>
+<dt><code>buf</code> <span class="type">&amp;string</span></dt><dd>缓冲（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
 </article>
 <article class="api-item" id="host_read_file">
 <h2><code>host_read_file</code></h2>
