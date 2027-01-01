@@ -1,10 +1,10 @@
 <!--title: #os/exec-->
 <p class="crumb">API</p>
 <h1><code>#os/exec</code></h1>
-<!--xu-api-version: 0.21.7-->
+<!--xu-api-version: 0.21.12-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#os/exec</code></p>
-<p class="meta">公开 API: 3 函数, 21 方法, 2 类型, 0 常量, 0 方法集</p>
+<p class="meta">公开 API: 5 函数, 23 方法, 2 类型, 0 常量, 0 方法集</p>
 <p class="lead">进程执行：参数数组、run/output/combined_output、start/wait 与标准输入输出管道。</p>
 <article class="api-item" id="struct-ExitError">
 <h2><code>struct ExitError</code></h2>
@@ -191,6 +191,59 @@
 <dl class="api-params">
 <dt><code>name</code> <span class="type">string</span></dt><dd>名字（string）</dd>
 <dt><code>args</code> <span class="type">&lt;-&gt; string</span></dt><dd>可变参数，类型 string，在函数体内是 []string</dd>
+</dl>
+<h3>返回值</h3>
+<p>Cmd — 该类型的值</p>
+</article>
+<article class="api-item" id="--Cmd-set_args">
+<h2><code>($&amp;Cmd) set_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>Cmd) set_args(args &amp;[]<span class="syn-type">string</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Cmd</code> 上的操作：设置 args。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;Cmd</span></dt><dd>本次调用使用的 <code>Cmd</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>可变实参（只读借用，调用方仍持有原值；类型 &amp;[]string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--Cmd-add_arg">
+<h2><code>($&amp;Cmd) add_arg</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>Cmd) add_arg(arg <span class="syn-type">string</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Cmd</code> 上的操作：执行 add arg 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;Cmd</span></dt><dd>本次调用使用的 <code>Cmd</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>arg</code> <span class="type">string</span></dt><dd>arg（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="command_args">
+<h2><code>command_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> command_args(name <span class="syn-type">string</span>, args &amp;[]<span class="syn-type">string</span>) Cmd</code></pre></div>
+<h3>用途</h3>
+<p>执行 command args 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>name</code> <span class="type">string</span></dt><dd>名字（string）</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>可变实参（只读借用，调用方仍持有原值；类型 &amp;[]string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Cmd — 该类型的值</p>
+</article>
+<article class="api-item" id="command_context_args">
+<h2><code>command_context_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> command_context_args(ctx context.Context, name <span class="syn-type">string</span>, args &amp;[]<span class="syn-type">string</span>) Cmd</code></pre></div>
+<h3>用途</h3>
+<p>执行 command context args 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>ctx</code> <span class="type">context.Context</span></dt><dd>ctx（context.Context）</dd>
+<dt><code>name</code> <span class="type">string</span></dt><dd>名字（string）</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>可变实参（只读借用，调用方仍持有原值；类型 &amp;[]string）</dd>
 </dl>
 <h3>返回值</h3>
 <p>Cmd — 该类型的值</p>

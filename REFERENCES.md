@@ -25,6 +25,14 @@ The Xu ecosystem stands on decades of foundational research across programming l
 | [`xudl`](https://github.com/ripetap/xudl) | Vulkan/OpenGL/Metal/D3D12, Wayland/X11/AppKit/Win32, CoreAudio/WASAPI/ALSA/PulseAudio, USB-IF HID, SDL3 parity | [`REFERENCES.md`](https://github.com/ripetap/xudl/blob/main/REFERENCES.md) |
 | [`xun`](https://github.com/ripetap/xun) | RFC 8259 (JSON), RFC 4648 (Base64), RFC 3339 (timestamps), RFC 3629 (UTF-8), SemVer 2.0.0 | [`REFERENCES.md`](https://github.com/ripetap/xun/blob/main/REFERENCES.md) |
 
+## Xu 0.21.12 Module Audit Notes
+
+Verified against [`ripetap/xu/REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) for the `v0.21.12` release:
+
+- **IEEE-754 Binary64 Finite Constant Folding**: IEEE Computer Society (2019), [*IEEE Std 754-2019*](https://doi.org/10.1109/IEEESTD.2019.8766229) — finite-to-finite binary64 constant folding in `src/xu/opt/opt_fold.xu`.
+- **Narrowed Slice Element Range Propagation to GVN**: `src/xu/opt/opt_gvn_p7.xu` added alongside `opt_bounds_coalesce.xu` and `opt_slice_vrp.xu`.
+- **Shared `XUPACK02` Installer Extraction**: `src/internal/setuppkg/extract.xu` mapped alongside `src/cmd/setup/pkg_archive.xu` for slim `xu-setup-stub` extraction.
+
 ## Xu 0.21.7 Module Audit Notes
 
 Verified against [`ripetap/xu/REFERENCES.md`](https://github.com/ripetap/xu/blob/main/REFERENCES.md) for the `v0.21.7` release (159/159 mapped source paths exist):

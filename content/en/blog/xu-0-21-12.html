@@ -1,0 +1,112 @@
+<!--title: Xu 0.21.12: MIR & x86_64/ARM64 Optimizations, Async I/O & Win32 Hardening, Unified Window Controls & Ecosystem Sync-->
+<!--desc: Xu 0.21.12 rolls up 0.21.8–0.21.12 with interleaved push coalescing, IEEE-754 finite f64 folding, dynamic bounds coalescing, narrowed slice range propagation to GVN, nested x86_64 loop unrolling and aligned jump relaxation, ARM64 LSE dispatch, kqueue EV_ONESHOT/EV_CLEAR hardening, Win32 Unicode FS/IME/DPI support, unified #ui/widgets WindowControls/ModalCloseButton, PE icon embedding, and synchronized ecosystem releases.-->
+<p class="crumb"><a href="/en/blog">Blog</a></p>
+<h1>Xu 0.21.12: MIR &amp; x86_64/ARM64 Optimizations, Async I/O &amp; Win32 Hardening, Unified Window Controls &amp; Ecosystem Sync</h1>
+<p class="meta"><time datetime="2027-01-01">2027-01-01</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.12">Xu v0.21.12</a></p>
+
+<p>Xu 0.21.12 rolls up all improvements accumulated since <code>v0.21.7</code> (<code>0.21.8</code>, <code>0.21.9</code>, <code>0.21.10</code>, <code>0.21.11</code>, and <code>0.21.12</code>): deeper MIR optimization and x86_64/ARM64 codegen improvements, <code>kqueue</code>/<code>net/http</code> and Win32 runtime hardening, unified <code>#ui/widgets</code> window controls and freestanding raster rendering, PE icon embedding with slim <code>xu-setup-stub</code> packaging, and synchronized releases across XUOS, Prompt, Forge, XuBox, Horizon, and XUUI.</p>
+
+<p>Explore the updated <a href="/en/docs/start">documentation</a>, <a href="/en/api">API reference</a>, <a href="/en/ecosystem">ecosystem directory</a>, and <a href="/en/benchmarks">six-platform benchmark dashboard</a>, or review the <a href="/en/blog/xu-0-21-7">Xu 0.21.7 release post</a>.</p>
+
+<h2>1. Key Changes in 0.21.12 (Includes 0.21.8–0.21.12)</h2>
+<ul>
+  <li><strong>MIR Optimization, x86_64/ARM64 Codegen &amp; Compile Speed</strong>:
+    <ul>
+      <li>Coalesced interleaved empty-init <code>push</code> sequences, added finite-to-finite IEEE-754 binary64 constant folding (<code>src/xu/opt/opt_fold.xu</code>), coalesced dynamic bounds checks (<code>src/xu/opt/opt_bounds_coalesce.xu</code>), and propagated narrowed slice element ranges into GVN (<code>src/xu/opt/opt_gvn_p7.xu</code>).</li>
+      <li>Added multi-hop <code>ifconv</code> kill tracing, live-only inline call counts, and field-level immutable-reference write tracking.</li>
+      <li>Added nested x86_64 loop unrolling, preserved loop-header alignment across jump relaxation, added spilled <code>cmov</code> fusion, capped sparse ARM64 jump tables, and added runtime ARM64 LSE atomic dispatch with <code>isb</code> pause and conditional Linux HWCAP probing.</li>
+    </ul>
+  </li>
+  <li><strong>Runtime I/O, Networking &amp; Cross-Platform Host Hardening</strong>:
+    <ul>
+      <li>Hardened <code>kqueue</code> with <code>EV_ONESHOT</code> writes and latched unconsumed <code>EV_CLEAR</code> events with <code>fd</code> generation checks, skipped redundant POSIX <code>connect</code> <code>SO_SNDTIMEO</code> calls, and switched <code>net/http</code> event-set accept loops to non-blocking <code>accept</code> with <code>User-Agent</code> deduplication.</li>
+      <li>Unrolled <code>mem_eq</code>, added x86_64 <code>runnext</code> scheduler grace, and switched Windows file sizing to <code>GetFileSizeEx</code>.</li>
+      <li>Completed Win32 Unicode filesystem/process support, recursion-free startup in <code>win_fn</code>/<code>win_init_args</code>, <code>src/runtime/core/host_win_sock.xu</code> Winsock splitting, Win32 input/IME/wheel/DPI scaling, and <code>os/exec.command_args</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Unified <code>#ui/widgets</code>, Packaging (<code>xu setup</code>) &amp; Ecosystem Sync</strong>:
+    <ul>
+      <li>Added first-class <code>WindowControls</code> (<code>32×32 px</code>, 4-color shaded <code>15×15</code> tiles, <code>2 px</code> cross gap, <code>6×6 px</code> transparent center cutout, hover-only glyphs) and top-left <code>22×22 px</code> <code>ModalCloseButton</code>, plus zero-<code>#os</code> ARGB raster renderers (<code>window_controls_raster.xu</code>), the reusable XDF1 <code>ScreenRasterCache</code> bridge (<code>screen_raster.xu</code>), custom titlebar drag, and <code>SegmentedControl</code> unselected state (<code>selected == -1</code>).</li>
+      <li>Added slim <code>xu-setup-stub</code>, shared <code>src/internal/setuppkg/extract.xu</code>, <code>--opt-size</code> one-exe stripping, and PNG-in-ICO/Windows PE icon embedding across <code>xu build</code>, <code>xu setup pack</code>, shortcuts, and Win32 windows.</li>
+      <li>Synchronized official ecosystem releases: <a href="https://os.xulang.org"><strong>XUOS v0.83.1</strong></a>, <a href="https://prompt.xulang.org"><strong>Prompt v0.3.9</strong></a>, <a href="https://forge.xulang.org"><strong>Forge v0.3.8</strong></a>, <a href="https://xubox.xulang.org"><strong>XuBox v0.3.7</strong></a>, <a href="https://horizon.xulang.org"><strong>Horizon v0.21.4</strong></a>, and <a href="https://ui.xulang.org"><strong>XUUI v0.2.1</strong></a>.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. Six-Platform Cross-Language Benchmarks (v0.21.12)</h2>
+<p>Measured across 161 canonical workloads on 6 platforms in <a href="https://github.com/ripetap/bench/actions/runs/53089508615">ripetap/bench Actions Run #53089508615</a> (Xu commit <code>3bade4a5</code>, 2027-01-01), with <strong>0 Xu failures and 0 peer failures across <code>161 × 6 = 966</code> runs</strong> (<code>xu_failed_cases = 0</code>). Ratios represent <code>Xu / best peer median</code> (minimum across <code>O1</code>/<code>O2</code>/<code>O3</code> for Clang and <code>rustc</code>); lower is faster. To avoid mixing heterogeneous cohorts, the primary summary reports the <strong>Core Single-Threaded Isomorphic</strong> cohort separately from the full-suite total:</p>
+<h3>Core Single-Threaded Isomorphic Cohort (Primary)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>148 / 161</td><td>0.902× / 0.976× (86/148)</td><td>0.869× / 0.962× (90/148)</td><td>0.819× / 0.874× (114/148)</td><td>0.539× / 0.634× (145/148)</td></tr>
+    <tr><td>Linux ARM64</td><td>148 / 161</td><td>0.844× / 0.936× (108/148)</td><td>0.783× / 0.875× (126/148)</td><td>0.776× / 0.856× (132/148)</td><td>0.500× / 0.590× (145/148)</td></tr>
+    <tr><td>Windows ARM64</td><td>148 / 161</td><td>0.905× / 0.963× (108/148)</td><td>0.845× / 0.947× (113/148)</td><td>0.834× / 0.899× (140/148)</td><td>0.648× / 0.726× (145/148)</td></tr>
+    <tr><td>macOS x86_64</td><td>148 / 161</td><td>0.866× / 0.939× (98/148)</td><td>0.850× / 0.939× (91/148)</td><td>0.780× / 0.827× (114/148)</td><td>0.570× / 0.648× (137/148)</td></tr>
+    <tr><td>Linux x86_64</td><td>148 / 161</td><td>0.881× / 0.942× (96/148)</td><td>0.811× / 0.885× (108/148)</td><td>0.822× / 0.898× (109/148)</td><td>0.522× / 0.662× (141/148)</td></tr>
+    <tr><td>Windows x86_64</td><td>148 / 161</td><td>0.883× / 0.942× (105/148)</td><td>0.817× / 0.938× (104/148)</td><td>0.817× / 0.897× (122/148)</td><td>0.596× / 0.690× (146/148)</td></tr>
+  </tbody>
+</table></div>
+<h3>Full Suite Reference (All Measured Workloads)</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Coverage</th>
+      <th>vs Clang Geomean / Median (Wins)</th>
+      <th>vs Clang++ Geomean / Median (Wins)</th>
+      <th>vs rustc Geomean / Median (Wins)</th>
+      <th>vs Go Geomean / Median (Wins)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>161 / 161</td><td>0.887× / 0.979× (89/157)</td><td>0.845× / 0.963× (97/161)</td><td>0.795× / 0.880× (123/161)</td><td>0.546× / 0.639× (157/161)</td></tr>
+    <tr><td>Linux ARM64</td><td>161 / 161</td><td>0.820× / 0.929× (117/157)</td><td>0.751× / 0.869× (139/161)</td><td>0.753× / 0.855× (144/161)</td><td>0.503× / 0.593× (158/161)</td></tr>
+    <tr><td>Windows ARM64</td><td>161 / 161</td><td>0.890× / 0.962× (116/157)</td><td>0.826× / 0.945× (124/161)</td><td>0.822× / 0.900× (153/161)</td><td>0.651× / 0.725× (158/161)</td></tr>
+    <tr><td>macOS x86_64</td><td>161 / 161</td><td>0.848× / 0.939× (103/157)</td><td>0.817× / 0.934× (100/161)</td><td>0.753× / 0.829× (124/161)</td><td>0.579× / 0.658× (149/161)</td></tr>
+    <tr><td>Linux x86_64</td><td>161 / 161</td><td>0.849× / 0.939× (102/157)</td><td>0.769× / 0.881× (118/161)</td><td>0.785× / 0.896× (118/161)</td><td>0.520× / 0.652× (154/161)</td></tr>
+    <tr><td>Windows x86_64</td><td>161 / 161</td><td>0.865× / 0.937× (112/157)</td><td>0.794× / 0.923× (114/161)</td><td>0.801× / 0.889× (133/161)</td><td>0.599× / 0.689× (159/161)</td></tr>
+  </tbody>
+</table></div>
+<p>Note on cohorts separated from Core Single-Threaded (fairness v2): the 9 AES benchmarks now run symmetric pure-software byte algebra inside the Core cohort; stdlib crypto (<code>sha256_chain</code>/<code>md5_chain</code>, using ARM64 hardware SHA-256), microbenchmarks (<code>startup</code>, <code>fib</code>, <code>loop_sum</code>, <code>method_sum</code> with anti-folding runtime bounds), and concurrency benchmarks (Xu M:N cooperative coroutines vs Go goroutines, Rust OS <code>std::thread</code>/thread pools, and C pthreads/Win32 threads) are reported separately so Core geometric means reflect pure single-threaded isomorphic code.</p>
+
+<p>Representative cross-domain workload medians (the parenthesis is the ratio against the best Clang <code>O1</code>/<code>O2</code>/<code>O3</code> on the same platform; the full matrix is on the <a href="/benchmarks">multi-architecture benchmark dashboard</a>):</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>2.67 ms (1.17×)</td><td>0.37 ms (0.57×)</td><td>13.55 ms (0.99×)</td><td>8.15 ms (1.08×)</td><td>0.33 ms (0.45×)</td><td>7.20 ms (0.93×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>10.54 ms (1.09×)</td><td>11.60 ms (0.86×)</td><td>26.47 ms (0.93×)</td><td>12.29 ms (0.78×)</td><td>6.32 ms (0.71×)</td><td>13.28 ms (0.85×)</td></tr>
+    <tr><td><code>fib</code></td><td>18.90 ms (0.92×)</td><td>12.53 ms (0.96×)</td><td>24.97 ms (0.97×)</td><td>28.03 ms (1.58×)</td><td>14.71 ms (1.06×)</td><td>14.09 ms (0.89×)</td></tr>
+    <tr><td><code>matmul</code></td><td>4.95 ms (0.63×)</td><td>4.76 ms (0.54×)</td><td>17.18 ms (0.89×)</td><td>16.42 ms (0.66×)</td><td>4.69 ms (0.61×)</td><td>11.37 ms (0.77×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.85 ms (0.63×)</td><td>5.17 ms (0.36×)</td><td>18.41 ms (0.71×)</td><td>10.01 ms (0.37×)</td><td>5.10 ms (0.38×)</td><td>11.86 ms (0.71×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>3.62 ms (0.84×)</td><td>0.63 ms (0.35×)</td><td>14.32 ms (0.91×)</td><td>6.81 ms (0.99×)</td><td>0.65 ms (0.32×)</td><td>4.61 ms (0.81×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>15.80 ms (0.59×)</td><td>14.45 ms (0.56×)</td><td>28.34 ms (0.62×)</td><td>31.36 ms (0.57×)</td><td>21.03 ms (0.72×)</td><td>29.53 ms (0.64×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>7.32 ms (1.16×)</td><td>4.95 ms (1.03×)</td><td>18.41 ms (0.99×)</td><td>10.61 ms (0.92×)</td><td>3.35 ms (0.94×)</td><td>11.16 ms (0.96×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>21.77 ms (1.09×)</td><td>20.74 ms (1.05×)</td><td>37.40 ms (1.06×)</td><td>33.54 ms (1.01×)</td><td>23.75 ms (0.84×)</td><td>20.87 ms (0.81×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>34.39 ms (0.98×)</td><td>24.27 ms (0.88×)</td><td>40.09 ms (0.99×)</td><td>56.35 ms (0.99×)</td><td>34.19 ms (1.02×)</td><td>47.93 ms (1.08×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>11.07 ms (0.93×)</td><td>10.37 ms (1.06×)</td><td>25.28 ms (1.01×)</td><td>43.08 ms (0.89×)</td><td>11.08 ms (1.10×)</td><td>23.38 ms (0.88×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>12.46 ms</td><td>25.61 ms</td><td>41.66 ms</td><td>16.69 ms</td><td>7.13 ms</td><td>16.77 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Downloads &amp; Verification</h2>
+<p>Official prebuilt SDKs and installers for all six native platforms plus Linux RISC-V 64 and LoongArch 64 are available on <a href="https://github.com/ripetap/xu/releases/tag/v0.21.12">GitHub Releases (<code>v0.21.12</code>)</a> with <a href="https://github.com/ripetap/xu/releases/download/v0.21.12/SHA256SUMS">SHA-256 checksums</a>, or via Homebrew: <code>brew upgrade ripetap/tap/xu</code>.</p>

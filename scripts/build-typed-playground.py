@@ -33,7 +33,7 @@ UI_SOURCES = (
 OMIT_CORE_FILES = frozenset({
     "base64.xu", "md5.xu", "host_iface.xu", "host_fs.xu", "host_ui.xu",
     "host_net.xu", "host_wasi.xu", "host_wasi_stub.xu",
-    "host_win.xu", "host_win_shared.xu", "host_win_stub.xu",
+    "host_win.xu", "host_win_shared.xu", "host_win_sock.xu", "host_win_stub.xu",
     "host_xuos.xu", "host_xuos_shared.xu", "host_xuos_os_stub.xu",
     "host_xuos_fs.xu", "host_xuos_crypto.xu", "host_xuos_crypto_consts.xu",
     "host_xuos_net.xu", "host_xuos_ipc.xu", "host_xuos_naked_x64.xu",
@@ -47,6 +47,15 @@ SANDBOX_CORE_STUBS = """@runtime/core
 
 const ES_MAX = 64
 const MD5_HEX = "0123456789abcdef"
+const NP_ENTRIES = 32
+const NP_ENTRIES_CAP = 40
+const NP_FD = 8
+const NP_KEV_ADD_CLEAR = 37
+const NP_KIND = 0
+const NP_KIND_KQUEUE = 1
+const NP_WAKE_PENDING = 80
+const PE_FLAGS = 16
+const PE_STRIDE = 32
 const XUOS_EXEC_PID_BASE = 4096
 const WF_GENERATE_CONSOLE_CTRL_EVENT = 24
 const WF_OPEN_PROCESS = 25
@@ -71,6 +80,16 @@ pub struct HostIntRes {
     pub val int
     pub err string
 }
+struct NpKev2 {
+    a0 int
+    a1 int
+    a2 int
+    a3 int
+    b0 int
+    b1 int
+    b2 int
+    b3 int
+}
 fn host_err_string(op string, path int, e int) string { << "" }
 
 fn host_fd_timeo_clear(fd int) {}
@@ -92,6 +111,9 @@ fn netpoll_poll_st(s int, blocking bool) {}
 fn netpoll_timer_count(s int) int { << 0 }
 fn netpoll_waiter_count(s int) int { << 0 }
 fn netpoll_wake(s int) {}
+fn es_kev(at int, ident int, filter int, flags int, fflags int, udata int) {}
+fn es_kevent(kq int, ch int, nch int, ev int, nev int, ts int) int { << -1 }
+fn np_dispatch_fd_event_locked(np int, slot int, revents int, out_whead $&int, out_wtail $&int) int { << 0 }
 pub fn task_poll_wait(fd int, events int, timeout_ms int) int { << -38 }
 fn task_wait_timer_mt(done int, deadline int) {}
 

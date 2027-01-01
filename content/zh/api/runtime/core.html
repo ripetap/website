@@ -1,10 +1,10 @@
 <!--title: #runtime/core-->
 <p class="crumb">API</p>
 <h1><code>#runtime/core</code></h1>
-<!--xu-api-version: 0.21.7-->
+<!--xu-api-version: 0.21.12-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#runtime/core</code></p>
-<p class="meta">公开 API: 1490 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
+<p class="meta">公开 API: 1492 函数, 0 方法, 6 类型, 1 常量, 0 方法集</p>
 <p class="lead">标准库包 <code>#runtime/core</code>。</p>
 <article class="api-item" id="base64_encode_tail">
 <h2><code>base64_encode_tail</code></h2>
@@ -9765,18 +9765,17 @@
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
 </article>
-<article class="api-item" id="win_wait_sockets">
-<h2><code>win_wait_sockets</code></h2>
-<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> win_wait_sockets(watches <span class="syn-borrow">$&amp;</span>[]WinSocketWatch, timeout_ns <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<article class="api-item" id="host_win_dir_writable">
+<h2><code>host_win_dir_writable</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_win_dir_writable(dir &amp;<span class="syn-type">string</span>) <span class="syn-type">bool</span></code></pre></div>
 <h3>用途</h3>
-<p>执行 win wait sockets 操作。</p>
+<p>执行 host win dir writable 操作。</p>
 <h3>参数</h3>
 <dl class="api-params">
-<dt><code>watches</code> <span class="type">$&amp;[]WinSocketWatch</span></dt><dd>watches（独占借用，可修改原值；类型 $&amp;[]WinSocketWatch）</dd>
-<dt><code>timeout_ns</code> <span class="type">int</span></dt><dd>超时（纳秒）（int）</dd>
+<dt><code>dir</code> <span class="type">&amp;string</span></dt><dd>目录（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
 </dl>
 <h3>返回值</h3>
-<p>int — 该类型的值</p>
+<p>bool — 是否成立</p>
 </article>
 <article class="api-item" id="struct-WinSocketWatch">
 <h2><code>struct WinSocketWatch</code></h2>
@@ -9830,6 +9829,31 @@
 <h3>参数</h3>
 <dl class="api-params">
 <dt><code>fd</code> <span class="type">int</span></dt><dd>文件描述符（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="host_accept_nb">
+<h2><code>host_accept_nb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> host_accept_nb(fd <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 host accept nb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>fd</code> <span class="type">int</span></dt><dd>文件描述符（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="win_wait_sockets">
+<h2><code>win_wait_sockets</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> win_wait_sockets(watches <span class="syn-borrow">$&amp;</span>[]WinSocketWatch, timeout_ns <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 win wait sockets 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>watches</code> <span class="type">$&amp;[]WinSocketWatch</span></dt><dd>watches（独占借用，可修改原值；类型 $&amp;[]WinSocketWatch）</dd>
+<dt><code>timeout_ns</code> <span class="type">int</span></dt><dd>超时（纳秒）（int）</dd>
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>

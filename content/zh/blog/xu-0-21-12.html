@@ -1,0 +1,112 @@
+<!--title: Xu 0.21.12：MIR 与 x86_64/ARM64 优化、异步 I/O 与 Win32 加固、统一窗口控制组及生态同步发布-->
+<!--desc: Xu 0.21.12 汇总 0.21.8–0.21.12 全部改进：交错空初始化 push 合并、IEEE-754 有限 f64 常量折叠、动态边界检查合并、窄化切片值域传入 GVN、x86_64 嵌套循环展开与跳转松弛对齐保护、ARM64 LSE 运行时分发、kqueue EV_ONESHOT/EV_CLEAR 加固、Win32 Unicode/IME/DPI 支持、统一 #ui/widgets WindowControls/ModalCloseButton、PE 图标嵌入及全生态同步发布。-->
+<p class="crumb"><a href="/zh/blog">博客</a></p>
+<h1>Xu 0.21.12：MIR 与 x86_64/ARM64 优化、异步 I/O 与 Win32 加固、统一窗口控制组及生态同步发布</h1>
+<p class="meta"><time datetime="2027-01-01">2027-01-01</time> · <a href="https://github.com/ripetap/xu/releases/tag/v0.21.12">Xu v0.21.12</a></p>
+
+<p>Xu 0.21.12 汇总自 <code>v0.21.7</code> 以来的全部改进（涵盖 <code>0.21.8</code>、<code>0.21.9</code>、<code>0.21.10</code>、<code>0.21.11</code> 与 <code>0.21.12</code>）：深入强化 MIR 优化与 x86_64/ARM64 代码生成、加固 <code>kqueue</code>/<code>net/http</code> 与 Win32 运行时、落地统一 <code>#ui/widgets</code> 窗口控制组与零 <code>#os</code> 光栅渲染、支持 PE 图标嵌入与精简 <code>xu-setup-stub</code> 打包，并同步发布 XUOS、Prompt、Forge、XuBox、Horizon 与 XUUI 生态版本。</p>
+
+<p>浏览更新后的<a href="/zh/docs/start">文档</a>、<a href="/zh/api">API 参考</a>、<a href="/zh/ecosystem">生态目录</a>与<a href="/zh/benchmarks">六平台基准看板</a>，或回顾 <a href="/zh/blog/xu-0-21-7">Xu 0.21.7 发布公告</a>。</p>
+
+<h2>1. 0.21.12 核心变更（汇总 0.21.8–0.21.12）</h2>
+<ul>
+  <li><strong>MIR 优化、x86_64/ARM64 代码生成与编译速度</strong>：
+    <ul>
+      <li>合并交错空初始化 <code>push</code> 序列，新增 IEEE-754 binary64 有限常量折叠（<code>src/xu/opt/opt_fold.xu</code>），合并动态边界检查（<code>src/xu/opt/opt_bounds_coalesce.xu</code>），并将窄化切片元素值域传播至 GVN（<code>src/xu/opt/opt_gvn_p7.xu</code>）。</li>
+      <li>新增多跳 <code>ifconv</code> 终止追踪、仅统计活跃路径的内联计数以及字段级不可变引用写入追踪。</li>
+      <li>新增 x86_64 嵌套循环展开、跨跳转松弛保留循环头对齐与溢出 <code>cmov</code> 融合；限制 ARM64 稀疏跳转表膨胀，并引入运行时 ARM64 LSE 原子分发、<code>isb</code> 暂停与条件化 Linux HWCAP 探测。</li>
+    </ul>
+  </li>
+  <li><strong>运行时 I/O、网络与跨平台宿主加固</strong>：
+    <ul>
+      <li><code>kqueue</code> 写事件切换至 <code>EV_ONESHOT</code>，为 <code>EV_CLEAR</code> 增加未消费锁存与 <code>fd</code> 代际校验；跳过冗余 POSIX <code>connect</code> <code>SO_SNDTIMEO</code> 设置，并在 <code>net/http</code> 事件集合中采用非阻塞 <code>accept</code> 与 <code>User-Agent</code> 去重。</li>
+      <li>展开 <code>mem_eq</code>，新增 x86_64 <code>runnext</code> 调度器宽限，并将 Windows 文件大小查询切换至 <code>GetFileSizeEx</code>。</li>
+      <li>补齐 Win32 Unicode 文件系统与进程支持，消除 Windows 启动期 <code>win_fn</code>/<code>win_init_args</code> 递归 <code>free()</code>，拆分 <code>src/runtime/core/host_win_sock.xu</code>，完善 Win32 输入/IME/滚轮/DPI 缩放，并新增 <code>os/exec.command_args</code>。</li>
+    </ul>
+  </li>
+  <li><strong>统一 <code>#ui/widgets</code>、打包（<code>xu setup</code>）与生态同步发布</strong>：
+    <ul>
+      <li>新增一等控件 <code>WindowControls</code>（<code>32×32 px</code>、四色阴影 <code>15×15</code> 色块、<code>2 px</code> 十字间距、<code>6×6 px</code> 真透明中心圆孔、悬停显符号）与左上角 <code>22×22 px</code> <code>ModalCloseButton</code>，提供零 <code>#os</code> ARGB 光栅渲染器（<code>window_controls_raster.xu</code>）、可复用 XDF1 <code>ScreenRasterCache</code> 桥接器（<code>screen_raster.xu</code>）、自定义标题栏拖拽以及 <code>SegmentedControl</code> 未选中态（<code>selected == -1</code>）。</li>
+      <li>新增精简版 <code>xu-setup-stub</code>、共享 <code>src/internal/setuppkg/extract.xu</code>、<code>--opt-size</code> 单文件裁剪，以及贯穿 <code>xu build</code>、<code>xu setup pack</code>、快捷方式与 Win32 窗口的 PNG-in-ICO / PE 图标嵌入。</li>
+      <li>同步发布官方生态版本：<a href="https://os.xulang.org/zh/"><strong>XUOS v0.83.1</strong></a>、<a href="https://prompt.xulang.org/zh/"><strong>Prompt v0.3.9</strong></a>、<a href="https://forge.xulang.org/zh/"><strong>Forge v0.3.8</strong></a>、<a href="https://xubox.xulang.org/zh/"><strong>XuBox v0.3.7</strong></a>、<a href="https://horizon.xulang.org/zh/"><strong>Horizon v0.21.4</strong></a> 与 <a href="https://ui.xulang.org/zh/"><strong>XUUI v0.2.1</strong></a>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>2. 六大平台跨语言基准横测汇总（v0.21.12）</h2>
+<p>在 6 大平台对全部 161 项标准工作负载完成实测（<a href="https://github.com/ripetap/bench/actions/runs/53089508615">ripetap/bench Actions Run #53089508615</a>，Xu commit <code>3bade4a5</code>，2027-01-01），<strong>Xu 与对手全量通过，合计 <code>161 × 6 = 966</code> 次运行</strong>（<code>xu_failed_cases = 0</code>）。倍率口径为 <code>Xu / 对手最佳中位数</code>（Clang 与 <code>rustc</code> 取 <code>O1</code>/<code>O2</code>/<code>O3</code> 最小值），越小越快。为避免混合不同可比性口径，下文将<strong>单线程同构核心队列</strong>与全量基准分别列出：</p>
+<h3>核心单线程同构队列（主口径）</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>覆盖</th>
+      <th>vs Clang 几何均值 / 中位数（胜出）</th>
+      <th>vs Clang++ 几何均值 / 中位数（胜出）</th>
+      <th>vs rustc 几何均值 / 中位数（胜出）</th>
+      <th>vs Go 几何均值 / 中位数（胜出）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>148 / 161</td><td>0.902× / 0.976× (86/148)</td><td>0.869× / 0.962× (90/148)</td><td>0.819× / 0.874× (114/148)</td><td>0.539× / 0.634× (145/148)</td></tr>
+    <tr><td>Linux ARM64</td><td>148 / 161</td><td>0.844× / 0.936× (108/148)</td><td>0.783× / 0.875× (126/148)</td><td>0.776× / 0.856× (132/148)</td><td>0.500× / 0.590× (145/148)</td></tr>
+    <tr><td>Windows ARM64</td><td>148 / 161</td><td>0.905× / 0.963× (108/148)</td><td>0.845× / 0.947× (113/148)</td><td>0.834× / 0.899× (140/148)</td><td>0.648× / 0.726× (145/148)</td></tr>
+    <tr><td>macOS x86_64</td><td>148 / 161</td><td>0.866× / 0.939× (98/148)</td><td>0.850× / 0.939× (91/148)</td><td>0.780× / 0.827× (114/148)</td><td>0.570× / 0.648× (137/148)</td></tr>
+    <tr><td>Linux x86_64</td><td>148 / 161</td><td>0.881× / 0.942× (96/148)</td><td>0.811× / 0.885× (108/148)</td><td>0.822× / 0.898× (109/148)</td><td>0.522× / 0.662× (141/148)</td></tr>
+    <tr><td>Windows x86_64</td><td>148 / 161</td><td>0.883× / 0.942× (105/148)</td><td>0.817× / 0.938× (104/148)</td><td>0.817× / 0.897× (122/148)</td><td>0.596× / 0.690× (146/148)</td></tr>
+  </tbody>
+</table></div>
+<h3>全量基准参考（含非同构对照与微基准）</h3>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>覆盖</th>
+      <th>vs Clang 几何均值 / 中位数（胜出）</th>
+      <th>vs Clang++ 几何均值 / 中位数（胜出）</th>
+      <th>vs rustc 几何均值 / 中位数（胜出）</th>
+      <th>vs Go 几何均值 / 中位数（胜出）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS ARM64</td><td>161 / 161</td><td>0.887× / 0.979× (89/157)</td><td>0.845× / 0.963× (97/161)</td><td>0.795× / 0.880× (123/161)</td><td>0.546× / 0.639× (157/161)</td></tr>
+    <tr><td>Linux ARM64</td><td>161 / 161</td><td>0.820× / 0.929× (117/157)</td><td>0.751× / 0.869× (139/161)</td><td>0.753× / 0.855× (144/161)</td><td>0.503× / 0.593× (158/161)</td></tr>
+    <tr><td>Windows ARM64</td><td>161 / 161</td><td>0.890× / 0.962× (116/157)</td><td>0.826× / 0.945× (124/161)</td><td>0.822× / 0.900× (153/161)</td><td>0.651× / 0.725× (158/161)</td></tr>
+    <tr><td>macOS x86_64</td><td>161 / 161</td><td>0.848× / 0.939× (103/157)</td><td>0.817× / 0.934× (100/161)</td><td>0.753× / 0.829× (124/161)</td><td>0.579× / 0.658× (149/161)</td></tr>
+    <tr><td>Linux x86_64</td><td>161 / 161</td><td>0.849× / 0.939× (102/157)</td><td>0.769× / 0.881× (118/161)</td><td>0.785× / 0.896× (118/161)</td><td>0.520× / 0.652× (154/161)</td></tr>
+    <tr><td>Windows x86_64</td><td>161 / 161</td><td>0.865× / 0.937× (112/157)</td><td>0.794× / 0.923× (114/161)</td><td>0.801× / 0.889× (133/161)</td><td>0.599× / 0.689× (159/161)</td></tr>
+  </tbody>
+</table></div>
+<p>队列分层说明（fairness v2）：9 项 AES 测试已整改回对称纯软件字节代数并纳入核心单线程同构队列；标准库密码学（<code>sha256_chain</code>/<code>md5_chain</code>，ARM64 上调用硬件 SHA-256 指令）、微基准（<code>startup</code>、<code>fib</code>、<code>loop_sum</code>、<code>method_sum</code>，已加入防折叠运行时上界）以及并发测试（Xu M:N 协作式微协程对比 Go goroutine、Rust OS <code>std::thread</code>/线程池与 C pthreads/Win32 线程）均与核心队列单列统计，使主汇总表纯正反映单线程同构代码性能。</p>
+
+<p>各领域代表性工作负载中位数（括号内为同平台最佳 Clang <code>O1</code>/<code>O2</code>/<code>O3</code> 的倍率；完整矩阵见<a href="/benchmarks">多架构基准看板</a>）：</p>
+<div class="doc-table-wrap"><table>
+  <thead>
+    <tr>
+      <th>工作负载</th>
+      <th>macOS ARM64</th>
+      <th>Linux ARM64</th>
+      <th>Windows ARM64</th>
+      <th>macOS x86_64</th>
+      <th>Linux x86_64</th>
+      <th>Windows x86_64</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>startup</code></td><td>2.67 ms (1.17×)</td><td>0.37 ms (0.57×)</td><td>13.55 ms (0.99×)</td><td>8.15 ms (1.08×)</td><td>0.33 ms (0.45×)</td><td>7.20 ms (0.93×)</td></tr>
+    <tr><td><code>loop_sum</code></td><td>10.54 ms (1.09×)</td><td>11.60 ms (0.86×)</td><td>26.47 ms (0.93×)</td><td>12.29 ms (0.78×)</td><td>6.32 ms (0.71×)</td><td>13.28 ms (0.85×)</td></tr>
+    <tr><td><code>fib</code></td><td>18.90 ms (0.92×)</td><td>12.53 ms (0.96×)</td><td>24.97 ms (0.97×)</td><td>28.03 ms (1.58×)</td><td>14.71 ms (1.06×)</td><td>14.09 ms (0.89×)</td></tr>
+    <tr><td><code>matmul</code></td><td>4.95 ms (0.63×)</td><td>4.76 ms (0.54×)</td><td>17.18 ms (0.89×)</td><td>16.42 ms (0.66×)</td><td>4.69 ms (0.61×)</td><td>11.37 ms (0.77×)</td></tr>
+    <tr><td><code>sieve_primes</code></td><td>6.85 ms (0.63×)</td><td>5.17 ms (0.36×)</td><td>18.41 ms (0.71×)</td><td>10.01 ms (0.37×)</td><td>5.10 ms (0.38×)</td><td>11.86 ms (0.71×)</td></tr>
+    <tr><td><code>sha256_chain</code></td><td>3.62 ms (0.84×)</td><td>0.63 ms (0.35×)</td><td>14.32 ms (0.91×)</td><td>6.81 ms (0.99×)</td><td>0.65 ms (0.32×)</td><td>4.61 ms (0.81×)</td></tr>
+    <tr><td><code>aes128_encrypt</code></td><td>15.80 ms (0.59×)</td><td>14.45 ms (0.56×)</td><td>28.34 ms (0.62×)</td><td>31.36 ms (0.57×)</td><td>21.03 ms (0.72×)</td><td>29.53 ms (0.64×)</td></tr>
+    <tr><td><code>scimark_fft</code></td><td>7.32 ms (1.16×)</td><td>4.95 ms (1.03×)</td><td>18.41 ms (0.99×)</td><td>10.61 ms (0.92×)</td><td>3.35 ms (0.94×)</td><td>11.16 ms (0.96×)</td></tr>
+    <tr><td><code>btree_index</code></td><td>21.77 ms (1.09×)</td><td>20.74 ms (1.05×)</td><td>37.40 ms (1.06×)</td><td>33.54 ms (1.01×)</td><td>23.75 ms (0.84×)</td><td>20.87 ms (0.81×)</td></tr>
+    <tr><td><code>sql_query_exec</code></td><td>34.39 ms (0.98×)</td><td>24.27 ms (0.88×)</td><td>40.09 ms (0.99×)</td><td>56.35 ms (0.99×)</td><td>34.19 ms (1.02×)</td><td>47.93 ms (1.08×)</td></tr>
+    <tr><td><code>expr_bytecode_vm</code></td><td>11.07 ms (0.93×)</td><td>10.37 ms (1.06×)</td><td>25.28 ms (1.01×)</td><td>43.08 ms (0.89×)</td><td>11.08 ms (1.10×)</td><td>23.38 ms (0.88×)</td></tr>
+    <tr><td><code>chan_ping</code></td><td>12.46 ms</td><td>25.61 ms</td><td>41.66 ms</td><td>16.69 ms</td><td>7.13 ms</td><td>16.77 ms</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. 下载与校验</h2>
+<p>六大原生平台及 Linux RISC-V 64 / LoongArch 64 官方预编译 SDK 与安装器已发布至 <a href="https://github.com/ripetap/xu/releases/tag/v0.21.12">GitHub Releases（<code>v0.21.12</code>）</a>，附带 <a href="https://github.com/ripetap/xu/releases/download/v0.21.12/SHA256SUMS">SHA-256 校验和</a>；Homebrew 用户可直接执行 <code>brew upgrade ripetap/tap/xu</code> 升级。</p>

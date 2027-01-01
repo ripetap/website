@@ -1,10 +1,10 @@
 <!--title: #os/exec-->
 <p class="crumb">API</p>
 <h1><code>#os/exec</code></h1>
-<!--xu-api-version: 0.21.7-->
+<!--xu-api-version: 0.21.12-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#os/exec</code></p>
-<p class="meta">counts: 3 functions, 21 methods, 2 types, 0 constants, 0 method sets</p>
+<p class="meta">counts: 5 functions, 23 methods, 2 types, 0 constants, 0 method sets</p>
 <p class="lead">Process execution with argument arrays, run/output/combined_output, start/wait, and stdin/stdout pipes.</p>
 <article class="api-item" id="struct-ExitError">
 <h2><code>struct ExitError</code></h2>
@@ -191,6 +191,59 @@
 <dl class="api-params">
 <dt><code>name</code> <span class="type">string</span></dt><dd>name (string)</dd>
 <dt><code>args</code> <span class="type">&lt;-&gt; string</span></dt><dd>variadic string (seen inside the function as []string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Cmd — a value of this type</p>
+</article>
+<article class="api-item" id="--Cmd-set_args">
+<h2><code>($&amp;Cmd) set_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>Cmd) set_args(args &amp;[]<span class="syn-type">string</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Cmd</code>: set args.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;Cmd</span></dt><dd>The <code>Cmd</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>variadic arguments (read-only borrow; caller keeps the original; type &amp;[]string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="--Cmd-add_arg">
+<h2><code>($&amp;Cmd) add_arg</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>Cmd) add_arg(arg <span class="syn-type">string</span>)</code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>$&amp;Cmd</code>: add arg.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;Cmd</span></dt><dd>The <code>Cmd</code> instance used by this call (exclusive borrow).</dd>
+<dt><code>arg</code> <span class="type">string</span></dt><dd>arg (string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>This call does not return a value.</p>
+</article>
+<article class="api-item" id="command_args">
+<h2><code>command_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> command_args(name <span class="syn-type">string</span>, args &amp;[]<span class="syn-type">string</span>) Cmd</code></pre></div>
+<h3>Purpose</h3>
+<p>Command args.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>name</code> <span class="type">string</span></dt><dd>name (string)</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>variadic arguments (read-only borrow; caller keeps the original; type &amp;[]string)</dd>
+</dl>
+<h3>Returns</h3>
+<p>Cmd — a value of this type</p>
+</article>
+<article class="api-item" id="command_context_args">
+<h2><code>command_context_args</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> command_context_args(ctx context.Context, name <span class="syn-type">string</span>, args &amp;[]<span class="syn-type">string</span>) Cmd</code></pre></div>
+<h3>Purpose</h3>
+<p>Command context args.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>ctx</code> <span class="type">context.Context</span></dt><dd>ctx (context.Context)</dd>
+<dt><code>name</code> <span class="type">string</span></dt><dd>name (string)</dd>
+<dt><code>args</code> <span class="type">&amp;[]string</span></dt><dd>variadic arguments (read-only borrow; caller keeps the original; type &amp;[]string)</dd>
 </dl>
 <h3>Returns</h3>
 <p>Cmd — a value of this type</p>

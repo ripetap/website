@@ -5,10 +5,10 @@
 -title: #ui/widgets-->
 <p class="crumb">API</p>
 <h1><code>#ui/widgets</code></h1>
-<!--xu-api-version: 0.21.7-->
+<!--xu-api-version: 0.21.12-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">导入方式: <code>#ui/widgets</code></p>
-<p class="meta">公开 API: 349 函数, 3084 方法, 215 类型, 589 常量, 4 方法集</p>
+<p class="meta">公开 API: 375 函数, 3133 方法, 220 类型, 604 常量, 4 方法集</p>
 <p>Button、Checkbox、Progress、Scroll、Input / TextArea 与保留 View。Styles 提供字体、密度、颜色、几何和组合状态规则；StyledLabel 缓存排版。局部主题是完整快照。set_style_measure 注册测量，文字变化后 mark_measure；layout_styled 后 place_editor，再 present_styled。样式回调借用主题，使用节点局部坐标，不能修改 View 或拓扑。</p>
 <p><a href="/zh/docs/ui#styles">使用指南与生命周期</a></p>
 <h2 id="extended-controls">扩展控件与统一样式切换</h2>
@@ -63,7 +63,7 @@ fn main() int { &lt;&lt; 0 }
 <p>以下源码来自官方 examples 仓库，可复制或下载。请在完整工程中使用本地 Xu SDK 运行；网络、数据库和桌面示例需要对应的服务或资源。</p>
 <details class="api-example" id="example-f5672a25cf03" open>
 <summary><code>16_ui_webview/editor_workbench/xuui_tokens/mod.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/editor_workbench/xuui_tokens">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/xuui_tokens/mod.xu" download>下载源码</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/editor_workbench/xuui_tokens">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/xuui_tokens/mod.xu" download>下载源码</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>本地 SDK 示例</span></div><pre tabindex="0" aria-label="16_ui_webview/editor_workbench/xuui_tokens/mod.xu"><code class="language-xu">@xuui_tokens
 <span class="syn-cmt">// XUUI 0.1.1-dev.1; generated from tokens/tokens.json.</span>
 <span class="syn-cmt">// Regenerate with npm run build; retain this provenance when vendoring.</span>
@@ -168,7 +168,7 @@ fn main() int { &lt;&lt; 0 }
 </details>
 <details class="api-example" id="example-db913b38e439">
 <summary><code>16_ui_webview/webview_component/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/webview_component">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/events.xu" download>events.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/webview_component">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/webview_component/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/webview_component/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
@@ -306,7 +306,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 </details>
 <details class="api-example" id="example-2bdfcfbc76e2">
 <summary><code>16_ui_webview/xacp_screen/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/xacp_screen">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/events.xu" download>events.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/xacp_screen">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/xacp_screen/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/xacp_screen/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>ui</span>
@@ -427,7 +427,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-7d93563fdbe5">
 <summary><code>16_ui_webview/controls_gallery/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/controls_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/style.xu" download>style.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/controls_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/controls_gallery/style.xu" download>style.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/controls_gallery/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
@@ -633,7 +633,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-c0dd2a941344">
 <summary><code>16_ui_webview/component_catalog/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/component_catalog">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/style.xu" download>style.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/component_catalog">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_catalog/style.xu" download>style.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/component_catalog/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/widgets</span>
@@ -924,7 +924,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-47c0f8f1b736">
 <summary><code>16_ui_webview/widgets/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/widgets">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/widgets/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/widgets/events.xu" download>events.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/widgets">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/widgets/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/widgets/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/widgets/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
@@ -1162,7 +1162,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-d001d369b664">
 <summary><code>16_ui_webview/interaction_gallery/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/interaction_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/style.xu" download>style.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/interaction_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/interaction_gallery/style.xu" download>style.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/interaction_gallery/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>ui</span>
@@ -1555,7 +1555,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-be7bbd5d4803">
 <summary><code>16_ui_webview/editor_workbench/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/editor_workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/events.xu" download>events.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/editor_workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/editor_workbench/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/editor_workbench/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
@@ -1768,7 +1768,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-185c04cf69ef">
 <summary><code>16_ui_webview/workbench/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/workbench/events.xu" download>events.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/workbench">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/workbench/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/workbench/events.xu" download>events.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/workbench/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
@@ -2079,7 +2079,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-dec5299e9ed1">
 <summary><code>16_ui_webview/style_gallery/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/style_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/style.xu" download>style.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/style_gallery">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/style_gallery/style.xu" download>style.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/style_gallery/main.xu"><code class="language-xu">@main
 <span class="syn-import"><span class="hash">#</span>ui</span>
 <span class="syn-import"><span class="hash">#</span>ui/draw</span>
@@ -3061,7 +3061,7 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <li>
 <details class="api-example" id="example-2a7b6d652352">
 <summary><code>16_ui_webview/component_workshop/main.xu</code></summary>
-<p class="meta"><a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/component_workshop">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events_tools.xu" download>events_tools.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/layout.xu" download>layout.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/model.xu" download>model.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/style.xu" download>style.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/view.xu" download>view.xu</a></p>
+<p class="meta">所需 SDK：Xu 0.21.7 · <a href="https://github.com/ripetap/examples/tree/6ced0122717863ae5b3712c7cd86c13181394f93/16_ui_webview/component_workshop">完整工程</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/main.xu" download>下载源码</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events.xu" download>events.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/events_tools.xu" download>events_tools.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/layout.xu" download>layout.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/model.xu" download>model.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/style.xu" download>style.xu</a> · <a href="/api-examples/sources/16_ui_webview/component_workshop/view.xu" download>view.xu</a></p>
 <div class="code-block-wrapper xu-local-only"><div class="code-block-header"><span>Xu</span><span>main.xu</span></div><pre tabindex="0" aria-label="16_ui_webview/component_workshop/main.xu"><code class="language-xu">@main
 
 <span class="syn-import"><span class="hash">#</span>ui</span>
@@ -28442,6 +28442,18 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <h3>用途</h3>
 <p>常量 <code>SCREEN_STEP_INDICATOR</code>，定义了相关的协议或算法配置参数。</p>
 </article>
+<article class="api-item" id="const-SCREEN_WINDOW_CONTROLS">
+<h2><code>const SCREEN_WINDOW_CONTROLS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SCREEN_WINDOW_CONTROLS = 51</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>SCREEN_WINDOW_CONTROLS</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-SCREEN_MODAL_CLOSE">
+<h2><code>const SCREEN_MODAL_CLOSE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> SCREEN_MODAL_CLOSE = 52</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>SCREEN_MODAL_CLOSE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
 <article class="api-item" id="const-ACTION_KEY">
 <h2><code>const ACTION_KEY</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> ACTION_KEY = 5</code></pre></div>
@@ -39353,6 +39365,147 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <h3>返回值</h3>
 <p>RangeValues — 该类型的值</p>
 </article>
+<article class="api-item" id="struct-ScreenRasterCache">
+<h2><code>struct ScreenRasterCache</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ScreenRasterCache {
+    <span class="syn-kw">pub</span> valid <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> w <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> h <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> last_xdf <span class="syn-type">string</span>
+    <span class="syn-kw">pub</span> bg_rb draw.RasterBuffer
+    <span class="syn-kw">pub</span> builtin_stack font.FontStack
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 valid、w、h、last_xdf、bg_rb 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>valid</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>w</code> <span class="type">int</span></dt><dd>写入侧 / 宽度</dd>
+<dt><code>h</code> <span class="type">int</span></dt><dd>高度或句柄</dd>
+<dt><code>last_xdf</code> <span class="type">string</span></dt><dd>字段（string）</dd>
+<dt><code>bg_rb</code> <span class="type">draw.RasterBuffer</span></dt><dd>字段（draw.RasterBuffer）</dd>
+<dt><code>builtin_stack</code> <span class="type">font.FontStack</span></dt><dd>字段（font.FontStack）</dd>
+</dl>
+</article>
+<article class="api-item" id="struct-XdfTextSpan">
+<h2><code>struct XdfTextSpan</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> XdfTextSpan {
+    <span class="syn-kw">pub</span> x <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> y <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> size <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> rgba <span class="syn-type">int</span>
+    <span class="syn-kw">pub</span> alpha <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> cx0 <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> cy0 <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> cx1 <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> cy1 <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> centered <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> builtin_width <span class="syn-type">f64</span>
+    <span class="syn-kw">pub</span> text <span class="syn-type">string</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 x、y、size、rgba、alpha 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>x</code> <span class="type">f64</span></dt><dd>值</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>值</dd>
+<dt><code>size</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>rgba</code> <span class="type">int</span></dt><dd>字段（int）</dd>
+<dt><code>alpha</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>cx0</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>cy0</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>cx1</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>cy1</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>centered</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>builtin_width</code> <span class="type">f64</span></dt><dd>字段（f64）</dd>
+<dt><code>text</code> <span class="type">string</span></dt><dd>文本</dd>
+</dl>
+</article>
+<article class="api-item" id="screen_raster_cache_new">
+<h2><code>screen_raster_cache_new</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> screen_raster_cache_new() ScreenRasterCache</code></pre></div>
+<h3>用途</h3>
+<p>执行 screen raster cache new 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>ScreenRasterCache — 该类型的值</p>
+</article>
+<article class="api-item" id="--ScreenRasterCache-invalidate">
+<h2><code>($&amp;ScreenRasterCache) invalidate</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>ScreenRasterCache) invalidate()</code></pre></div>
+<h3>用途</h3>
+<p>标记控件区域为脏，请求系统在下一帧重新绘制。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;ScreenRasterCache</span></dt><dd>本次调用使用的 <code>ScreenRasterCache</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--ScreenRasterCache-release_buffers">
+<h2><code>($&amp;ScreenRasterCache) release_buffers</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (c <span class="syn-borrow">$&amp;</span>ScreenRasterCache) release_buffers()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;ScreenRasterCache</code> 上的操作：执行 release buffers 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>c</code> <span class="type">$&amp;ScreenRasterCache</span></dt><dd>本次调用使用的 <code>ScreenRasterCache</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="screen_raster_prepare">
+<h2><code>screen_raster_prepare</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> screen_raster_prepare(s <span class="syn-borrow">$&amp;</span>Screen, cache <span class="syn-borrow">$&amp;</span>ScreenRasterCache, out_ok <span class="syn-borrow">$&amp;</span><span class="syn-type">bool</span>) []XdfTextSpan</code></pre></div>
+<h3>用途</h3>
+<p>执行 screen raster prepare 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>s（独占借用，可修改原值；类型 $&amp;Screen）</dd>
+<dt><code>cache</code> <span class="type">$&amp;ScreenRasterCache</span></dt><dd>cache（独占借用，可修改原值；类型 $&amp;ScreenRasterCache）</dd>
+<dt><code>out_ok</code> <span class="type">$&amp;bool</span></dt><dd>out_ok（独占借用，可修改原值；类型 $&amp;bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>[]XdfTextSpan — 切片结果</p>
+</article>
+<article class="api-item" id="screen_raster_composite_argb_ptr">
+<h2><code>screen_raster_composite_argb_ptr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> screen_raster_composite_argb_ptr(rb &amp;draw.RasterBuffer, base *raw <span class="syn-type">u32</span>, dst_w <span class="syn-type">int</span>, dst_h <span class="syn-type">int</span>, stride <span class="syn-type">int</span>, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, card_alpha <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 screen raster composite argb ptr 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>rb</code> <span class="type">&amp;draw.RasterBuffer</span></dt><dd>rb（只读借用，调用方仍持有原值；类型 &amp;draw.RasterBuffer）</dd>
+<dt><code>base</code> <span class="type">*raw u32</span></dt><dd>进制（*raw u32）</dd>
+<dt><code>dst_w</code> <span class="type">int</span></dt><dd>dst_w（int）</dd>
+<dt><code>dst_h</code> <span class="type">int</span></dt><dd>dst_h（int）</dd>
+<dt><code>stride</code> <span class="type">int</span></dt><dd>stride（int）</dd>
+<dt><code>ox</code> <span class="type">int</span></dt><dd>ox（int）</dd>
+<dt><code>oy</code> <span class="type">int</span></dt><dd>oy（int）</dd>
+<dt><code>card_alpha</code> <span class="type">int</span></dt><dd>card_alpha（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="screen_raster_composite_argb">
+<h2><code>screen_raster_composite_argb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> screen_raster_composite_argb(rb &amp;draw.RasterBuffer, dst_pixels <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u32</span>, dst_w <span class="syn-type">int</span>, dst_h <span class="syn-type">int</span>, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, card_alpha <span class="syn-type">int</span>)</code></pre></div>
+<h3>用途</h3>
+<p>执行 screen raster composite argb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>rb</code> <span class="type">&amp;draw.RasterBuffer</span></dt><dd>rb（只读借用，调用方仍持有原值；类型 &amp;draw.RasterBuffer）</dd>
+<dt><code>dst_pixels</code> <span class="type">$&amp;[]u32</span></dt><dd>dst_pixels（独占借用，可修改原值；类型 $&amp;[]u32）</dd>
+<dt><code>dst_w</code> <span class="type">int</span></dt><dd>dst_w（int）</dd>
+<dt><code>dst_h</code> <span class="type">int</span></dt><dd>dst_h（int）</dd>
+<dt><code>ox</code> <span class="type">int</span></dt><dd>ox（int）</dd>
+<dt><code>oy</code> <span class="type">int</span></dt><dd>oy（int）</dd>
+<dt><code>card_alpha</code> <span class="type">int</span></dt><dd>card_alpha（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
 <article class="api-item" id="--Screen-set_read_only">
 <h2><code>($&amp;Screen) set_read_only</code></h2>
 <div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_read_only(id <span class="syn-type">int</span>,value <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
@@ -44020,6 +44173,127 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 <dl class="api-params">
 <dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
 <dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-window_controls">
+<h2><code>($&amp;Screen) window_controls</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) window_controls() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：执行 window controls 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_policy">
+<h2><code>($&amp;Screen) set_window_controls_policy</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_policy(id <span class="syn-type">int</span>, policy &amp;WindowControlPolicy) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls policy。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>policy</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>policy（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_pinned">
+<h2><code>($&amp;Screen) set_window_controls_pinned</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_pinned(id <span class="syn-type">int</span>, pinned <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls pinned。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>pinned</code> <span class="type">bool</span></dt><dd>pinned（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_maximized">
+<h2><code>($&amp;Screen) set_window_controls_maximized</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_maximized(id <span class="syn-type">int</span>, maximized <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls maximized。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>maximized</code> <span class="type">bool</span></dt><dd>maximized（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_logo">
+<h2><code>($&amp;Screen) set_window_controls_logo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_logo(id <span class="syn-type">int</span>, image draw.Image) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls logo。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>image</code> <span class="type">draw.Image</span></dt><dd>image（draw.Image）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_logo_embedded">
+<h2><code>($&amp;Screen) set_window_controls_logo_embedded</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_logo_embedded(id <span class="syn-type">int</span>, asset <span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls logo embedded。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>asset</code> <span class="type">string</span></dt><dd>asset（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-set_window_controls_logo_file">
+<h2><code>($&amp;Screen) set_window_controls_logo_file</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) set_window_controls_logo_file(id <span class="syn-type">int</span>, path <span class="syn-type">string</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：设置 window controls logo file。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>path</code> <span class="type">string</span></dt><dd>文件系统路径（string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-clear_window_controls_logo">
+<h2><code>($&amp;Screen) clear_window_controls_logo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) clear_window_controls_logo(id <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：执行 clear window controls logo 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--Screen-modal_close_button">
+<h2><code>($&amp;Screen) modal_close_button</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (s <span class="syn-borrow">$&amp;</span>Screen) modal_close_button() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;Screen</code> 上的操作：执行 modal close button 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>s</code> <span class="type">$&amp;Screen</span></dt><dd>本次调用使用的 <code>Screen</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
@@ -58638,4 +58912,900 @@ demo #<span class="syn-str">"github.com/ripetap/examples/ui_demo"</span>
 </dl>
 <h3>返回值</h3>
 <p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="const-WIN_BTN_NONE">
+<h2><code>const WIN_BTN_NONE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_BTN_NONE = -1</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_BTN_NONE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_BTN_CLOSE">
+<h2><code>const WIN_BTN_CLOSE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_BTN_CLOSE = 0</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_BTN_CLOSE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_BTN_MIN">
+<h2><code>const WIN_BTN_MIN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_BTN_MIN = 1</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_BTN_MIN</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_BTN_MAX">
+<h2><code>const WIN_BTN_MAX</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_BTN_MAX = 2</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_BTN_MAX</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_BTN_PIN">
+<h2><code>const WIN_BTN_PIN</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_BTN_PIN = 3</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_BTN_PIN</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_ZONE_SIZE">
+<h2><code>const WIN_CTRL_ZONE_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_ZONE_SIZE = 32</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_ZONE_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_BTN_SIZE">
+<h2><code>const WIN_CTRL_BTN_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_BTN_SIZE = 15</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_BTN_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_BTN_HOVER_SIZE">
+<h2><code>const WIN_CTRL_BTN_HOVER_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_BTN_HOVER_SIZE = 16</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_BTN_HOVER_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_BTN_GAP">
+<h2><code>const WIN_CTRL_BTN_GAP</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_BTN_GAP = 2</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_BTN_GAP</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_CENTER_DOT">
+<h2><code>const WIN_CTRL_CENTER_DOT</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_CENTER_DOT = 6</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_CENTER_DOT</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_SHELL_RADIUS">
+<h2><code>const WIN_CTRL_SHELL_RADIUS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_SHELL_RADIUS = 8</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_SHELL_RADIUS</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_MODAL_SIZE">
+<h2><code>const WIN_CTRL_MODAL_SIZE</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_MODAL_SIZE = 22</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_MODAL_SIZE</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="const-WIN_CTRL_MODAL_RADIUS">
+<h2><code>const WIN_CTRL_MODAL_RADIUS</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">const</span> WIN_CTRL_MODAL_RADIUS = 5</code></pre></div>
+<h3>用途</h3>
+<p>常量 <code>WIN_CTRL_MODAL_RADIUS</code>，定义了相关的协议或算法配置参数。</p>
+</article>
+<article class="api-item" id="struct-WindowControlPolicy">
+<h2><code>struct WindowControlPolicy</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> WindowControlPolicy {
+    <span class="syn-kw">pub</span> show_min <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> show_max <span class="syn-type">bool</span>
+    <span class="syn-kw">pub</span> show_pin <span class="syn-type">bool</span>
+}</code></pre></div>
+<h3>用途</h3>
+<p>承载 show_min、show_max、show_pin 等属性的结构体。</p>
+<h3>公开字段</h3>
+<dl class="api-params">
+<dt><code>show_min</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>show_max</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+<dt><code>show_pin</code> <span class="type">bool</span></dt><dd>字段（bool）</dd>
+</dl>
+</article>
+<article class="api-item" id="window_control_policy_default">
+<h2><code>window_control_policy_default</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_policy_default() WindowControlPolicy</code></pre></div>
+<h3>用途</h3>
+<p>执行 window control policy default 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>WindowControlPolicy — 该类型的值</p>
+</article>
+<article class="api-item" id="parse_window_control_policy_text">
+<h2><code>parse_window_control_policy_text</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> parse_window_control_policy_text(text &amp;<span class="syn-type">string</span>, base &amp;WindowControlPolicy) WindowControlPolicy</code></pre></div>
+<h3>用途</h3>
+<p>解析为 window control policy text。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>text</code> <span class="type">&amp;string</span></dt><dd>文本（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>base</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>进制（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+</dl>
+<h3>返回值</h3>
+<p>WindowControlPolicy — 该类型的值</p>
+</article>
+<article class="api-item" id="window_control_policy_apply_env">
+<h2><code>window_control_policy_apply_env</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_policy_apply_env(base &amp;WindowControlPolicy, env_min &amp;<span class="syn-type">string</span>, env_max &amp;<span class="syn-type">string</span>, env_pin &amp;<span class="syn-type">string</span>) WindowControlPolicy</code></pre></div>
+<h3>用途</h3>
+<p>执行 window control policy apply env 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>base</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>进制（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+<dt><code>env_min</code> <span class="type">&amp;string</span></dt><dd>env_min（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>env_max</code> <span class="type">&amp;string</span></dt><dd>env_max（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+<dt><code>env_pin</code> <span class="type">&amp;string</span></dt><dd>env_pin（只读借用，调用方仍持有原值；类型 &amp;string）</dd>
+</dl>
+<h3>返回值</h3>
+<p>WindowControlPolicy — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControlPolicy-slot_enabled">
+<h2><code>(&amp;WindowControlPolicy) slot_enabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;WindowControlPolicy) slot_enabled(kind <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControlPolicy</code> 上的操作：执行 slot enabled 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>本次调用使用的 <code>WindowControlPolicy</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>kind</code> <span class="type">int</span></dt><dd>类型标签（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-WindowControlPolicy-slots">
+<h2><code>(&amp;WindowControlPolicy) slots</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (p &amp;WindowControlPolicy) slots() [4]<span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>在 <code>&amp;WindowControlPolicy</code> 上执行 <code>slots</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>本次调用使用的 <code>WindowControlPolicy</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>[4]int — 该类型的值</p>
+</article>
+<article class="api-item" id="window_control_margin">
+<h2><code>window_control_margin</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_margin(bar_h <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control margin 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>bar_h</code> <span class="type">int</span></dt><dd>bar_h（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="window_control_left_inset">
+<h2><code>window_control_left_inset</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_left_inset(bar_h <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control left inset 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>bar_h</code> <span class="type">int</span></dt><dd>bar_h（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="modal_close_margin">
+<h2><code>modal_close_margin</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> modal_close_margin(hdr_h <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 modal close margin 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>hdr_h</code> <span class="type">int</span></dt><dd>hdr_h（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="window_control_hit_zone">
+<h2><code>window_control_hit_zone</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_hit_zone(ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control hit zone 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>ox</code> <span class="type">int</span></dt><dd>ox（int）</dd>
+<dt><code>oy</code> <span class="type">int</span></dt><dd>oy（int）</dd>
+<dt><code>mx</code> <span class="type">int</span></dt><dd>mx（int）</dd>
+<dt><code>my</code> <span class="type">int</span></dt><dd>my（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="window_control_hit_button">
+<h2><code>window_control_hit_button</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_hit_button(p &amp;WindowControlPolicy, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control hit button 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>p</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>p（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+<dt><code>ox</code> <span class="type">int</span></dt><dd>ox（int）</dd>
+<dt><code>oy</code> <span class="type">int</span></dt><dd>oy（int）</dd>
+<dt><code>mx</code> <span class="type">int</span></dt><dd>mx（int）</dd>
+<dt><code>my</code> <span class="type">int</span></dt><dd>my（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="modal_close_hit">
+<h2><code>modal_close_hit</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> modal_close_hit(bx <span class="syn-type">int</span>, by <span class="syn-type">int</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>) <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 modal close hit 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>bx</code> <span class="type">int</span></dt><dd>bx（int）</dd>
+<dt><code>by</code> <span class="type">int</span></dt><dd>by（int）</dd>
+<dt><code>mx</code> <span class="type">int</span></dt><dd>mx（int）</dd>
+<dt><code>my</code> <span class="type">int</span></dt><dd>my（int）</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="window_control_tile_rgb">
+<h2><code>window_control_tile_rgb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_tile_rgb(kind <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, hovered <span class="syn-type">bool</span>, enabled <span class="syn-type">bool</span>, pinned <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control tile rgb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>kind</code> <span class="type">int</span></dt><dd>类型标签（int）</dd>
+<dt><code>dark</code> <span class="type">bool</span></dt><dd>dark（bool）</dd>
+<dt><code>hovered</code> <span class="type">bool</span></dt><dd>hovered（bool）</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled（bool）</dd>
+<dt><code>pinned</code> <span class="type">bool</span></dt><dd>pinned（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="window_control_glyph_rgb">
+<h2><code>window_control_glyph_rgb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_control_glyph_rgb(kind <span class="syn-type">int</span>, pinned <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 window control glyph rgb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>kind</code> <span class="type">int</span></dt><dd>类型标签（int）</dd>
+<dt><code>pinned</code> <span class="type">bool</span></dt><dd>pinned（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="modal_close_rgb">
+<h2><code>modal_close_rgb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> modal_close_rgb(dark <span class="syn-type">bool</span>, hovered <span class="syn-type">bool</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 modal close rgb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>dark</code> <span class="type">bool</span></dt><dd>dark（bool）</dd>
+<dt><code>hovered</code> <span class="type">bool</span></dt><dd>hovered（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="paint_window_controls_frame">
+<h2><code>paint_window_controls_frame</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_window_controls_frame( frame <span class="syn-borrow">$&amp;</span>draw.Frame, bounds &amp;layout.Rect, styles &amp;Styles, policy &amp;WindowControlPolicy, revealed <span class="syn-type">bool</span>, hovered_btn <span class="syn-type">int</span>, pinned <span class="syn-type">bool</span>, maximized <span class="syn-type">bool</span> ) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 paint window controls frame 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;draw.Frame</span></dt><dd>frame（独占借用，可修改原值；类型 $&amp;draw.Frame）</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+<dt><code>policy</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>policy（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+<dt><code>revealed</code> <span class="type">bool</span></dt><dd>revealed（bool）</dd>
+<dt><code>hovered_btn</code> <span class="type">int</span></dt><dd>hovered_btn（int）</dd>
+<dt><code>pinned</code> <span class="type">bool</span></dt><dd>pinned（bool）</dd>
+<dt><code>maximized</code> <span class="type">bool</span></dt><dd>maximized（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="paint_modal_close_frame">
+<h2><code>paint_modal_close_frame</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_modal_close_frame( frame <span class="syn-borrow">$&amp;</span>draw.Frame, bounds &amp;layout.Rect, styles &amp;Styles, hovered <span class="syn-type">bool</span>, pressed <span class="syn-type">bool</span>, opacity <span class="syn-type">f64</span> ) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>执行 paint modal close frame 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>frame</code> <span class="type">$&amp;draw.Frame</span></dt><dd>frame（独占借用，可修改原值；类型 $&amp;draw.Frame）</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+<dt><code>hovered</code> <span class="type">bool</span></dt><dd>hovered（bool）</dd>
+<dt><code>pressed</code> <span class="type">bool</span></dt><dd>pressed（bool）</dd>
+<dt><code>opacity</code> <span class="type">f64</span></dt><dd>opacity（f64）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="struct-WindowControls">
+<h2><code>struct WindowControls</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> WindowControls {
+
+}</code></pre></div>
+<h3>用途</h3>
+<p><code>WindowControls</code> 上下文或状态结构体。</p>
+<h3>公开字段</h3>
+<p class="api-none">此类型没有公开字段。</p>
+</article>
+<article class="api-item" id="window_controls">
+<h2><code>window_controls</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> window_controls(identity &amp;ui.CanvasEvent, id <span class="syn-type">int</span>, bounds &amp;layout.Rect, policy &amp;WindowControlPolicy) WindowControls</code></pre></div>
+<h3>用途</h3>
+<p>执行 window controls 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>identity</code> <span class="type">&amp;ui.CanvasEvent</span></dt><dd>identity（只读借用，调用方仍持有原值；类型 &amp;ui.CanvasEvent）</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+<dt><code>policy</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>policy（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+</dl>
+<h3>返回值</h3>
+<p>WindowControls — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-id">
+<h2><code>(&amp;WindowControls) id</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) id() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>返回当前控件、元素或节点的唯一标识 ID。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-bounds">
+<h2><code>(&amp;WindowControls) bounds</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) bounds() layout.Rect</code></pre></div>
+<h3>用途</h3>
+<p>返回当前控件或几何对象的有效外接矩形边界（Rectangle）。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>layout.Rect — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-policy">
+<h2><code>(&amp;WindowControls) policy</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) policy() WindowControlPolicy</code></pre></div>
+<h3>用途</h3>
+<p>在 <code>&amp;WindowControls</code> 上执行 <code>policy</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>WindowControlPolicy — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-is_pinned">
+<h2><code>(&amp;WindowControls) is_pinned</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) is_pinned() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：判断是否 pinned。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-WindowControls-is_maximized">
+<h2><code>(&amp;WindowControls) is_maximized</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) is_maximized() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：判断是否 maximized。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-WindowControls-is_enabled">
+<h2><code>(&amp;WindowControls) is_enabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) is_enabled() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>返回控件当前是否可用。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-WindowControls-is_revealed">
+<h2><code>(&amp;WindowControls) is_revealed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) is_revealed() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：判断是否 revealed。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-WindowControls-hovered_button">
+<h2><code>(&amp;WindowControls) hovered_button</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) hovered_button() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：执行 hovered button 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-needs_paint">
+<h2><code>(&amp;WindowControls) needs_paint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) needs_paint() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>返回控件是否需要重新绘制；绘制完成后调用 painted 清除标记。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--WindowControls-painted">
+<h2><code>($&amp;WindowControls) painted</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) painted()</code></pre></div>
+<h3>用途</h3>
+<p>确认当前帧已绘制，清除重绘标记；不是状态查询。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-set_logo">
+<h2><code>($&amp;WindowControls) set_logo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_logo(image draw.Image)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 logo。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>image</code> <span class="type">draw.Image</span></dt><dd>image（draw.Image）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-clear_logo">
+<h2><code>($&amp;WindowControls) clear_logo</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) clear_logo()</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：执行 clear logo 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-dispose">
+<h2><code>($&amp;WindowControls) dispose</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) dispose()</code></pre></div>
+<h3>用途</h3>
+<p>释放并清理对象所持有的系统原生资源与底层句柄。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-set_bounds">
+<h2><code>($&amp;WindowControls) set_bounds</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_bounds(bounds &amp;layout.Rect) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 bounds。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-WindowControls-measure">
+<h2><code>(&amp;WindowControls) measure</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) measure(styles &amp;Styles) layout.Size</code></pre></div>
+<h3>用途</h3>
+<p>在 <code>&amp;WindowControls</code> 上执行 <code>measure</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+</dl>
+<h3>返回值</h3>
+<p>layout.Size — 该类型的值</p>
+</article>
+<article class="api-item" id="--WindowControls-set_policy">
+<h2><code>($&amp;WindowControls) set_policy</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_policy(policy &amp;WindowControlPolicy)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 policy。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>policy</code> <span class="type">&amp;WindowControlPolicy</span></dt><dd>policy（只读借用，调用方仍持有原值；类型 &amp;WindowControlPolicy）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-set_pinned">
+<h2><code>($&amp;WindowControls) set_pinned</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_pinned(pinned <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 pinned。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>pinned</code> <span class="type">bool</span></dt><dd>pinned（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-set_maximized">
+<h2><code>($&amp;WindowControls) set_maximized</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_maximized(maximized <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 maximized。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>maximized</code> <span class="type">bool</span></dt><dd>maximized（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--WindowControls-set_enabled">
+<h2><code>($&amp;WindowControls) set_enabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) set_enabled(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;WindowControls</code> 上的操作：设置 enabled。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="-WindowControls-cursor_at">
+<h2><code>(&amp;WindowControls) cursor_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) cursor_at(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：执行 cursor at 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>值（f64）</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>值（f64）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--WindowControls-input">
+<h2><code>($&amp;WindowControls) input</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc <span class="syn-borrow">$&amp;</span>WindowControls) input(event &amp;ui.InputEvent) Action</code></pre></div>
+<h3>用途</h3>
+<p>接收并处理分发的鼠标、键盘或触摸交互输入事件。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">$&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>event</code> <span class="type">&amp;ui.InputEvent</span></dt><dd>event（只读借用，调用方仍持有原值；类型 &amp;ui.InputEvent）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Action — 输入处理结果，包含 kind、id、重绘与焦点请求。</p>
+</article>
+<article class="api-item" id="-WindowControls-paint_styled">
+<h2><code>(&amp;WindowControls) paint_styled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (wc &amp;WindowControls) paint_styled(frame <span class="syn-borrow">$&amp;</span>draw.Frame, styles &amp;Styles) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;WindowControls</code> 上的操作：执行 paint styled 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>wc</code> <span class="type">&amp;WindowControls</span></dt><dd>本次调用使用的 <code>WindowControls</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>frame</code> <span class="type">$&amp;draw.Frame</span></dt><dd>frame（独占借用，可修改原值；类型 $&amp;draw.Frame）</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="struct-ModalCloseButton">
+<h2><code>struct ModalCloseButton</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">struct</span> ModalCloseButton {
+
+}</code></pre></div>
+<h3>用途</h3>
+<p><code>ModalCloseButton</code> 上下文或状态结构体。</p>
+<h3>公开字段</h3>
+<p class="api-none">此类型没有公开字段。</p>
+</article>
+<article class="api-item" id="modal_close_button">
+<h2><code>modal_close_button</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> modal_close_button(identity &amp;ui.CanvasEvent, id <span class="syn-type">int</span>, bounds &amp;layout.Rect) ModalCloseButton</code></pre></div>
+<h3>用途</h3>
+<p>执行 modal close button 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>identity</code> <span class="type">&amp;ui.CanvasEvent</span></dt><dd>identity（只读借用，调用方仍持有原值；类型 &amp;ui.CanvasEvent）</dd>
+<dt><code>id</code> <span class="type">int</span></dt><dd>id（int）</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+</dl>
+<h3>返回值</h3>
+<p>ModalCloseButton — 该类型的值</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-id">
+<h2><code>(&amp;ModalCloseButton) id</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) id() <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p>返回当前控件、元素或节点的唯一标识 ID。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-bounds">
+<h2><code>(&amp;ModalCloseButton) bounds</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) bounds() layout.Rect</code></pre></div>
+<h3>用途</h3>
+<p>返回当前控件或几何对象的有效外接矩形边界（Rectangle）。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>layout.Rect — 该类型的值</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-is_enabled">
+<h2><code>(&amp;ModalCloseButton) is_enabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) is_enabled() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>返回控件当前是否可用。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-is_hovered">
+<h2><code>(&amp;ModalCloseButton) is_hovered</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) is_hovered() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;ModalCloseButton</code> 上的操作：判断是否 hovered。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-is_pressed">
+<h2><code>(&amp;ModalCloseButton) is_pressed</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) is_pressed() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;ModalCloseButton</code> 上的操作：判断是否 pressed。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-needs_paint">
+<h2><code>(&amp;ModalCloseButton) needs_paint</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) needs_paint() <span class="syn-type">bool</span></code></pre></div>
+<h3>用途</h3>
+<p>返回控件是否需要重新绘制；绘制完成后调用 painted 清除标记。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>bool — 是否成立</p>
+</article>
+<article class="api-item" id="--ModalCloseButton-painted">
+<h2><code>($&amp;ModalCloseButton) painted</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b <span class="syn-borrow">$&amp;</span>ModalCloseButton) painted()</code></pre></div>
+<h3>用途</h3>
+<p>确认当前帧已绘制，清除重绘标记；不是状态查询。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">$&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--ModalCloseButton-dispose">
+<h2><code>($&amp;ModalCloseButton) dispose</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b <span class="syn-borrow">$&amp;</span>ModalCloseButton) dispose()</code></pre></div>
+<h3>用途</h3>
+<p>释放并清理对象所持有的系统原生资源与底层句柄。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">$&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="--ModalCloseButton-set_bounds">
+<h2><code>($&amp;ModalCloseButton) set_bounds</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b <span class="syn-borrow">$&amp;</span>ModalCloseButton) set_bounds(bounds &amp;layout.Rect) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;ModalCloseButton</code> 上的操作：设置 bounds。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">$&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>bounds</code> <span class="type">&amp;layout.Rect</span></dt><dd>bounds（只读借用，调用方仍持有原值；类型 &amp;layout.Rect）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-measure">
+<h2><code>(&amp;ModalCloseButton) measure</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) measure(styles &amp;Styles) layout.Size</code></pre></div>
+<h3>用途</h3>
+<p>在 <code>&amp;ModalCloseButton</code> 上执行 <code>measure</code> 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+</dl>
+<h3>返回值</h3>
+<p>layout.Size — 该类型的值</p>
+</article>
+<article class="api-item" id="--ModalCloseButton-set_enabled">
+<h2><code>($&amp;ModalCloseButton) set_enabled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b <span class="syn-borrow">$&amp;</span>ModalCloseButton) set_enabled(enabled <span class="syn-type">bool</span>)</code></pre></div>
+<h3>用途</h3>
+<p><code>$&amp;ModalCloseButton</code> 上的操作：设置 enabled。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">$&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>enabled</code> <span class="type">bool</span></dt><dd>enabled（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-cursor_at">
+<h2><code>(&amp;ModalCloseButton) cursor_at</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) cursor_at(x <span class="syn-type">f64</span>, y <span class="syn-type">f64</span>) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;ModalCloseButton</code> 上的操作：执行 cursor at 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>x</code> <span class="type">f64</span></dt><dd>值（f64）</dd>
+<dt><code>y</code> <span class="type">f64</span></dt><dd>值（f64）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="--ModalCloseButton-input">
+<h2><code>($&amp;ModalCloseButton) input</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b <span class="syn-borrow">$&amp;</span>ModalCloseButton) input(event &amp;ui.InputEvent) Action</code></pre></div>
+<h3>用途</h3>
+<p>接收并处理分发的鼠标、键盘或触摸交互输入事件。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">$&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以独占借用传入，方法可修改它，调用方仍持有实例。</dd>
+<dt><code>event</code> <span class="type">&amp;ui.InputEvent</span></dt><dd>event（只读借用，调用方仍持有原值；类型 &amp;ui.InputEvent）</dd>
+</dl>
+<h3>返回值</h3>
+<p>Action — 输入处理结果，包含 kind、id、重绘与焦点请求。</p>
+</article>
+<article class="api-item" id="-ModalCloseButton-paint_styled">
+<h2><code>(&amp;ModalCloseButton) paint_styled</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (b &amp;ModalCloseButton) paint_styled(frame <span class="syn-borrow">$&amp;</span>draw.Frame, styles &amp;Styles) <span class="syn-type">int</span></code></pre></div>
+<h3>用途</h3>
+<p><code>&amp;ModalCloseButton</code> 上的操作：执行 paint styled 操作。失败时抛出错误，调用方需处理或继续传播。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>b</code> <span class="type">&amp;ModalCloseButton</span></dt><dd>本次调用使用的 <code>ModalCloseButton</code> 实例；以只读借用传入，调用方仍持有实例。</dd>
+<dt><code>frame</code> <span class="type">$&amp;draw.Frame</span></dt><dd>frame（独占借用，可修改原值；类型 $&amp;draw.Frame）</dd>
+<dt><code>styles</code> <span class="type">&amp;Styles</span></dt><dd>styles（只读借用，调用方仍持有原值；类型 &amp;Styles）</dd>
+</dl>
+<h3>返回值</h3>
+<p>int — 该类型的值</p>
+</article>
+<article class="api-item" id="blit_rounded_logo_argb_ptr">
+<h2><code>blit_rounded_logo_argb_ptr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> blit_rounded_logo_argb_ptr( base *raw <span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, stride <span class="syn-type">int</span>, dpr <span class="syn-type">int</span>, dx <span class="syn-type">int</span>, dy <span class="syn-type">int</span>, dw <span class="syn-type">int</span>, dh <span class="syn-type">int</span>, rad <span class="syn-type">int</span>, logo_rgba &amp;[]<span class="syn-type">u8</span>, sw <span class="syn-type">int</span>,</code></pre></div>
+<h3>用途</h3>
+<p>执行 blit rounded logo argb ptr 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="paint_window_controls_grid_argb_ptr">
+<h2><code>paint_window_controls_grid_argb_ptr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_window_controls_grid_argb_ptr( base *raw <span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, stride <span class="syn-type">int</span>, dpr <span class="syn-type">int</span>, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>, policy &amp;WindowControlPolicy, pinned <span class="syn-type">bool</span>,</code></pre></div>
+<h3>用途</h3>
+<p>执行 paint window controls grid argb ptr 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="paint_window_controls_argb_ptr">
+<h2><code>paint_window_controls_argb_ptr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_window_controls_argb_ptr( base *raw <span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, stride <span class="syn-type">int</span>, dpr <span class="syn-type">int</span>, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, active <span class="syn-type">bool</span>, hovered_zone <span class="syn-type">bool</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>,</code></pre></div>
+<h3>用途</h3>
+<p>执行 paint window controls argb ptr 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="paint_window_controls_argb">
+<h2><code>paint_window_controls_argb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_window_controls_argb( pixels <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, ox <span class="syn-type">int</span>, oy <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, active <span class="syn-type">bool</span>, hovered_zone <span class="syn-type">bool</span>, mx <span class="syn-type">int</span>, my <span class="syn-type">int</span>, policy &amp;WindowControlPolicy, pinned <span class="syn-type">bool</span>,</code></pre></div>
+<h3>用途</h3>
+<p>执行 paint window controls argb 操作。</p>
+<h3>参数</h3>
+<p class="api-none">无需传入参数。</p>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="paint_modal_close_argb_ptr">
+<h2><code>paint_modal_close_argb_ptr</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_modal_close_argb_ptr( base *raw <span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, stride <span class="syn-type">int</span>, dpr <span class="syn-type">int</span>, bx <span class="syn-type">int</span>, by <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, hovered <span class="syn-type">bool</span> )</code></pre></div>
+<h3>用途</h3>
+<p>执行 paint modal close argb ptr 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>base</code> <span class="type">*raw u32</span></dt><dd>进制（*raw u32）</dd>
+<dt><code>fb_w</code> <span class="type">int</span></dt><dd>fb_w（int）</dd>
+<dt><code>fb_h</code> <span class="type">int</span></dt><dd>fb_h（int）</dd>
+<dt><code>stride</code> <span class="type">int</span></dt><dd>stride（int）</dd>
+<dt><code>dpr</code> <span class="type">int</span></dt><dd>dpr（int）</dd>
+<dt><code>bx</code> <span class="type">int</span></dt><dd>bx（int）</dd>
+<dt><code>by</code> <span class="type">int</span></dt><dd>by（int）</dd>
+<dt><code>dark</code> <span class="type">bool</span></dt><dd>dark（bool）</dd>
+<dt><code>hovered</code> <span class="type">bool</span></dt><dd>hovered（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
+</article>
+<article class="api-item" id="paint_modal_close_argb">
+<h2><code>paint_modal_close_argb</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> paint_modal_close_argb( pixels <span class="syn-borrow">$&amp;</span>[]<span class="syn-type">u32</span>, fb_w <span class="syn-type">int</span>, fb_h <span class="syn-type">int</span>, bx <span class="syn-type">int</span>, by <span class="syn-type">int</span>, dark <span class="syn-type">bool</span>, hovered <span class="syn-type">bool</span> )</code></pre></div>
+<h3>用途</h3>
+<p>执行 paint modal close argb 操作。</p>
+<h3>参数</h3>
+<dl class="api-params">
+<dt><code>pixels</code> <span class="type">$&amp;[]u32</span></dt><dd>pixels（独占借用，可修改原值；类型 $&amp;[]u32）</dd>
+<dt><code>fb_w</code> <span class="type">int</span></dt><dd>fb_w（int）</dd>
+<dt><code>fb_h</code> <span class="type">int</span></dt><dd>fb_h（int）</dd>
+<dt><code>bx</code> <span class="type">int</span></dt><dd>bx（int）</dd>
+<dt><code>by</code> <span class="type">int</span></dt><dd>by（int）</dd>
+<dt><code>dark</code> <span class="type">bool</span></dt><dd>dark（bool）</dd>
+<dt><code>hovered</code> <span class="type">bool</span></dt><dd>hovered（bool）</dd>
+</dl>
+<h3>返回值</h3>
+<p>不返回值。</p>
 </article>

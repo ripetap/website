@@ -1,10 +1,10 @@
 <!--title: #window-->
 <p class="crumb">API</p>
 <h1><code>#window</code></h1>
-<!--xu-api-version: 0.21.7-->
+<!--xu-api-version: 0.21.12-->
 <p class="banner">Xu {{xu_version}} API</p>
 <p class="meta">import: <code>#window</code></p>
-<p class="meta">counts: 9 functions, 33 methods, 5 types, 12 constants, 0 method sets</p>
+<p class="meta">counts: 9 functions, 34 methods, 5 types, 12 constants, 0 method sets</p>
 <h2 id="quickstart">Window lifecycle and event loop</h2>
 <p><code>#window</code> provides window lifecycle management and per-window input event queues (keyboard, pointer, wheel, and text/IME). Portable event definitions and constants are provided in the pure Xu package <a href="/api/window/events"><code>window/events</code></a>.</p>
 <p>Call <code>window.pump()</code> once per update loop, then drain each window via <code>target.poll()</code> until <code>EVENT_NONE</code>. Close requests latch in <code>state().close_requested</code>.</p>
@@ -483,6 +483,18 @@ fn main() {
 <dl class="api-params">
 <dt><code>window</code> <span class="type">&amp;Window</span></dt><dd>The <code>Window</code> instance used by this call (borrow).</dd>
 <dt><code>margins</code> <span class="type">&amp;HitTestMargins</span></dt><dd>margins (read-only borrow; caller keeps the original; type &amp;HitTestMargins)</dd>
+</dl>
+<h3>Returns</h3>
+<p>int — a value of this type</p>
+</article>
+<article class="api-item" id="-Window-begin_drag">
+<h2><code>(&amp;Window) begin_drag</code></h2>
+<div class="code-block-wrapper"><div class="code-block-header"><span>Xu</span><span>API</span></div><pre><code><span class="syn-kw">pub</span> <span class="syn-kw">fn</span> (window &amp;Window) begin_drag() <span class="syn-type">int</span></code></pre></div>
+<h3>Purpose</h3>
+<p>Operation on <code>&amp;Window</code>: begin drag. Throws on failure; handle the error or propagate it to the caller.</p>
+<h3>Parameters</h3>
+<dl class="api-params">
+<dt><code>window</code> <span class="type">&amp;Window</span></dt><dd>The <code>Window</code> instance used by this call (borrow).</dd>
 </dl>
 <h3>Returns</h3>
 <p>int — a value of this type</p>
