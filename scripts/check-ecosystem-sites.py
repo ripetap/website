@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end audit across all 11 built static sites in the xulang.org ecosystem."""
+"""End-to-end audit across all 13 built static sites in the xulang.org ecosystem."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,8 @@ SITES = {
     'horizon': 'horizon/site/dist',
     'forge': 'forge/site/dist',
     'prompt': 'prompt/site/dist',
+    'folio': 'folio/site/dist',
+    'assets': 'assets/site/dist',
     'xun': 'xun/site/dist',
     'ui': 'xu-ui-design/dist',
 }
@@ -57,10 +59,10 @@ def audit(workspace: Path) -> None:
             assert 'https://xu.xulang.org' not in home_html, f'{sid}: retired xu.xulang.org link still present'
             assert 'https://xulang.org/' in home_html, f'{sid}: missing link back to xulang.org'
 
-    # Check federated search on xulang.org covers all 8 subdomains
+    # Check federated search on xulang.org covers all 12 subdomains
     en_search = json.dumps(json.loads((_resolve_repo_path(workspace, 'website/dist/search-index-en.json')).read_text(encoding='utf-8')))
     zh_search = json.dumps(json.loads((_resolve_repo_path(workspace, 'website/dist/search-index-zh.json')).read_text(encoding='utf-8')))
-    for domain in ('os.xulang.org', 'xubox.xulang.org', 'xullm.xulang.org', 'xum.xulang.org', 'nexus.xulang.org', 'horizon.xulang.org', 'forge.xulang.org', 'prompt.xulang.org', 'xun.xulang.org', 'ui.xulang.org'):
+    for domain in ('os.xulang.org', 'xubox.xulang.org', 'xullm.xulang.org', 'xum.xulang.org', 'nexus.xulang.org', 'horizon.xulang.org', 'forge.xulang.org', 'prompt.xulang.org', 'folio.xulang.org', 'assets.xulang.org', 'xun.xulang.org', 'ui.xulang.org'):
         assert domain in en_search, f'xulang.org EN search missing {domain}'
         assert domain in zh_search, f'xulang.org ZH search missing {domain}'
 

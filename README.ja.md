@@ -103,6 +103,8 @@ API インデックスには、よく使うタスクへのショートカット�
 | **ブラウザ & WebView** | [Horizon](https://horizon.xulang.org) — ゼロ依存の純 Xu ブラウザおよび組込み WebView エンジン（13 非巡回パッケージ、HTML5/CSS4、ES2026 バイトコード VM、Wasm 2.0 + SIMD128、WebGL、デスクトップ/XUOS/ヘッドレス）。 |
 | **コード＆テキストエディタ** | [Forge](https://forge.xulang.org) — 純 Xu 製クロスプラットフォームエディタ（MIT）。Piece Table、30 言語ハイライト、UTF-8/GBK、Skin Studio（`.skin.xun`）、Metal GPU/ヘッドレス、XUOS Ring-3 対応。 |
 | **ターミナル & Shell** | [Prompt](https://prompt.xulang.org) — 純 Xu 製クロスプラットフォーム GPU/フレームバッファ端末エミュレータ（MIT）。DEC VT500 + SIMD、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定、POSIX 互換 `xush` シェル搭載。 |
+| **ファイルエクスプローラー** | [Folio](https://folio.xulang.org) — タグ、ドラッグ＆ドロップ、Quick Look プレビュー、Trigram `FolioIdx` 検索キャッシュを備えた純 Xu 製エクスプローラー（MIT）。 |
+| **アプリストア & 共有資産** | [Xu App Store & Assets](https://assets.xulang.org) — シンプルな Xu アプリストアと共有フォント、スキン、統一デフォルト設定、ブランド資産パッケージ（`xu-assets`）。 |
 | **設定記法** | [XUN](https://xun.xulang.org) — 引用符不要のモダン設定記法（`.xun`、`application/xun`）。明示的な `!tag` 型、厳密な 2 スペースインデント、暗黙変換ゼロ、20 組み込みタグ、7 公式 SDK。 |
 | **デザインシステム** | [XUUI](https://ui.xulang.org) — セマンティックライト/ダークトークン、60 SVG アイコン、18 の WCAG AA コンポーネント契約、`#ui/widgets` バインディングを提供する公式 UI 規約。 |
 | **耐量子連合プロトコル** | [Fatext](https://fatext.com) — 人間と AI エージェント向けの連合 E2EE ソーシャルプロトコル＆P2P メッシュ（`ristretto255` リング署名、`X25519 + ML-KEM-768` `PQ-TreeKEM`、ゼロ JS 静的トラストアンカー、単一バイナリ `fatext-cli` ホームサーバー）。 |

@@ -573,8 +573,8 @@
         "zh"
       ],
       "tagline": {
-        "en": "Standalone pure-Xu file explorer with tags, structured query DSL, Quick Locate, and FolioIdx v1 search cache engine.",
-        "zh": "独立纯 Xu 文件管理器，内置标签、结构化搜索 DSL、快速定位与 FolioIdx v1 搜索引擎缓存。"
+        "en": "Minimalist pure-Xu file explorer with tags, FolioIdx v1 trigram search cache, full internal/external drag-and-drop, and built-in image/audio/video/archive Quick Look.",
+        "zh": "极简纯 Xu 文件管理器：内置多色标签、FolioIdx v1 三元组搜索引擎缓存、全场景内外拖拽，以及图片/音频/视频/压缩包实时快速预览。"
       },
       "short_tagline": {
         "en": "Pure-Xu file explorer & FolioIdx search (MIT)",
@@ -584,15 +584,29 @@
         {
           "value": "5 µs",
           "label": {
-            "en": "ASCII Query (100k)",
+            "en": "ASCII Indexed Query (100k)",
             "zh": "10万文件 ASCII 查询"
           }
         },
         {
           "value": "25 µs",
           "label": {
-            "en": "CJK Query (100k)",
+            "en": "CJK Indexed Query (100k)",
             "zh": "10万文件中文查询"
+          }
+        },
+        {
+          "value": "Space",
+          "label": {
+            "en": "Media & File Quick Look",
+            "zh": "空格键快速预览"
+          }
+        },
+        {
+          "value": "10 Targets",
+          "label": {
+            "en": "macOS · Win · Linux · XUOS",
+            "zh": "全端原生发行"
           }
         }
       ],
@@ -620,8 +634,8 @@
         "zh"
       ],
       "tagline": {
-        "en": "Xu App Store with bundled shared fonts, skins, lookup tables, unified system settings, and remote catalog.xun.",
-        "zh": "内置共享字体、皮肤、码表与统一系统配置的锐派应用商店，及 assets.xulang.org 在线目录源。"
+        "en": "Install the Xu App Store once with bundled shared fonts, skins, lookup tables, unified system settings, and the remote app catalog at assets.xulang.org/catalog.xun.",
+        "zh": "一次安装锐派应用商店，内置全部共享字体、皮肤、码表与统一系统配置，并由 assets.xulang.org/catalog.xun 实时驱动应用目录与无管理员权限安装。"
       },
       "short_tagline": {
         "en": "App Store, shared fonts & unified settings",
@@ -631,15 +645,29 @@
         {
           "value": "8 Apps",
           "label": {
-            "en": "Store Catalog",
+            "en": "Live Store Catalog",
             "zh": "生态应用目录"
+          }
+        },
+        {
+          "value": "4 Fonts",
+          "label": {
+            "en": "Bundled Once & Reused",
+            "zh": "一次安装全局复用"
           }
         },
         {
           "value": "0 Admin",
           "label": {
-            "en": "Per-User Windows",
+            "en": "Per-User Windows Install",
             "zh": "Windows 免管理员"
+          }
+        },
+        {
+          "value": "SHA-256",
+          "label": {
+            "en": "Verified App Installs",
+            "zh": "全量校验安装"
           }
         }
       ],

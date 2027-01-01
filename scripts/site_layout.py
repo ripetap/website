@@ -1565,6 +1565,8 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
             {'id': 'horizon', 'name': 'Horizon', 'domain': 'https://horizon.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Horizon Browser', 'zh': 'Horizon 浏览器'}, 'tagline': {'en': 'Pure-Xu browser & WebView', 'zh': '纯 Xu 浏览器与 WebView'}},
             {'id': 'forge', 'name': 'Forge', 'domain': 'https://forge.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Forge Editor', 'zh': 'Forge 天工编辑器'}, 'tagline': {'en': 'Pure-Xu code & text editor (MIT)', 'zh': '纯 Xu 代码与文本编辑器（MIT）'}},
             {'id': 'prompt', 'name': 'Prompt', 'domain': 'https://prompt.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Prompt Terminal', 'zh': 'Prompt 令台终端'}, 'tagline': {'en': 'Pure-Xu GPU terminal & xush shell (MIT)', 'zh': '纯 Xu GPU 终端与 xush Shell（MIT）'}},
+            {'id': 'folio', 'name': 'Folio', 'domain': 'https://folio.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Folio Explorer', 'zh': 'Folio 文件资源管理器'}, 'tagline': {'en': 'Pure-Xu file explorer with tags & FolioIdx', 'zh': '纯 Xu 文件资源管理器与 FolioIdx 搜索'}},
+            {'id': 'assets', 'name': 'Assets', 'domain': 'https://assets.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'Xu App Store & Assets', 'zh': 'Xu 应用商店与共享资源'}, 'tagline': {'en': 'Xu App Store, shared fonts & system defaults', 'zh': 'Xu 应用商店、共享字体与统一默认配置'}},
             {'id': 'xun', 'name': 'XUN', 'domain': 'https://xun.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XUN Notation', 'zh': 'XUN 配置记法'}, 'tagline': {'en': 'Unquoted config notation', 'zh': '无引号现代配置记法'}},
             {'id': 'ui', 'name': 'XUUI', 'domain': 'https://ui.xulang.org', 'version': '', 'locales': ['en', 'zh'], 'label': {'en': 'XUUI Design', 'zh': 'XUUI 设计系统'}, 'tagline': {'en': 'Design tokens & components', 'zh': '设计规范与组件展厅'}},
         ]
@@ -1574,10 +1576,10 @@ def build_ecosystem_switcher(lang: str, root: Path | None = None) -> str:
         [
             ('核心与语言' if is_zh else 'Core & Language', ['xu']),
             ('规范与设计' if is_zh else 'Standards & UI', ['xun', 'ui']),
-            ('系统与容器' if is_zh else 'Systems & Cloud', ['os', 'xubox', 'prompt']),
+            ('系统与容器' if is_zh else 'Systems & Cloud', ['os', 'xubox', 'assets', 'prompt']),
         ],
         [
-            ('AI、引擎与应用' if is_zh else 'AI, Engines & Apps', ['xullm', 'xum', 'nexus', 'horizon', 'forge']),
+            ('AI、引擎与应用' if is_zh else 'AI, Engines & Apps', ['xullm', 'xum', 'nexus', 'horizon', 'forge', 'folio']),
         ],
     ]
     cols: list[str] = []
@@ -1832,6 +1834,8 @@ def render(root: Path, title: str, route: str, body: str, xu_version: str) -> st
         ('Horizon', 'https://horizon.xulang.org'),
         ('Forge', 'https://forge.xulang.org'),
         ('Prompt', 'https://prompt.xulang.org'),
+        ('Folio', 'https://folio.xulang.org'),
+        ('Assets', 'https://assets.xulang.org'),
         ('xum', 'https://xum.xulang.org'),
         ('XUN', 'https://xun.xulang.org'),
         ('Fatext', 'https://fatext.com'),

@@ -103,6 +103,8 @@ API 색인은 자주 찾는 작업 바로가기, 주제별 설명, 표준 라이
 | **브라우저 & WebView** | [Horizon](https://horizon.xulang.org) — 무의존 순수 Xu 웹 브라우저 및 임베디드 WebView 엔진(13개 비순환 패키지, HTML5/CSS4, ES2026 바이트코드 VM, Wasm 2.0 + SIMD128, WebGL, 데스크톱/XUOS/헤드리스). |
 | **코드 & 텍스트 편집기** | [Forge](https://forge.xulang.org) — 순수 Xu 크로스플랫폼 편집기(MIT). Piece Table, 30개 언어 구문 강조, UTF-8/GBK, Skin Studio(`.skin.xun`), Metal GPU/헤드리스, XUOS Ring-3 지원. |
 | **터미널 & Shell** | [Prompt](https://prompt.xulang.org) — 순수 Xu 크로스플랫폼 GPU/프레임버퍼 터미널 에뮬레이터(MIT). DEC VT500 + SIMD, POSIX/ConPTY/XUOS PTY, `#ui/widgets` 설정, POSIX 호환 `xush` 셸 포함. |
+| **파일 탐색기** | [Folio](https://folio.xulang.org) — 태그, 드래그 앤 드롭, Quick Look 미리보기, Trigram `FolioIdx` 검색 캐시를 갖춘 순수 Xu 파일 탐색기(MIT). |
+| **앱 스토어 & 공용 리소스** | [Xu App Store & Assets](https://assets.xulang.org) — 간결한 Xu 앱 스토어 및 공용 글꼴, 스킨, 통합 기본 설정, 브랜드 자산 패키지(`xu-assets`). |
 | **설정 표기법** | [XUN](https://xun.xulang.org) — 따옴표 없는 현대적 설정 표기법(`.xun`, `application/xun`). 명시적 `!tag` 타입, 엄격한 2칸 들여쓰기, 암묵적 변환 제로, 20개 내장 태그, 7개 공식 SDK. |
 | **디자인 시스템** | [XUUI](https://ui.xulang.org) — 시맨틱 라이트/다크 토큰, 60개 SVG 아이콘, 18개 WCAG AA 컴포넌트 계약, `#ui/widgets` 바인딩을 제공하는 공식 UI 표준. |
 | **양자내성 연합 프로토콜** | [Fatext](https://fatext.com) — 사람과 AI 에이전트를 위한 연합 E2EE 소셜 프로토콜 및 P2P 메시(`ristretto255` 링 서명, 혼합 `X25519 + ML-KEM-768` `PQ-TreeKEM`, 제로 JS 정적 신뢰 앵커, 단일 바이너리 `fatext-cli` 홈서버). |

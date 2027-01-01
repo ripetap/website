@@ -103,6 +103,8 @@ API 索引提供常用任務入口、主題用途說明和頁內包搜尋，可�
 | **瀏覽器與 WebView** | [Horizon](https://horizon.xulang.org/zh/) — 零外部依賴的純 Xu 瀏覽器與嵌入式多端 WebView 引擎（13 個無環模組、HTML5/CSS4、ES2026 位元組碼 VM、Wasm 2.0 + SIMD128、WebGL，涵蓋桌面/XUOS/無頭）。 |
 | **程式碼與文字編輯器** | [Forge 天工](https://forge.xulang.org/zh/) — 零耦合純 Xu 跨平台程式碼與文字編輯器（MIT），內建 Piece Table、30 語言語法醒目提示、UTF-8/GBK、皮膚工坊（`.skin.xun`）、Metal GPU/無頭模式與 XUOS Ring-3 後端。 |
 | **終端與 Shell** | [Prompt 令台](https://prompt.xulang.org/zh/) — 零外部依賴的純 Xu 跨平台 GPU/幀緩衝終端模擬器（MIT），整合 DEC VT500 + SIMD 狀態機、POSIX/ConPTY/XUOS PTY、`#ui/widgets` 設定與相容 POSIX 的 `xush` Shell。 |
+| **檔案總管** | [Folio](https://folio.xulang.org/zh/) — 獨立純 Xu 檔案總管（MIT），支援標籤、拖曳互動、影音圖片快速預覽與 Trigram `FolioIdx` 搜尋快取。 |
+| **應用商店與共用資源** | [Xu 應用商店與共用資源](https://assets.xulang.org/zh/) — 極簡 Xu 應用商店與版本化共用字型、皮膚、統一預設設定及品牌資源包（`xu-assets`）。 |
 | **設定記法** | [XUN](https://xun.xulang.org/zh/) — 無引號現代設定記法（`.xun`、`application/xun`）：顯式 `!tag` 型別、嚴格 2 格縮排、零隱式轉換、20 種內建標籤與 7 個官方 SDK。 |
 | **設計系統** | [XUUI](https://ui.xulang.org/zh/) — 官方 UI 設計規範，提供明暗語義 Token、60 枚 SVG 圖示、18 項 WCAG AA 可互動元件契約與 `#ui/widgets` 繫結。 |
 | **後量子聯邦協議** | [Fatext](https://fatext.com) — 面向人類與 AI Agent 的聯邦 E2EE 社交協議與對等網路（`ristretto255` 環簽章、混合 `X25519 + ML-KEM-768` `PQ-TreeKEM`、零 JS 靜態信任錨與單二進位 `fatext-cli` Homeserver）。 |

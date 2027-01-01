@@ -19,6 +19,8 @@ LOCAL_DIST_DIRS = {
     'horizon': 'horizon/site/dist',
     'forge': 'forge/site/dist',
     'prompt': 'prompt/site/dist',
+    'folio': 'folio/site/dist',
+    'assets': 'assets/site/dist',
     'xun': 'xun/site/dist',
     'ui': 'xu-ui-design/dist',
 }

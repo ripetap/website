@@ -97,6 +97,8 @@ Headline cross-language geometric means are computed over the {{benchmark_core_c
 - Horizon (pure-Xu web browser and embeddable multi-end WebView engine): https://horizon.xulang.org/ (LLM overview: https://horizon.xulang.org/llms.txt)
 - Forge (standalone pure-Xu cross-platform code & text editor, Piece Table, 30 languages, Skin Studio, MIT): https://forge.xulang.org/ (LLM overview: https://forge.xulang.org/llms.txt)
 - Prompt (standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500, POSIX/ConPTY/XUOS, xush shell, MIT): https://prompt.xulang.org/ (LLM overview: https://prompt.xulang.org/llms.txt)
+- Folio (standalone pure-Xu file explorer with tags, drag-and-drop, Quick Look media preview & FolioIdx v1 trigram search, MIT): https://folio.xulang.org/ (LLM overview: https://folio.xulang.org/llms.txt)
+- Xu App Store & Assets (minimal Xu App Store plus versioned shared fonts, skins, unified system defaults & brand resources, MIT): https://assets.xulang.org/ (LLM overview: https://assets.xulang.org/llms.txt)
 - XUN (X Unquoted Notation config format and 7-language SDKs): https://xun.xulang.org/ (LLM overview: https://xun.xulang.org/llms.txt)
 - XUUI Design System (semantic tokens, SVG icons, component contracts): https://ui.xulang.org/ (LLM overview: https://ui.xulang.org/llms.txt)
 - Fatext (independent post-quantum federated E2EE protocol built with Xu): https://fatext.com/ (LLM overview: https://fatext.com/llms.txt)
