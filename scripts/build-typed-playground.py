@@ -125,6 +125,7 @@ fn win_exec(app int, cmd int, dir int, out_fd int, in_fd int, err_fd int, file i
 fn win_fn(slot int, dll string, name string) int { << 0 }
 fn win_host_name(out int) {}
 fn win_init_args() {}
+fn win_init_env() {}
 fn win_kill_proc(hp int, sig int) string { << "" }
 fn win_lseek(fd int, off int, whence int) int { << 0 }
 fn win_now_ns() int { << 0 }

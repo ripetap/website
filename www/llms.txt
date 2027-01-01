@@ -5,7 +5,7 @@
 Official website: https://xulang.org
 Coding Agent Quickstart: https://xulang.org/agent-quickstart.md
 Language repository: https://github.com/ripetap/xu
-Selected released SDK: 0.21.12
+Selected released SDK: 0.21.13
 License: Xu Commercial License 1.0 (SPDX: LicenseRef-Xu-Commercial-1.0 — see LICENSE; free for personal, non-commercial, and evaluation use; commercial, production, and AI/ML training uses require a written commercial license).
 
 ## License & Commercial Use
@@ -142,7 +142,7 @@ XACP (`#xacp`) provides local process inspection, bounded output reads, and reta
 
 ## Benchmark evidence
 
-Headline cross-language geometric means are computed over the 148 Core Single-Threaded Isomorphic workloads (out of 161 measured workload variants across 142 display groups and 6 platforms, measured with Xu 0.21.12 on 2027-01-01). In fairness v2, AES benchmarks run symmetric pure-software byte algebra inside the Core cohort, while stdlib crypto (`sha256_chain`/`md5_chain`, with ARM64 hardware SHA-256), microbenchmarks (`startup`/`fib`/`loop_sum`/`method_sum` with anti-folding runtime bounds), and mixed-model concurrency (`thread_ring`, `chan_ping`, etc. comparing M:N coroutines vs Go goroutines, Rust OS `std::thread`, and C pthreads/Win32 threads) are kept separate from the core geometric mean. Each algorithm and input size retains its own source and results; display groups do not combine measurements. The measurement identity is independent of the selected SDK. See https://xulang.org/benchmarks/ and the source CI run: https://github.com/ripetap/bench/actions/runs/53089508615. Consult the dashboard's per-platform results and methodology rather than infer a universal speedup.
+Headline cross-language geometric means are computed over the 148 Core Single-Threaded Isomorphic workloads (out of 161 measured workload variants across 142 display groups and 6 platforms, measured with Xu 0.21.13 on 2027-01-01). In fairness v2, AES benchmarks run symmetric pure-software byte algebra inside the Core cohort, while stdlib crypto (`sha256_chain`/`md5_chain`, with ARM64 hardware SHA-256), microbenchmarks (`startup`/`fib`/`loop_sum`/`method_sum` with anti-folding runtime bounds), and mixed-model concurrency (`thread_ring`, `chan_ping`, etc. comparing M:N coroutines vs Go goroutines, Rust OS `std::thread`, and C pthreads/Win32 threads) are kept separate from the core geometric mean. Each algorithm and input size retains its own source and results; display groups do not combine measurements. The measurement identity is independent of the selected SDK. See https://xulang.org/benchmarks/ and the source CI run: https://github.com/ripetap/bench/actions/runs/53136271579. Consult the dashboard's per-platform results and methodology rather than infer a universal speedup.
 
 ## Ecosystem sites
 
@@ -155,6 +155,8 @@ Headline cross-language geometric means are computed over the 148 Core Single-Th
 - Horizon (pure-Xu web browser and embeddable multi-end WebView engine): https://horizon.xulang.org/ (LLM overview: https://horizon.xulang.org/llms.txt)
 - Forge (standalone pure-Xu cross-platform code & text editor, Piece Table, 30 languages, Skin Studio, MIT): https://forge.xulang.org/ (LLM overview: https://forge.xulang.org/llms.txt)
 - Prompt (standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500, POSIX/ConPTY/XUOS, xush shell, MIT): https://prompt.xulang.org/ (LLM overview: https://prompt.xulang.org/llms.txt)
+- Folio (standalone pure-Xu file explorer with tags, drag-and-drop, Quick Look media preview & FolioIdx v1 trigram search, MIT): https://folio.xulang.org/ (LLM overview: https://folio.xulang.org/llms.txt)
+- Xu App Store & Assets (minimal Xu App Store plus versioned shared fonts, skins, unified system defaults & brand resources, MIT): https://assets.xulang.org/ (LLM overview: https://assets.xulang.org/llms.txt)
 - XUN (X Unquoted Notation config format and 7-language SDKs): https://xun.xulang.org/ (LLM overview: https://xun.xulang.org/llms.txt)
 - XUUI Design System (semantic tokens, SVG icons, component contracts): https://ui.xulang.org/ (LLM overview: https://ui.xulang.org/llms.txt)
 - Fatext (independent post-quantum federated E2EE protocol built with Xu): https://fatext.com/ (LLM overview: https://fatext.com/llms.txt)
