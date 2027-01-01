@@ -1230,6 +1230,9 @@ def build_site(
         '/manifest.json\n'
         '  Access-Control-Allow-Origin: *\n'
         '  Cache-Control: public, max-age=300\n\n'
+        '/*.xun\n'
+        '  Access-Control-Allow-Origin: *\n'
+        '  Cache-Control: public, max-age=300\n\n'
         '/search-index-*.json\n'
         '  Access-Control-Allow-Origin: *\n'
         '  Cache-Control: public, max-age=300\n\n'
@@ -1241,6 +1244,20 @@ def build_site(
         '/en / 301\n/en/* /:splat 301\n/zh-CN /zh/ 301\n/zh-CN/* /zh/:splat 301\n',
         encoding='utf-8',
     )
+
+    # Copy optional extra root files (e.g., catalog.xun, manifest.xun, sponsor_qr.png)
+    out_resolved = output.resolve()
+    for item in cfg.get('extra_root_files', []):
+        src_rel = str(item.get('src', '')).strip()
+        dst_rel = str(item.get('dst', '')).strip()
+        if not src_rel or not dst_rel:
+            continue
+        src_p = (repo_root / src_rel).resolve()
+        dst_p = (output / dst_rel).resolve()
+        if not src_p.is_file() or not dst_p.is_relative_to(out_resolved):
+            raise ValueError(f'Invalid extra_root_files entry: {item}')
+        dst_p.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_p, dst_p)
 
     _check_dist(output)
     return {'id': cfg['id'], 'version': version, 'pages': len(set(routes))}

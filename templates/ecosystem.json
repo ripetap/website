@@ -553,6 +553,100 @@
       "llms_txt": "https://prompt.xulang.org/llms.txt"
     },
     {
+      "id": "folio",
+      "name": "Folio",
+      "label": {
+        "en": "Folio Explorer",
+        "zh": "Folio 归藏文件管理"
+      },
+      "domain": "https://folio.xulang.org",
+      "cf_project": "xulang-folio",
+      "repo": "https://github.com/nouoxu/folio",
+      "version": "0.1.0",
+      "xu_sdk": "0.21.12",
+      "category": "app",
+      "status": "active",
+      "accent_light": "#0284C7",
+      "accent_dark": "#38BDF8",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Standalone pure-Xu file explorer with tags, structured query DSL, Quick Locate, and FolioIdx v1 search cache engine.",
+        "zh": "独立纯 Xu 文件管理器，内置标签、结构化搜索 DSL、快速定位与 FolioIdx v1 搜索引擎缓存。"
+      },
+      "short_tagline": {
+        "en": "Pure-Xu file explorer & FolioIdx search (MIT)",
+        "zh": "纯 Xu 文件管理器与搜索引擎缓存（MIT）"
+      },
+      "metrics": [
+        {
+          "value": "5 µs",
+          "label": {
+            "en": "ASCII Query (100k)",
+            "zh": "10万文件 ASCII 查询"
+          }
+        },
+        {
+          "value": "25 µs",
+          "label": {
+            "en": "CJK Query (100k)",
+            "zh": "10万文件中文查询"
+          }
+        }
+      ],
+      "sitemap": "https://folio.xulang.org/sitemap.xml",
+      "llms_txt": "https://folio.xulang.org/llms.txt"
+    },
+    {
+      "id": "assets",
+      "name": "Xu App Store & Assets",
+      "label": {
+        "en": "Xu App Store",
+        "zh": "锐派应用商店与共享资源"
+      },
+      "domain": "https://assets.xulang.org",
+      "cf_project": "xulang-assets",
+      "repo": "https://github.com/nouoxu/assets",
+      "version": "0.1.0",
+      "xu_sdk": "0.21.12",
+      "category": "system",
+      "status": "active",
+      "accent_light": "#0284C7",
+      "accent_dark": "#38BDF8",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "tagline": {
+        "en": "Xu App Store with bundled shared fonts, skins, lookup tables, unified system settings, and remote catalog.xun.",
+        "zh": "内置共享字体、皮肤、码表与统一系统配置的锐派应用商店，及 assets.xulang.org 在线目录源。"
+      },
+      "short_tagline": {
+        "en": "App Store, shared fonts & unified settings",
+        "zh": "应用商店、共享字体与统一配置"
+      },
+      "metrics": [
+        {
+          "value": "8 Apps",
+          "label": {
+            "en": "Store Catalog",
+            "zh": "生态应用目录"
+          }
+        },
+        {
+          "value": "0 Admin",
+          "label": {
+            "en": "Per-User Windows",
+            "zh": "Windows 免管理员"
+          }
+        }
+      ],
+      "sitemap": "https://assets.xulang.org/sitemap.xml",
+      "llms_txt": "https://assets.xulang.org/llms.txt"
+    },
+    {
       "id": "xun",
       "name": "XUN",
       "label": {
