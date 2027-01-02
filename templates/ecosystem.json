@@ -85,40 +85,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Freestanding Zero-GC capability microkernel OS in Xu across x86_64, ARM64, and RISC-V/MCU.",
-        "zh": "基于 Xu 独立编译的零 GC 能力微内核操作系统，覆盖 x86_64、ARM64 与 RISC-V/MCU。"
+        "en": "A lightweight, security-first operating system spanning desktops, phones, servers, and embedded boards — with strict app isolation and cross-OS app compatibility.",
+        "zh": "轻量、安全优先的操作系统，覆盖桌面、手机、服务器与嵌入式设备 —— 严格隔离更稳定，并兼容多平台软件。"
       },
       "short_tagline": {
-        "en": "Zero-GC capability microkernel OS (5 arches)",
-        "zh": "多架构零 GC 能力微内核操作系统"
+        "en": "Lightweight, security-first OS across 6 device types",
+        "zh": "跨多类硬件的轻量安全操作系统"
       },
       "metrics": [
         {
-          "value": "6-Layer",
+          "value": "Isolated",
           "label": {
-            "en": "Acyclic Microkernel",
-            "zh": "6 层隔离内核"
+            "en": "Safer Apps & Auto-Recovery",
+            "zh": "隔离运行更稳更安全"
           }
         },
         {
-          "value": "11 Daemons",
+          "value": "11 Services",
           "label": {
-            "en": "Userspace Governance",
-            "zh": "守护进程"
+            "en": "Separated System Services",
+            "zh": "独立监管系统服务"
           }
         },
         {
-          "value": "6 Arches",
+          "value": "6 Targets",
           "label": {
-            "en": "x64 · ARM64 · RV64 · P4 · RV32 · M4",
-            "zh": "6 大硬件架构"
+            "en": "Desktop · Mobile · Embedded",
+            "zh": "桌面 / 移动 / 嵌入式"
           }
         },
         {
-          "value": "3 Bridges",
+          "value": "3 OSes",
           "label": {
-            "en": "Linux · macOS · Windows",
-            "zh": "三大兼容 ABI 桥"
+            "en": "Linux · macOS · Windows Apps",
+            "zh": "兼容三大系统软件"
           }
         }
       ],
@@ -146,40 +146,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Zero-GC, single-binary cross-platform container engine, pure-Xu K8s orchestrator & native desktop app.",
-        "zh": "零 GC 单二进制跨平台容器引擎、纯 Xu K8s 风格编排器与原生零 WebView 桌面端。"
+        "en": "Run, build, and manage containers and multi-service stacks on macOS, Windows, and Linux — with a clean desktop app and zero extra VM setup.",
+        "zh": "在 macOS、Windows 与 Linux 上轻松运行、构建与编排容器和多节点服务 —— 自带清爽桌面端，免装额外虚拟机，更省内存。"
       },
       "short_tagline": {
-        "en": "Container engine, micro-VMM & K8s orchestrator",
-        "zh": "零 GC 容器引擎、微虚拟机与集群编排"
+        "en": "Lightweight container manager & desktop app",
+        "zh": "轻量一体化容器管理与原生桌面端"
       },
       "metrics": [
         {
-          "value": "0 QEMU",
+          "value": "No Setup",
           "label": {
-            "en": "Built-In HVF / WHPX VMM",
-            "zh": "内置纯 Xu 微虚拟机"
+            "en": "No QEMU or WSL Required",
+            "zh": "免装 QEMU 与 WSL"
           }
         },
         {
-          "value": "PQ Sign",
+          "value": "Verified",
           "label": {
-            "en": "Ed25519 + ML-DSA-65",
-            "zh": "后量子镜像签名"
+            "en": "Image Signing & Encrypted Secrets",
+            "zh": "镜像验签与密钥加密"
           }
         },
         {
-          "value": "8 Targets",
+          "value": "3 OSes",
           "label": {
-            "en": "CLI & Zero-WebView GUI",
-            "zh": "全端 CLI 与原生桌面端"
+            "en": "macOS · Windows · Linux",
+            "zh": "全端 CLI 与桌面端"
           }
         },
         {
-          "value": "XUN K8s",
+          "value": "All-in-One",
           "label": {
-            "en": "Declarative Cluster LB",
-            "zh": "声明式集群与负载均衡"
+            "en": "Containers & Multi-Node Apps",
+            "zh": "单机容器到多节点编排"
           }
         }
       ],
@@ -207,40 +207,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Pure-Xu local LLM inference, serving, quantization, multimodal vision & LoRA post-training engine.",
-        "zh": "纯 Xu 本地大模型推理、服务、离线量化、多模态视觉与 LoRA 后训练引擎。"
+        "en": "Run, chat with, serve, compress, and fine-tune open AI language & vision models privately on your own computer — zero cloud fees, one lightweight tool.",
+        "zh": "在自己的电脑上离线运行、对话、部署、压缩和微调开源语言与视觉模型 —— 数据不出本机，免云端费用，一个轻量工具搞定。"
       },
       "short_tagline": {
-        "en": "Pure-Xu local LLM, Metal GPU & serving engine",
-        "zh": "纯 Xu 大模型推理、Metal GPU 与服务引擎"
+        "en": "Run & serve AI models privately on your computer",
+        "zh": "在本地电脑私密运行与微调大模型"
       },
       "metrics": [
         {
-          "value": "CPU+Metal",
+          "value": "Private",
           "label": {
-            "en": "SIMD Fusion & GPU Offload",
-            "zh": "多核 SIMD 与 Metal GPU"
+            "en": "100% Local, Zero Cloud Fees",
+            "zh": "数据不出本机，免订阅"
           }
         },
         {
-          "value": "GGUF v3",
+          "value": "Simple",
           "label": {
-            "en": "K-Quants & SafeTensors",
-            "zh": "多源量化与流式加载"
-          }
-        },
-        {
-          "value": "VLM+GBNF",
-          "label": {
-            "en": "Vision & JSON Schema",
-            "zh": "多模态视觉与结构化解码"
+            "en": "No Python or Heavy Setup",
+            "zh": "免配 Python 复杂环境"
           }
         },
         {
           "value": "3 APIs",
           "label": {
             "en": "OpenAI · Anthropic · Ollama",
-            "zh": "兼容三大标准服务协议"
+            "zh": "无缝兼容三大主流接口"
+          }
+        },
+        {
+          "value": "All-in-One",
+          "label": {
+            "en": "Chat · Serve · Compress · Tune",
+            "zh": "对话 / 服务 / 压缩 / 微调"
           }
         }
       ],
@@ -268,40 +268,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "GPU-first multimedia & AI engine in Xu: zero-copy containers, Metal VFX, live gateway, and MCP 2.0.",
-        "zh": "基于 Xu 的 GPU 优先音视频与 AI 引擎：零拷贝容器、Metal 滤镜、直播网关与 MCP 2.0。"
+        "en": "Inspect, trim, convert, polish audio & video, run live streams, and transcribe speech offline — averaging 3.26× faster than FFmpeg while keeping familiar commands.",
+        "zh": "高效完成音视频剪辑、转码、特效、人声美化、直播推流与离线转写 —— 平均比 FFmpeg 快 3.26×，兼容常用命令。"
       },
       "short_tagline": {
-        "en": "GPU-first multimedia, VFX & MCP 2.0 engine",
-        "zh": "GPU 优先音视频、滤镜与 MCP 2.0 引擎"
+        "en": "Fast all-in-one audio, video & streaming toolkit",
+        "zh": "高效剪辑、转码、美化音视频与直播工具"
       },
       "metrics": [
         {
           "value": "3.26×",
           "label": {
-            "en": "Geomean vs FFmpeg 9.0.1",
-            "zh": "相对 FFmpeg 几何平均提速"
+            "en": "Faster on Average vs FFmpeg",
+            "zh": "相对 FFmpeg 平均提速"
           }
         },
         {
           "value": "34/34",
           "label": {
-            "en": "Verified Parity Cases",
-            "zh": "全量零误差验证用例"
+            "en": "Verified Identical Results",
+            "zh": "全量结果一致通过"
           }
         },
         {
           "value": "5.23×",
           "label": {
-            "en": "Broadcast Audio DSP",
-            "zh": "广播音频 DSP 提速"
+            "en": "Faster Audio Processing",
+            "zh": "音频处理平均提速"
           }
         },
         {
           "value": "173",
           "label": {
-            "en": "MCP 2.0 Agent Tools",
-            "zh": "MCP 2.0 智能体工具"
+            "en": "Ready-to-Use AI Tools",
+            "zh": "可调用 AI 媒体工具"
           }
         }
       ],
@@ -329,40 +329,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Pure-Xu 2D/3D engine with Meshlet VisBuffer, XPBD physics, parallel ECS, and XuScript AOT.",
-        "zh": "纯 Xu 2D/3D 游戏引擎：Meshlet 现代管线、XPBD 物理、并发 ECS 与双轨脚本。"
+        "en": "Design, test, and publish 2D and 3D games from one engine — with a visual editor, realistic lighting & physics, live script reload, and multi-platform export.",
+        "zh": "一站式创作与发布 2D / 3D 游戏：自带可视化编辑器、生动光影与物理、脚本热更新，支持导出桌面、手机与小游戏。"
       },
       "short_tagline": {
-        "en": "Modular 2D/3D game engine & XuScript",
-        "zh": "纯 Xu 2D/3D 游戏引擎与脚本系统"
+        "en": "All-in-one 2D & 3D game creation engine",
+        "zh": "一站式 2D / 3D 游戏创作与发布引擎"
       },
       "metrics": [
         {
-          "value": "56",
+          "value": "2D + 3D",
           "label": {
-            "en": "Cross-Backend Shaders",
-            "zh": "跨后端着色器"
+            "en": "One Unified Workflow",
+            "zh": "一套引擎通吃全品类"
           }
         },
         {
-          "value": "64v/124t",
+          "value": "Live",
           "label": {
-            "en": "Meshlet VisBuffer",
-            "zh": "Meshlet 网格簇"
+            "en": "Script & Asset Hot Reload",
+            "zh": "脚本与资源实时热更"
           }
         },
         {
           "value": "1024",
           "label": {
-            "en": "Clustered Lights",
-            "zh": "分簇动态光源"
+            "en": "Dynamic Lights Supported",
+            "zh": "支持大量动态光源"
           }
         },
         {
-          "value": "VM + AOT",
+          "value": "Multi-End",
           "label": {
-            "en": "XuScript Hot Reload",
-            "zh": "双轨脚本热更新"
+            "en": "Desktop · Mobile · Mini-Games",
+            "zh": "桌面 / 手机 / 小游戏"
           }
         }
       ],
@@ -390,40 +390,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Zero-dependency pure-Xu web browser and embeddable WebView across Desktop, XUOS, and Headless.",
-        "zh": "零外部依赖的纯 Xu 浏览器与嵌入式 WebView 引擎，全端覆盖桌面、XUOS 与无头测试。"
+        "en": "Browse the web cleanly with fast startup and low memory, embed web pages inside your own apps, or automate page checks and screenshots effortlessly.",
+        "zh": "清爽轻快的日常网页浏览器：启动快、省内存，也能直接嵌入你的应用，或后台自动检查网页与截图。"
       },
       "short_tagline": {
-        "en": "Pure-Xu standalone browser & WebView engine",
-        "zh": "纯 Xu 浏览器与嵌入式 WebView 引擎"
+        "en": "Lightweight browser, embeddable view & automation",
+        "zh": "清爽轻快的日常网页浏览器与嵌入组件"
       },
       "metrics": [
         {
-          "value": "13",
+          "value": "Light",
           "label": {
-            "en": "Acyclic Packages",
-            "zh": "无环模块"
+            "en": "Fast Startup & Low Memory",
+            "zh": "启动快、内存占用低"
           }
         },
         {
-          "value": "ES2026",
+          "value": "3 Modes",
           "label": {
-            "en": "Bytecode VM + IC",
-            "zh": "字节码 VM"
+            "en": "Browser · Embedded · Headless",
+            "zh": "浏览 / 嵌入 / 自动化"
           }
         },
         {
-          "value": "SIMD128",
+          "value": "Built-in",
           "label": {
-            "en": "Wasm 2.0 + JIT",
-            "zh": "Wasm 2.0"
+            "en": "Privacy & Blocker Controls",
+            "zh": "自带拦截与隐私隔离"
           }
         },
         {
-          "value": "6 Targets",
+          "value": "4 OSes",
           "label": {
-            "en": "Desktop · XUOS · Headless",
-            "zh": "全端目标"
+            "en": "macOS · Linux · Win · XUOS",
+            "zh": "全平台原生支持"
           }
         }
       ],
@@ -451,19 +451,19 @@
         "zh"
       ],
       "tagline": {
-        "en": "Zero-coupling pure-Xu code & text editor with Piece Table, 30-language syntax highlighting, Skin Studio, and native GPU / XUOS Ring-3 rendering.",
-        "zh": "零外部耦合的纯 Xu 代码与文本编辑器，内置 Piece Table、30 语言语法高亮、可视化皮肤工坊与原生 GPU / XUOS Ring-3 渲染。"
+        "en": "Write code, take notes, and open 100k-line logs smoothly in a fast, uncluttered desktop editor with 30-language highlighting, multi-cursor editing, and visual Skin Studio.",
+        "zh": "写代码、记笔记、看十万行大日志都轻快流畅 —— 支持 30 种语言高亮、多光标编辑、中英文混排对齐与可视化皮肤工坊。"
       },
       "short_tagline": {
-        "en": "Pure-Xu code & text editor (MIT)",
-        "zh": "纯 Xu 代码与文本编辑器（MIT）"
+        "en": "Fast, lightweight code & text editor",
+        "zh": "轻快好用的日常代码与文本编辑器"
       },
       "metrics": [
         {
-          "value": "10",
+          "value": "Instant",
           "label": {
-            "en": "Acyclic Packages",
-            "zh": "无环模块"
+            "en": "Opens 100k-Line Files Smoothly",
+            "zh": "十万行大文件秒开"
           }
         },
         {
@@ -481,10 +481,10 @@
           }
         },
         {
-          "value": "10 Targets",
+          "value": "4 OSes",
           "label": {
             "en": "macOS · Linux · Win · XUOS",
-            "zh": "全端目标"
+            "zh": "跨平台原生体验"
           }
         }
       ],
@@ -512,40 +512,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Standalone pure-Xu cross-platform GPU/framebuffer terminal emulator, DEC VT500 engine, native PTY multiplexer, and POSIX-compatible xush shell.",
-        "zh": "零外部依赖的纯 Xu 跨平台 GPU/帧缓冲终端模拟器、DEC VT500 状态机、多后端原生 PTY 复用器与 POSIX 兼容 xush Shell。"
+        "en": "A fast, clean desktop terminal with tabs, draggable split panes, translucent themes, visual settings, and a smart built-in shell ready out of the box.",
+        "zh": "流畅顺手的跨平台命令行工作台：多标签与自由分屏、半透明主题、可视化设置，并自带高亮与补全的开箱即用 Shell。"
       },
       "short_tagline": {
-        "en": "Pure-Xu GPU terminal & xush shell (MIT)",
-        "zh": "纯 Xu GPU 终端与 xush Shell（MIT）"
+        "en": "Fast, modern terminal with tabs, splits & smart shell",
+        "zh": "流畅顺手的分屏命令行终端与内置 Shell"
       },
       "metrics": [
         {
-          "value": "11",
+          "value": "Fast",
           "label": {
-            "en": "Acyclic Packages",
-            "zh": "无环分层包"
+            "en": "Instant Startup & Low Memory",
+            "zh": "秒开轻快低内存"
           }
         },
         {
-          "value": "VT500",
+          "value": "70+",
           "label": {
-            "en": "u8x16 SIMD Parser",
-            "zh": "SIMD 状态机"
+            "en": "Built-in Shell Commands",
+            "zh": "开箱即用命令"
           }
         },
         {
-          "value": "4 Backends",
+          "value": "8 Themes",
           "label": {
-            "en": "POSIX · ConPTY · XUOS · xush",
-            "zh": "多端 PTY 后端"
+            "en": "Opacity & Custom Colors",
+            "zh": "主题与半透明定制"
           }
         },
         {
-          "value": "10 Targets",
+          "value": "4 OSes",
           "label": {
-            "en": "Desktop · XUOS · Headless",
-            "zh": "全端运行目标"
+            "en": "macOS · Linux · Win · XUOS",
+            "zh": "全平台原生体验"
           }
         }
       ],
@@ -573,40 +573,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Minimalist pure-Xu file explorer with tags, FolioIdx v1 trigram search cache, full internal/external drag-and-drop, and built-in image/audio/video/archive Quick Look.",
-        "zh": "极简纯 Xu 文件管理器：内置多色标签、FolioIdx v1 三元组搜索引擎缓存、全场景内外拖拽，以及图片/音频/视频/压缩包实时快速预览。"
+        "en": "Browse, organize with color tags, find any file in milliseconds across 100k+ items, drag-and-drop everywhere, and preview media instantly with Space.",
+        "zh": "快速找文件、用彩色标签轻松整理、随处拖拽并支持撤销，按空格键即可预览图片、音视频、压缩包与代码 —— 轻量省内存，打开即用。"
       },
       "short_tagline": {
-        "en": "Pure-Xu file explorer & FolioIdx search (MIT)",
-        "zh": "纯 Xu 文件管理器与搜索引擎缓存（MIT）"
+        "en": "Fast file manager with tags, search & Quick Look",
+        "zh": "快速找文件、打标签整理与一键预览"
       },
       "metrics": [
         {
           "value": "5 µs",
           "label": {
-            "en": "ASCII Indexed Query (100k)",
-            "zh": "10万文件 ASCII 查询"
+            "en": "English Search (100k Files)",
+            "zh": "10万文件英文秒搜"
           }
         },
         {
           "value": "25 µs",
           "label": {
-            "en": "CJK Indexed Query (100k)",
-            "zh": "10万文件中文查询"
+            "en": "Chinese Search (100k Files)",
+            "zh": "10万文件中文秒搜"
           }
         },
         {
           "value": "Space",
           "label": {
-            "en": "Media & File Quick Look",
-            "zh": "空格键快速预览"
+            "en": "One-Key Media Preview",
+            "zh": "空格键即时预览"
           }
         },
         {
-          "value": "10 Targets",
+          "value": "4 OSes",
           "label": {
             "en": "macOS · Win · Linux · XUOS",
-            "zh": "全端原生发行"
+            "zh": "全平台原生体验"
           }
         }
       ],
@@ -634,40 +634,40 @@
         "zh"
       ],
       "tagline": {
-        "en": "Install the Xu App Store once with bundled shared fonts, skins, lookup tables, unified system settings, and the remote app catalog at assets.xulang.org/catalog.xun.",
-        "zh": "一次安装锐派应用商店，内置全部共享字体、皮肤、码表与统一系统配置，并由 assets.xulang.org/catalog.xun 实时驱动应用目录与无管理员权限安装。"
+        "en": "Discover, install, and update every Xu app in one place — shared fonts install once so apps stay small, and one settings panel keeps everything consistent.",
+        "zh": "在一个地方浏览、安装和更新全部应用；字体只需安装一次即可全局复用，改一次外观设置就能同步所有应用。"
       },
       "short_tagline": {
-        "en": "App Store, shared fonts & unified settings",
-        "zh": "应用商店、共享字体与统一配置"
+        "en": "Install apps, share fonts & manage settings once",
+        "zh": "一键装应用，统一管理字体与系统设置"
       },
       "metrics": [
         {
           "value": "8 Apps",
           "label": {
-            "en": "Live Store Catalog",
-            "zh": "生态应用目录"
+            "en": "Install & Update in One Place",
+            "zh": "一站式安装与更新"
           }
         },
         {
-          "value": "4 Fonts",
+          "value": "1× Fonts",
           "label": {
-            "en": "Bundled Once & Reused",
+            "en": "Installed Once, Shared Everywhere",
             "zh": "一次安装全局复用"
           }
         },
         {
           "value": "0 Admin",
           "label": {
-            "en": "Per-User Windows Install",
+            "en": "No Admin Rights on Windows",
             "zh": "Windows 免管理员"
           }
         },
         {
-          "value": "SHA-256",
+          "value": "Verified",
           "label": {
-            "en": "Verified App Installs",
-            "zh": "全量校验安装"
+            "en": "Checked Before Every Install",
+            "zh": "下载自动校验安全"
           }
         }
       ],
