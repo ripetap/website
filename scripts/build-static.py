@@ -12,7 +12,11 @@ import math
 from pathlib import Path
 import re
 import shutil
+import sys
 from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'site-kit'))
+from downloads import render_sdk_download_hub
 
 from site_layout import DOC_GROUPS, api_pages, api_sections, render, shared_content, widget_catalog
 from gen_llms import render_corpora
@@ -553,6 +557,9 @@ def build(root: Path, output: Path, base: str = '', require_playground: bool = F
             )
         title = TITLE.match(raw)
         body = raw[title.end():] if title else raw
+        if source.name == 'download.html':
+            dl_hub = render_sdk_download_hub(lang, xu_version)
+            body = re.sub(r'(</h1>)', lambda m: m.group(1) + '\n' + dl_hub, body, count=1)
         body = playground_options(root, body, lang)
         html = render(root, title[1].strip() if title else 'Xu', route, body, xu_version)
         parser = RewriteHTML(base, set(pages), playground, asset_key, lang, mascot_wasm)

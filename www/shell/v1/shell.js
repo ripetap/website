@@ -351,5 +351,196 @@
         });
       });
     });
+
+    // OS-aware direct download hub & copy-command buttons
+    function formatDlSize(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function detectClientTarget() {
+      var ua = (navigator.userAgent || '').toLowerCase();
+      var plat = (navigator.platform || '').toLowerCase();
+      var os = '';
+      if (ua.indexOf('win') !== -1 || plat.indexOf('win') !== -1) os = 'windows';
+      else if (ua.indexOf('mac') !== -1 || plat.indexOf('mac') !== -1) os = 'macos';
+      else if (ua.indexOf('linux') !== -1 || plat.indexOf('linux') !== -1 || ua.indexOf('x11') !== -1) os = 'linux';
+
+      function guessArchFromUa() {
+        if (/(arm64|aarch64|armv8)/.test(ua)) return 'arm64';
+        if (/(x86_64|win64|wow64|amd64)/.test(ua)) return 'x64';
+        if (os === 'macos') {
+          try {
+            var c = document.createElement('canvas');
+            var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+            if (gl) {
+              var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+              var ren = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+              if (/apple\s*(m\d|gpu)/i.test(ren)) return 'arm64';
+              if (/intel|amd|radeon/i.test(ren)) return 'x64';
+            }
+          } catch (_) {}
+          return 'arm64';
+        }
+        return 'x64';
+      }
+
+      if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+        return navigator.userAgentData.getHighEntropyValues(['architecture', 'platform']).then(function (info) {
+          var p = String(info.platform || '').toLowerCase();
+          var dOs = os;
+          if (p.indexOf('win') !== -1) dOs = 'windows';
+          else if (p.indexOf('mac') !== -1) dOs = 'macos';
+          else if (p.indexOf('linux') !== -1) dOs = 'linux';
+          if (!dOs) return '';
+          var arch = String(info.architecture || '').toLowerCase();
+          var dArch = arch.indexOf('arm') !== -1 ? 'arm64' : (arch.indexOf('x86') !== -1 ? 'x64' : guessArchFromUa());
+          return dOs + '-' + dArch;
+        }).catch(function () {
+          return os ? os + '-' + guessArchFromUa() : '';
+        });
+      }
+      return Promise.resolve(os ? os + '-' + guessArchFromUa() : '');
+    }
+
+    document.querySelectorAll('[data-xu-dl-root]').forEach(function (root) {
+      var manifestEl = root.querySelector('.xu-dl-manifest');
+      var primaryLink = root.querySelector('[data-xu-dl-primary]');
+      var primaryLabel = root.querySelector('[data-xu-dl-primary-label]');
+      var metaEl = root.querySelector('[data-xu-dl-meta]');
+      if (!manifestEl || !primaryLink) return;
+      var manifest = {};
+      try { manifest = JSON.parse(manifestEl.textContent || '{}'); } catch (_) {}
+      var prefix = root.getAttribute('data-dl-prefix') || 'Download';
+      var ver = root.getAttribute('data-dl-version') || '';
+      var repo = root.getAttribute('data-dl-repo') || '';
+      var detectedKey = '';
+
+      function applyChoice(targetKey) {
+        var entry = manifest[targetKey];
+        if (!entry) {
+          var osPrefix = targetKey.split('-')[0] + '-';
+          Object.keys(manifest).some(function (k) {
+            if (k.indexOf(osPrefix) === 0) { entry = manifest[k]; return true; }
+            return false;
+          });
+        }
+        if (!entry) return;
+        primaryLink.href = entry.url;
+        if (primaryLabel) primaryLabel.textContent = prefix + ' ' + entry.label;
+        if (metaEl) {
+          var parts = [entry.file];
+          if (entry.size) parts.push(entry.size);
+          if (ver) parts.push('v' + ver);
+          metaEl.textContent = parts.join(' · ');
+        }
+        root.querySelectorAll('.xu-dl-card[data-dl-os]').forEach(function (card) {
+          card.classList.toggle('is-detected', card.getAttribute('data-dl-os') === entry.os);
+        });
+      }
+
+      detectClientTarget().then(function (targetKey) {
+        if (!targetKey) return;
+        detectedKey = targetKey;
+        applyChoice(targetKey);
+      });
+
+      if (repo && typeof window.fetch === 'function') {
+        var cacheKey = 'xu-dl-rel-' + repo;
+        function applyLiveRelease(rel) {
+          if (!rel || !Array.isArray(rel.assets) || !rel.assets.length) return;
+          var byName = Object.create(null);
+          rel.assets.forEach(function (a) {
+            if (a && a.name && a.browser_download_url) byName[a.name] = a;
+          });
+          var newTag = rel.tag_name || ('v' + ver);
+          var newVer = newTag.replace(/^v/, '');
+          var oldVer = ver;
+          ver = newVer;
+          Object.keys(manifest).forEach(function (k) {
+            var e = manifest[k];
+            var candidate = oldVer ? e.file.split(oldVer).join(newVer) : e.file;
+            var hit = byName[candidate] || byName[e.file];
+            if (hit) {
+              e.file = hit.name;
+              e.url = hit.browser_download_url;
+              e.size = formatDlSize(hit.size);
+            }
+          });
+          root.querySelectorAll('.xu-dl-chip[title]').forEach(function (chip) {
+            var oldName = chip.getAttribute('title') || '';
+            var candidate = oldVer ? oldName.split(oldVer).join(newVer) : oldName;
+            var hit = byName[candidate] || byName[oldName];
+            if (!hit) return;
+            chip.href = hit.browser_download_url;
+            chip.setAttribute('title', hit.name);
+            var sizeStr = formatDlSize(hit.size);
+            var szEl = chip.querySelector('.xu-dl-size');
+            if (sizeStr) {
+              if (!szEl) {
+                szEl = document.createElement('span');
+                szEl.className = 'xu-dl-size';
+                chip.appendChild(szEl);
+              }
+              szEl.textContent = sizeStr;
+            }
+          });
+          if (detectedKey) applyChoice(detectedKey);
+        }
+
+        try {
+          var raw = sessionStorage.getItem(cacheKey);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Date.now() - parsed.ts < 600000 && parsed.data) {
+              applyLiveRelease(parsed.data);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        window.fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+          headers: { Accept: 'application/vnd.github+json' }
+        }).then(function (r) { return r && r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.tag_name) return;
+            try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+            applyLiveRelease(data);
+          }).catch(function () {});
+      }
+    });
+
+    document.querySelectorAll('[data-xu-copy]').forEach(function (btn) {
+      var text = btn.getAttribute('data-xu-copy') || '';
+      var lbl = btn.querySelector('span');
+      var orig = lbl ? lbl.textContent : '';
+      var isZh = currentLang() === 'zh';
+      function markCopied() {
+        btn.classList.add('is-copied');
+        if (lbl) lbl.textContent = isZh ? '已复制' : 'Copied';
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (lbl) lbl.textContent = orig;
+        }, 1800);
+      }
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              markCopied();
+            } catch (_) {}
+          });
+        }
+      });
+    });
   });
 })();

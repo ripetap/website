@@ -158,10 +158,10 @@
 
 [data-product="xum"] {
   --xu-product-accent: #f59e0b;
-  --xu-product-accent-solid: #d97706;
+  --xu-product-accent-solid: #b45309;
   --xu-product-soft: rgba(245, 158, 11, 0.16);
   --xu-product-ring: rgba(245, 158, 11, 0.45);
-  --xu-product-on: #09090b;
+  --xu-product-on: #ffffff;
 }
 [data-theme="light"][data-product="xum"] {
   --xu-product-accent: #b45309;
@@ -171,29 +171,35 @@
   --xu-product-on: #ffffff;
 }
 
-[data-product="nexus"] {
+[data-product="nexus"],
+[data-product="xullm"] {
   --xu-product-accent: #818cf8;
-  --xu-product-accent-solid: #4f46e5;
+  --xu-product-accent-solid: #4338ca;
   --xu-product-soft: rgba(99, 102, 241, 0.16);
   --xu-product-ring: rgba(129, 140, 248, 0.45);
 }
-[data-theme="light"][data-product="nexus"] {
+[data-theme="light"][data-product="nexus"],
+[data-theme="light"][data-product="xullm"] {
   --xu-product-accent: #4338ca;
-  --xu-product-accent-solid: #4f46e5;
+  --xu-product-accent-solid: #4338ca;
   --xu-product-soft: rgba(79, 70, 229, 0.09);
   --xu-product-ring: rgba(67, 56, 202, 0.35);
 }
 
-[data-product="horizon"] {
+[data-product="horizon"],
+[data-product="assets"],
+[data-product="folio"] {
   --xu-product-accent: #38bdf8;
-  --xu-product-accent-solid: #0284c7;
+  --xu-product-accent-solid: #0369a1;
   --xu-product-soft: rgba(56, 189, 248, 0.15);
   --xu-product-ring: rgba(56, 189, 248, 0.45);
-  --xu-product-on: #09090b;
+  --xu-product-on: #ffffff;
 }
-[data-theme="light"][data-product="horizon"] {
+[data-theme="light"][data-product="horizon"],
+[data-theme="light"][data-product="assets"],
+[data-theme="light"][data-product="folio"] {
   --xu-product-accent: #0369a1;
-  --xu-product-accent-solid: #0284c7;
+  --xu-product-accent-solid: #0369a1;
   --xu-product-soft: rgba(2, 132, 199, 0.09);
   --xu-product-ring: rgba(3, 105, 161, 0.35);
   --xu-product-on: #ffffff;
@@ -201,25 +207,55 @@
 
 [data-product="forge"] {
   --xu-product-accent: #fb923c;
-  --xu-product-accent-solid: #ea580c;
+  --xu-product-accent-solid: #c2410c;
   --xu-product-soft: rgba(251, 146, 60, 0.15);
   --xu-product-ring: rgba(251, 146, 60, 0.45);
-  --xu-product-on: #09090b;
+  --xu-product-on: #ffffff;
 }
 [data-theme="light"][data-product="forge"] {
   --xu-product-accent: #c2410c;
-  --xu-product-accent-solid: #ea580c;
+  --xu-product-accent-solid: #c2410c;
   --xu-product-soft: rgba(234, 88, 12, 0.09);
   --xu-product-ring: rgba(194, 65, 12, 0.35);
   --xu-product-on: #ffffff;
 }
 
+[data-product="prompt"] {
+  --xu-product-accent: #ff385c;
+  --xu-product-accent-solid: #be123c;
+  --xu-product-soft: rgba(225, 29, 72, 0.15);
+  --xu-product-ring: rgba(255, 56, 92, 0.45);
+  --xu-product-on: #ffffff;
+}
+[data-theme="light"][data-product="prompt"] {
+  --xu-product-accent: #be123c;
+  --xu-product-accent-solid: #be123c;
+  --xu-product-soft: rgba(225, 29, 72, 0.09);
+  --xu-product-ring: rgba(190, 18, 60, 0.35);
+  --xu-product-on: #ffffff;
+}
+
+[data-product="xubox"] {
+  --xu-product-accent: #2dd4bf;
+  --xu-product-accent-solid: #0f766e;
+  --xu-product-soft: rgba(45, 212, 191, 0.14);
+  --xu-product-ring: rgba(45, 212, 191, 0.42);
+  --xu-product-on: #ffffff;
+}
+[data-theme="light"][data-product="xubox"] {
+  --xu-product-accent: #0f766e;
+  --xu-product-accent-solid: #0f766e;
+  --xu-product-soft: rgba(13, 148, 136, 0.09);
+  --xu-product-ring: rgba(15, 118, 110, 0.35);
+  --xu-product-on: #ffffff;
+}
+
 [data-product="xun"] {
   --xu-product-accent: #34d399;
-  --xu-product-accent-solid: #059669;
+  --xu-product-accent-solid: #047857;
   --xu-product-soft: rgba(52, 211, 153, 0.15);
   --xu-product-ring: rgba(52, 211, 153, 0.45);
-  --xu-product-on: #09090b;
+  --xu-product-on: #ffffff;
 }
 [data-theme="light"][data-product="xun"] {
   --xu-product-accent: #047857;

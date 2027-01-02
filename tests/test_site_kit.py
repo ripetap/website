@@ -108,6 +108,41 @@ class SiteKitTests(unittest.TestCase):
             self.assertIn('User-agent: GPTBot\nDisallow: /', robots)
             self.assertIn('User-agent: ClaudeBot\nDisallow: /', robots)
 
+    def test_download_center_auto_injected_with_direct_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            repo = tpath / 'horizon'
+            out = tpath / 'dist'
+            (repo / 'site').mkdir(parents=True)
+            (repo / 'VERSION').write_text('0.26.2\n', encoding='utf-8')
+            (repo / 'README.md').write_text('# Horizon\n', encoding='utf-8')
+            (repo / 'site/site.json').write_text(json.dumps({
+                'id': 'horizon',
+                'name': 'Horizon',
+                'short_title': {'en': 'Browser', 'zh': '浏览器'},
+                'domain': 'https://horizon.xulang.org',
+                'repo': 'https://github.com/nouoxu/horizon',
+                'tagline': {'en': 'Fast browser', 'zh': '轻快浏览器'},
+                'eyebrow': {'en': 'v{{version}}', 'zh': 'v{{version}}'},
+                'headline_html': {'en': 'Horizon', 'zh': 'Horizon'},
+                'nav': [{'href': '/', 'label': {'en': 'Overview', 'zh': '概览'}}],
+                'ctas': [{'href': '/docs/', 'label': {'en': 'Docs', 'zh': '文档'}}],
+                'docs': [{'slug': 'overview', 'source': 'README.md', 'title': {'en': 'Overview', 'zh': '概览'}}],
+            }), encoding='utf-8')
+            site_kit_build.build_site(repo, out, offline=True)
+
+            en_home = (out / 'index.html').read_text(encoding='utf-8')
+            zh_dl = (out / 'zh/install/index.html').read_text(encoding='utf-8')
+            self.assertIn('href="/install/"', en_home)
+            self.assertIn('https://github.com/nouoxu/horizon/releases/download/v0.26.2/Horizon-0.26.2-macos-arm64.dmg', zh_dl)
+            self.assertIn('https://github.com/nouoxu/horizon/releases/download/v0.26.2/Horizon-0.26.2-windows-x64-setup.exe', zh_dl)
+            self.assertIn('https://github.com/nouoxu/horizon/releases/download/v0.26.2/horizon_0.26.2_amd64.deb', zh_dl)
+            self.assertIn('https://github.com/nouoxu/horizon/releases/download/v0.26.2/horizon-0.26.2-1.x86_64.rpm', zh_dl)
+            self.assertIn('https://github.com/nouoxu/horizon/releases/download/v0.26.2/Horizon-0.26.2-linux-x64-setup', zh_dl)
+            self.assertIn('data-xu-dl-root', zh_dl)
+            self.assertIn('data-xu-copy=', zh_dl)
+            self.assertNotIn('0.26.1', zh_dl)
+
 
 if __name__ == '__main__':
     unittest.main()

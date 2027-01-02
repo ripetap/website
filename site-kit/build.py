@@ -18,6 +18,7 @@ sys.path.insert(0, str(KIT_DIR))
 
 from md_render import highlight_code, render_markdown
 from og_gen import render_og_card
+from downloads import PRODUCT_DOWNLOADS, render_download_page, resolve_live_release
 
 DEFAULT_ECOSYSTEM = KIT_DIR.parent / 'templates/ecosystem.json'
 DEFAULT_SHELL_DIR = KIT_DIR.parent / 'www/shell/v1'
@@ -867,6 +868,7 @@ def build_site(
     output: Path,
     ecosystem_path: Path = DEFAULT_ECOSYSTEM,
     shell_dir: Path = DEFAULT_SHELL_DIR,
+    offline: bool = False,
 ) -> dict:
     site_dir = repo_root / 'site'
     cfg = json.loads((site_dir / 'site.json').read_text(encoding='utf-8'))
@@ -883,6 +885,18 @@ def build_site(
             cfg['_license_label'] = {'en': 'MIT License', 'zh': 'MIT 开源协议'}
         else:
             cfg['_license_label'] = {'en': 'Xu Commercial License 1.0', 'zh': 'Xu Commercial License 1.0'}
+
+    has_downloads = bool(cfg.get('downloads') or cfg.get('id') in PRODUCT_DOWNLOADS)
+    release_info = resolve_live_release(cfg['repo'], version, offline=offline) if has_downloads else None
+    if has_downloads:
+        nav_list = list(cfg.get('nav', []))
+        if not any(str(item.get('href', '')).rstrip('/') == '/install' for item in nav_list):
+            nav_list.append({'href': '/install/', 'label': {'en': 'Download', 'zh': '下载'}})
+        cfg['nav'] = nav_list
+        cta_list = list(cfg.get('ctas', []))
+        if not any(str(item.get('href', '')).rstrip('/') == '/install' for item in cta_list):
+            cta_list.insert(0, {'href': '/install/', 'label': {'en': 'Download', 'zh': '立即下载'}})
+        cfg['ctas'] = cta_list
 
     if output.exists():
         shutil.rmtree(output)
@@ -1016,15 +1030,27 @@ def build_site(
                     'href': route,
                 })
 
-    # 3. Custom pages (e.g., benchmarks, mcp, targets, sdks, playground)
-    for page in cfg.get('pages', []):
+    # 3. Custom pages (e.g., benchmarks, mcp, targets, sdks, playground, install)
+    pages_list = list(cfg.get('pages', []))
+    if has_downloads and not any(str(p.get('slug', '')).strip('/') == 'install' for p in pages_list):
+        pages_list.append({
+            'slug': 'install',
+            'title': {'en': f'Download {cfg["name"]}', 'zh': f'下载 {cfg["name"]}'},
+            'summary': {
+                'en': f'Direct downloads for {cfg["name"]} across macOS, Windows, and Linux.',
+                'zh': f'直接下载 {cfg["name"]}（macOS、Windows、Linux）。',
+            },
+        })
+    for page in pages_list:
         slug = page['slug'].strip('/')
         for lang, prefix, other_prefix in (('en', '/', '/zh/'), ('zh', '/zh/', '/')):
             route = f'{prefix}{slug}/'
             other_route = f'{other_prefix}{slug}/'
             extra_body = ''
             extra_head = ''
-            if page.get('source'):
+            if slug == 'install' and has_downloads:
+                inner = f'<div class="xu-container">{render_download_page(cfg, lang, release_info)}</div>'
+            elif page.get('source'):
                 md_src = page.get(f'source_{lang}', page['source'])
                 md_path = repo_root / md_src
                 _, md_html, toc = render_markdown(md_path.read_text(encoding='utf-8'), link_map_zh if lang == 'zh' else link_map_en, repo_blob_base)
@@ -1213,7 +1239,7 @@ def build_site(
     ]
     for d in doc_entries:
         llms_lines.append(f'- {_loc(d["title"], "en")}: {domain}/docs/{d["slug"]}/')
-    for p in cfg.get('pages', []):
+    for p in pages_list:
         llms_lines.append(f'- {_loc(p["title"], "en")}: {domain}/{p["slug"].strip("/")}/')
     if cfg.get('quickstart'):
         llms_lines.extend(['', '## Quickstart', '', '```' + cfg['quickstart'].get('lang', 'sh')])
@@ -1350,9 +1376,10 @@ def main() -> None:
     parser.add_argument('--output', type=Path, help='Output dist directory (default: <repo>/site/dist)')
     parser.add_argument('--ecosystem', type=Path, default=DEFAULT_ECOSYSTEM)
     parser.add_argument('--shell-dir', type=Path, default=DEFAULT_SHELL_DIR)
+    parser.add_argument('--offline', action='store_true', help='Skip live GitHub Releases lookup')
     args = parser.parse_args()
     out = args.output or (args.repo / 'site/dist')
-    res = build_site(args.repo, out, args.ecosystem, args.shell_dir)
+    res = build_site(args.repo, out, args.ecosystem, args.shell_dir, offline=args.offline)
     print(f"Built {res['id']} v{res['version']} ({res['pages']} pages) -> {out}")
 
 

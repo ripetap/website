@@ -40,6 +40,8 @@ jobs:
       - name: Install librsvg for 1200x630 OG PNG rendering
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Build static subsite
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 website/site-kit/build.py --repo site-repo --output site-repo/site/dist
       - name: Upload built subsite artifact
         uses: actions/upload-artifact@v4
