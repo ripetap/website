@@ -58,6 +58,12 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not configured; Cloudflare Pages deployment will be skipped."
+            {
+              echo "### Cloudflare Pages deployment skipped"
+              echo ""
+              echo "Secret \`CLOUDFLARE_API_TOKEN\` or \`CLOUDFLARE_ACCOUNT_ID\` is not configured for \`${{ github.repository }}\`. The built artifact was uploaded, but **${{ inputs.project_name }}** was not deployed."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Deploy to Cloudflare Pages
         if: ${{ github.event_name != 'pull_request' && steps.cf.outputs.enabled == 'true' }}
